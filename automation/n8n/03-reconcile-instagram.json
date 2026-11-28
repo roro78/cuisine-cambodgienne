@@ -144,6 +144,184 @@
           "queryReplacement": "={{[String($json.id||''),$('Ne garder que les conteneurs prêts').first().json.id]}}"
         }
       }
+    },
+    {
+      "id": "1cf5e440-74ac-50e5-ad7e-6a8fc2e83c53",
+      "name": "Choisir une reprise Instagram admissible",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        240,
+        450
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id,source_snapshot->'socialRights'->>'sha256' AS asset_sha256 FROM cuisine_social.posts\nWHERE status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL\n  AND published_at IS NULL AND fb_state='published'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND ig_state='creating' AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at <= NOW()\n  AND source_snapshot->'socialRights'->'approved'='true'::jsonb\n  AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\n  AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex')\nORDER BY instagram_create_retry_at,id LIMIT 1",
+        "options": {}
+      }
+    },
+    {
+      "id": "b8e96b11-6809-5655-92f9-41a243537152",
+      "name": "Télécharger le JPEG de reprise",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        450
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{'https://n8n.orvekio.com/cdc-social-media/sha256/'+$json.asset_sha256+'.jpg'}}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "75c5af30-70ae-55b8-94da-b118f1010772",
+      "name": "Empreinte du JPEG de reprise",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        720,
+        450
+      ],
+      "parameters": {
+        "action": "hash",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "type": "SHA256",
+        "dataPropertyName": "assetSha256",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "25b7ac93-7c23-5af7-ade7-6f8c044abede",
+      "name": "Confirmer le JPEG de reprise",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        450
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const chosen = $('Choisir une reprise Instagram admissible').first().json;\nconst observed = $input.first().json.assetSha256;\nif (!/^[1-9][0-9]*$/.test(String(chosen.id)) ||\n    !/^[a-f0-9]{64}$/.test(chosen.asset_sha256 || '') || observed !== chosen.asset_sha256) {\n  throw new Error('jpeg_reprise_instagram_non_conforme');\n}\nreturn [{json:chosen}];"
+      }
+    },
+    {
+      "id": "a036cf47-62d5-5ee7-8763-681e86f92424",
+      "name": "Réserver la seule nouvelle création Instagram",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1200,
+        450
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH chosen AS (\n  SELECT id FROM cuisine_social.posts WHERE id=$1 AND source_snapshot->'socialRights'->>'sha256'=$2\n    AND status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL\n  AND published_at IS NULL AND fb_state='published'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND ig_state='creating' AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at <= NOW()\n  AND source_snapshot->'socialRights'->'approved'='true'::jsonb\n  AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\n  AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex')\n  FOR UPDATE SKIP LOCKED\n), reserved AS (\n  UPDATE cuisine_social.posts p\n  SET instagram_create_retry_count=1,instagram_create_retry_at=NULL,updated_at=NOW()\n  FROM chosen WHERE p.id=chosen.id\n  RETURNING p.id,p.instagram_caption,p.source_snapshot->'socialRights'->>'sha256' AS asset_sha256\n)\nSELECT * FROM reserved",
+        "options": {
+          "queryReplacement": "={{[$json.id,$json.asset_sha256]}}"
+        }
+      }
+    },
+    {
+      "id": "fa8f47b8-0aa9-50ed-b21e-7618991b3a7e",
+      "name": "Retenter la création du conteneur Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        450
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v26.0/CONFIGURER_INSTAGRAM_USER_ID/media",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{JSON.stringify({image_url:'https://n8n.orvekio.com/cdc-social-media/sha256/'+$json.asset_sha256+'.jpg',caption:$json.instagram_caption})}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "e352d6a8-2111-54fd-b92f-6f13f21d66be",
+      "name": "Interpréter la seconde création Instagram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        450
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const replies = $input.all();\nconst response = replies.length === 1 ? replies[0].json : null;\nconst body = response?.body;\nconst status = response?.statusCode;\nconst id = body?.id;\nconst error = body?.error;\nif (Number.isInteger(status) && status >= 200 && status < 300 &&\n    typeof id === 'string' && /^[1-9][0-9]*$/.test(id) && !error) {\n  return [{json:{outcome:'created',containerId:id}}];\n}\nreturn [{json:{outcome:'manual_review',containerId:''}}];"
+      }
+    },
+    {
+      "id": "ea035819-cadf-53d6-bfb4-1bcc88549dcb",
+      "name": "Enregistrer le résultat de la reprise Instagram",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2160,
+        450
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE cuisine_social.posts\nSET instagram_container_id=CASE WHEN $3='created' THEN $1 ELSE NULL END,\n    ig_state=CASE WHEN $3='created' THEN 'container_created'\n                  WHEN $3='rejected_before_create' THEN 'creating' ELSE 'manual_review' END,\n    status=CASE WHEN $3='manual_review' THEN 'manual_review' ELSE status END,\n    instagram_create_retry_at=CASE WHEN $3='rejected_before_create' THEN NOW()+INTERVAL '15 min' ELSE NULL END,\n    updated_at=NOW()\nWHERE id=$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=1 AND instagram_create_retry_at IS NULL\n  AND ($3 IN ('manual_review')\n       OR ($3='created' AND $1 ~ '^[1-9][0-9]*$'))\nRETURNING id,fb_state,ig_state,instagram_create_retry_at",
+        "options": {
+          "queryReplacement": "={{[$json.containerId,$('Réserver la seule nouvelle création Instagram').first().json.id,$json.outcome]}}"
+        }
+      }
+    },
+    {
+      "id": "3cc5b47f-4883-4737-8192-2d1cdf5bc831",
+      "name": "Vérifier la réservation de reprise Instagram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        450
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows = $input.all().map(item => item.json);\nif (!rows.length || (rows.length === 1 && !Object.hasOwn(rows[0], 'id'))) return [];\nconst row = rows[0];\nconst verified = $('Confirmer le JPEG de reprise').first().json;\nif (rows.length !== 1 || String(row.id) !== String(verified.id) ||\n    row.asset_sha256 !== verified.asset_sha256 || !/^[a-f0-9]{64}$/.test(row.asset_sha256 || '') ||\n    typeof row.instagram_caption !== 'string' || !row.instagram_caption.trim()) {\n  throw new Error('reprise_instagram_reservation_invalide');\n}\nreturn [{json:row}];"
+      }
     }
   ],
   "connections": {
@@ -152,6 +330,11 @@
         [
           {
             "node": "Réserver un conteneur à examiner",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Choisir une reprise Instagram admissible",
             "type": "main",
             "index": 0
           }
@@ -218,6 +401,101 @@
         [
           {
             "node": "Persister publication Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choisir une reprise Instagram admissible": {
+      "main": [
+        [
+          {
+            "node": "Télécharger le JPEG de reprise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Télécharger le JPEG de reprise": {
+      "main": [
+        [
+          {
+            "node": "Empreinte du JPEG de reprise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Empreinte du JPEG de reprise": {
+      "main": [
+        [
+          {
+            "node": "Confirmer le JPEG de reprise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmer le JPEG de reprise": {
+      "main": [
+        [
+          {
+            "node": "Réserver la seule nouvelle création Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Réserver la seule nouvelle création Instagram": {
+      "main": [
+        [
+          {
+            "node": "Vérifier la réservation de reprise Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retenter la création du conteneur Instagram": {
+      "main": [
+        [
+          {
+            "node": "Interpréter la seconde création Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Interpréter la seconde création Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpréter la seconde création Instagram": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer le résultat de la reprise Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérifier la réservation de reprise Instagram": {
+      "main": [
+        [
+          {
+            "node": "Retenter la création du conteneur Instagram",
             "type": "main",
             "index": 0
           }

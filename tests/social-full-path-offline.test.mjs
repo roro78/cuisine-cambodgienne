@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 
 const load = filename => JSON.parse(readFileSync(new URL('../automation/n8n/' + filename, import.meta.url), 'utf8'));
 const schema = readFileSync(new URL('../automation/n8n/schema.sql', import.meta.url), 'utf8');
@@ -54,15 +55,15 @@ test('Facebook and Instagram success responses are historized with state guards'
   assert.match(facebook, /facebook_post_id=\$1/);
   assert.match(facebook, /WHERE id=\$2 AND fb_state='submitting'/);
   const container = sql(workflows[1], 'Sauver le conteneur Instagram');
-  assert.match(container, /instagram_container_id=\$1/);
-  assert.match(container, /WHERE id=\$2 AND ig_state='creating'/);
+  assert.match(container, /instagram_container_id=CASE WHEN \$3='created' THEN \$1/);
+  assert.match(container, /WHERE id=\$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'/);
   const published = sql(workflows[2], 'Persister publication Instagram');
   assert.match(published, /instagram_post_id=\$1/);
   assert.match(published, /published_at=NOW\(\)/);
   assert.match(published, /WHERE id=\$2 AND ig_state='submitting'/);
 });
 
-test('Instagram reconciliation retries only read-only status checks and isolates terminal errors', () => {
+test('existing Instagram containers repeat status checks and isolate terminal errors', () => {
   const reserve = sql(workflows[2], 'Réserver un conteneur à examiner');
   assert.match(reserve, /fb_state='published'/);
   assert.match(reserve, /ig_state='container_created'/);
@@ -95,6 +96,53 @@ test('no offline workflow fixture is active and only reviewed Meta nodes can pub
   for (const workflow of workflows) assert.equal(workflow.active, false);
   const urls = workflows.flatMap(workflow => workflow.nodes.map(item => item.parameters?.url).filter(Boolean));
   const publishing = urls.filter(url => /graph\.facebook\.com.*\/(photos|media|media_publish)$/.test(url));
-  assert.equal(publishing.length, 3);
+  assert.equal(publishing.length, 4);
   assert.ok(!workflows[0].nodes.some(item => String(item.parameters?.url || '').includes('graph.facebook.com')));
+});
+
+test('Instagram create retries only the documented explicit rejection, and only once', () => {
+  const classify = (flow, name, response) => runInNewContext(
+    '(function(){' + node(flow, name).parameters.jsCode + '})()',
+    { $input: { all: () => [{ json: response }] } },
+  )[0].json.outcome;
+  const explicit = {
+    statusCode: 400,
+    body: { error: { type: 'OAuthException', code: 9004, error_subcode: 2207052 } },
+  };
+  const first = response => classify(workflows[1], 'Interpréter la création Instagram', response);
+  const second = response => classify(workflows[2], 'Interpréter la seconde création Instagram', response);
+  assert.equal(first(explicit), 'rejected_before_create');
+  assert.equal(second(explicit), 'manual_review');
+  for (const ambiguous of [
+    { error: { code: 'ETIMEDOUT' } },
+    { ...explicit, statusCode: 502 },
+    { ...explicit, body: { ...explicit.body, id: '987' } },
+    { statusCode: 200, body: {} },
+    { statusCode: 200, body: { id: '1_2' } },
+  ]) assert.equal(first(ambiguous), 'manual_review');
+  for (const parse of [first,second]) {
+    assert.equal(parse({ statusCode: 200, body: { id: '987' } }), 'created');
+  }
+});
+
+test('the hourly retry checks the exact image and takes a single atomic reservation before Meta', () => {
+  const workflow = workflows[2];
+  const claim = sql(workflow, 'Réserver la seule nouvelle création Instagram');
+  for (const guard of ["fb_state='published'", 'instagram_container_id IS NULL', 'instagram_post_id IS NULL',
+    'instagram_create_retry_at <= NOW()', 'instagram_create_retry_count=0', 'FOR UPDATE SKIP LOCKED',
+    'instagram_create_retry_count=1', 'instagram_create_retry_at=NULL', '_social_approval_seal',
+    "source_snapshot->'socialRights'->>'sha256'=$2"]) assert.ok(claim.includes(guard), guard);
+  assert.equal(workflow.connections['Confirmer le JPEG de reprise'].main[0][0].node,
+    'Réserver la seule nouvelle création Instagram');
+  const gate = node(workflow, 'Vérifier la réservation de reprise Instagram');
+  assert.equal(workflow.connections[gate.name].main[0][0].node, 'Retenter la création du conteneur Instagram');
+  const verified = { id: '7', asset_sha256: 'a'.repeat(64) };
+  const gateRuntime = rows => runInNewContext('(function(){' + gate.parameters.jsCode + '})()', {
+    $: () => ({ first: () => ({ json: verified }) }),
+    $input: { all: () => rows.map(json => ({json})) },
+  });
+  assert.equal(gateRuntime([{ success:true }]).length, 0);
+  assert.throws(() => gateRuntime([{ ...verified, id: '8', instagram_caption: 'Kep' }]), /reservation_invalide/);
+  assert.equal(gateRuntime([{ ...verified, instagram_caption: 'Kep' }]).length, 1);
+  assert.doesNotMatch(node(workflow, 'Retenter la création du conteneur Instagram').parameters.url, /\/photos$/);
 });

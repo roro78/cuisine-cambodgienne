@@ -114,7 +114,16 @@
       "parameters": {
         "method": "POST",
         "url": "https://graph.facebook.com/v26.0/CONFIGURER_INSTAGRAM_USER_ID/media",
-        "options": {},
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
         "sendBody": true,
         "contentType": "raw",
         "rawContentType": "application/json",
@@ -130,7 +139,9 @@
         },
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth"
-      }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
     },
     {
       "id": "06dcdbd7-769c-5c38-8105-8270053ab775",
@@ -138,14 +149,14 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
       "position": [
-        1200,
+        1380,
         0
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE cuisine_social.posts SET instagram_container_id=$1,ig_state='container_created',updated_at=NOW() WHERE id=$2 AND ig_state='creating' AND $1 ~ '^[1-9][0-9]*$' RETURNING id,fb_state,ig_state",
+        "query": "UPDATE cuisine_social.posts\nSET instagram_container_id=CASE WHEN $3='created' THEN $1 ELSE NULL END,\n    ig_state=CASE WHEN $3='created' THEN 'container_created'\n                  WHEN $3='rejected_before_create' THEN 'creating' ELSE 'manual_review' END,\n    status=CASE WHEN $3='manual_review' THEN 'manual_review' ELSE status END,\n    instagram_create_retry_at=CASE WHEN $3='rejected_before_create' THEN NOW()+INTERVAL '15 min' ELSE NULL END,\n    updated_at=NOW()\nWHERE id=$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at IS NULL\n  AND ($3 IN ('rejected_before_create','manual_review')\n       OR ($3='created' AND $1 ~ '^[1-9][0-9]*$'))\nRETURNING id,fb_state,ig_state,instagram_create_retry_at",
         "options": {
-          "queryReplacement": "={{[String($json.id||''),$('Claim atomique uniquement si validé').first().json.id]}}"
+          "queryReplacement": "={{[$json.containerId,$('Mémoriser le résultat Facebook').first().json.id,$json.outcome]}}"
         }
       }
     },
@@ -208,6 +219,20 @@
         "mode": "runOnceForAllItems",
         "jsCode": "const row = $('Vérifier la réservation avant Meta').first().json;\nconst rights = row.source_snapshot?.socialRights;\nif (rights?.approved !== true || !/^[a-f0-9]{64}$/.test(rights.sha256 || '') ||\n    $input.first().json.assetSha256 !== rights.sha256) {\n  throw new Error('jpeg_social_non_conforme_aux_droits');\n}\nreturn [{json:row}];"
       }
+    },
+    {
+      "id": "e6bf616f-f03d-5e22-aff4-d045eae43196",
+      "name": "Interpréter la création Instagram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const replies = $input.all();\nconst response = replies.length === 1 ? replies[0].json : null;\nconst body = response?.body;\nconst status = response?.statusCode;\nconst id = body?.id;\nconst error = body?.error;\nif (Number.isInteger(status) && status >= 200 && status < 300 &&\n    typeof id === 'string' && /^[1-9][0-9]*$/.test(id) && !error) {\n  return [{json:{outcome:'created',containerId:id}}];\n}\nif (true && status === 400 && body && !Object.hasOwn(body,'id') &&\n    error?.code === 9004 && error.error_subcode === 2207052 &&\n    error.type === 'OAuthException') {\n  return [{json:{outcome:'rejected_before_create',containerId:''}}];\n}\nreturn [{json:{outcome:'manual_review',containerId:''}}];"
+      }
     }
   ],
   "connections": {
@@ -259,7 +284,14 @@
       "main": [
         [
           {
-            "node": "Sauver le conteneur Instagram",
+            "node": "Interpréter la création Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Interpréter la création Instagram",
             "type": "main",
             "index": 0
           }
@@ -304,6 +336,17 @@
         [
           {
             "node": "Publier la photo Facebook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpréter la création Instagram": {
+      "main": [
+        [
+          {
+            "node": "Sauver le conteneur Instagram",
             "type": "main",
             "index": 0
           }
