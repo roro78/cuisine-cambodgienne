@@ -277,7 +277,7 @@ test('fallback rejects recipe instructions and stray headings as feed facts', ()
   assert.doesNotMatch(result.facebookCaption,/Préparer la base/);
   assert.doesNotMatch(result.instagramCaption,/Préparer la base/);
 });
-test('culture captions use a grammatically neutral title and never invent facts', () => {
+test('culture captions lead with a sourced detail and never invent facts', () => {
   const rice={...source,kind:'culture',id:'culture:le-riz',title:'Le riz, au cœur de la vie cambodgienne',facts:[
     'Au Cambodge, le riz occupe une place centrale dans les repas du quotidien et les moments de partage.',
   ],url:'https://www.cuisine-du-cambodge.com/culture/le-riz/'};
@@ -285,9 +285,10 @@ test('culture captions use a grammatically neutral title and never invent facts'
   const out=execute(workflow01,'Vérifier et cadrer les textes',{
     $:()=>({first:()=>selectionRice}),$input:{first:()=>({json:{choices:[]}})}
   })[0].json;
-  assert.match(out.facebookCaption,/^Dans nos carnets : Le riz/);
-  assert.match(out.instagramCaption,/^Le riz, au cœur/);
-  assert.doesNotMatch(out.facebookCaption,/Derrière Le riz/);
+  assert.ok(out.facebookCaption.startsWith(rice.facts[0]));
+  assert.ok(out.instagramCaption.startsWith(rice.facts[0]));
+  assert.doesNotMatch(out.facebookCaption,/Dans nos carnets|Derrière Le riz/);
+  assert.deepEqual(Array.from(out.source.socialEditorial.claimsUsed),rice.facts);
   assert.ok(out.facebookCaption.includes(rice.facts[0]));
 });
 
