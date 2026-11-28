@@ -88,7 +88,7 @@ test('a reserved date, already-used source and unverified asset are excluded bef
 test('the image digest is checked both before drafting and before outgoing Meta calls',()=>{
   for (const [flow,isDraft] of [[draft,true],[publish,false]]) {
     const rights={approved:true,sha256:'a'.repeat(64)};
-    const claim=isDraft?{source:{socialRights:rights}}:{source_snapshot:{socialRights:rights}};
+    const claim=isDraft?{source:{socialRights:rights}}:{asset_sha256:rights.sha256};
     const run=digest=>call(flow,'Confirmer le JPEG et ses droits',{
       $:()=>({first:()=>({json:claim})}),$input:{first:()=>({json:{assetSha256:digest}})}
     });

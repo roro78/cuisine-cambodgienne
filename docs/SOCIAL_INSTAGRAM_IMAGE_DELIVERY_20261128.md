@@ -56,3 +56,58 @@ L'adresse est un exemple, pas un service existant. Chaque requête GET vérifie 
 - Reprise Instagram sécurisée et non automatique des écritures ambiguës : chantier suivant, distinct de ce package.
 
 Ce lot ne contient ni serveur HTTP ni modification Traefik/n8n/PostgreSQL. La recette hors réseau utilise les fichiers réels et une fixture de nouveau sujet ; le prochain cycle reste indépendant. Aucun redéploiement de Kep ou de Lok Lak.
+
+## Candidat Orvekio en attente de réception externe
+
+Le VPS dispose de Traefik et d'une image Nginx. Le Nginx existant expose un
+chemin TikTok partagé. Le candidat `deploy/social/media/` définit donc un
+service Cuisine distinct, sur un réseau dédié relié à Traefik et sans port
+hôte. Il reprend le domaine HTTPS existant et isole
+`/cdc-social-media/sha256/`. Seuls les fichiers JPEG portant un nom SHA-256
+sont servis par GET ou HEAD. Le manifeste, la configuration et les autres
+volumes restent hors de la racine exposée.
+
+Une fois le périmètre et le rollback autorisés selon le
+[runbook](OVH-DEPLOYMENT-RUNBOOK.md) :
+
+1. Relever les routeurs actifs et leurs empreintes, le résolveur TLS,
+   le réseau et les versions réelles. Préparer le retour à l'état initial
+   et vérifier qu'il retire uniquement le service et le raccordement
+   Cuisine. La déclaration persistante du raccordement Traefik est à
+   intégrer au circuit de maintenance du VPS pour survivre à sa recréation.
+2. Générer le paquet avec le sélecteur et le catalogue du même SHA. Garder
+   le manifeste hors du volume servi. Après avoir vérifié le répertoire
+   dédié, ajouter les objets par empreinte avec
+   `node scripts/install-social-media-assets.mjs BUNDLE_DIR ASSETS_DIR`.
+   Chaque lien apparaît après écriture et vérification complètes. Un objet
+   existant et conforme est réutilisé. Une incohérence bloque le lot.
+3. Démarrer uniquement le service statique avec l'image Nginx déjà
+   qualifiée et épinglée. Garder les configurations des autres services,
+   leurs réseaux et l'URL actuelle du 02. Vérifier le certificat, les deux
+   profils et tous les SHA-256 avec `probe-social-media.mjs`, y compris Kep V2.
+   Vérifier les refus du manifeste, d'un nom inconnu et d'une méthode d'écriture.
+4. Recevoir le transport à part. Contrôler que chaque approbation en attente
+   cible un objet disponible avant de changer le 02. L'inventaire du catalogue
+   courant peut exclure un JPEG d'une version antérieure encore approuvée.
+   Vérifier de nouveau les droits et l'empreinte de ces objets avant un ajout.
+
+Le rollback du candidat retire sa route en arrêtant son seul conteneur et
+déconnecte son raccordement dédié. Le répertoire privé et ses empreintes
+sont conservés pour comparaison. Une recette de l'URL ne déclenche aucune
+écriture Meta. La réception de l'ingestion réelle attend un cycle approuvé.
+
+## Bascule du 02 sur l'adresse par empreinte
+
+Le candidat du 02 lit d'abord une approbation arrivée à échéance, télécharge
+le JPEG par son SHA-256 scellé et compare les octets. La réservation atomique
+répète les conditions d'approbation et exige la même ligne, le même sceau et
+la même empreinte. Un JPEG indisponible laisse la proposition approuvée en
+file. Facebook et Instagram reçoivent l'URL HTTPS qui a été contrôlée.
+
+Préparer le diff depuis l'export privé de la version publiée et la définition
+de référence du commit `2139b97411b166e5f1b607ed5f93043ae686fc34`.
+`scripts/prepare-social-media-cutover.mjs` prépare un candidat privé en
+préservant les IDs des nœuds existants et les références de credentials.
+Ce script ne communique pas avec n8n. Comparer le candidat à l'export, tester
+la restauration en isolation et vérifier les JPEG des approbations antérieures
+avant de passer par le circuit de publication autorisé.

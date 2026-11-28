@@ -24,8 +24,8 @@
       }
     },
     {
-      "id": "f482d3d8-0da7-5c52-9fc7-7df78e8a309c",
-      "name": "Claim atomique uniquement si validé",
+      "id": "547602bb-55d5-4dc3-8974-325b735f1771",
+      "name": "Lire une proposition approuvée",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
       "position": [
@@ -34,130 +34,22 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "WITH chosen AS (SELECT id FROM cuisine_social.posts WHERE status='approved' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND source_snapshot->'socialRights'->'approved'='true'::jsonb AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex') AND image_url ~ '^https://www[.]cuisine-du-cambodge[.]com/social-assets/[a-z0-9-]+[.]jpg$' AND scheduled_date <= (NOW() AT TIME ZONE 'Europe/Paris')::date AND fb_state='pending' AND ig_state='pending' ORDER BY scheduled_date,id FOR UPDATE SKIP LOCKED LIMIT 1) UPDATE cuisine_social.posts p SET status='publishing',fb_state='submitting',ig_state='creating',publishing_started_at=NOW(),updated_at=NOW() FROM chosen WHERE p.id=chosen.id RETURNING p.*",
+        "query": "SELECT id,source_snapshot->'socialRights'->>'sha256' AS asset_sha256,source_snapshot->>'_social_approval_seal' AS approval_seal\nFROM cuisine_social.posts\nWHERE status='approved' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND source_snapshot->'socialRights'->'approved'='true'::jsonb AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex') AND image_url ~ '^https://www[.]cuisine-du-cambodge[.]com/social-assets/[a-z0-9-]+[.]jpg$' AND scheduled_date <= (NOW() AT TIME ZONE 'Europe/Paris')::date AND fb_state='pending' AND ig_state='pending' AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\nORDER BY scheduled_date,id LIMIT 1",
         "options": {}
       }
     },
     {
-      "parameters": {
-        "jsCode": "// A zero-row PostgreSQL executeQuery can emit {success:true}. Never send it to Meta.\nconst items=$input.all();\nif (items.length===0) return [];\nif (items.length!==1) throw Error('claim_ambigu_plusieurs_lignes');\nconst row=items[0]?.json;\nif (!row || Object.keys(row).length===0 || (Object.keys(row).length===1 && row.success===true)) return [];\nconst raw=row.id;\nconst text=typeof raw==='string'?raw.trim():typeof raw==='number'&&Number.isSafeInteger(raw)?String(raw):'';\nif (!/^(?:0*[1-9]\\d*)$/.test(text)) throw Error('claim_id_invalide');\nconst id=text.replace(/^0+/,'');\nif (id.length>19 || (id.length===19 && id>'9223372036854775807')) throw Error('claim_id_hors_plage');\nif (row.status!=='publishing'||row.fb_state!=='submitting'||row.ig_state!=='creating'||\n    row.human_decision!=='approved'||!row.approved_at||!row.decided_at) throw Error('claim_non_approuve_ou_etat_invalide');\nif (row.facebook_post_id!==null && row.facebook_post_id!==undefined) throw Error('facebook_deja_reference');\nif (typeof row.source_id!=='string'||!row.source_id.trim()) throw Error('claim_source_absente');\nif (typeof row.image_url!=='string'||!/^https:\\/\\/www\\.cuisine-du-cambodge\\.com\\/social-assets\\/[a-z0-9-]+\\.jpg$/.test(row.image_url)) throw Error('claim_image_url_invalide');\nif (typeof row.facebook_caption!=='string'||!row.facebook_caption.trim()||\n    typeof row.instagram_caption!=='string'||!row.instagram_caption.trim()) throw Error('claim_legendes_absentes');\nreturn items;",
-        "mode": "runOnceForAllItems"
-      },
-      "id": "cuisine-facebook-claim-preflight-20261024",
-      "name": "Vérifier la réservation avant Meta",
+      "id": "fa662c23-3e0e-4085-a895-e707145b44d8",
+      "name": "Préparer le JPEG approuvé",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        360,
-        -160
-      ]
-    },
-    {
-      "id": "f69a14ca-84c0-5d80-89ba-5c806fa21e3a",
-      "name": "Publier la photo Facebook",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
       "position": [
         480,
         0
       ],
       "parameters": {
-        "method": "POST",
-        "url": "https://graph.facebook.com/v26.0/CONFIGURER_FACEBOOK_PAGE_ID/photos",
-        "options": {},
-        "sendBody": true,
-        "contentType": "form-urlencoded",
-        "sendHeaders": false,
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "specifyBody": "keypair",
-        "bodyParameters": {
-          "parameters": [
-            {
-              "name": "url",
-              "value": "={{ $json.image_url }}"
-            },
-            {
-              "name": "caption",
-              "value": "={{ $json.facebook_caption }}"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "563b8446-e302-5aa2-90b3-edcefa9136da",
-      "name": "Mémoriser le résultat Facebook",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.5,
-      "position": [
-        720,
-        0
-      ],
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "WITH recorded AS (UPDATE cuisine_social.posts SET fb_state='published',facebook_post_id=$1,updated_at=NOW() WHERE id=$2 AND fb_state='submitting' AND $1 ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$' RETURNING *) SELECT * FROM recorded",
-        "options": {
-          "queryReplacement": "={{[String($json.id||$json.post_id||''),$('Claim atomique uniquement si validé').first().json.id]}}"
-        }
-      }
-    },
-    {
-      "id": "5107785c-598d-5aa4-b05a-ea15fc26afc9",
-      "name": "Créer le conteneur Instagram",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "https://graph.facebook.com/v26.0/CONFIGURER_INSTAGRAM_USER_ID/media",
-        "options": {
-          "timeout": 15000,
-          "response": {
-            "response": {
-              "fullResponse": true,
-              "neverError": true,
-              "responseFormat": "json"
-            }
-          }
-        },
-        "sendBody": true,
-        "contentType": "raw",
-        "rawContentType": "application/json",
-        "body": "={{(()=>{const r=$('Claim atomique uniquement si validé').first().json;const a=/^https:\\/\\/www\\.cuisine-du-cambodge\\.com\\/social-assets\\/((?:recette-(?:amok-trey|lok-lak|bai-sach-chrouk|num-banh-chok)|atelier-(?:lok-lak-de-la-poele-a-l-assiette|num-banh-chok-sauce-et-herbes-fraiches|bai-sach-chrouk-porc-riz-et-pickles)|technique-pickles-carotte-concombre|ingredient-(?:tamarin|poivre-de-kampot|prahok))-v20261126\\.jpg)$/.exec(r.image_url)?.[1];const u=a?\"https://raw.githubusercontent.com/roro78/cuisine-cambodgienne/93ffd3eea5e0724af226263f8c69571d769cb153/public/social-assets/\"+a:r.image_url;return JSON.stringify({image_url:u,caption:r.instagram_caption});})()}}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ]
-        },
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth"
-      },
-      "onError": "continueErrorOutput",
-      "retryOnFail": false
-    },
-    {
-      "id": "06dcdbd7-769c-5c38-8105-8270053ab775",
-      "name": "Sauver le conteneur Instagram",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.5,
-      "position": [
-        1380,
-        0
-      ],
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "UPDATE cuisine_social.posts\nSET instagram_container_id=CASE WHEN $3='created' THEN $1 ELSE NULL END,\n    ig_state=CASE WHEN $3='created' THEN 'container_created'\n                  WHEN $3='rejected_before_create' THEN 'creating' ELSE 'manual_review' END,\n    status=CASE WHEN $3='manual_review' THEN 'manual_review' ELSE status END,\n    instagram_create_retry_at=CASE WHEN $3='rejected_before_create' THEN NOW()+INTERVAL '15 min' ELSE NULL END,\n    updated_at=NOW()\nWHERE id=$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at IS NULL\n  AND ($3 IN ('rejected_before_create','manual_review')\n       OR ($3='created' AND $1 ~ '^[1-9][0-9]*$'))\nRETURNING id,fb_state,ig_state,instagram_create_retry_at",
-        "options": {
-          "queryReplacement": "={{[$json.containerId,$('Mémoriser le résultat Facebook').first().json.id,$json.outcome]}}"
-        }
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows = $input.all().map(item => item.json);\nif (!rows.length || (rows.length === 1 && !Object.hasOwn(rows[0], 'id'))) return [];\nconst row = rows[0];\nif (rows.length !== 1 || !/^[1-9][0-9]*$/.test(String(row.id)) ||\n    !/^[a-f0-9]{64}$/.test(row.asset_sha256 || '') || !/^[a-f0-9]{64}$/.test(row.approval_seal || '')) {\n  throw new Error('jpeg_approbation_invalide');\n}\nreturn [{json:{...row,media_url:'https://n8n.orvekio.com/cdc-social-media/sha256/'+row.asset_sha256+'.jpg'}}];"
       }
     },
     {
@@ -166,12 +58,12 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        850,
-        -230
+        720,
+        0
       ],
       "parameters": {
         "method": "GET",
-        "url": "={{(()=>{const r=$('Claim atomique uniquement si validé').first().json;const a=/^https:\\/\\/www\\.cuisine-du-cambodge\\.com\\/social-assets\\/((?:recette-(?:amok-trey|lok-lak|bai-sach-chrouk|num-banh-chok)|atelier-(?:lok-lak-de-la-poele-a-l-assiette|num-banh-chok-sauce-et-herbes-fraiches|bai-sach-chrouk-porc-riz-et-pickles)|technique-pickles-carotte-concombre|ingredient-(?:tamarin|poivre-de-kampot|prahok))-v20261126\\.jpg)$/.exec(r.image_url)?.[1];const u=a?\"https://raw.githubusercontent.com/roro78/cuisine-cambodgienne/93ffd3eea5e0724af226263f8c69571d769cb153/public/social-assets/\"+a:r.image_url;return u;})()}}",
+        "url": "={{ $json.media_url }}",
         "options": {
           "timeout": 15000,
           "redirect": {
@@ -194,8 +86,8 @@
       "type": "n8n-nodes-base.crypto",
       "typeVersion": 2,
       "position": [
-        1060,
-        -230
+        960,
+        0
       ],
       "parameters": {
         "action": "hash",
@@ -212,13 +104,135 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1280,
-        -230
+        1200,
+        0
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const row = $('Vérifier la réservation avant Meta').first().json;\nconst rights = row.source_snapshot?.socialRights;\nif (rights?.approved !== true || !/^[a-f0-9]{64}$/.test(rights.sha256 || '') ||\n    $input.first().json.assetSha256 !== rights.sha256) {\n  throw new Error('jpeg_social_non_conforme_aux_droits');\n}\nreturn [{json:row}];"
+        "jsCode": "const prepared = $('Préparer le JPEG approuvé').first().json;\nconst observed = $input.first().json.assetSha256;\nif (observed !== prepared.asset_sha256) {\n  throw new Error('jpeg_social_non_conforme_aux_droits');\n}\nreturn [{json:prepared}];"
       }
+    },
+    {
+      "id": "f482d3d8-0da7-5c52-9fc7-7df78e8a309c",
+      "name": "Claim atomique uniquement si validé",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH chosen AS (\n  SELECT id FROM cuisine_social.posts\n  WHERE id=$1 AND source_snapshot->'socialRights'->>'sha256'=$2 AND source_snapshot->>'_social_approval_seal'=$3\n    AND status='approved' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND source_snapshot->'socialRights'->'approved'='true'::jsonb AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex') AND image_url ~ '^https://www[.]cuisine-du-cambodge[.]com/social-assets/[a-z0-9-]+[.]jpg$' AND scheduled_date <= (NOW() AT TIME ZONE 'Europe/Paris')::date AND fb_state='pending' AND ig_state='pending' AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\n  FOR UPDATE SKIP LOCKED LIMIT 1\n) UPDATE cuisine_social.posts p SET status='publishing',fb_state='submitting',ig_state='creating',publishing_started_at=NOW(),updated_at=NOW() FROM chosen WHERE p.id=chosen.id RETURNING p.*",
+        "options": {
+          "queryReplacement": "={{[$json.id,$json.asset_sha256,$json.approval_seal]}}"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// A zero-row PostgreSQL executeQuery can emit {success:true}. Never send it to Meta.\nconst items=$input.all();\nif (items.length===0) return [];\nif (items.length!==1) throw Error('claim_ambigu_plusieurs_lignes');\nconst row=items[0]?.json;\nif (!row || Object.keys(row).length===0 || (Object.keys(row).length===1 && row.success===true)) return [];\nconst raw=row.id;\nconst text=typeof raw==='string'?raw.trim():typeof raw==='number'&&Number.isSafeInteger(raw)?String(raw):'';\nif (!/^(?:0*[1-9]\\d*)$/.test(text)) throw Error('claim_id_invalide');\nconst id=text.replace(/^0+/,'');\nif (id.length>19 || (id.length===19 && id>'9223372036854775807')) throw Error('claim_id_hors_plage');\nif (row.status!=='publishing'||row.fb_state!=='submitting'||row.ig_state!=='creating'||\n    row.human_decision!=='approved'||!row.approved_at||!row.decided_at) throw Error('claim_non_approuve_ou_etat_invalide');\nif (row.facebook_post_id!==null && row.facebook_post_id!==undefined) throw Error('facebook_deja_reference');\nif (typeof row.source_id!=='string'||!row.source_id.trim()) throw Error('claim_source_absente');\nif (typeof row.image_url!=='string'||!/^https:\\/\\/www\\.cuisine-du-cambodge\\.com\\/social-assets\\/[a-z0-9-]+\\.jpg$/.test(row.image_url)) throw Error('claim_image_url_invalide');\nif (typeof row.facebook_caption!=='string'||!row.facebook_caption.trim()||\n    typeof row.instagram_caption!=='string'||!row.instagram_caption.trim()) throw Error('claim_legendes_absentes');\nconst verified = $('Confirmer le JPEG et ses droits').first().json;\nif (id !== String(verified.id) || row.source_snapshot?.socialRights?.sha256 !== verified.asset_sha256 ||\n    row.source_snapshot?._social_approval_seal !== verified.approval_seal) {\n  throw new Error('claim_jpeg_verifie_ne_correspond_pas');\n}\nreturn [{json:{...row,media_url:verified.media_url}}];",
+        "mode": "runOnceForAllItems"
+      },
+      "id": "cuisine-facebook-claim-preflight-20261024",
+      "name": "Vérifier la réservation avant Meta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        0
+      ]
+    },
+    {
+      "id": "f69a14ca-84c0-5d80-89ba-5c806fa21e3a",
+      "name": "Publier la photo Facebook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v26.0/CONFIGURER_FACEBOOK_PAGE_ID/photos",
+        "options": {},
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "sendHeaders": false,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "specifyBody": "keypair",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.media_url }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $json.facebook_caption }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "563b8446-e302-5aa2-90b3-edcefa9136da",
+      "name": "Mémoriser le résultat Facebook",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2160,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH recorded AS (UPDATE cuisine_social.posts SET fb_state='published',facebook_post_id=$1,updated_at=NOW() WHERE id=$2 AND fb_state='submitting' AND $1 ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$' RETURNING *) SELECT * FROM recorded",
+        "options": {
+          "queryReplacement": "={{[String($json.id||$json.post_id||''),$('Claim atomique uniquement si validé').first().json.id]}}"
+        }
+      }
+    },
+    {
+      "id": "5107785c-598d-5aa4-b05a-ea15fc26afc9",
+      "name": "Créer le conteneur Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v26.0/CONFIGURER_INSTAGRAM_USER_ID/media",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{(()=>{if ($json.fb_state !== 'published' || !/^[1-9][0-9]*(_[1-9][0-9]*)?$/.test($json.facebook_post_id || '') || String($json.id) !== String($('Vérifier la réservation avant Meta').first().json.id)) throw Error('resultat_facebook_non_confirme'); return JSON.stringify({image_url:$('Vérifier la réservation avant Meta').first().json.media_url,caption:$json.instagram_caption});})()}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "retryOnFail": false,
+      "onError": "continueErrorOutput"
     },
     {
       "id": "e6bf616f-f03d-5e22-aff4-d045eae43196",
@@ -226,17 +240,89 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1140,
+        2640,
         0
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
         "jsCode": "const replies = $input.all();\nconst response = replies.length === 1 ? replies[0].json : null;\nconst body = response?.body;\nconst status = response?.statusCode;\nconst id = body?.id;\nconst error = body?.error;\nif (Number.isInteger(status) && status >= 200 && status < 300 &&\n    typeof id === 'string' && /^[1-9][0-9]*$/.test(id) && !error) {\n  return [{json:{outcome:'created',containerId:id}}];\n}\nif (true && status === 400 && body && !Object.hasOwn(body,'id') &&\n    error?.code === 9004 && error.error_subcode === 2207052 &&\n    error.type === 'OAuthException') {\n  return [{json:{outcome:'rejected_before_create',containerId:''}}];\n}\nreturn [{json:{outcome:'manual_review',containerId:''}}];"
       }
+    },
+    {
+      "id": "06dcdbd7-769c-5c38-8105-8270053ab775",
+      "name": "Sauver le conteneur Instagram",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2880,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE cuisine_social.posts\nSET instagram_container_id=CASE WHEN $3='created' THEN $1 ELSE NULL END,\n    ig_state=CASE WHEN $3='created' THEN 'container_created'\n                  WHEN $3='rejected_before_create' THEN 'creating' ELSE 'manual_review' END,\n    status=CASE WHEN $3='manual_review' THEN 'manual_review' ELSE status END,\n    instagram_create_retry_at=CASE WHEN $3='rejected_before_create' THEN NOW()+INTERVAL '15 min' ELSE NULL END,\n    updated_at=NOW()\nWHERE id=$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at IS NULL\n  AND ($3 IN ('rejected_before_create','manual_review')\n       OR ($3='created' AND $1 ~ '^[1-9][0-9]*$'))\nRETURNING id,fb_state,ig_state,instagram_create_retry_at",
+        "options": {
+          "queryReplacement": "={{[$json.containerId,$('Mémoriser le résultat Facebook').first().json.id,$json.outcome]}}"
+        }
+      }
     }
   ],
   "connections": {
     "Tous les jours à 12 h": {
+      "main": [
+        [
+          {
+            "node": "Lire une proposition approuvée",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire une proposition approuvée": {
+      "main": [
+        [
+          {
+            "node": "Préparer le JPEG approuvé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer le JPEG approuvé": {
+      "main": [
+        [
+          {
+            "node": "Télécharger le JPEG à vérifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Télécharger le JPEG à vérifier": {
+      "main": [
+        [
+          {
+            "node": "Empreinte du JPEG social",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Empreinte du JPEG social": {
+      "main": [
+        [
+          {
+            "node": "Confirmer le JPEG et ses droits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmer le JPEG et ses droits": {
       "main": [
         [
           {
@@ -252,6 +338,17 @@
         [
           {
             "node": "Vérifier la réservation avant Meta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérifier la réservation avant Meta": {
+      "main": [
+        [
+          {
+            "node": "Publier la photo Facebook",
             "type": "main",
             "index": 0
           }
@@ -292,50 +389,6 @@
         [
           {
             "node": "Interpréter la création Instagram",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Vérifier la réservation avant Meta": {
-      "main": [
-        [
-          {
-            "node": "Télécharger le JPEG à vérifier",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Télécharger le JPEG à vérifier": {
-      "main": [
-        [
-          {
-            "node": "Empreinte du JPEG social",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Empreinte du JPEG social": {
-      "main": [
-        [
-          {
-            "node": "Confirmer le JPEG et ses droits",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Confirmer le JPEG et ses droits": {
-      "main": [
-        [
-          {
-            "node": "Publier la photo Facebook",
             "type": "main",
             "index": 0
           }
