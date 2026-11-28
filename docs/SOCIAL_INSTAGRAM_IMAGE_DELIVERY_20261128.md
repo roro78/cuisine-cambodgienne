@@ -95,3 +95,19 @@ Le rollback du candidat retire sa route en arrêtant son seul conteneur et
 déconnecte son raccordement dédié. Le répertoire privé et ses empreintes
 sont conservés pour comparaison. Une recette de l'URL ne déclenche aucune
 écriture Meta. La réception de l'ingestion réelle attend un cycle approuvé.
+
+## Bascule du 02 sur l'adresse par empreinte
+
+Le candidat du 02 lit d'abord une approbation arrivée à échéance, télécharge
+le JPEG par son SHA-256 scellé et compare les octets. La réservation atomique
+répète les conditions d'approbation et exige la même ligne, le même sceau et
+la même empreinte. Un JPEG indisponible laisse la proposition approuvée en
+file. Facebook et Instagram reçoivent l'URL HTTPS qui a été contrôlée.
+
+Préparer le diff depuis l'export privé de la version publiée et la définition
+de référence du commit `2139b97411b166e5f1b607ed5f93043ae686fc34`.
+`scripts/prepare-social-media-cutover.mjs` prépare un candidat privé en
+préservant les IDs des nœuds existants et les références de credentials.
+Ce script ne communique pas avec n8n. Comparer le candidat à l'export, tester
+la restauration en isolation et vérifier les JPEG des approbations antérieures
+avant de passer par le circuit de publication autorisé.
