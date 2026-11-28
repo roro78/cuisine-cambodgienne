@@ -136,10 +136,12 @@ test('Facebook claim preflight drops n8n success:true and refuses invalid rows',
   assert.deepEqual(w.connections['Claim atomique uniquement si validé'].main[0].map(x=>x.node),
     [guard.name]);
   assert.deepEqual(w.connections[guard.name].main[0].map(x=>x.node),
-    ['Télécharger le JPEG à vérifier']);
+    ['Publier la photo Facebook']);
+  const verified={id:'9007199254740993',asset_sha256:'a'.repeat(64),approval_seal:'b'.repeat(64),media_url:'https://n8n.orvekio.com/cdc-social-media/sha256/'+'a'.repeat(64)+'.jpg'};
   const run = rows => vm.runInNewContext(
     '(function(){\n'+guard.parameters.jsCode+'\n})()', {
-      $input:{all:()=>rows.map(json=>({json}))}
+      $input:{all:()=>rows.map(json=>({json}))},
+      $:()=>({first:()=>({json:verified})})
     });
   assert.deepEqual(Array.from(run([])),[]);
   assert.deepEqual(Array.from(run([{success:true}])),[]);
@@ -152,6 +154,7 @@ test('Facebook claim preflight drops n8n success:true and refuses invalid rows',
     image_url:'https://www.cuisine-du-cambodge.com/social-assets/ingredient-kroeung.jpg',
     facebook_caption:'Kroeung: une page a decouvrir.',
     instagram_caption:'Kroeung: notre cuisine.',
+    source_snapshot:{socialRights:{sha256:verified.asset_sha256},_social_approval_seal:verified.approval_seal},
   };
   assert.equal(run([row])[0].json.id,row.id,'exact BIGINT must survive');
   const invalid=[
@@ -164,6 +167,7 @@ test('Facebook claim preflight drops n8n success:true and refuses invalid rows',
     {...row,facebook_caption:''},
     {...row,instagram_caption:null},
     {...row,approved_at:null},
+    {...row,source_snapshot:{socialRights:{sha256:'c'.repeat(64)},_social_approval_seal:verified.approval_seal}},
   ];
   for(const candidate of invalid) assert.throws(()=>run([candidate]),/claim_|facebook_/);
   assert.throws(()=>run([row,row]),/claim_ambigu/);
