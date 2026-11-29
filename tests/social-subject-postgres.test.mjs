@@ -34,3 +34,37 @@ test('PostgreSQL reserves a recipe and its atelier atomically and supports rollb
   assert.equal(sql('SELECT md5(jsonb_agg(to_jsonb(p) ORDER BY id)::text) FROM cuisine_social.posts p'),snapshot);
   assert.ok(before);
 });
+
+test('workflow 03 automatically reviews historical conflicts for every source family', {skip: !connection}, () => {
+  sql('TRUNCATE cuisine_social.posts RESTART IDENTITY');
+  const groups = [
+    ['recette:synthetic-dish', 'atelier:synthetic-workshop', '["https://www.cuisine-du-cambodge.com/recettes/synthetic-dish/"]'],
+    ['ingredient:synthetic-paste', 'ingredient:synthetic-paste', '[]'],
+    ['culture:synthetic-market', 'culture:synthetic-market', '[]'],
+    ['technique:synthetic-cut', 'technique:synthetic-cut', '[]'],
+  ];
+  const duplicateIds = [];
+  for (let index = 0; index < groups.length; index++) {
+    const [original, duplicate, references] = groups[index];
+    sql(insert(original, String(index * 2 + 1).padStart(2, '0')));
+    sql(insert(duplicate, String(index * 2 + 2).padStart(2, '0'), references));
+    duplicateIds.push(index * 2 + 2);
+  }
+  sql(insert('culture:unrelated-place', '09'));
+  sql(`UPDATE cuisine_social.posts SET status='publishing',fb_state='published',
+    ig_state='container_created',human_decision='approved',approved_at=NOW(),decided_at=NOW(),
+    facebook_post_id=(100+id)::text,instagram_container_id=(200+id)::text`);
+  sql("UPDATE cuisine_social.posts SET status='published',ig_state='published' WHERE id IN (1,3,5,7)");
+  sql(read('sql/social-subject-guard.sql'));
+  const workflow = JSON.parse(read('03-reconcile-instagram.json'));
+  const query = name => workflow.nodes.find(node => node.name === name).parameters.query;
+  const reserve = query('Réserver un conteneur à examiner');
+  assert.equal(sql(reserve.replace('SELECT * FROM reserved', 'SELECT id FROM reserved')), '9');
+  assert.equal(sql(`SELECT count(*) FROM cuisine_social.posts WHERE id IN (${duplicateIds.join(',')})
+    AND status='manual_review' AND ig_state='manual_review' AND facebook_post_id IS NOT NULL`), '4');
+  const ready = query('Enregistrer READY ou reporter').replaceAll('$1', "'FINISHED'").replaceAll('$2', '9');
+  assert.match(sql(ready), /9\|submitting\|209/);
+  assert.equal(sql(reserve.replace('SELECT * FROM reserved', 'SELECT id FROM reserved')), '');
+  assert.equal(sql("SELECT count(*) FROM cuisine_social.posts WHERE ig_state='submitting'"), '1');
+  sql(read('sql/social-subject-guard-rollback.sql'));
+});
