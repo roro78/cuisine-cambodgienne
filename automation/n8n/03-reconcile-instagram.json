@@ -32,7 +32,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "WITH chosen AS (SELECT id FROM cuisine_social.posts WHERE status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND fb_state='published' AND ig_state='container_created' AND instagram_container_id ~ '^[1-9][0-9]*$' ORDER BY updated_at FOR UPDATE SKIP LOCKED LIMIT 1), reserved AS (UPDATE cuisine_social.posts p SET ig_state='checking',updated_at=NOW() FROM chosen WHERE p.id=chosen.id RETURNING p.*) SELECT * FROM reserved",
+        "query": "WITH conflicts AS (\n  UPDATE cuisine_social.posts SET status='manual_review',ig_state='manual_review',updated_at=NOW()\n  WHERE status='publishing' AND ig_state='container_created'\n    AND cuisine_social.subject_conflict(id,source_id,source_snapshot)\n  RETURNING id\n), chosen AS (SELECT id FROM cuisine_social.posts WHERE NOT cuisine_social.subject_conflict(id,source_id,source_snapshot) AND status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND fb_state='published' AND ig_state='container_created' AND instagram_container_id ~ '^[1-9][0-9]*$' ORDER BY updated_at FOR UPDATE SKIP LOCKED LIMIT 1), reserved AS (UPDATE cuisine_social.posts p SET ig_state='checking',updated_at=NOW() FROM chosen WHERE p.id=chosen.id RETURNING p.*) SELECT * FROM reserved",
         "options": {}
       }
     },
@@ -78,7 +78,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE cuisine_social.posts SET ig_state=CASE WHEN $1='FINISHED' THEN 'submitting' WHEN $1='IN_PROGRESS' THEN 'container_created' ELSE 'manual_review' END,updated_at=NOW() WHERE id=$2 AND ig_state='checking' RETURNING id,ig_state,instagram_container_id",
+        "query": "UPDATE cuisine_social.posts\nSET ig_state=CASE\n      WHEN cuisine_social.subject_conflict(id,source_id,source_snapshot) THEN 'manual_review'\n      WHEN $1='FINISHED' THEN 'submitting'\n      WHEN $1='IN_PROGRESS' THEN 'container_created'\n      ELSE 'manual_review' END,\n    status=CASE WHEN cuisine_social.subject_conflict(id,source_id,source_snapshot)\n      THEN 'manual_review' ELSE status END,\n    updated_at=NOW()\nWHERE id=$2 AND ig_state='checking'\nRETURNING id,ig_state,instagram_container_id",
         "options": {
           "queryReplacement": "={{[$json.status,$json.id]}}"
         }
