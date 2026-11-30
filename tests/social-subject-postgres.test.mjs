@@ -4,17 +4,17 @@ import {readFileSync} from 'node:fs';
 import {spawn,spawnSync} from 'node:child_process';
 const connection=process.env.SOCIAL_TEST_DATABASE_URL;
 const psql=process.env.SOCIAL_TEST_PSQL ?? 'psql';
-const sql=text=>{const r=spawnSync(psql,[connection,'-XAt','-v','ON_ERROR_STOP=1','-c',text],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
+const sql=text=>{const r=spawnSync(psql,[connection,'-XAtq','-v','ON_ERROR_STOP=1','-c',text],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
 const read=name=>readFileSync(new URL('../automation/n8n/'+name,import.meta.url),'utf8');
 const insert=(id,day,refs='[]')=>`INSERT INTO cuisine_social.posts(source_id,source_fingerprint,source_snapshot,scheduled_date,facebook_caption,instagram_caption,image_url) VALUES ('${id}','fixture','{"sourceReferences":${refs}}','2030-01-${day}','fb','ig','https://example.com/photo.jpg');`;
 test('PostgreSQL reserves a recipe and its atelier atomically and supports rollback',{skip:!connection},async()=>{
   sql(read('schema.sql'));
   sql(read('sql/social-subject-guard.sql'));
   assert.equal(sql(`SELECT cuisine_social.subject_keys('atelier:sample','{"sourceReferences":["https://www.cuisine-du-cambodge.com/recettes/sample/"]}')::text`),'{atelier:sample,recette:sample}');
-  const a=spawn(psql,[connection,'-XAt','-v','ON_ERROR_STOP=1','-c',`BEGIN;${insert('recette:sample','01')}SELECT pg_sleep(1);COMMIT;`]);
+  const a=spawn(psql,[connection,'-XAtq','-v','ON_ERROR_STOP=1','-c',`BEGIN;${insert('recette:sample','01')}SELECT pg_sleep(1);COMMIT;`]);
   let errors='';a.stderr.on('data',x=>errors+=x);
   await new Promise(r=>setTimeout(r,250));
-  const b=spawn(psql,[connection,'-XAt','-v','ON_ERROR_STOP=1','-c',insert('atelier:sample','02','["https://www.cuisine-du-cambodge.com/recettes/sample/"]')]);
+  const b=spawn(psql,[connection,'-XAtq','-v','ON_ERROR_STOP=1','-c',insert('atelier:sample','02','["https://www.cuisine-du-cambodge.com/recettes/sample/"]')]);
   let duplicateError='';b.stderr.on('data',x=>duplicateError+=x);
   const [aCode,bCode]=await Promise.all([new Promise(r=>a.on('close',r)),new Promise(r=>b.on('close',r))]);
   assert.equal(aCode,0,errors);assert.notEqual(bCode,0);assert.match(duplicateError,/social_subject_already_reserved/);
@@ -24,10 +24,10 @@ test('PostgreSQL reserves a recipe and its atelier atomically and supports rollb
   const before=sql('SELECT md5(jsonb_agg(to_jsonb(p) ORDER BY id)::text) FROM cuisine_social.posts p');
   sql(insert('atelier:sample','04','["https://www.cuisine-du-cambodge.com/recettes/sample/"]'));
   sql(read('sql/social-subject-guard.sql'));
-  const r=spawnSync(psql,[connection,'-XAt','-v','ON_ERROR_STOP=1','-c',"UPDATE cuisine_social.posts SET status='publishing' WHERE source_id='atelier:sample'"],{encoding:'utf8'});
+  const r=spawnSync(psql,[connection,'-XAtq','-v','ON_ERROR_STOP=1','-c',"UPDATE cuisine_social.posts SET status='publishing' WHERE source_id='atelier:sample'"],{encoding:'utf8'});
   assert.notEqual(r.status,0);assert.match(r.stderr,/social_subject_already_reserved/);
   assert.equal(sql("SELECT status FROM cuisine_social.posts WHERE source_id='atelier:sample'"),'draft');
-  const ig=spawnSync(psql,[connection,'-XAt','-v','ON_ERROR_STOP=1','-c',"UPDATE cuisine_social.posts SET ig_state='submitting' WHERE source_id='atelier:sample'"],{encoding:'utf8'});
+  const ig=spawnSync(psql,[connection,'-XAtq','-v','ON_ERROR_STOP=1','-c',"UPDATE cuisine_social.posts SET ig_state='submitting' WHERE source_id='atelier:sample'"],{encoding:'utf8'});
   assert.notEqual(ig.status,0);assert.match(ig.stderr,/social_subject_already_reserved/);
   const snapshot=sql('SELECT md5(jsonb_agg(to_jsonb(p) ORDER BY id)::text) FROM cuisine_social.posts p');
   sql(read('sql/social-subject-guard-rollback.sql'));
@@ -81,7 +81,7 @@ test('targeted handoff and hourly fallback serialize on the same container and n
   const transition=(id,state)=>query('Enregistrer READY ou reporter').replaceAll('$1',`'${state}'`).replaceAll('$2',String(id));
   // Neither a stale container nor a nonexistent target can consume another queued row.
   assert.equal(sql(reserve(1,'999')),'');assert.equal(sql(reserve(99,'299')),'');
-  const first=spawn(psql,[connection,'-XAt','-v','ON_ERROR_STOP=1','-c',`SET application_name='handoff-race';BEGIN;${reserve(1,'201')};SELECT pg_sleep(1);COMMIT;`]);
+  const first=spawn(psql,[connection,'-XAtq','-v','ON_ERROR_STOP=1','-c',`SET application_name='handoff-race';BEGIN;${reserve(1,'201')};SELECT pg_sleep(1);COMMIT;`]);
   let error='';first.stderr.on('data',d=>error+=d);
   const done=new Promise(resolve=>first.on('close',resolve));
   for(let i=0;i<30;i++){
@@ -131,7 +131,7 @@ test('certain-failure retry serializes two workers, preserves Facebook, and rejo
  sql(`UPDATE cuisine_social.posts SET source_snapshot=source_snapshot||jsonb_build_object('_social_approval_seal',encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex'))`);
  assert.match(sql(query('Choisir une reprise Instagram admissible')),/^1\|a{64}$/);
  const reserve=query('Réserver la seule nouvelle création Instagram').replaceAll('$1','1').replaceAll('$2',`'${'a'.repeat(64)}'`);
- const first=spawn(psql,[connection,'-XAt','-v','ON_ERROR_STOP=1','-c',`SET application_name='retry-race';BEGIN;${reserve};SELECT pg_sleep(1);COMMIT;`]);
+ const first=spawn(psql,[connection,'-XAtq','-v','ON_ERROR_STOP=1','-c',`SET application_name='retry-race';BEGIN;${reserve};SELECT pg_sleep(1);COMMIT;`]);
  let error='';first.stderr.on('data',d=>error+=d);const done=new Promise(resolve=>first.on('close',resolve));
  for(let i=0;i<30;i++){
   if(sql("SELECT count(*) FROM pg_stat_activity WHERE application_name='retry-race' AND wait_event='PgSleep'")==='1')break;
