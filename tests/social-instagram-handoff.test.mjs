@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-import {execFileSync} from 'node:child_process';
 import {prepareInstagramHandoff} from '../scripts/prepare-social-instagram-handoff.mjs';
 const load=f=>JSON.parse(readFileSync(new URL('../automation/n8n/'+f,import.meta.url)));
 const a=load('02-publish-approved.json'),b=load('03-reconcile-instagram.json');
@@ -39,7 +38,7 @@ test('targeted trigger waits before reservation; hourly fallback has no untruste
 });
 function live(){
  return ['02-publish-approved.json','03-reconcile-instagram.json'].map((f,i)=>{
-  const w=JSON.parse(execFileSync('git',['show','79552fb51021a79b8d4f5636e2933b391828d909:automation/n8n/'+f],{encoding:'utf8'}));
+  const w=JSON.parse(readFileSync(new URL('fixtures/social-handoff-predecessors.json',import.meta.url)))[f];
   Object.assign(w,{id:i?'JGqZbuNzma9ZpD7H':'AVEoRlWHNF5oBlkS',active:true,versionId:i?'28e5fa01-9dd0-4178-9072-454a349bf137':'e7cc5375-1d9a-43bf-bcd2-a24178388768'});w.activeVersionId=w.versionId;
   w.settings.fixturePreserved=true;
   for(const n of w.nodes){n.credentials={fixture:{id:'fixture-preserved'}};if(n.parameters.url?.includes('CONFIGURER_'))n.parameters.url=n.parameters.url.replace(/CONFIGURER_[A-Z_]+/,'123456');}

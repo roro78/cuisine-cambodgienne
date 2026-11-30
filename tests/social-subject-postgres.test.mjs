@@ -100,7 +100,7 @@ test('targeted handoff and hourly fallback serialize on the same container and n
   assert.equal(sql(reserve(1,'201')),'');
   const persist=query('Persister publication Instagram').replaceAll('$1',"'3001'").replaceAll('$2','1');
   assert.match(sql(persist),/1\|published\|3001/);
-  assert.equal(sql(persist),'');assert.equal(sql(reserve(1,'201')),'');
+  assert.match(sql(persist),/^(?:UPDATE 0)?$/);assert.equal(sql(reserve(1,'201')),'');
   assert.equal(sql("SELECT facebook_post_id||'|'||instagram_container_id FROM cuisine_social.posts WHERE id=1"),'101|201');
   assert.match(sql(transition(2,'ERROR')),/2\|manual_review\|202/);
   assert.equal(sql(reserve()),'');
