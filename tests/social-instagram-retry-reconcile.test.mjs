@@ -8,7 +8,7 @@ const node=(w,name)=>w.nodes.find(n=>n.name===name);
 const live=()=>files.map((f,i)=>{
  const w=JSON.parse(readFileSync(new URL('fixtures/social-retry-predecessors.json',import.meta.url)))[f];
  Object.assign(w,{id:i?'JGqZbuNzma9ZpD7H':'AVEoRlWHNF5oBlkS',active:true,versionId:i?'3cf84d5d-b930-429a-aba0-e8e18396610b':'23ab1263-4e7f-4a37-970b-2c7d72ec1f3c'});w.activeVersionId=w.versionId;w.settings.fixturePreserved=true;
- for(const n of w.nodes){n.credentials={fixture:{id:'credential-'+n.type}};if(n.parameters.url?.includes('CONFIGURER_'))n.parameters.url=n.parameters.url.replace(/CONFIGURER_[A-Z_]+/,'123456');}
+ for(const n of w.nodes){n.credentials={[n.type==='n8n-nodes-base.postgres'?'postgres':n.type==='n8n-nodes-base.httpRequest'?'httpHeaderAuth':'fixture']:{id:'credential-'+n.type}};if(n.parameters.url?.includes('CONFIGURER_'))n.parameters.url=n.parameters.url.replace(/CONFIGURER_[A-Z_]+/,'123456');}
  return w;
 });
 test('retry deployment preserves installed destinations, credentials, schedules and handoff policy',()=>{
@@ -38,6 +38,16 @@ test('n8n omitted schedule defaults are equivalent and the installed representat
  assert.deepEqual(node(result[0],schedule.name).parameters,schedule.parameters);
  schedule.parameters.rule.interval[0].triggerAtHour=11;
  assert.throws(()=>prepareInstagramRetry(...w));
+});
+test('installed Code and HTTP representations survive without replacing the Facebook or JPEG checks',()=>{
+ const w=live();const download=node(w[0],'Télécharger le JPEG à vérifier');delete download.parameters.options.response.response.outputPropertyName;
+ const crypto=node(w[0],'Empreinte du JPEG social');delete crypto.parameters.encoding;
+ const code=node(w[1],'Lire le statut Meta');code.parameters.installedRepresentation='preserve';
+ const create=node(w[0],'Créer le conteneur Instagram');create.parameters.body+=' /* installed */';
+ const result=prepareInstagramRetry(...w);
+ for(const name of [download.name,crypto.name])assert.deepEqual(node(result[0],name),node(w[0],name));
+ assert.deepEqual(node(result[1],code.name),code);assert.equal(node(result[0],create.name).parameters.body,create.parameters.body);
+ assert.equal(node(result[0],create.name).parameters.options.response.response.fullResponse,true);
 });
 test('only persisted success reaches the existing wait and transactional container check',()=>{
  for(const [i,save,filter,next] of [[0,'Sauver le conteneur Instagram','Conteneur Instagram créé ?','Préparer le traitement Instagram ciblé'],[1,'Enregistrer le résultat de la reprise Instagram','Conteneur de reprise créé ?','Valider le traitement ciblé']]){

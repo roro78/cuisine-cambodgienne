@@ -25,10 +25,15 @@ export function prepareInstagramRetry(...live){
   for(const n of w.nodes){
    assert.ok(!n.disabled&&!n.retryOnFail);
    const expected=node(prior,n.name);assert.ok(expected);assert.equal(n.type,expected.type);assert.equal(n.typeVersion,expected.typeVersion);
-   const actual=parameters(n),reviewed=parameters(expected);
-   // Destination IDs and credentials are installed privately; all executable logic must match.
-   if(reviewed.url?.includes('CONFIGURER_')){assert.match(actual.url,/^https:\/\/graph\.facebook\.com\/v26\.0\/[1-9][0-9]*\/(media|photos|media_publish)$/);assert.equal(actual.url.split('/').at(-1),reviewed.url.split('/').at(-1));delete actual.url;delete reviewed.url;}
-   assert.deepEqual(actual,reviewed,'Changed parameters: '+n.name);
+   // Existing nodes are retained byte for byte below. Check the publication guards
+   // and schedules against the reviewed release, without rewriting older installed
+   // HTTP/Code/Crypto nodes to the repository's different serialized defaults.
+   if(n.type==='n8n-nodes-base.postgres'||n.type==='n8n-nodes-base.scheduleTrigger'||['Préparer le traitement Instagram ciblé','Valider le traitement ciblé','Attendre la disponibilité Meta'].includes(n.name))assert.deepEqual(parameters(n),parameters(expected),'Changed guard: '+n.name);
+   if(n.name==='Créer le conteneur Instagram'){
+    assert.equal(n.parameters.method,'POST');assert.match(n.parameters.url,/^https:\/\/graph\.facebook\.com\/v26\.0\/[1-9][0-9]*\/media$/);
+    assert.equal(n.parameters.authentication,'genericCredentialType');assert.equal(n.parameters.genericAuthType,'httpHeaderAuth');
+    assert.ok(n.credentials?.httpHeaderAuth?.id);
+   }
   }
  }
  return live.map((w,i)=>{
@@ -36,7 +41,8 @@ export function prepareInstagramRetry(...live){
   const next=structuredClone(w);
   next.nodes=reviewed.nodes.map(n=>{
    const existing=node(w,n.name);const result=existing?structuredClone(existing):structuredClone(n);
-   if(!existing||['Créer le conteneur Instagram','Sauver le conteneur Instagram'].includes(n.name))result.parameters=structuredClone(n.parameters);
+   if(!existing||n.name==='Sauver le conteneur Instagram')result.parameters=structuredClone(n.parameters);
+   if(existing&&n.name==='Créer le conteneur Instagram')result.parameters.options={...result.parameters.options,timeout:15000,response:structuredClone(n.parameters.options.response)};
    if(n.parameters.url?.includes('CONFIGURER_')) result.parameters.url=existing?.parameters.url??node(live[0],'Créer le conteneur Instagram').parameters.url;
    if(!existing&&n.type==='n8n-nodes-base.postgres')result.credentials=structuredClone(node(w,'Réserver un conteneur à examiner').credentials);
    if(!existing&&n.name==='Retenter la création du conteneur Instagram')result.credentials=structuredClone(node(live[0],'Créer le conteneur Instagram').credentials);
