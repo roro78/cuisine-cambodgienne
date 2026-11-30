@@ -31,6 +31,14 @@ test('retry deployment rejects an unexpected published version or changed execut
   const w=live();mutate(w);assert.throws(()=>prepareInstagramRetry(...w));
  }
 });
+test('n8n omitted schedule defaults are equivalent and the installed representation is preserved',()=>{
+ const w=live();const schedule=w[0].nodes.find(n=>n.type==='n8n-nodes-base.scheduleTrigger');
+ schedule.parameters={rule:{interval:[{triggerAtHour:12}]}};
+ const result=prepareInstagramRetry(...w);
+ assert.deepEqual(node(result[0],schedule.name).parameters,schedule.parameters);
+ schedule.parameters.rule.interval[0].triggerAtHour=11;
+ assert.throws(()=>prepareInstagramRetry(...w));
+});
 test('only persisted success reaches the existing wait and transactional container check',()=>{
  for(const [i,save,filter,next] of [[0,'Sauver le conteneur Instagram','Conteneur Instagram créé ?','Préparer le traitement Instagram ciblé'],[1,'Enregistrer le résultat de la reprise Instagram','Conteneur de reprise créé ?','Valider le traitement ciblé']]){
   const w=flows[i];assert.equal(w.connections[save].main[0][0].node,filter);
