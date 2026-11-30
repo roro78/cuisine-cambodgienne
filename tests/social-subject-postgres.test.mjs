@@ -58,7 +58,7 @@ test('workflow 03 automatically reviews historical conflicts for every source fa
   sql(read('sql/social-subject-guard.sql'));
   const workflow = JSON.parse(read('03-reconcile-instagram.json'));
   const query = name => workflow.nodes.find(node => node.name === name).parameters.query;
-  const reserve = query('Réserver un conteneur à examiner');
+  const reserve = query('Réserver un conteneur à examiner').replaceAll('$1','NULL').replaceAll('$2','NULL');
   assert.equal(sql(reserve.replace('SELECT * FROM reserved', 'SELECT id FROM reserved')), '9');
   assert.equal(sql(`SELECT count(*) FROM cuisine_social.posts WHERE id IN (${duplicateIds.join(',')})
     AND status='manual_review' AND ig_state='manual_review' AND facebook_post_id IS NOT NULL`), '4');
@@ -67,4 +67,57 @@ test('workflow 03 automatically reviews historical conflicts for every source fa
   assert.equal(sql(reserve.replace('SELECT * FROM reserved', 'SELECT id FROM reserved')), '');
   assert.equal(sql("SELECT count(*) FROM cuisine_social.posts WHERE ig_state='submitting'"), '1');
   sql(read('sql/social-subject-guard-rollback.sql'));
+});
+
+test('targeted handoff and hourly fallback serialize on the same container and never republish', {skip:!connection},async()=>{
+  sql('TRUNCATE cuisine_social.posts RESTART IDENTITY');
+  sql(read('sql/social-subject-guard.sql'));
+  sql(insert('culture:handoff-target','10'));
+  sql(insert('culture:handoff-other','11'));
+  sql("UPDATE cuisine_social.posts SET status='publishing',fb_state='published',ig_state='container_created',human_decision='approved',approved_at=NOW(),decided_at=NOW(),facebook_post_id=(100+id)::text,instagram_container_id=(200+id)::text");
+  const workflow=JSON.parse(read('03-reconcile-instagram.json'));
+  const query=name=>workflow.nodes.find(n=>n.name===name).parameters.query;
+  const reserve=(id=null,container=null)=>query('Réserver un conteneur à examiner').replaceAll('$1',id??'NULL').replaceAll('$2',container?`'${container}'`:'NULL').replace('SELECT * FROM reserved','SELECT id FROM reserved');
+  const transition=(id,state)=>query('Enregistrer READY ou reporter').replaceAll('$1',`'${state}'`).replaceAll('$2',String(id));
+  // Neither a stale container nor a nonexistent target can consume another queued row.
+  assert.equal(sql(reserve(1,'999')),'');assert.equal(sql(reserve(99,'299')),'');
+  const first=spawn(psql,[connection,'-XAt','-v','ON_ERROR_STOP=1','-c',`SET application_name='handoff-race';BEGIN;${reserve(1,'201')};SELECT pg_sleep(1);COMMIT;`]);
+  let error='';first.stderr.on('data',d=>error+=d);
+  const done=new Promise(resolve=>first.on('close',resolve));
+  for(let i=0;i<30;i++){
+    if(sql("SELECT count(*) FROM pg_stat_activity WHERE application_name='handoff-race' AND wait_event='PgSleep'")==='1')break;
+    assert.notEqual(i,29,'first reservation never reached the lock barrier');
+    await new Promise(r=>setTimeout(r,20));
+  }
+  assert.equal(sql(reserve(1,'201')),''); // simultaneous second handoff
+  assert.equal(sql(reserve()),'2'); // simultaneous hourly worker skips the locked target
+  assert.equal(await done,0,error);
+  assert.equal(sql("SELECT ig_state FROM cuisine_social.posts WHERE id=1"),'checking');
+  assert.match(sql(transition(1,'IN_PROGRESS')),/1\|container_created\|201/);
+  // Read-only Meta IN_PROGRESS requeues the same container, never creates another one.
+  assert.equal(sql(reserve(1,'201')),'1');
+  assert.match(sql(transition(1,'FINISHED')),/1\|submitting\|201/);
+  assert.equal(sql(reserve(1,'201')),'');
+  const persist=query('Persister publication Instagram').replaceAll('$1',"'3001'").replaceAll('$2','1');
+  assert.match(sql(persist),/1\|published\|3001/);
+  assert.match(sql(persist),/^(?:UPDATE 0)?$/);assert.equal(sql(reserve(1,'201')),'');
+  assert.equal(sql("SELECT facebook_post_id||'|'||instagram_container_id FROM cuisine_social.posts WHERE id=1"),'101|201');
+  assert.match(sql(transition(2,'ERROR')),/2\|manual_review\|202/);
+  assert.equal(sql(reserve()),'');
+});
+
+test('partial, terminal and ambiguous publication states remain excluded from the new trigger', {skip:!connection},()=>{
+  sql('TRUNCATE cuisine_social.posts RESTART IDENTITY');
+  for(let i=1;i<=8;i++)sql(insert('culture:isolated-'+i,String(i+11)));
+  sql("UPDATE cuisine_social.posts SET status='publishing',fb_state='published',ig_state='container_created',human_decision='approved',approved_at=NOW(),decided_at=NOW(),facebook_post_id=(100+id)::text,instagram_container_id=(200+id)::text");
+  sql("UPDATE cuisine_social.posts SET ig_state=CASE id WHEN 1 THEN 'creating' WHEN 2 THEN 'checking' WHEN 3 THEN 'submitting' WHEN 4 THEN 'manual_review' WHEN 5 THEN 'published' ELSE ig_state END WHERE id<=5");
+  sql("UPDATE cuisine_social.posts SET instagram_post_id='3005',status='published' WHERE id=5");
+  sql("UPDATE cuisine_social.posts SET fb_state='submitting' WHERE id=6");
+  sql("UPDATE cuisine_social.posts SET human_decision='rejected',approved_at=NULL WHERE id=7");
+  // A stored Instagram ID also prevents publication if an inconsistent legacy state says container_created.
+  sql("UPDATE cuisine_social.posts SET instagram_post_id='3008' WHERE id=8");
+  const w=JSON.parse(read('03-reconcile-instagram.json'));
+  const reserve=w.nodes.find(n=>n.name==='Réserver un conteneur à examiner').parameters.query;
+  for(let i=1;i<=8;i++)assert.equal(sql(reserve.replaceAll('$1',String(i)).replaceAll('$2',`'${200+i}'`)),'');
+  assert.equal(sql(reserve.replaceAll('$1','NULL').replaceAll('$2','NULL')),'');
 });
