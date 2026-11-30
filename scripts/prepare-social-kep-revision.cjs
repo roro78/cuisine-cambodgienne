@@ -70,7 +70,7 @@ function prepare(workflow, feed) {
     AND source_snapshot->>'id' = $1 AND source_snapshot->>'fingerprint' = $2
     AND NOT (source_snapshot ?| ARRAY['_social_approval_revision','_social_approval_history','_social_approval_seal'])
     AND image_url = '${origin+oldImagePath}' AND $7 = '${origin+newImagePath}'
-    AND source_snapshot->'socialRights'->>'sha256' = 'a0564c5ddd41938c2b070ce2a2f2026e8781cbcbf8093ef6c10d1b8546370f'
+    AND source_snapshot->'socialRights'->>'sha256' = 'a0564c5ddd41938c2b070ce2a2a2f2026e8781cbcbf8093ef6c10d1b8546370f'
     AND $3::jsonb->'socialRights'->>'sha256' = '${selected.source.socialRights.sha256}'
     AND $3::jsonb->'socialRights'->'approved' = 'true'::jsonb
     AND ((status = 'draft' AND human_decision IS NULL AND decided_at IS NULL)

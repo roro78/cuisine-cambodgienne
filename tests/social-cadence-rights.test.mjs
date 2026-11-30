@@ -209,3 +209,22 @@ test('all twelve reviewed sources use verified square assets and accept only gro
   }
   assert.deepEqual([...families].sort(),['atelier','culture','ingredient','recette','technique']);
 });
+
+test('recipe history excludes its atelier even when source IDs and JPEGs differ',()=>{
+  const atelier={...samples[3],sourceReferences:[site+'/recettes/lok-lak/']};
+  assert.throws(()=>take([atelier],[{source_id:'recette:lok-lak'}]),/aucune_source_inedite/);
+  assert.throws(()=>take([samples[0]],[{source_id:'atelier:amok-demonstration',subject_keys:['atelier:amok-demonstration','recette:amok-trey']}]),/aucune_source_inedite/);
+  const unrelated=take([atelier,samples[1]],[{source_id:'recette:lok-lak'}])[0];
+  assert.equal(unrelated.json.sourceId,'ingredient:tamarin');
+});
+
+test('recipe links require the canonical site and full recipe path',()=>{
+  for(const reference of ['https://example.com/recettes/lok-lak/',site+'/ingredients/lok-lak/']) {
+    assert.equal(take([{...samples[3],sourceReferences:[reference]}],[{source_id:'recette:lok-lak'}])[0].json.sourceId,samples[3].id);
+  }
+});
+
+test('Kep revision checks a complete historical JPEG SHA-256',()=>{
+  const script=readFileSync(new URL('../scripts/prepare-social-kep-revision.cjs',import.meta.url),'utf8');
+  assert.ok(script.includes('a0564c5ddd41938c2b070ce2a2a2f2026e8781cbcbf8093ef6c10d1b8546370f'));
+});

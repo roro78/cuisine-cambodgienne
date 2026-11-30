@@ -32,8 +32,10 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "WITH chosen AS (SELECT id FROM cuisine_social.posts WHERE status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND fb_state='published' AND ig_state='container_created' AND instagram_container_id ~ '^[1-9][0-9]*$' ORDER BY updated_at FOR UPDATE SKIP LOCKED LIMIT 1), reserved AS (UPDATE cuisine_social.posts p SET ig_state='checking',updated_at=NOW() FROM chosen WHERE p.id=chosen.id RETURNING p.*) SELECT * FROM reserved",
-        "options": {}
+        "query": "WITH conflicts AS (\n  UPDATE cuisine_social.posts SET status='manual_review',ig_state='manual_review',updated_at=NOW()\n  WHERE status='publishing' AND ig_state='container_created'\n    AND cuisine_social.subject_conflict(id,source_id,source_snapshot)\n  RETURNING id\n), chosen AS (SELECT id FROM cuisine_social.posts WHERE ($1::bigint IS NULL OR (id=$1::bigint AND instagram_container_id=$2::text)) AND instagram_post_id IS NULL AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$' AND NOT cuisine_social.subject_conflict(id,source_id,source_snapshot) AND status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND fb_state='published' AND ig_state='container_created' AND instagram_container_id ~ '^[1-9][0-9]*$' ORDER BY updated_at FOR UPDATE SKIP LOCKED LIMIT 1), reserved AS (UPDATE cuisine_social.posts p SET ig_state='checking',updated_at=NOW() FROM chosen WHERE p.id=chosen.id RETURNING p.*) SELECT * FROM reserved",
+        "options": {
+          "queryReplacement": "={{[$json.targetPostId,$json.targetContainerId]}}"
+        }
       }
     },
     {
@@ -78,7 +80,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE cuisine_social.posts SET ig_state=CASE WHEN $1='FINISHED' THEN 'submitting' WHEN $1='IN_PROGRESS' THEN 'container_created' ELSE 'manual_review' END,updated_at=NOW() WHERE id=$2 AND ig_state='checking' RETURNING id,ig_state,instagram_container_id",
+        "query": "UPDATE cuisine_social.posts\nSET ig_state=CASE\n      WHEN cuisine_social.subject_conflict(id,source_id,source_snapshot) THEN 'manual_review'\n      WHEN $1='FINISHED' THEN 'submitting'\n      WHEN $1='IN_PROGRESS' THEN 'container_created'\n      ELSE 'manual_review' END,\n    status=CASE WHEN cuisine_social.subject_conflict(id,source_id,source_snapshot)\n      THEN 'manual_review' ELSE status END,\n    updated_at=NOW()\nWHERE id=$2 AND ig_state='checking'\nRETURNING id,ig_state,instagram_container_id",
         "options": {
           "queryReplacement": "={{[$json.status,$json.id]}}"
         }
@@ -146,6 +148,62 @@
       }
     },
     {
+      "id": "0e61a8af-c357-5af5-ba32-4d39b7217b64",
+      "name": "Préparer la recherche horaire",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{targetPostId:null,targetContainerId:null}}];"
+      }
+    },
+    {
+      "id": "d88ea369-5034-52c3-900d-6ec6fded1658",
+      "name": "Recevoir le conteneur créé du 02",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -480,
+        -200
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "fda51833-f7a7-511a-b962-1431438fb053",
+      "name": "Valider le traitement ciblé",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        -200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items=$input.all();\nif (!items.length || (items.length===1 && items[0].json.success===true)) return [];\nif (items.length!==1) throw Error('handoff_lignes_ambigues');\nconst row=items[0].json;\nconst id=typeof row.id==='number'&&Number.isSafeInteger(row.id)?String(row.id):row.id;\nif(typeof id!=='string'||!/^([1-9][0-9]*)$/.test(id)||id.length>19||(id.length===19&&id>'9223372036854775807')) throw Error('handoff_id_invalide');\nif(row.fb_state!=='published'||row.ig_state!=='container_created'||!(/^[1-9][0-9]*$/.test(row.instagram_container_id||''))) throw Error('handoff_conteneur_non_persiste');\nreturn [{json:{targetPostId:id,targetContainerId:row.instagram_container_id}}];"
+      }
+    },
+    {
+      "id": "4f048a30-5264-516d-8e35-4fa11c3f8eae",
+      "name": "Attendre la disponibilité Meta",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        -200
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 1,
+        "unit": "minutes"
+      }
+    },
+    {
       "id": "1cf5e440-74ac-50e5-ad7e-6a8fc2e83c53",
       "name": "Choisir une reprise Instagram admissible",
       "type": "n8n-nodes-base.postgres",
@@ -156,7 +214,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT id,source_snapshot->'socialRights'->>'sha256' AS asset_sha256 FROM cuisine_social.posts\nWHERE status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL\n  AND published_at IS NULL AND fb_state='published'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND ig_state='creating' AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at <= NOW()\n  AND source_snapshot->'socialRights'->'approved'='true'::jsonb\n  AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\n  AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex')\nORDER BY instagram_create_retry_at,id LIMIT 1",
+        "query": "WITH conflicts AS (\n  UPDATE cuisine_social.posts SET status='manual_review',ig_state='manual_review',updated_at=NOW()\n  WHERE status='publishing' AND ig_state='creating' AND instagram_create_retry_at IS NOT NULL\n    AND cuisine_social.subject_conflict(id,source_id,source_snapshot)\n  RETURNING id\n)\nSELECT id,source_snapshot->'socialRights'->>'sha256' AS asset_sha256 FROM cuisine_social.posts\nWHERE NOT cuisine_social.subject_conflict(id,source_id,source_snapshot) AND status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL\n  AND published_at IS NULL AND fb_state='published'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND ig_state='creating' AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at <= NOW()\n  AND source_snapshot->'socialRights'->'approved'='true'::jsonb\n  AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\n  AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex')\nORDER BY instagram_create_retry_at,id LIMIT 1",
         "options": {}
       }
     },
@@ -231,7 +289,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "WITH chosen AS (\n  SELECT id FROM cuisine_social.posts WHERE id=$1 AND source_snapshot->'socialRights'->>'sha256'=$2\n    AND status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL\n  AND published_at IS NULL AND fb_state='published'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND ig_state='creating' AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at <= NOW()\n  AND source_snapshot->'socialRights'->'approved'='true'::jsonb\n  AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\n  AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex')\n  FOR UPDATE SKIP LOCKED\n), reserved AS (\n  UPDATE cuisine_social.posts p\n  SET instagram_create_retry_count=1,instagram_create_retry_at=NULL,updated_at=NOW()\n  FROM chosen WHERE p.id=chosen.id\n  RETURNING p.id,p.instagram_caption,p.source_snapshot->'socialRights'->>'sha256' AS asset_sha256\n)\nSELECT * FROM reserved",
+        "query": "WITH chosen AS (\n  SELECT id FROM cuisine_social.posts WHERE id=$1 AND source_snapshot->'socialRights'->>'sha256'=$2\n    AND NOT cuisine_social.subject_conflict(id,source_id,source_snapshot)\n    AND status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL\n  AND published_at IS NULL AND fb_state='published'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND ig_state='creating' AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at <= NOW()\n  AND source_snapshot->'socialRights'->'approved'='true'::jsonb\n  AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\n  AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex')\n  FOR UPDATE SKIP LOCKED\n), reserved AS (\n  UPDATE cuisine_social.posts p\n  SET instagram_create_retry_count=1,instagram_create_retry_at=NULL,updated_at=NOW()\n  FROM chosen WHERE p.id=chosen.id\n  RETURNING p.id,p.instagram_caption,p.source_snapshot->'socialRights'->>'sha256' AS asset_sha256\n)\nSELECT * FROM reserved",
         "options": {
           "queryReplacement": "={{[$json.id,$json.asset_sha256]}}"
         }
@@ -303,7 +361,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE cuisine_social.posts\nSET instagram_container_id=CASE WHEN $3='created' THEN $1 ELSE NULL END,\n    ig_state=CASE WHEN $3='created' THEN 'container_created'\n                  WHEN $3='rejected_before_create' THEN 'creating' ELSE 'manual_review' END,\n    status=CASE WHEN $3='manual_review' THEN 'manual_review' ELSE status END,\n    instagram_create_retry_at=CASE WHEN $3='rejected_before_create' THEN NOW()+INTERVAL '15 min' ELSE NULL END,\n    updated_at=NOW()\nWHERE id=$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=1 AND instagram_create_retry_at IS NULL\n  AND ($3 IN ('manual_review')\n       OR ($3='created' AND $1 ~ '^[1-9][0-9]*$'))\nRETURNING id,fb_state,ig_state,instagram_create_retry_at",
+        "query": "UPDATE cuisine_social.posts\nSET instagram_container_id=CASE WHEN $3='created' THEN $1 ELSE NULL END,\n    ig_state=CASE WHEN $3='created' THEN 'container_created'\n                  WHEN $3='rejected_before_create' THEN 'creating' ELSE 'manual_review' END,\n    status=CASE WHEN $3='manual_review' THEN 'manual_review' ELSE status END,\n    instagram_create_retry_at=CASE WHEN $3='rejected_before_create' THEN NOW()+INTERVAL '15 min' ELSE NULL END,\n    updated_at=NOW()\nWHERE id=$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=1 AND instagram_create_retry_at IS NULL\n  AND ($3 IN ('manual_review')\n       OR ($3='created' AND $1 ~ '^[1-9][0-9]*$'))\nRETURNING id,fb_state,ig_state,instagram_container_id",
         "options": {
           "queryReplacement": "={{[$json.containerId,$('Réserver la seule nouvelle création Instagram').first().json.id,$json.outcome]}}"
         }
@@ -322,6 +380,39 @@
         "mode": "runOnceForAllItems",
         "jsCode": "const rows = $input.all().map(item => item.json);\nif (!rows.length || (rows.length === 1 && !Object.hasOwn(rows[0], 'id'))) return [];\nconst row = rows[0];\nconst verified = $('Confirmer le JPEG de reprise').first().json;\nif (rows.length !== 1 || String(row.id) !== String(verified.id) ||\n    row.asset_sha256 !== verified.asset_sha256 || !/^[a-f0-9]{64}$/.test(row.asset_sha256 || '') ||\n    typeof row.instagram_caption !== 'string' || !row.instagram_caption.trim()) {\n  throw new Error('reprise_instagram_reservation_invalide');\n}\nreturn [{json:row}];"
       }
+    },
+    {
+      "id": "1e4c3515-46bb-4b2b-bb65-c0fd8d591e54",
+      "name": "Conteneur de reprise créé ?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        2400,
+        450
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "99a662d4-2f81-4018-a23d-aa469e855743",
+              "leftValue": "={{ $json.ig_state }}",
+              "rightValue": "container_created",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
     }
   ],
   "connections": {
@@ -329,7 +420,7 @@
       "main": [
         [
           {
-            "node": "Réserver un conteneur à examiner",
+            "node": "Préparer la recherche horaire",
             "type": "main",
             "index": 0
           },
@@ -401,6 +492,50 @@
         [
           {
             "node": "Persister publication Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer la recherche horaire": {
+      "main": [
+        [
+          {
+            "node": "Réserver un conteneur à examiner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recevoir le conteneur créé du 02": {
+      "main": [
+        [
+          {
+            "node": "Valider le traitement ciblé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valider le traitement ciblé": {
+      "main": [
+        [
+          {
+            "node": "Attendre la disponibilité Meta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre la disponibilité Meta": {
+      "main": [
+        [
+          {
+            "node": "Réserver un conteneur à examiner",
             "type": "main",
             "index": 0
           }
@@ -501,11 +636,35 @@
           }
         ]
       ]
+    },
+    "Enregistrer le résultat de la reprise Instagram": {
+      "main": [
+        [
+          {
+            "node": "Conteneur de reprise créé ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conteneur de reprise créé ?": {
+      "main": [
+        [
+          {
+            "node": "Valider le traitement ciblé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
     "executionOrder": "v1",
-    "timezone": "Europe/Paris"
+    "timezone": "Europe/Paris",
+    "callerPolicy": "workflowsFromAList",
+    "callerIds": "AVEoRlWHNF5oBlkS"
   },
   "active": false,
   "pinData": {},

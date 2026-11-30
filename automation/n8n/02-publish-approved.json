@@ -34,7 +34,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT id,source_snapshot->'socialRights'->>'sha256' AS asset_sha256,source_snapshot->>'_social_approval_seal' AS approval_seal\nFROM cuisine_social.posts\nWHERE status='approved' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND source_snapshot->'socialRights'->'approved'='true'::jsonb AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex') AND image_url ~ '^https://www[.]cuisine-du-cambodge[.]com/social-assets/[a-z0-9-]+[.]jpg$' AND scheduled_date <= (NOW() AT TIME ZONE 'Europe/Paris')::date AND fb_state='pending' AND ig_state='pending' AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\nORDER BY scheduled_date,id LIMIT 1",
+        "query": "SELECT id,source_snapshot->'socialRights'->>'sha256' AS asset_sha256,source_snapshot->>'_social_approval_seal' AS approval_seal\nFROM cuisine_social.posts\nWHERE status='approved' AND NOT cuisine_social.subject_conflict(id,source_id,source_snapshot) AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND source_snapshot->'socialRights'->'approved'='true'::jsonb AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex') AND image_url ~ '^https://www[.]cuisine-du-cambodge[.]com/social-assets/[a-z0-9-]+[.]jpg$' AND scheduled_date <= (NOW() AT TIME ZONE 'Europe/Paris')::date AND fb_state='pending' AND ig_state='pending' AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\nORDER BY scheduled_date,id LIMIT 1",
         "options": {}
       }
     },
@@ -123,7 +123,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "WITH chosen AS (\n  SELECT id FROM cuisine_social.posts\n  WHERE id=$1 AND source_snapshot->'socialRights'->>'sha256'=$2 AND source_snapshot->>'_social_approval_seal'=$3\n    AND status='approved' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND source_snapshot->'socialRights'->'approved'='true'::jsonb AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex') AND image_url ~ '^https://www[.]cuisine-du-cambodge[.]com/social-assets/[a-z0-9-]+[.]jpg$' AND scheduled_date <= (NOW() AT TIME ZONE 'Europe/Paris')::date AND fb_state='pending' AND ig_state='pending' AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\n  FOR UPDATE SKIP LOCKED LIMIT 1\n) UPDATE cuisine_social.posts p SET status='publishing',fb_state='submitting',ig_state='creating',publishing_started_at=NOW(),updated_at=NOW() FROM chosen WHERE p.id=chosen.id RETURNING p.*",
+        "query": "WITH chosen AS (\n  SELECT id FROM cuisine_social.posts\n  WHERE id=$1 AND NOT cuisine_social.subject_conflict(id,source_id,source_snapshot) AND source_snapshot->'socialRights'->>'sha256'=$2 AND source_snapshot->>'_social_approval_seal'=$3\n    AND status='approved' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND source_snapshot->'socialRights'->'approved'='true'::jsonb AND source_snapshot->>'_social_approval_seal'=encode(sha256(convert_to(jsonb_build_array(facebook_caption,instagram_caption,image_url,source_snapshot->'socialRights')::text,'UTF8')),'hex') AND image_url ~ '^https://www[.]cuisine-du-cambodge[.]com/social-assets/[a-z0-9-]+[.]jpg$' AND scheduled_date <= (NOW() AT TIME ZONE 'Europe/Paris')::date AND fb_state='pending' AND ig_state='pending' AND source_snapshot->'socialRights'->>'sha256' ~ '^[a-f0-9]{64}$'\n  FOR UPDATE SKIP LOCKED LIMIT 1\n) UPDATE cuisine_social.posts p SET status='publishing',fb_state='submitting',ig_state='creating',publishing_started_at=NOW(),updated_at=NOW() FROM chosen WHERE p.id=chosen.id RETURNING p.*",
         "options": {
           "queryReplacement": "={{[$json.id,$json.asset_sha256,$json.approval_seal]}}"
         }
@@ -235,20 +235,6 @@
       "onError": "continueErrorOutput"
     },
     {
-      "id": "e6bf616f-f03d-5e22-aff4-d045eae43196",
-      "name": "Interpréter la création Instagram",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2640,
-        0
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "const replies = $input.all();\nconst response = replies.length === 1 ? replies[0].json : null;\nconst body = response?.body;\nconst status = response?.statusCode;\nconst id = body?.id;\nconst error = body?.error;\nif (Number.isInteger(status) && status >= 200 && status < 300 &&\n    typeof id === 'string' && /^[1-9][0-9]*$/.test(id) && !error) {\n  return [{json:{outcome:'created',containerId:id}}];\n}\nif (true && status === 400 && body && !Object.hasOwn(body,'id') &&\n    error?.code === 9004 && error.error_subcode === 2207052 &&\n    error.type === 'OAuthException') {\n  return [{json:{outcome:'rejected_before_create',containerId:''}}];\n}\nreturn [{json:{outcome:'manual_review',containerId:''}}];"
-      }
-    },
-    {
       "id": "06dcdbd7-769c-5c38-8105-8270053ab775",
       "name": "Sauver le conteneur Instagram",
       "type": "n8n-nodes-base.postgres",
@@ -259,10 +245,93 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE cuisine_social.posts\nSET instagram_container_id=CASE WHEN $3='created' THEN $1 ELSE NULL END,\n    ig_state=CASE WHEN $3='created' THEN 'container_created'\n                  WHEN $3='rejected_before_create' THEN 'creating' ELSE 'manual_review' END,\n    status=CASE WHEN $3='manual_review' THEN 'manual_review' ELSE status END,\n    instagram_create_retry_at=CASE WHEN $3='rejected_before_create' THEN NOW()+INTERVAL '15 min' ELSE NULL END,\n    updated_at=NOW()\nWHERE id=$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at IS NULL\n  AND ($3 IN ('rejected_before_create','manual_review')\n       OR ($3='created' AND $1 ~ '^[1-9][0-9]*$'))\nRETURNING id,fb_state,ig_state,instagram_create_retry_at",
+        "query": "UPDATE cuisine_social.posts\nSET instagram_container_id=CASE WHEN $3='created' THEN $1 ELSE NULL END,\n    ig_state=CASE WHEN $3='created' THEN 'container_created'\n                  WHEN $3='rejected_before_create' THEN 'creating' ELSE 'manual_review' END,\n    status=CASE WHEN $3='manual_review' THEN 'manual_review' ELSE status END,\n    instagram_create_retry_at=CASE WHEN $3='rejected_before_create' THEN NOW()+INTERVAL '15 min' ELSE NULL END,\n    updated_at=NOW()\nWHERE id=$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at IS NULL\n  AND ($3 IN ('rejected_before_create','manual_review')\n       OR ($3='created' AND $1 ~ '^[1-9][0-9]*$'))\nRETURNING id,fb_state,ig_state,instagram_container_id",
         "options": {
           "queryReplacement": "={{[$json.containerId,$('Mémoriser le résultat Facebook').first().json.id,$json.outcome]}}"
         }
+      }
+    },
+    {
+      "id": "99370c6e-29f5-5c87-aa10-53a5cdc6bd2b",
+      "name": "Préparer le traitement Instagram ciblé",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items=$input.all();\nif (!items.length || (items.length===1 && items[0].json.success===true)) return [];\nif (items.length!==1) throw Error('handoff_lignes_ambigues');\nconst row=items[0].json;\nconst id=typeof row.id==='number'&&Number.isSafeInteger(row.id)?String(row.id):row.id;\nif(typeof id!=='string'||!/^([1-9][0-9]*)$/.test(id)||id.length>19||(id.length===19&&id>'9223372036854775807')) throw Error('handoff_id_invalide');\nif(row.fb_state!=='published'||row.ig_state!=='container_created'||!(/^[1-9][0-9]*$/.test(row.instagram_container_id||''))) throw Error('handoff_conteneur_non_persiste');\nreturn [{json:{id,instagram_container_id:row.instagram_container_id,fb_state:row.fb_state,ig_state:row.ig_state}}];"
+      }
+    },
+    {
+      "id": "c0f995eb-0337-596f-b923-422e90149e7a",
+      "name": "Appeler le workflow 03 existant",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.1,
+      "position": [
+        3120,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "JGqZbuNzma9ZpD7H",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "e6bf616f-f03d-5e22-aff4-d045eae43196",
+      "name": "Interpréter la création Instagram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const replies = $input.all();\nconst response = replies.length === 1 ? replies[0].json : null;\nconst body = response?.body;\nconst status = response?.statusCode;\nconst id = body?.id;\nconst error = body?.error;\nif (Number.isInteger(status) && status >= 200 && status < 300 &&\n    typeof id === 'string' && /^[1-9][0-9]*$/.test(id) && !error) {\n  return [{json:{outcome:'created',containerId:id}}];\n}\nif (status === 400 && body && !Object.hasOwn(body,'id') &&\n    error?.code === 9004 && error.error_subcode === 2207052 &&\n    error.type === 'OAuthException') {\n  return [{json:{outcome:'rejected_before_create',containerId:''}}];\n}\nreturn [{json:{outcome:'manual_review',containerId:''}}];"
+      }
+    },
+    {
+      "id": "4fe05310-5f61-4f2d-91d3-90fbf2b8c930",
+      "name": "Conteneur Instagram créé ?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        3000,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c252eaef-7f9b-488f-8788-c0445e5d9ffd",
+              "leftValue": "={{ $json.ig_state }}",
+              "rightValue": "container_created",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       }
     }
   ],
@@ -395,11 +464,44 @@
         ]
       ]
     },
+    "Sauver le conteneur Instagram": {
+      "main": [
+        [
+          {
+            "node": "Conteneur Instagram créé ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer le traitement Instagram ciblé": {
+      "main": [
+        [
+          {
+            "node": "Appeler le workflow 03 existant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Interpréter la création Instagram": {
       "main": [
         [
           {
             "node": "Sauver le conteneur Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conteneur Instagram créé ?": {
+      "main": [
+        [
+          {
+            "node": "Préparer le traitement Instagram ciblé",
             "type": "main",
             "index": 0
           }
