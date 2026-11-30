@@ -140,7 +140,7 @@ test('certain-failure retry serializes two workers, preserves Facebook, and rejo
  assert.equal(sql(reserve),'');assert.equal(await done,0,error);assert.equal(sql(reserve),'');
  assert.equal(sql("SELECT facebook_post_id||'|'||instagram_create_retry_count||'|'||(instagram_create_retry_at IS NULL)::text FROM cuisine_social.posts"),'71001|1|true');
  const save=query('Enregistrer le résultat de la reprise Instagram').replaceAll('$1',"'72001'").replaceAll('$2','1').replaceAll('$3',"'created'");
- assert.equal(sql(save),'1|published|container_created|72001');assert.match(sql(save),/^(?:UPDATE 0)?$/);
+ assert.match(sql(save),/^1\|published\|container_created\|72001(?:\nUPDATE 1)?$/);assert.match(sql(save),/^(?:UPDATE 0)?$/);
  assert.equal(sql(reserve),'');
  const check=query('Réserver un conteneur à examiner').replaceAll('$1','1').replaceAll('$2',"'72001'");
  assert.match(sql(check),/72001/);
