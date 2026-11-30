@@ -234,9 +234,45 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE cuisine_social.posts SET instagram_container_id=$1,ig_state='container_created',updated_at=NOW() WHERE id=$2 AND ig_state='creating' AND $1 ~ '^[1-9][0-9]*$' RETURNING id,fb_state,ig_state",
+        "query": "UPDATE cuisine_social.posts SET instagram_container_id=$1,ig_state='container_created',updated_at=NOW() WHERE id=$2 AND ig_state='creating' AND $1 ~ '^[1-9][0-9]*$' RETURNING id,fb_state,ig_state,instagram_container_id",
         "options": {
           "queryReplacement": "={{[String($json.id||''),$('Claim atomique uniquement si validé').first().json.id]}}"
+        }
+      }
+    },
+    {
+      "id": "99370c6e-29f5-5c87-aa10-53a5cdc6bd2b",
+      "name": "Préparer le traitement Instagram ciblé",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items=$input.all();\nif (!items.length || (items.length===1 && items[0].json.success===true)) return [];\nif (items.length!==1) throw Error('handoff_lignes_ambigues');\nconst row=items[0].json;\nconst id=typeof row.id==='number'&&Number.isSafeInteger(row.id)?String(row.id):row.id;\nif(typeof id!=='string'||!/^([1-9][0-9]*)$/.test(id)||id.length>19||(id.length===19&&id>'9223372036854775807')) throw Error('handoff_id_invalide');\nif(row.fb_state!=='published'||row.ig_state!=='container_created'||!(/^[1-9][0-9]*$/.test(row.instagram_container_id||''))) throw Error('handoff_conteneur_non_persiste');\nreturn [{json:{id,instagram_container_id:row.instagram_container_id,fb_state:row.fb_state,ig_state:row.ig_state}}];"
+      }
+    },
+    {
+      "id": "c0f995eb-0337-596f-b923-422e90149e7a",
+      "name": "Appeler le workflow 03 existant",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.1,
+      "position": [
+        3120,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "JGqZbuNzma9ZpD7H",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": false
         }
       }
     }
@@ -357,6 +393,28 @@
         [
           {
             "node": "Sauver le conteneur Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sauver le conteneur Instagram": {
+      "main": [
+        [
+          {
+            "node": "Préparer le traitement Instagram ciblé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer le traitement Instagram ciblé": {
+      "main": [
+        [
+          {
+            "node": "Appeler le workflow 03 existant",
             "type": "main",
             "index": 0
           }
