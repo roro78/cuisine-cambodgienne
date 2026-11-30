@@ -41,7 +41,7 @@ export function loadOfflineN8nEvidence({ readWorkflow = filename => JSON.parse(r
   });
   const postgresNodes = workflows.flatMap(workflow => workflow.nodes.filter(node =>
     node.type === 'n8n-nodes-base.postgres'));
-  assert.equal(postgresNodes.length, 10, 'Expected ten PostgreSQL nodes in exports');
+  assert.equal(postgresNodes.length, 13, 'Expected thirteen PostgreSQL nodes in exports');
   const resend = workflows[0].nodes.find(node => node.name === 'Envoyer la demande de validation Resend');
   assert.equal(resend?.parameters?.url, 'https://api.resend.com/emails', 'Unexpected Resend endpoint');
   const metaNodes = workflows.slice(1).flatMap(workflow => workflow.nodes.filter(node =>
@@ -52,7 +52,7 @@ export function loadOfflineN8nEvidence({ readWorkflow = filename => JSON.parse(r
     status: 'PASS OFFLINE', evidenceSource: 'version-controlled workflow exports',
     evidenceFreshness: 'current checkout',
     workflows: passOffline('three current exports are inactive and unpublished'),
-    postgres: passOffline('ten PostgreSQL nodes exist; runtime credential bindings were not queried'),
+    postgres: passOffline('thirteen PostgreSQL nodes exist; runtime credential bindings were not queried'),
     resend: passOffline('the Resend endpoint exists; runtime credential and recipient were not queried'),
     metaCredentialReferences: { status: 'BLOCKED',
       proof: 'runtime Meta credential bindings are not present in sanitized exports' },
@@ -100,7 +100,7 @@ export function extractLiveIntegrationConfig(workflows) {
   });
   const postgresNodes = workflows.flatMap(workflow => workflow.nodes.filter(node =>
     node.type === 'n8n-nodes-base.postgres'));
-  assert.ok([9, 10].includes(postgresNodes.length), 'Unexpected PostgreSQL nodes count');
+  assert.ok([9, 10, 12, 13].includes(postgresNodes.length), 'Unexpected PostgreSQL nodes count');
   assert.ok(postgresNodes.every(credentialReference), 'A PostgreSQL credential reference is missing');
   const resend = findNode(workflows[0], 'Envoyer la demande de validation Resend');
   assert.equal(resend.parameters?.url, 'https://api.resend.com/emails', 'Unexpected Resend email endpoint');
@@ -114,6 +114,7 @@ export function extractLiveIntegrationConfig(workflows) {
 
   const facebook = findNode(workflows[1], 'Publier la photo Facebook');
   const instagramCreate = findNode(workflows[1], 'Créer le conteneur Instagram');
+  const instagramRetry = workflows[2].nodes.find(node => node.name === 'Retenter la création du conteneur Instagram');
   const instagramPublish = findNode(workflows[2], 'Publier Instagram une seule fois');
   const status = findNode(workflows[2], 'Vérifier le statut conteneur');
   const page = parseGraphUrl(facebook.parameters?.url, 'photos');
@@ -125,6 +126,10 @@ export function extractLiveIntegrationConfig(workflows) {
   assert.match(String(status.parameters?.url || ''), /graph\.facebook\.com\/v[0-9]+\.[0-9]+/,
     'Instagram status URL is not Graph API');
   const metaNodes = [facebook, instagramCreate, instagramPublish, status];
+  if (instagramRetry) {
+    assert.equal(instagramRetry.parameters?.url, instagramCreate.parameters?.url, 'Instagram retry endpoint diverges');
+    metaNodes.push(instagramRetry);
+  }
   assert.ok(metaNodes.every(credentialReference), 'A Meta credential reference is missing');
   const metaCredentialIds = new Set(metaNodes.map(node => credentialReference(node).id));
   assert.equal(metaCredentialIds.size, 1, 'Meta credential references diverge');

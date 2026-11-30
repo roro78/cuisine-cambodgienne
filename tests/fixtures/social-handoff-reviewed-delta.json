@@ -1,0 +1,217 @@
+[
+  {
+    "nodes": [
+      {
+        "id": "06dcdbd7-769c-5c38-8105-8270053ab775",
+        "name": "Sauver le conteneur Instagram",
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.5,
+        "position": [
+          2640,
+          0
+        ],
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "UPDATE cuisine_social.posts SET instagram_container_id=$1,ig_state='container_created',updated_at=NOW() WHERE id=$2 AND ig_state='creating' AND $1 ~ '^[1-9][0-9]*$' RETURNING id,fb_state,ig_state,instagram_container_id",
+          "options": {
+            "queryReplacement": "={{[String($json.id||''),$('Claim atomique uniquement si validé').first().json.id]}}"
+          }
+        }
+      },
+      {
+        "id": "99370c6e-29f5-5c87-aa10-53a5cdc6bd2b",
+        "name": "Préparer le traitement Instagram ciblé",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2880,
+          0
+        ],
+        "parameters": {
+          "mode": "runOnceForAllItems",
+          "jsCode": "const items=$input.all();\nif (!items.length || (items.length===1 && items[0].json.success===true)) return [];\nif (items.length!==1) throw Error('handoff_lignes_ambigues');\nconst row=items[0].json;\nconst id=typeof row.id==='number'&&Number.isSafeInteger(row.id)?String(row.id):row.id;\nif(typeof id!=='string'||!/^([1-9][0-9]*)$/.test(id)||id.length>19||(id.length===19&&id>'9223372036854775807')) throw Error('handoff_id_invalide');\nif(row.fb_state!=='published'||row.ig_state!=='container_created'||!(/^[1-9][0-9]*$/.test(row.instagram_container_id||''))) throw Error('handoff_conteneur_non_persiste');\nreturn [{json:{id,instagram_container_id:row.instagram_container_id,fb_state:row.fb_state,ig_state:row.ig_state}}];"
+        }
+      },
+      {
+        "id": "c0f995eb-0337-596f-b923-422e90149e7a",
+        "name": "Appeler le workflow 03 existant",
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.1,
+        "position": [
+          3120,
+          0
+        ],
+        "parameters": {
+          "source": "database",
+          "workflowId": {
+            "__rl": true,
+            "value": "JGqZbuNzma9ZpD7H",
+            "mode": "id"
+          },
+          "mode": "once",
+          "options": {
+            "waitForSubWorkflow": false
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Sauver le conteneur Instagram": {
+        "main": [
+          [
+            {
+              "node": "Préparer le traitement Instagram ciblé",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Préparer le traitement Instagram ciblé": {
+        "main": [
+          [
+            {
+              "node": "Appeler le workflow 03 existant",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "nodes": [
+      {
+        "id": "6c37bc45-e230-5eca-a374-6fda991d6e72",
+        "name": "Réserver un conteneur à examiner",
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.5,
+        "position": [
+          240,
+          0
+        ],
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "WITH conflicts AS (\n  UPDATE cuisine_social.posts SET status='manual_review',ig_state='manual_review',updated_at=NOW()\n  WHERE status='publishing' AND ig_state='container_created'\n    AND cuisine_social.subject_conflict(id,source_id,source_snapshot)\n  RETURNING id\n), chosen AS (SELECT id FROM cuisine_social.posts WHERE ($1::bigint IS NULL OR (id=$1::bigint AND instagram_container_id=$2::text)) AND instagram_post_id IS NULL AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$' AND NOT cuisine_social.subject_conflict(id,source_id,source_snapshot) AND status='publishing' AND human_decision='approved' AND approved_at IS NOT NULL AND decided_at IS NOT NULL AND fb_state='published' AND ig_state='container_created' AND instagram_container_id ~ '^[1-9][0-9]*$' ORDER BY updated_at FOR UPDATE SKIP LOCKED LIMIT 1), reserved AS (UPDATE cuisine_social.posts p SET ig_state='checking',updated_at=NOW() FROM chosen WHERE p.id=chosen.id RETURNING p.*) SELECT * FROM reserved",
+          "options": {
+            "queryReplacement": "={{[$json.targetPostId,$json.targetContainerId]}}"
+          }
+        }
+      },
+      {
+        "id": "0e61a8af-c357-5af5-ba32-4d39b7217b64",
+        "name": "Préparer la recherche horaire",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          0,
+          200
+        ],
+        "parameters": {
+          "mode": "runOnceForAllItems",
+          "jsCode": "return [{json:{targetPostId:null,targetContainerId:null}}];"
+        }
+      },
+      {
+        "id": "d88ea369-5034-52c3-900d-6ec6fded1658",
+        "name": "Recevoir le conteneur créé du 02",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1.1,
+        "position": [
+          -480,
+          -200
+        ],
+        "parameters": {
+          "inputSource": "passthrough"
+        }
+      },
+      {
+        "id": "fda51833-f7a7-511a-b962-1431438fb053",
+        "name": "Valider le traitement ciblé",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -240,
+          -200
+        ],
+        "parameters": {
+          "mode": "runOnceForAllItems",
+          "jsCode": "const items=$input.all();\nif (!items.length || (items.length===1 && items[0].json.success===true)) return [];\nif (items.length!==1) throw Error('handoff_lignes_ambigues');\nconst row=items[0].json;\nconst id=typeof row.id==='number'&&Number.isSafeInteger(row.id)?String(row.id):row.id;\nif(typeof id!=='string'||!/^([1-9][0-9]*)$/.test(id)||id.length>19||(id.length===19&&id>'9223372036854775807')) throw Error('handoff_id_invalide');\nif(row.fb_state!=='published'||row.ig_state!=='container_created'||!(/^[1-9][0-9]*$/.test(row.instagram_container_id||''))) throw Error('handoff_conteneur_non_persiste');\nreturn [{json:{targetPostId:id,targetContainerId:row.instagram_container_id}}];"
+        }
+      },
+      {
+        "id": "4f048a30-5264-516d-8e35-4fa11c3f8eae",
+        "name": "Attendre la disponibilité Meta",
+        "type": "n8n-nodes-base.wait",
+        "typeVersion": 1.1,
+        "position": [
+          0,
+          -200
+        ],
+        "parameters": {
+          "resume": "timeInterval",
+          "amount": 1,
+          "unit": "minutes"
+        }
+      }
+    ],
+    "connections": {
+      "Toutes les heures - vérification Instagram": {
+        "main": [
+          [
+            {
+              "node": "Préparer la recherche horaire",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Préparer la recherche horaire": {
+        "main": [
+          [
+            {
+              "node": "Réserver un conteneur à examiner",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Recevoir le conteneur créé du 02": {
+        "main": [
+          [
+            {
+              "node": "Valider le traitement ciblé",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Valider le traitement ciblé": {
+        "main": [
+          [
+            {
+              "node": "Attendre la disponibilité Meta",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Attendre la disponibilité Meta": {
+        "main": [
+          [
+            {
+              "node": "Réserver un conteneur à examiner",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
+]

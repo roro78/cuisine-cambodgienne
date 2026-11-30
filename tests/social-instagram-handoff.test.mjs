@@ -9,7 +9,8 @@ const node=(w,name)=>w.nodes.find(n=>n.name===name);
 const code=(w,name,rows)=>vm.runInNewContext('(function(){'+node(w,name).parameters.jsCode+'})()',{$input:{all:()=>rows.map(json=>({json}))}});
 const row={id:'7',instagram_container_id:'123456',fb_state:'published',ig_state:'container_created'};
 test('only a persisted container reaches the existing 03; call is internal and asynchronous',()=>{
- assert.equal(a.connections['Sauver le conteneur Instagram'].main[0][0].node,'Préparer le traitement Instagram ciblé');
+ assert.equal(a.connections['Sauver le conteneur Instagram'].main[0][0].node,'Conteneur Instagram créé ?');
+ assert.equal(a.connections['Conteneur Instagram créé ?'].main[0][0].node,'Préparer le traitement Instagram ciblé');
  assert.match(node(a,'Sauver le conteneur Instagram').parameters.query,/RETURNING id,fb_state,ig_state,instagram_container_id$/);
  const call=node(a,'Appeler le workflow 03 existant');
  assert.equal(call.type,'n8n-nodes-base.executeWorkflow');assert.equal(call.parameters.workflowId.value,'JGqZbuNzma9ZpD7H');

@@ -205,7 +205,16 @@
       "parameters": {
         "method": "POST",
         "url": "https://graph.facebook.com/v26.0/CONFIGURER_INSTAGRAM_USER_ID/media",
-        "options": {},
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
         "sendBody": true,
         "contentType": "raw",
         "rawContentType": "application/json",
@@ -221,7 +230,9 @@
         },
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth"
-      }
+      },
+      "retryOnFail": false,
+      "onError": "continueErrorOutput"
     },
     {
       "id": "06dcdbd7-769c-5c38-8105-8270053ab775",
@@ -229,14 +240,14 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
       "position": [
-        2640,
+        2880,
         0
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE cuisine_social.posts SET instagram_container_id=$1,ig_state='container_created',updated_at=NOW() WHERE id=$2 AND ig_state='creating' AND $1 ~ '^[1-9][0-9]*$' RETURNING id,fb_state,ig_state,instagram_container_id",
+        "query": "UPDATE cuisine_social.posts\nSET instagram_container_id=CASE WHEN $3='created' THEN $1 ELSE NULL END,\n    ig_state=CASE WHEN $3='created' THEN 'container_created'\n                  WHEN $3='rejected_before_create' THEN 'creating' ELSE 'manual_review' END,\n    status=CASE WHEN $3='manual_review' THEN 'manual_review' ELSE status END,\n    instagram_create_retry_at=CASE WHEN $3='rejected_before_create' THEN NOW()+INTERVAL '15 min' ELSE NULL END,\n    updated_at=NOW()\nWHERE id=$2 AND status='publishing' AND fb_state='published' AND ig_state='creating'\n  AND facebook_post_id ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$'\n  AND instagram_container_id IS NULL AND instagram_post_id IS NULL\n  AND instagram_create_retry_count=0 AND instagram_create_retry_at IS NULL\n  AND ($3 IN ('rejected_before_create','manual_review')\n       OR ($3='created' AND $1 ~ '^[1-9][0-9]*$'))\nRETURNING id,fb_state,ig_state,instagram_container_id",
         "options": {
-          "queryReplacement": "={{[String($json.id||''),$('Claim atomique uniquement si validé').first().json.id]}}"
+          "queryReplacement": "={{[$json.containerId,$('Mémoriser le résultat Facebook').first().json.id,$json.outcome]}}"
         }
       }
     },
@@ -274,6 +285,53 @@
         "options": {
           "waitForSubWorkflow": false
         }
+      }
+    },
+    {
+      "id": "e6bf616f-f03d-5e22-aff4-d045eae43196",
+      "name": "Interpréter la création Instagram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const replies = $input.all();\nconst response = replies.length === 1 ? replies[0].json : null;\nconst body = response?.body;\nconst status = response?.statusCode;\nconst id = body?.id;\nconst error = body?.error;\nif (Number.isInteger(status) && status >= 200 && status < 300 &&\n    typeof id === 'string' && /^[1-9][0-9]*$/.test(id) && !error) {\n  return [{json:{outcome:'created',containerId:id}}];\n}\nif (status === 400 && body && !Object.hasOwn(body,'id') &&\n    error?.code === 9004 && error.error_subcode === 2207052 &&\n    error.type === 'OAuthException') {\n  return [{json:{outcome:'rejected_before_create',containerId:''}}];\n}\nreturn [{json:{outcome:'manual_review',containerId:''}}];"
+      }
+    },
+    {
+      "id": "4fe05310-5f61-4f2d-91d3-90fbf2b8c930",
+      "name": "Conteneur Instagram créé ?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        3000,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c252eaef-7f9b-488f-8788-c0445e5d9ffd",
+              "leftValue": "={{ $json.ig_state }}",
+              "rightValue": "container_created",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       }
     }
   ],
@@ -392,7 +450,14 @@
       "main": [
         [
           {
-            "node": "Sauver le conteneur Instagram",
+            "node": "Interpréter la création Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Interpréter la création Instagram",
             "type": "main",
             "index": 0
           }
@@ -403,7 +468,7 @@
       "main": [
         [
           {
-            "node": "Préparer le traitement Instagram ciblé",
+            "node": "Conteneur Instagram créé ?",
             "type": "main",
             "index": 0
           }
@@ -415,6 +480,28 @@
         [
           {
             "node": "Appeler le workflow 03 existant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpréter la création Instagram": {
+      "main": [
+        [
+          {
+            "node": "Sauver le conteneur Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conteneur Instagram créé ?": {
+      "main": [
+        [
+          {
+            "node": "Préparer le traitement Instagram ciblé",
             "type": "main",
             "index": 0
           }

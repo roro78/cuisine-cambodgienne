@@ -20,7 +20,7 @@ export function prepareInstagramHandoff(...liveWorkflows) {
     assert.equal(new Set(live.nodes.map(n=>n.name)).size,count);
     assert.equal(createHash('sha256').update(live.nodes.find(n=>n.name===queryName).parameters.query).digest('hex'),hash);
     assert.ok(live.nodes.every(n=>!n.disabled&&!n.retryOnFail));
-    const reviewed=JSON.parse(readFileSync(new URL('../automation/n8n/'+file,import.meta.url),'utf8'));
+    const reviewed=JSON.parse(readFileSync(new URL('../tests/fixtures/social-handoff-reviewed-delta.json',import.meta.url),'utf8'))[index];
     const next=structuredClone(live);
     const ids=new Set(live.nodes.map(n=>n.id));
     next.nodes.find(n=>n.name===queryName).parameters=structuredClone(reviewed.nodes.find(n=>n.name===queryName).parameters);

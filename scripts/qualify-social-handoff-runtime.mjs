@@ -18,6 +18,9 @@ for(const state of ['FINISHED','IN_PROGRESS','ERROR','EMPTY']){
  {id:'fixture-row',name:'Fixture persisted row',type:'n8n-nodes-base.code',typeVersion:2,position:[200,0],parameters:{mode:'runOnceForAllItems',jsCode:"return [{json:{id:'99991',instagram_container_id:'99992',fb_state:'published',ig_state:'container_created'}}];"}},prep,call];
  const edge=name=>({main:[[{node:name,type:'main',index:0}]]});
  parent.connections={'Fixture Entry':edge('Fixture persisted row'),'Fixture persisted row':edge(prep.name),[prep.name]:edge(call.name)};
+ const reachable=new Set(); const visit=name=>{if(reachable.has(name))return;reachable.add(name);for(const port of child.connections[name]?.main??[])for(const edge of port)visit(edge.node);};
+ visit('Recevoir le conteneur créé du 02');
+ child.nodes=child.nodes.filter(n=>reachable.has(n.name));child.connections=Object.fromEntries(Object.entries(child.connections).filter(([name])=>reachable.has(name)));
  for(const n of child.nodes){
   if(n.name==='Attendre la disponibilité Meta')n.parameters={resume:'timeInterval',amount:0,unit:'seconds'};
   const fake={

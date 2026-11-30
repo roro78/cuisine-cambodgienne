@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS cuisine_social.posts (
   facebook_post_id TEXT,
   instagram_container_id TEXT,
   instagram_post_id TEXT,
+  instagram_create_retry_at TIMESTAMPTZ,
+  instagram_create_retry_count SMALLINT NOT NULL DEFAULT 0 CHECK (instagram_create_retry_count BETWEEN 0 AND 1),
   approved_at TIMESTAMPTZ,
   human_decision TEXT CHECK (human_decision IN ('approved','revision_requested','rejected')),
   human_note TEXT,
