@@ -1,0 +1,67 @@
+name: CDC 121 V3 PostgreSQL 17 qualification unique
+on:
+  push:
+    branches: ['chore/qualify-cdc121-pg17-b8d7cca']
+    paths: ['.github/workflows/cdc-121-v3-postgres-once.yml']
+permissions:
+  contents: read
+jobs:
+  postgres:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: cdc_test
+          POSTGRES_PASSWORD: disposable_qualification_only
+          POSTGRES_DB: cdc_v3_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cdc_test -d cdc_v3_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SOCIAL_TEST_DATABASE_URL: postgresql://cdc_test:disposable_qualification_only@127.0.0.1:5432/cdc_v3_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b8d7ccaddc71e8b70c466b320829002b3e86b275
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify exact candidate and disposable PostgreSQL 17
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = b8d7ccaddc71e8b70c466b320829002b3e86b275
+          command -v psql
+          node --version
+          test "$(psql "$SOCIAL_TEST_DATABASE_URL" -XAtq -c "SELECT current_setting('server_version_num')::int / 10000")" = 17
+          test "$(psql "$SOCIAL_TEST_DATABASE_URL" -XAtq -c "SELECT current_database()")" = cdc_v3_test
+          test "$(psql "$SOCIAL_TEST_DATABASE_URL" -XAtq -c "SELECT count(*) FROM pg_namespace WHERE nspname='cuisine_social'")" = 0
+      - name: Run existing six PostgreSQL tests exactly once
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test --test-reporter=tap tests/social-subject-postgres.test.mjs | tee /tmp/cdc-121-pg17.tap
+          grep -qx '# tests 6' /tmp/cdc-121-pg17.tap
+          grep -qx '# pass 6' /tmp/cdc-121-pg17.tap
+          grep -qx '# fail 0' /tmp/cdc-121-pg17.tap
+          grep -qx '# skipped 0' /tmp/cdc-121-pg17.tap
+      - name: Preserve results in job summary without artifact or cache
+        if: always()
+        shell: bash
+        run: |
+          echo 'Candidate: b8d7ccaddc71e8b70c466b320829002b3e86b275' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Disposable PostgreSQL 17; Node.js 22; one attempt; no production access.' >> "$GITHUB_STEP_SUMMARY"
+          if test -f /tmp/cdc-121-pg17.tap; then
+            echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
+            cat /tmp/cdc-121-pg17.tap >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
