@@ -43,3 +43,11 @@ test('credit length, control bytes and identical content cannot create a fake re
  const current=row();current.source_snapshot.socialRights={...rights,generated:true};
  assert.throws(()=>prepareSocialRevision(current,{...request(),facebook_caption:current.facebook_caption}),/unchanged/);
 });
+test('a new revision clears only the previous delivery reservation, preserving its expected snapshot',()=>{
+ const current=row();current.source_snapshot._social_validation_delivery={revision:'initial',execution:'fixture',reserved_at:'2035-01-01'};
+ const p=prepareSocialRevision(current,request(),{nonce:'revision-0002'});
+ assert.deepEqual(p.expectedSnapshot._social_validation_delivery,current.source_snapshot._social_validation_delivery);
+ assert.ok(!('_social_validation_delivery' in p.candidate.source_snapshot));
+ assert.equal(current.source_snapshot._social_validation_delivery.revision,'initial');
+});
+

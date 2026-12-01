@@ -62,3 +62,51 @@ L'environnement de travail est devenu indisponible après fermeture des laborato
 Aucun candidat Android n'a été appliqué en production. Le workflow 01 reste sur
 la version #266 reçue ; 02 et 03 sont inchangés. Reprendre cette PR et ses preuves,
 sans reconstruire ni relancer les qualifications déjà acquises sans nécessité.
+
+## Reprise après rétablissement de l'environnement — 01/12, 10 h Paris
+
+Le candidat a été complété sur la même branche (pas de déploiement) :
+- Réservation atomique de l'envoi dans le source_snapshot existant, pour une
+  seule tentative par ID/version. Aucun schéma supplémentaire. Zéro ligne
+  retournée arrête la branche ; les chemins initial et corrigé passent par
+  la même réservation avant de préparer et envoyer leur formulaire.
+- Aucune expiration automatique de cette réservation : après interruption
+  ou résultat ambigu, rapprochement nécessaire, jamais réémission aveugle.
+  Cela privilégie l'absence de doublon ; une interruption avant l'envoi peut
+  nécessiter une reprise contrôlée.
+- Une nouvelle correction retire la réservation de l'ancienne version du
+  snapshot courant, en conservant cette réservation dans l'historique.
+- En-tête Resend Idempotency-Key stable par ID/version, autres en-têtes
+  préservés, pas de retry automatique du nœud HTTP. La garantie du fournisseur
+  expire après 24 h : elle ne remplace pas la réservation PostgreSQL durable.
+  Source primaire : https://resend.com/docs/dashboard/emails/idempotency-keys
+- Valeurs de portée inattendues, y compris les clés héritées de prototype,
+  rejetées à l'entrée du formulaire.
+
+**Tests de cette reprise effectivement exécutés : 25 JS/VM réussis**, incluant
+les quatre nouveaux cas et les cas affectés par le changement du contrat et
+de l'adaptateur. Les 16 tests droits/JPEG et les 56 tests #266 n'ont pas été rejoués.
+Le générateur de fixture sans I/O est adapté au nouveau nœud et s'exécute avec
+OFFLINE_ANDROID_FIXTURE_READY. Deux EXPLAIN PostgreSQL sans ANALYZE réussis :
+réservation d'envoi et décision humaine ; aucune de ces requêtes n'a été exécutée.
+
+Trois nouveaux tests PostgreSQL sont écrits et syntaxiquement valides :
+approbation de la nouvelle version une fois, réservation durable/historisée,
+concurrence des réservations d'envoi. **Ils ne sont pas encore exécutés.**
+Les trois tests PostgreSQL et les deux recettes n8n/HTTP antérieurs restent
+des preuves du candidat 4ab238fb ; ne pas les attribuer au nouveau candidat.
+La nouvelle réservation impose une réception PostgreSQL/n8n ciblée avant
+fusion ou livraison.
+
+Accès n8n authentifié retrouvé. Console serveur OVH : reconnexion requise.
+Pas de PostgreSQL/Docker local disponible ; ne pas utiliser la base métier
+comme laboratoire. Aucun workflow actif modifié, aucun courriel envoyé.
+
+Lecture PostgreSQL à 09:58:24 Paris : posts10/11 toujours approuvés,
+plateformes pending, aucun ID Meta. Midi reste futur. Le contrôle différé
+12:05 reste prévu, sans déclenchement de workflow.
+
+Restant inchangé : visuel alternatif qualifié, réception de la nouvelle
+réservation, déploiement et recette Android physique. Les lots2/3/5 restent
+au dernier état du registre #121 ; aucune hausse de pourcentage de livraison
+n'est revendiquée sur la seule préparation de ce durcissement.

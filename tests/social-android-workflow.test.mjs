@@ -11,7 +11,7 @@ const current=()=>run('Préparer le formulaire courant',{id:'9223372036854775806
 test('adapter preserves discovery, generator, JPEG verification, initial insert and daily schedule',()=>{
  const changed=new Set(['Envoyer la demande de validation Resend','Attendre une décision via formulaire','Interpréter la décision','Persister la décision humaine']);
  for(const old of original.nodes)if(!changed.has(old.name))assert.deepEqual(get(old.name),old);
- assert.equal(candidate.active,false);assert.equal(candidate.nodes.length,original.nodes.length+4);
+ assert.equal(candidate.active,false);assert.equal(candidate.nodes.length,original.nodes.length+5);
  assert.deepEqual(candidate.settings,original.settings);
  const hidden=get('Attendre une décision via formulaire').parameters.formFields.values.find(f=>f.fieldType==='hiddenField');assert.equal(hidden.fieldName,'ApprovalRevision');
  assert.throws(()=>prepareAndroidRevisions(candidate),/already_prepared/);
@@ -43,3 +43,33 @@ test('automatic regeneration chooses only a different reviewed angle for the req
 test('visual revision waits for a verified alternative and never accepts a free-form URL',()=>{
  const form=current();const r=run('Préparer la correction ciblée',{status:'revision_requested'}, {'Préparer le formulaire courant':form,'Interpréter la décision':{revisionRequest:{expectedRevision:'initial',targets:['image'],note:'Another visual',imageUrl:'https://evil.example/a.jpg'}}});assert.deepEqual(r,[]);
 });
+test('form delivery retries keep one key per post/version and preserve existing headers',()=>{
+ const mail=get('Envoyer la demande de validation Resend');
+ const headers=mail.parameters.headerParameters.parameters;
+ const before=original.nodes.find(n=>n.name===mail.name).parameters.headerParameters.parameters;
+ assert.deepEqual(headers.slice(0,-1),before);
+ const key=headers.at(-1);assert.equal(key.name,'Idempotency-Key');
+ const expression=key.value.slice(3,-2);
+ const value=(id,revision)=>runInNewContext(expression,{$:()=>({last:()=>({json:{id,approval_revision:revision}})})});
+ assert.equal(value('11','initial'),value('11','initial'));
+ assert.notEqual(value('11','initial'),value('11','revision-next'));
+ assert.notEqual(value('11','initial'),value('12','initial'));
+ assert.ok(value('9223372036854775806','r'.repeat(80)).length<=256);
+ const unknown=structuredClone(original);
+ unknown.nodes.find(n=>n.name===mail.name).parameters.headerParameters.parameters.push({name:'idempotency-key',value:'existing'});
+ assert.throws(()=>prepareAndroidRevisions(unknown),/unknown_mail_headers/);
+});
+test('invalid inherited scope names are rejected at the form boundary',()=>{
+ for(const scope of ['toString','constructor','__proto__','unrecognised'])assert.throws(()=>run('Interpréter la décision',{Decision:'Demander une modification',Commentaire:'A correction',ApprovalRevision:'initial','À modifier':scope},{'Préparer le formulaire courant':current()}),/revision_targets_invalid/);
+});
+test('both initial and corrected forms require an atomic delivery reservation',()=>{
+ const name='Réserver l’envoi de validation',node=get(name);
+ assert.equal(node.alwaysOutputData,false);
+ assert.equal(candidate.connections['Brouillon inséré ?'].main[0][0].node,name);
+ assert.equal(candidate.connections['Réserver la version corrigée'].main[0][0].node,name);
+ assert.equal(candidate.connections[name].main[0][0].node,'Préparer le formulaire courant');
+ assert.equal(get('Envoyer la demande de validation Resend').retryOnFail,false);
+ assert.match(node.parameters.query,/NOT \(source_snapshot \? '_social_validation_delivery'\)/);
+ assert.ok(!/INTERVAL|DELETE|TRUNCATE/.test(node.parameters.query));
+});
+

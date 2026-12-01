@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {revisionCompareAndSwapSql} from './social-revision-contract.mjs';
+import {validationDeliveryReservationSql} from './social-validation-delivery.mjs';
 const formNode='Préparer le formulaire courant';
 export function prepareAndroidRevisions(original){
  const w=structuredClone(original);
@@ -11,6 +12,12 @@ export function prepareAndroidRevisions(original){
  const insert=get('Enregistrer le brouillon'),mail=get('Envoyer la demande de validation Resend'),wait=get('Attendre une décision via formulaire'),decision=get('Interpréter la décision'),persist=get('Persister la décision humaine');
  assert.ok(persist.parameters.query.includes("AND NOT (source_snapshot ? '_social_approval_revision')"),'unknown_decision_predecessor');
  assert.ok(mail.parameters.body.includes("$('Vérifier et cadrer les textes').first()"),'unknown_mail_predecessor');
+ const headers=mail.parameters.headerParameters?.parameters;
+ assert.ok(mail.parameters.sendHeaders===true&&Array.isArray(headers)&&!headers.some(h=>String(h.name).toLowerCase()==='idempotency-key'),'unknown_mail_headers');
+ headers.push({name:'Idempotency-Key',value:`={{'cuisine-social-validation-'+$('${formNode}').last().json.id+'-'+$('${formNode}').last().json.approval_revision}}`});
+ // No automatic resend after an ambiguous failure. Do not age out a reservation.
+ mail.retryOnFail=false;
+ assert.ok(!mail.onError||mail.onError==='stopWorkflow','unknown_mail_error_policy');
  const code=(id,name,jsCode,position)=>({id,name,type:'n8n-nodes-base.code',typeVersion:2,position,parameters:{mode:'runOnceForAllItems',jsCode}});
  const form=code('cdc-revision-current-form',formNode,`const structuredClone=value=>JSON.parse(JSON.stringify(value));
 const saved=$input.first().json;
@@ -33,7 +40,7 @@ return [{json:{...initial,id:saved.id,source,facebookCaption,instagramCaption,im
  js=js.replace("const saved=$('Enregistrer le brouillon').first().json;",`const saved=$('${formNode}').last().json;\nconst body=incoming?.data??incoming?.body??incoming;\nconst submitted=String(body?.ApprovalRevision??'');\nif(submitted!==saved.approval_revision)return [{json:{stale:true}}];`);
  assert.ok(js.includes('submitted!==saved.approval_revision'),'unknown_decision_code');
  js=js.replace('return [{json:{id,decision,note}}];',`const scope={'Facebook':['facebook'],'Instagram':['instagram'],'Les deux textes':['facebook','instagram'],'Visuel':['image']}[String(body?.['À modifier']??'Les deux textes')||'Les deux textes'];
-if(decision==='revision_requested'&&!scope)throw Error('revision_targets_invalid');
+if(decision==='revision_requested'&&!Array.isArray(scope))throw Error('revision_targets_invalid');
 const revisionRequest=decision==='revision_requested'?{expectedRevision:saved.approval_revision,targets:scope,note,
  ...(String(body?.['Correction Facebook']??'').trim()?{facebook_caption:String(body['Correction Facebook']).trim()}:{}),
  ...(String(body?.['Correction Instagram']??'').trim()?{instagram_caption:String(body['Correction Instagram']).trim()}:{}),
@@ -67,15 +74,21 @@ const prepared=(()=>{${module}\nreturn revisionParameters(prepareSocialRevision(
 return [{json:{parameters:prepared}}];`,[2700,500]);
  const cas=structuredClone(insert);Object.assign(cas,{id:'cdc-reserve-scoped-revision',name:'Réserver la version corrigée',position:[2920,500]});
  cas.parameters.query=revisionCompareAndSwapSql;cas.parameters.options.queryReplacement='={{$json.parameters}}';
- w.nodes.push(form,guard,prepare,cas);
+ const delivery=structuredClone(insert);Object.assign(delivery,{id:'cdc-reserve-validation-delivery',name:'Réserver l’envoi de validation',position:[1380,300]});
+ delivery.parameters.query=validationDeliveryReservationSql;
+ delivery.parameters.options.queryReplacement="={{[$json.id,$json.source_snapshot?._social_approval_revision??'initial',String($execution.id)]}}";
+ // A zero-row reservation must stop the branch, not manufacture an empty item.
+ delivery.alwaysOutputData=false;
+ w.nodes.push(form,guard,prepare,cas,delivery);
  const edge=node=>({node,type:'main',index:0});
- const inserted=w.connections['Brouillon inséré ?'].main[0];assert.equal(inserted[0].node,mail.name);inserted[0]=edge(form.name);
+ const inserted=w.connections['Brouillon inséré ?'].main[0];assert.equal(inserted[0].node,mail.name);inserted[0]=edge(delivery.name);
+ w.connections[delivery.name]={main:[[edge(form.name)]]};
  w.connections[form.name]={main:[[edge(mail.name)]]};
  w.connections[decision.name]={main:[[edge(guard.name)]]};
  w.connections[guard.name]={main:[[edge(persist.name)],[edge(wait.name)]]};
  w.connections[persist.name]={main:[[edge(prepare.name)]]};
  w.connections[prepare.name]={main:[[edge(cas.name)]]};
- w.connections[cas.name]={main:[[edge(form.name)]]};
+ w.connections[cas.name]={main:[[edge(delivery.name)]]};
  w.active=false;delete w.activeVersionId;
  return w;
 }
@@ -84,3 +97,4 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  const raw=JSON.parse(readFileSync(input));const next=Array.isArray(raw)?[prepareAndroidRevisions(raw[0])]:prepareAndroidRevisions(raw);
  writeFileSync(output,JSON.stringify(next,null,2)+'\n',{flag:'wx',mode:0o600});
 }
+

@@ -58,6 +58,8 @@ export function prepareSocialRevision(current,request,{qualifiedImage=null,nonce
  // Do not nest previous history in the new active snapshot.
  delete next.source_snapshot._social_approval_seal;
  delete next.source_snapshot._social_approval_history;
+ // Delivery belongs to the old version; its reservation is retained in history.
+ delete next.source_snapshot._social_validation_delivery;
  next.source_snapshot._social_approval_revision=nonce;
  next.source_snapshot._social_revision_request={targets:[...scope],note:request.note.trim(),parent:beforeRevision};
  next.status='draft';next.human_decision=null;next.human_note=null;next.decided_at=null;next.approved_at=null;
@@ -92,3 +94,4 @@ export function revisionParameters(prepared){
  const {candidate:c}=prepared;
  return [prepared.id,prepared.expectedRevision,JSON.stringify(c.source_snapshot),c.facebook_caption,c.instagram_caption,c.image_url,JSON.stringify(prepared.expectedSnapshot),prepared.expectedFacebook,prepared.expectedInstagram,prepared.expectedImage];
 }
+
