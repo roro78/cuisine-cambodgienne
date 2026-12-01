@@ -33,3 +33,32 @@ représenter la version corrigée et lier son nouveau formulaire au nonce de
 version ; qualifier l'envoi unique, les anciens liens et le parcours Android
 complet sans publication. Une modification automatique du texte n'est pas
 une approbation. Une nouvelle image sans droits qualifiés reste bloquée.
+
+## Avancée de qualification
+
+Les trois tests PostgreSQL ont été exécutés avec succès le 01/12 dans un
+conteneur éphémère sans réseau ni port, image identique au PostgreSQL installé,
+base explicitement isolée et ressources limitées. Un gagnant unique observé
+pour deux connexions concurrentes ; ancien contenu et versions périmées bloqués.
+Le conteneur de test a été arrêté, tous les conteneurs de production conservés.
+
+L'adaptateur `prepare-social-android-revisions.mjs` prépare un candidat du 01
+sans l'appliquer. Il conserve les nœuds de sélection/génération/JPEG et l'insertion
+initiale. Il ajoute un formulaire courant, un contrôle de version soumise,
+la correction ciblée et le compare-and-swap. Les anciens POST de formulaire
+reviennent à l'attente de décision, sans approbation ni nouveau courriel.
+Le schéma hiddenField/fieldName/fieldValue a été rapproché de la source officielle
+n8n Form utils ; la réception dans la version installée reste obligatoire.
+
+Cinq tests VM supplémentaires exécutent les vrais nœuds du candidat : ciblage
+Facebook seul, autre angle relu Instagram, version absente/périmée, conservation
+des autres nœuds, arrêt sur visuel non qualifié. Total JavaScript : 21 tests.
+La régénération automatique choisit un autre angle déjà relu ; elle ne prétend
+pas satisfaire une instruction libre arbitraire. Le texte humain proposé est
+une correction à approuver séparément, jamais une sortie d'Ollama.
+
+`qualify-social-android-runtime.mjs` crée une fixture hors réseau sans credentials,
+HTTP, PostgreSQL ni Wait réel. Elle vérifie dans n8n la boucle de correction,
+un ancien formulaire puis la nouvelle approbation ; elle ne remplace pas une
+recette HTTP du vrai formulaire Android ni les tests PostgreSQL distincts.
+Aucun de ces candidats n'a été livré sur le workflow actif.
