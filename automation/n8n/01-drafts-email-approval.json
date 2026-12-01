@@ -285,7 +285,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "={{$json.imageUrl}}",
+        "url": "={{$json.source.socialRights.approved === true && /^[a-f0-9]{64}$/.test($json.source.socialRights.sha256 || '') ? 'https://n8n.orvekio.com/cdc-social-media/sha256/' + $json.source.socialRights.sha256 + '.jpg' : (() => { throw new Error('jpeg_social_droits_invalides'); })()}}",
         "options": {
           "timeout": 15000,
           "redirect": {
