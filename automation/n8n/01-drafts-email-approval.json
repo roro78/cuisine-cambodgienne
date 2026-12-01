@@ -331,7 +331,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const row = $('Choisir un contenu original').first().json;\nconst rights = row.source?.socialRights;\nif (rights?.approved !== true || !/^[a-f0-9]{64}$/.test(rights.sha256 || '') ||\n    $input.first().json.assetSha256 !== rights.sha256) {\n  throw new Error('jpeg_social_non_conforme_aux_droits');\n}\nreturn [{json:row}];"
+        "jsCode": "const row = $('Choisir un contenu original').first().json;\nconst rights = row.source?.socialRights;\nif (rights?.approved !== true || !/^[a-f0-9]{64}$/.test(rights.sha256 || '') ||\n    $input.first().json.assetSha256 !== rights.sha256) {\n  throw new Error('jpeg_social_non_conforme_aux_droits');\n}\nconst imageUrl = 'https://n8n.orvekio.com/cdc-social-media/sha256/' + rights.sha256 + '.jpg';\nreturn [{json:{...row,imageUrl,source:{...row.source,imageUrl}}}];"
       }
     }
   ],
