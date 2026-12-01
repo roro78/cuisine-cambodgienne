@@ -1,64 +1,64 @@
-# #121 — Contrat générique des révisions Android, préparation
+# #121 — Révisions Android : candidat et qualification du 1er décembre
 
-Ce lot ne remplace aucun workflow actif et n'est pas encore un parcours Android
-livré. Il généralise les invariants de la reprise Kep sans conserver son ID,
-sa date, son sujet ou ses empreintes comme exceptions.
+État : PR #271 brouillon, aucun déploiement sur le workflow 01 actif.
+Le candidat testé est le commit 4ab238fb1e242c61fe734f662f15abe8aa912abc.
 
-`scripts/social-revision-contract.mjs` prépare une nouvelle version ciblée
-Facebook, Instagram, visuel ou combinaison. Il ne fait aucun appel réseau.
-Le texte saisi par l'humain est distinct d'une génération IA. Les crédits
-obligatoires sont conservés/ajoutés, y compris si le visuel change d'auteur.
-Un visuel doit venir du vérificateur de médias existant, avec la même identité
-de sujet et les empreintes vérifiées ; aucun booléen libre du formulaire ni
-URL libre ne peut lui tenir lieu de preuve.
+## Contrat et raccordement
 
-Le candidat ne devient jamais approved. Sceau et décision sont invalidés ;
-la version antérieure, sa décision et sa note sont ajoutées à l'historique sous
-le verrou de ligne PostgreSQL. Le compare-and-swap réserve la version une fois
-seulement. Une requête perdante retourne zéro ligne et ne doit envoyer ni
-courriel ni nouveau formulaire. Les versions périmées, les états partiels et
-les débuts de publication sont bloqués. Identité, date et états des plateformes
-ne sont jamais réinitialisés.
+Le contrat prépare une correction ciblée Facebook, Instagram, visuel ou combinaison.
+Toute modification invalide le sceau et la décision antérieurs ; la version précédente
+et sa décision restent dans l'historique sous verrou PostgreSQL. Identité, date et
+états des plateformes ne sont jamais réinitialisés. Une réservation concurrente
+perdante retourne zéro ligne et ne doit envoyer aucun courriel.
 
-Tests JavaScript : 16 scénarios effectivement passés. Trois tests PostgreSQL
-sont écrits (historique/idempotence, publications partielles, deux connexions
-concurrentes) ; ils exigent une base explicitement nommée
-`cdc_social_revision_qualification` et doivent être exécutés en conteneur
-éphémère sans réseau, sans port hôte, hors Supabase et hors métadonnées n8n.
-Ne pas compter les tests sautés comme réussis.
+L'adaptateur conserve sélection, génération, JPEG et insertion initiale. Il ajoute
+le formulaire courant, le contrôle du nonce de version, la correction ciblée et
+le compare-and-swap. Un ancien POST revient à l'attente sans approbation ni courriel.
+Les textes non ciblés et les crédits obligatoires sont préservés.
+La régénération choisit un autre angle déjà relu ; elle ne traite pas arbitrairement
+une instruction libre. Une proposition humaine doit également être approuvée.
 
-Restant avant livraison : exécuter les tests PostgreSQL ; raccorder les champs
-du formulaire et le traitement de régénération ciblée aux nœuds existants ;
-représenter la version corrigée et lier son nouveau formulaire au nonce de
-version ; qualifier l'envoi unique, les anciens liens et le parcours Android
-complet sans publication. Une modification automatique du texte n'est pas
-une approbation. Une nouvelle image sans droits qualifiés reste bloquée.
+Un visuel doit venir du vérificateur de médias avec identité et empreintes
+correspondantes. Aucun booléen ni URL libre ne constitue une preuve de droits.
+Le formulaire candidat accepte la demande de changement de visuel, mais son
+application reste bloquée en l'absence d'une alternative qualifiée raccordée.
 
-## Avancée de qualification
+## Tests effectivement exécutés
 
-Les trois tests PostgreSQL ont été exécutés avec succès le 01/12 dans un
-conteneur éphémère sans réseau ni port, image identique au PostgreSQL installé,
-base explicitement isolée et ressources limitées. Un gagnant unique observé
-pour deux connexions concurrentes ; ancien contenu et versions périmées bloqués.
-Le conteneur de test a été arrêté, tous les conteneurs de production conservés.
+- 21 tests JavaScript/VM : invariants, ciblage, crédits, états partiels, anciennes
+  versions, conservation des autres nœuds, arrêt sur visuel non qualifié.
+- 3 tests PostgreSQL réels : historique/idempotence, refus des publications
+  partielles et contenus modifiés, deux connexions concurrentes avec un gagnant.
+  Base cdc_social_revision_qualification dans un conteneur éphémère sans réseau
+  ni port hôte, image identique au PostgreSQL installé.
+- Boucle exécutée dans n8n 2.32.7 : correction, ancienne approbation refusée,
+  nouvelle approbation acceptée. Résultat N8N_LOOP_RECEIVED.
+- Parcours HTTP avec le véritable nœud Wait/Form de n8n 2.32.7 : formulaire
+  initial, POST de correction Facebook, deuxième formulaire, POST périmé refusé,
+  POST de la version courante accepté. Deux formulaires/deux courriels simulés,
+  trois soumissions, une réservation simulée ; Instagram inchangé.
+  Résultat REAL_FORM_HTTP_RECEIVED. Meta viewport mobile présent.
 
-L'adaptateur `prepare-social-android-revisions.mjs` prépare un candidat du 01
-sans l'appliquer. Il conserve les nœuds de sélection/génération/JPEG et l'insertion
-initiale. Il ajoute un formulaire courant, un contrôle de version soumise,
-la correction ciblée et le compare-and-swap. Les anciens POST de formulaire
-reviennent à l'attente de décision, sans approbation ni nouveau courriel.
-Le schéma hiddenField/fieldName/fieldValue a été rapproché de la source officielle
-n8n Form utils ; la réception dans la version installée reste obligatoire.
+La recette HTTP conserve des doublures sans I/O pour PostgreSQL et les courriels ;
+elle complète les trois tests PostgreSQL distincts. Aucun appel Meta, Resend ou
+Ollama, aucune publication. Elle n'est pas une recette physique sur Android.
+Tous les conteneurs de laboratoire ont été arrêtés ; les conteneurs de production
+ont conservé leurs identifiants.
 
-Cinq tests VM supplémentaires exécutent les vrais nœuds du candidat : ciblage
-Facebook seul, autre angle relu Instagram, version absente/périmée, conservation
-des autres nœuds, arrêt sur visuel non qualifié. Total JavaScript : 21 tests.
-La régénération automatique choisit un autre angle déjà relu ; elle ne prétend
-pas satisfaire une instruction libre arbitraire. Le texte humain proposé est
-une correction à approuver séparément, jamais une sortie d'Ollama.
+Preuves privées Orvekio :
+- /home/debian/.local/share/cuisine-social-media/media-sync-20261201/revision-postgres.log
+- même répertoire : android-runtime/received et android-form/received.json
 
-`qualify-social-android-runtime.mjs` crée une fixture hors réseau sans credentials,
-HTTP, PostgreSQL ni Wait réel. Elle vérifie dans n8n la boucle de correction,
-un ancien formulaire puis la nouvelle approbation ; elle ne remplace pas une
-recette HTTP du vrai formulaire Android ni les tests PostgreSQL distincts.
-Aucun de ces candidats n'a été livré sur le workflow actif.
+Les URL signées des formulaires de test ne doivent pas être publiées.
+
+## Restant et blocage
+
+Raccorder l'alternative visuelle qualifiée, renforcer l'idempotence de la livraison
+de courriel et qualifier les reprises après interruption avant réception finale.
+Un quatrième test PostgreSQL et un durcissement des en-têtes de courriel envisagés
+en fin de séance ne sont PAS comptés parmi les tests exécutés ni livrés.
+
+L'environnement de travail est devenu indisponible après fermeture des laboratoires.
+Aucun candidat Android n'a été appliqué en production. Le workflow 01 reste sur
+la version #266 reçue ; 02 et 03 sont inchangés. Reprendre cette PR et ses preuves,
+sans reconstruire ni relancer les qualifications déjà acquises sans nécessité.
