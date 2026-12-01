@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "product": "cuisine-du-cambodge",
+  "rights": {
+    "recette:amok-trey": {
+      "path": "/images/cuisine/v19-amok-trey-1440.webp",
+      "sha256": "bc7fb9c4536b2b1287f8a946de056473945f8d7c873007a700cffa27342db481",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-amok-trey-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "eef9c3d054fef15dd545c09b10ab54fe5f9059e4bc7313d20ee5ead31d3372df"
+    },
+    "recette:lok-lak": {
+      "path": "/images/cuisine/v19-lok-lak-1440.webp",
+      "sha256": "7b529d8a2dc1060df3b21444e4d2441e4862afcb480fac05c6824212e0388dfb",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-lok-lak-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "d8e040ce73e73ddf9f9695c3123f7ad421feda5f718e0359cc056fdcc1b93b7c"
+    },
+    "recette:bai-sach-chrouk": {
+      "path": "/images/cuisine/v19-bai-sach-chrouk-1440.webp",
+      "sha256": "29a65e9fc0961a4490b887c8b69c89fe6c834be024212fa2fc01826d9e891b7f",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "839b68fabf7208297523c77c5932b52ec321db220db44b60c32b75d955a7dd1a"
+    },
+    "recette:num-banh-chok": {
+      "path": "/images/cuisine/v19-num-banh-chok-1440.webp",
+      "sha256": "5a9305ece8b4b839c5df3982614de663249c404c43600b1f92fab27752fa399d",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-num-banh-chok-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "607de25f415d8a50d3a38e152f353ca6de8eb3ed4aa62233f9f79a88369a9a77"
+    },
+    "atelier:lok-lak-de-la-poele-a-l-assiette": {
+      "path": "/images/cuisine/v19-lok-lak-1440.webp",
+      "sha256": "853effb1c9d3d5f6e59ea61a7a2a00b23d8a467557acfe71c43fdc70686ea71c",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-lok-lak-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "d8e040ce73e73ddf9f9695c3123f7ad421feda5f718e0359cc056fdcc1b93b7c"
+    },
+    "atelier:num-banh-chok-sauce-et-herbes-fraiches": {
+      "path": "/images/cuisine/v19-num-banh-chok-1440.webp",
+      "sha256": "e5be7c3a86513d2f28247d8652e97dbb238e6030edd7d22ee9ee4b066ad82ab8",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-num-banh-chok-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "607de25f415d8a50d3a38e152f353ca6de8eb3ed4aa62233f9f79a88369a9a77"
+    },
+    "atelier:bai-sach-chrouk-porc-riz-et-pickles": {
+      "path": "/images/cuisine/v19-bai-sach-chrouk-1440.webp",
+      "sha256": "d667771eee6945352bd7acdf7d3d017e3b69c3df7495d96d720bc71be922bbac",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "839b68fabf7208297523c77c5932b52ec321db220db44b60c32b75d955a7dd1a"
+    },
+    "technique:pickles-carotte-concombre": {
+      "path": "/images/cuisine/v19-bai-sach-chrouk-1440.webp",
+      "sha256": "add059e30ba6eaf0f619187e8306ad1253a4b21e7aa9be84376c563f2629255c",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge · le plat accompagné de pickles. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "839b68fabf7208297523c77c5932b52ec321db220db44b60c32b75d955a7dd1a"
+    },
+    "ingredient:tamarin": {
+      "path": "/images/cuisine/tamarind-1600.webp",
+      "facebookCreditPath": "/ingredients/tamarin/#credit-photo",
+      "sha256": "0e48ccf6cb1a2a4e8e58f68b72b53ea8ff9f964de39183f474282c391ceb5833",
+      "generated": false,
+      "author": "Susan Slater",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:Tamarind_fruit_%28Tamarindus_indica%29.jpg",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Photo Susan Slater, Wikimedia Commons · CC BY-SA 4.0. Recadrage social carré. Original : https://commons.wikimedia.org/wiki/File:Tamarind_fruit_%28Tamarindus_indica%29.jpg · Licence : https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalSha256": "2e85dab7f3b05f4f8d68106196944400caac1aa76f4c07035a69ca5526182fbe"
+    },
+    "ingredient:poivre-de-kampot": {
+      "path": "/images/cuisine/kampot-1600.webp",
+      "facebookCreditPath": "/ingredients/poivre-de-kampot/#credit-photo",
+      "sha256": "7ca008b8f0bd681fcbc430a1aa4b471a8bd0014ba6375626287b4d878b039896",
+      "generated": false,
+      "author": "Thalias",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:Kampot_Pepper.jpg",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Photo Thalias, Wikimedia Commons · CC BY-SA 4.0. Recadrage social carré. Original : https://commons.wikimedia.org/wiki/File:Kampot_Pepper.jpg · Licence : https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalSha256": "6f31ed73c5e94988f943932d27c22235d7d7094af7bd59139e7c819ed0e36010"
+    },
+    "ingredient:prahok": {
+      "path": "/images/cuisine/prahok-1600.webp",
+      "sha256": "69040312b20e6c54c1acb304df612dddcd41149d3c33b1f2afa910143f15dea6",
+      "generated": false,
+      "author": "Thomas Wanhoff",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:Prahok_ktis.jpg",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Photo Thomas Wanhoff, Wikimedia Commons · CC BY-SA 2.0. Le prahok est représenté dans une préparation cuisinée. Recadrage social carré. Original : https://commons.wikimedia.org/wiki/File:Prahok_ktis.jpg · Licence : https://creativecommons.org/licenses/by-sa/2.0/",
+      "originalSha256": "70be62c05c44a3e8658c53a126994e791c4f20bfc8306fe7e16a982b9ab42b60"
+    },
+    "culture:kep-marche-crabe-poivre": {
+      "path": "/images/cuisine/kep-crab-market-1280.webp",
+      "catalogPath": "/images/cuisine/kep-market-1600.webp",
+      "assetVersion": "v20261127",
+      "sha256": "c9ccc9bad20431bf258619d0815bba42575323724f4f57043cf4b5fea527e540",
+      "generated": false,
+      "author": "Mx. Granger",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://commons.wikimedia.org/wiki/File:Kep_Crab_Market.jpg",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Photo Mx. Granger, Wikimedia Commons · CC0 1.0. Marché de Kep, janvier 2020. Recadrage social carré. Original : https://commons.wikimedia.org/wiki/File:Kep_Crab_Market.jpg · Licence : https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalSha256": "5f4c9833fd9697b8262fd48e8c650bca629c73dd98f124b86d07c8f3f2852d25"
+    }
+  }
+}
