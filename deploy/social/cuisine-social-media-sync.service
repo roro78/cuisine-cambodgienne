@@ -1,0 +1,23 @@
+[Unit]
+Description=Verify and distribute Cuisine du Cambodge social JPEGs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=debian
+Group=debian
+# Operator-installed, reviewed release; never fetch or execute a moving branch.
+EnvironmentFile=/home/debian/.config/cuisine-social-media-sync.env
+ExecStart=/bin/sh ${CDC_SOCIAL_RELEASE}/scripts/run-social-media-sync.sh ${CDC_SOCIAL_ASSETS} https://n8n.orvekio.com/cdc-social-media/sha256/
+TimeoutStartSec=10min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/debian/.local/share/cuisine-social-media
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cuisine-social-media-sync
+

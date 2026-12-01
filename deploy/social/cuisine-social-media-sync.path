@@ -1,0 +1,12 @@
+[Unit]
+Description=Detect integration of qualified Cuisine social media
+
+[Path]
+# This operator-owned marker is atomically updated after the reviewed release,
+# synchronized registry and all media have been installed and qualified.
+# Watching partial build writes could expose a half-integrated release.
+PathChanged=/home/debian/.local/share/cuisine-social-media/qualified-release
+Unit=cuisine-social-media-sync.service
+
+[Install]
+WantedBy=multi-user.target
