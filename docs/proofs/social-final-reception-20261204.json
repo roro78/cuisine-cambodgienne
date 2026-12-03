@@ -1,0 +1,102 @@
+{
+  "date_paris": "2026-12-04",
+  "pull_request": 272,
+  "source_before_receipt": "db64a32e596da6a41a1b26dcd10d9c5fcd8fb41c",
+  "javascript_65": "acquis utilisateur, sources exécutables inchangées, non rejoué",
+  "native_missing_cases": 10,
+  "native_pass": true,
+  "native_summary_sha256": "7e32bb427c5f4b7f544d69b89ca590fb3ea52d4f3b23aa0c289c35c8333cd5e3",
+  "live": {
+    "01": {
+      "active": true,
+      "nodes": 49,
+      "version": "e1bd8f8d-9de1-4aea-b869-26aa7b379446",
+      "source_rebuilt_exact": true,
+      "schedule": "07:00"
+    },
+    "02": {
+      "active": true,
+      "nodes": 17,
+      "version": "e3703e48-ae76-402c-a1d4-308aad2f2b89",
+      "schedule": "12:00"
+    },
+    "03": {
+      "active": true,
+      "nodes": 23,
+      "version": "a2503cc6-ff84-4901-8ea2-caa7f1ffc104",
+      "schedule": "hourly"
+    },
+    "timezone": "Europe/Paris",
+    "02_to_03": true,
+    "credentials_references_preserved": true,
+    "persistent_metadata_preserved": true,
+    "redeployments": 0
+  },
+  "post_9": {
+    "state": "manual_review",
+    "facebook_state": "published",
+    "facebook_post_id": "1597867495706194",
+    "instagram_state": "manual_review",
+    "instagram_post_id": null,
+    "container_id": "18457903471120388",
+    "container_status": "EXPIRED",
+    "approval_rights_seal_valid": true,
+    "instagram_media_read": 60,
+    "pagination_remaining": false,
+    "workshop_matches": 0,
+    "blocker": "subject_conflict(9,source_id,source_snapshot)=true",
+    "conflicting_post": 8,
+    "conflicting_source": "recette:lok-lak",
+    "conflicting_instagram_id": "18157803721534337",
+    "editorial_distinction_preserved": "atelier distinct de recette; ne constitue pas un doublon éditorial définitif",
+    "business_writes": 0,
+    "meta_writes": 0,
+    "unchanged": true,
+    "reminder_can_be_disabled": false
+  },
+  "post_13": {
+    "state": "approved",
+    "facebook_state": "pending",
+    "instagram_state": "pending",
+    "approved_at": "2026-12-03T06:02:59.797689+00:00",
+    "unchanged": true,
+    "interpretation": "attente nominale du prochain passage naturel, aucune publication forcée"
+  },
+  "temporary_workflow": {
+    "id": "r3JiIYUL0pcXO0VR",
+    "active": false,
+    "deleted": true,
+    "credential_export": false,
+    "meta_credential_decryption": false
+  },
+  "private_fresh_export_sha256": {
+    "01.live.json": "b3550fc9a06bcda9b61062d39e12fa56ba5b8213b8967e4bdd792c9dcb7786d6",
+    "01.rebuilt.json": "fe9a734879d17fc555e84f6dd2d9e5b814d800365b624197defad38e2a5d16c0",
+    "02.live.json": "f010a3d23018599751650bac4f6715c7ff9b5f3e5d4bd46da57d1c0f5545a3f2",
+    "03.live.json": "339d1974f49b67ffa2012163e47435400026a3e8716cbed8650174edd74c952f"
+  },
+  "historical_backup_sha256_announced": {
+    "01": "4b3c2d6eef7241f06a6263d969d00c43e7a16ce98092299567eb5b0513dc4fba",
+    "02": "5b1ef57917bf8aa64f3f0ff8fa5648b8201260f4aa90030e5094e7d1023a3edb",
+    "03": "cc9c5f36cf224d3bf1b82d5379f4d21aa18fe8409098178d2a5087fc7b5fd040"
+  },
+  "historical_backup_location": "non retrouvé parmi les deux dossiers privés et leurs archives inspectées; aucun fichier modifié ou supprimé",
+  "github_271": {
+    "ancestor_of_final_source": true,
+    "changed_files_with_identical_blobs": 14,
+    "close_condition": "uniquement après fusion vérifiée de 272"
+  },
+  "github_safety": {
+    "deployment_dispatch": false,
+    "meta_publish_on_merge": false,
+    "new_paid_actions": 0,
+    "skip_ci_on_head_and_merge": true
+  },
+  "reception": "TECHNICAL_QUALIFICATION_PASS_WITH_P0_BLOCKED",
+  "remaining": [
+    "régularisation numéro 9 bloquée par garde commun recette/atelier, sans contournement",
+    "recette physique Android et prochaine révision réelle non revendiquées",
+    "localisation des trois sauvegardes aux empreintes annoncées non établie"
+  ],
+  "final_merge_and_local_sha_record": "registre GitHub #121, commentaire final après fusion et synchronisation; SHA non inventés avant opération"
+}

@@ -1,0 +1,161 @@
+{
+  "status": "NATIVE_10_OF_10_PASS",
+  "qualified_on": "2026-12-04 Europe/Paris",
+  "engine": "n8n 2.32.7",
+  "image": "sha256:882b126a8ddd0646e7d17ec47630e7704615e4647f3363471859fddc3f8946e2",
+  "source_sha256": {
+    "scripts/qualify-social-handoff-runtime.mjs": "2d6cd7a6926813164c40399aa512475692cb22a02cac9a0155a3e0c8932d58ef",
+    "scripts/qualify-social-retry-runtime.mjs": "3de9db8d00e998354e642fd9ca53a45026070e8c089532b633f689e653fcc809",
+    "automation/n8n/02-publish-approved.json": "8d3acacca0e9945731fcab25bcbc38e7baa8863e2effcb3a3d943a0536684b3a",
+    "automation/n8n/03-reconcile-instagram.json": "9f3e00f42c2ae05f469877630f4a3a573c625c14c3c8c4689d83e95da9074f1e"
+  },
+  "source_comparison": {
+    "pass": true,
+    "exact_retained_node_instances": 66,
+    "cases": 10
+  },
+  "isolation": {
+    "network": "none",
+    "production_io": false,
+    "production_mounts": false,
+    "real_credentials": false,
+    "real_meta_calls": false,
+    "business_database_writes": false,
+    "image_pull": false,
+    "additional_paid_services": false,
+    "mounts": [],
+    "binds": null,
+    "ports": {},
+    "memory": 1342177280,
+    "nano_cpus": 750000000,
+    "pids_limit": 192
+  },
+  "fixture_adaptations": [
+    "External calls and SQL replaced by inert Code fixtures",
+    "Wait interval zero",
+    "Parent awaits child so native result can be asserted",
+    "Distinct isolated workflow IDs with exact target and caller-allowlist substitutions for nine cases; original inactive identities retained for FINISHED"
+  ],
+  "fixture_subworkflow_publication": "Only sub-workflow-trigger child published within isolated disposable engine; no scheduled or HTTP trigger present",
+  "cases": [
+    {
+      "case": "FINISHED",
+      "pass": true,
+      "fixture_publish_count": 1,
+      "fixture_sha256": "f5368bd2fcfebbbdcc7cf382a9a85b4a8c11524203d6da597e37191cfdaf9b7a",
+      "status": "success",
+      "finished": true
+    },
+    {
+      "case": "IN_PROGRESS",
+      "pass": true,
+      "fixture_publish_count": 0,
+      "generated_fixture_sha256": "6d2ef61ce22916395ce0a757b7ac6a68158d54ccd1e9383c1974a43a10b925c0",
+      "executed_fixture_sha256": "702ff3d8a052ee1a03ca074c12189af43065548e76685ea0262ff0bac5f86251",
+      "status": "success",
+      "finished": true
+    },
+    {
+      "case": "ERROR",
+      "pass": true,
+      "fixture_publish_count": 0,
+      "generated_fixture_sha256": "321d4aaa336ada4b2c0027a320d8ebea924df4b33d4d0e64aef8e1786b757ffd",
+      "executed_fixture_sha256": "1380363274aa19dea460aeadfd73c6b096712ea4d322cc20cdde83a3ad8d7e29",
+      "status": "success",
+      "finished": true
+    },
+    {
+      "case": "EMPTY",
+      "pass": true,
+      "fixture_publish_count": 0,
+      "generated_fixture_sha256": "1cfb140bc97f6e25018c430250b02170e9d8751c46fb728ca23499e8cd17cdd9",
+      "executed_fixture_sha256": "3f4d5d6435c9112a9d70b124cb13547699586245ac7289a801c7ed74a1c46d01",
+      "status": "success",
+      "finished": true
+    },
+    {
+      "case": "FIRST-CREATED",
+      "pass": true,
+      "fixture_publish_count": 1,
+      "generated_fixture_sha256": "4121b67bdff23929e1f7bb0952a2452b6cb7a209fb5351bf78dcbe26dc8f84bf",
+      "executed_fixture_sha256": "6d00f88e6eb611801c7fa10e55aeac111b0ba194dce6b90283b9231bfbea0530",
+      "status": "success",
+      "finished": true
+    },
+    {
+      "case": "FIRST-REJECTED",
+      "pass": true,
+      "fixture_publish_count": 0,
+      "generated_fixture_sha256": "8a4989fbefd897aac90ae63096e6e32ebc457b5508437167c2a75d30e060fb4d",
+      "executed_fixture_sha256": "0ed6b88c0c386c51ffcb44d5de6bedbd9220db8257500c6184ac98417e0c7116",
+      "status": "success",
+      "finished": true
+    },
+    {
+      "case": "FIRST-AMBIGUOUS",
+      "pass": true,
+      "fixture_publish_count": 0,
+      "generated_fixture_sha256": "b42d1e6e02eb00ef4e88e5510ba780ecd7a017a0596eba9b5d0cf4b710c32384",
+      "executed_fixture_sha256": "95d975914689952aa3bffb18dc3d2015582ac803b9baf993db73f5e6a830e25d",
+      "status": "success",
+      "finished": true
+    },
+    {
+      "case": "RETRY-CREATED",
+      "pass": true,
+      "fixture_publish_count": 1,
+      "generated_fixture_sha256": "5abe2a04999ab1bcc6c4b592fc00d33490a55ceb4a3878af6f53a454a95bac8c",
+      "executed_fixture_sha256": "6e80767c699c0be4cc33da4daf98d1a409ba0353b62492c9f7edb072817714be",
+      "status": "success",
+      "finished": true
+    },
+    {
+      "case": "RETRY-REJECTED",
+      "pass": true,
+      "fixture_publish_count": 0,
+      "generated_fixture_sha256": "52c6639ab88d84036542ba40bb7e0ea64d29a0cce2499106486efc912dcfaa4a",
+      "executed_fixture_sha256": "528ff48c08c9fb3b3eef594ea3f716c8e5830eec07bf829aafe6cb5150a1d27f",
+      "status": "success",
+      "finished": true
+    },
+    {
+      "case": "RETRY-AMBIGUOUS",
+      "pass": true,
+      "fixture_publish_count": 0,
+      "generated_fixture_sha256": "c012d65de834bd8d6cb72978741455d8489cac3be20c469badd06f01d4a0a457",
+      "executed_fixture_sha256": "44331c961ca8a839d493799b961302651cc6a265c0fb2faa3e54ed4d92551a96",
+      "status": "success",
+      "finished": true
+    }
+  ],
+  "passed": 10,
+  "failed": 0,
+  "unexecuted": 0,
+  "simulated_publications": {
+    "FINISHED": 1,
+    "FIRST-CREATED": 1,
+    "RETRY-CREATED": 1,
+    "all_other_cases": 0
+  },
+  "temporary_container": "cdc121-final-native-20261204",
+  "temporary_container_removed": true,
+  "prior_successes_reused_without_reexecution": [
+    "FINISHED after successful run; IN_PROGRESS/ERROR/EMPTY after next successful qualification"
+  ],
+  "initial_lab_corrections": [
+    "Published isolated child before native call, per n8n requirement",
+    "Enabled info CLI output to retain raw execution evidence",
+    "Used distinct isolated identities to avoid active-workflow reimport permission path",
+    "Included expected Filter node in safety allowlist"
+  ],
+  "product_source_changes": false,
+  "raw_receipt_sha256": "1b1c4eed1ddf2c31aa0543fd902dbbed235c5c8f65b1c4d9ae4af02f97fea806",
+  "source_comparison_sha256": "69ed3ddeb0bc0509872526e1fbbc524000b3025dd78d78821990deaccf871638",
+  "earlier_receipts_sha256": {
+    "attempt1-receipt.json": "a839dfd1b620e2af3df832c466d19dd752e8c671b4b5a491e5b1b3b1b18a7f1b",
+    "attempt2-receipt.json": "6d36120d6ede920a22ee4665dbe6e3d0951c13db1051db8021b0ea25f5e5efc8",
+    "attempt3-receipt.json": "0ca32d96df26ecac88571d05a17f23ff895cb9770f12064aaa5e3996f1762e78",
+    "attempt4-receipt.json": "b9f2ddba843aec1de4e5a3811468f1d13404c00804fc2d0744b05cca71436a23"
+  },
+  "finished": "2026-12-03T23:14:48.512880+00:00"
+}

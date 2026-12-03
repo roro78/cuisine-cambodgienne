@@ -1,5 +1,13 @@
 # Révisions sociales — finalisation du 3 décembre 2026
 
+## Point de reprise consolidé — 4 décembre 2026
+
+Le lot technique est consolidé dans la [PR #272](https://github.com/roro78/cuisine-cambodgienne/pull/272), avec qualification native des dix cas adaptés manquants et comparaison stricte des trois workflows LIVE : PASS. Les 65 tests JavaScript restent acquis, sans relecture générale ni redéploiement. #271 est intégralement préservée et sera fermée comme remplacée seulement après fusion vérifiée. Le registre #121 porte les SHA GitHub/locaux finaux et la réception après synchronisation des deux worktrees.
+
+Le nº 9 atelier Lok Lak demeure bloqué par le garde PostgreSQL commun avec la recette nº 8 : approbation/droits/sceau valides, ancien conteneur expiré, aucun média Instagram de l'atelier parmi les 60 médias lus. Aucune écriture Meta ou métier, aucun contournement. Nº 13 approuvé/en attente, inchangé. Le workflow temporaire de lecture est supprimé ; le rappel nº 9 reste nécessaire. La réception globale ne peut donc pas être déclarée close.
+
+Les résultats détaillés, les horaires/versions, la restauration, les limites des sauvegardes et les preuves expurgées sont dans [SOCIAL-PRODUCTION-RECEPTION-121.md](SOCIAL-PRODUCTION-RECEPTION-121.md). Les sections du 3 décembre ci-dessous restent historiques, notamment le statut alors non approuvé du nº 12 ; sa publication ultérieure est acquise dans #121.
+
 Suivi : [registre #121](https://github.com/roro78/cuisine-cambodgienne/issues/121), [PR #271](https://github.com/roro78/cuisine-cambodgienne/pull/271).
 
 Le raccordement concerne uniquement le workflow 01. Les workflows V3 02 et 03 ont leurs circuits de publication et leurs horaires conservés. Une correction produit une nouvelle version non approuvée ; seul le propriétaire peut l'approuver.

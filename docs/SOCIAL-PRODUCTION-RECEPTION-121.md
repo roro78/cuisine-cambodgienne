@@ -1,5 +1,39 @@
 # Réception technique et restauration — #121
 
+## Finalisation autorisée — 4 décembre 2026
+
+La [PR #272](https://github.com/roro78/cuisine-cambodgienne/pull/272) consolide la branche `chore/social-technical-release-121` vers `main`. Cette réception complète et prévaut sur les conditions historiques ci-dessous. Le SHA de fusion GitHub, les SHA locaux et le sort définitif de #271 sont consignés dans le commentaire final du [registre #121](https://github.com/roro78/cuisine-cambodgienne/issues/121), après exécution des opérations. Le rapport de reprise est [la finalisation existante](SOCIAL-REVISIONS-121-FINALISATION-20261203.md).
+
+### Qualification et LIVE
+
+- Les 65 tests JavaScript sont acquis à la reprise et ne sont pas rejoués : aucun code exécutable du lot n'est modifié pendant cette finalisation.
+- Les dix cas adaptés manquants sont reçus sur n8n natif `2.32.7` : `FINISHED`, `IN_PROGRESS`, `ERROR`, `EMPTY`, puis `FIRST/RETRY × CREATED/REJECTED/AMBIGUOUS`. Les trois positifs produisent chacun une publication fictive ; les sept autres n'en produisent aucune. Les dix cas négatifs du banc natif historique #661 étaient déjà reçus et ne sont pas rejoués.
+- Laboratoire Docker avec image installée, `--network none`, aucun montage de production, credential réel, appel Meta ni accès SQL métier ; limites 1280 Mio, 0,75 CPU, 192 processus. Conteneur supprimé. Les 66 instances de nœuds exécutables conservés sont strictement égales aux sources. Seuls les simulations, délais, attente de sous-workflow et identités du laboratoire diffèrent. [Preuve native publique](proofs/social-native-final-20261204.json).
+- Comparaison exacte de 01 réussie : constructeur actuel appliqué au bon prédécesseur privé, `id/name/nodes/connections/settings` identiques à la version LIVE publiée de 49 nœuds. Les exports courants de 01/02/03 et leurs versions publiées correspondent aux réceptions antérieures ; références de credentials, identités et métadonnées persistantes sont conservées. Aucun redéploiement.
+- 01 actif à 07:00, version `e1bd8f8d-9de1-4aea-b869-26aa7b379446` ; 02 actif à 12:00, version `e3703e48-ae76-402c-a1d4-308aad2f2b89` ; 03 actif chaque heure, version `a2503cc6-ff84-4901-8ea2-caa7f1ffc104`. Fuseau commun `Europe/Paris`. Liaison automatique 02 → 03 et autorisation d'appel préservées.
+
+### Nº 9 : blocage précis, aucune republication
+
+L'atelier `atelier:lok-lak-de-la-poele-a-l-assiette` reste distinct éditorialement de la recette nº 8. Son approbation du 29 novembre, ses droits et son sceau recalculé sont valides. Facebook reste publié sous `1597867495706194`. Le conteneur historique `18457903471120388` répond HTTP 200 avec `status_code=EXPIRED`.
+
+La lecture native Meta, avec les références aux credentials n8n existants, parcourt les 60 médias Instagram disponibles sans pagination restante. Aucun média de l'atelier n'est trouvé. La recette nº 8 est bien présente sous `18157803721534337` ; ce média ne doit pas être republié.
+
+La fonction PostgreSQL existante `cuisine_social.subject_conflict(9,source_id,source_snapshot)` renvoie cependant `true`, car l'atelier référence aussi le sujet `recette:lok-lak`. Le garde commun interdit la réservation de publication et le passage `ig_state='submitting'`. Cette restriction technique ne transforme pas l'atelier en doublon éditorial définitif. Aucun contournement, modification du garde ou nouvelle création de conteneur n'est effectué. La création d'une exception sûre ne fait pas partie de cette réception.
+
+Les lignes nº 9 et nº 13 sont strictement identiques avant/après les contrôles. Zéro écriture métier ou Meta. Le workflow temporaire manuel, isolé et inactif `r3JiIYUL0pcXO0VR` est supprimé après conservation des preuves privées. Aucun credential Meta exporté ou déchiffré. Le nº 9 reste `manual_review` ; **son rappel quotidien ne peut pas être désactivé**.
+
+Le nº 13 Num Banh Chok demeure `approved`, Facebook/Instagram `pending`, sans identifiants Meta, approuvé le 3 décembre à 07:02:59 Paris. Attente du prochain passage naturel ; aucun déclenchement général du 02 ni changement du nº 13.
+
+### Git, sauvegardes et limites
+
+Les 14 fichiers utiles de #271 ont des blobs strictement identiques dans la branche technique initiale `db64a32e596da6a41a1b26dcd10d9c5fcd8fb41c`. #271 ne peut être fermée comme remplacée qu'après la fusion vérifiée de #272. Les branches historiques sont conservées.
+
+Les nouveaux exports privés exacts sont conservés dans `C:/tmp/cdc121-final-20261204/live/` ; leurs empreintes sont dans la [preuve de réception expurgée](proofs/social-final-reception-20261204.json). Les trois empreintes historiques annoncées sont conservées dans cette preuve. Leurs fichiers exacts n'ont pas été retrouvés dans les deux dossiers privés et archives inspectés ; aucun de ces fichiers n'a été modifié ou supprimé. Ne jamais intégrer les exports complets, URL signées ou données métier dans Git. La procédure conditionnelle de restauration ci-dessous et sa qualification antérieure restent applicables ; aucune restauration LIVE n'est nécessaire.
+
+La fusion utilise `[skip ci]`, les protections GitHub sont contrôlées et aucun workflow de livraison OVH ni publication Meta n'est déclenché. Aucun dépassement payant Actions n'est autorisé. Les fichiers de déclenchement des anciennes publications OVH ne sont pas dans le diff.
+
+Réception technique des sources et du moteur : **PASS**. Réception globale du chantier : **partielle, P0 nº 9 bloqué**. Le registre #121 reste ouvert pour ce seul blocage. La recette physique Android, la prochaine révision réelle et la localisation des trois sauvegardes annoncées ne sont pas revendiquées. L'enrichissement photographique reste hors périmètre.
+
 Périmètre : automatisation sociale 01/02/03 uniquement. Direction artistique, enrichissement photographique et catalogue d'alternatives sont un chantier distinct ; leur absence ne bloque pas la réception du circuit de correction textuelle et de publication. Le changement de visuel sans alternative qualifiée reste en attente avec avis au propriétaire.
 
 ## Références immuables
