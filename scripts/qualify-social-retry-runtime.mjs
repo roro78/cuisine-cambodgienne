@@ -14,7 +14,7 @@ for(const kind of ['FIRST','RETRY'])for(const outcome of ['CREATED','REJECTED','
  const classifyName=kind==='FIRST'?'Interpréter la création Instagram':'Interpréter la seconde création Instagram';
  const saveName=kind==='FIRST'?'Sauver le conteneur Instagram':'Enregistrer le résultat de la reprise Instagram';
  const filterName=kind==='FIRST'?'Conteneur Instagram créé ?':'Conteneur de reprise créé ?';
- const downstream=kind==='FIRST'?['Préparer le traitement Instagram ciblé','Appeler le workflow 03 existant']:['Valider le traitement ciblé','Attendre la disponibilité Meta','Réserver un conteneur à examiner','Vérifier le statut conteneur','Lire le statut Meta','Enregistrer READY ou reporter','Ne garder que les conteneurs prêts','Publier Instagram une seule fois','Persister publication Instagram'];
+ const downstream=kind==='FIRST'?['Préparer le traitement Instagram ciblé','Appeler le workflow 03 existant']:['Valider le traitement ciblé','Attendre la disponibilité Meta','Réserver un conteneur à examiner','Vérifier le statut conteneur','Lire le statut Meta','Enregistrer READY ou reporter','Ne garder que les conteneurs prêts','Publier Instagram une seule fois','Normaliser réponse publication Instagram','Persister publication Instagram'];
  const original=kind==='FIRST'?flow:load('03-reconcile-instagram.json');
  const classify=original.nodes.find(n=>n.name===classifyName),filter=original.nodes.find(n=>n.name===filterName);
  const reply=outcome==='CREATED'?{statusCode:200,body:{id:'99992'}}:outcome==='REJECTED'?{statusCode:400,body:{error:{code:9004,error_subcode:2207052,type:'OAuthException'}}}:{error:{code:'ETIMEDOUT'}};
