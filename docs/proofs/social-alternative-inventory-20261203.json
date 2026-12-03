@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "documentary_review_only_not_admitted",
+  "status": "partial_visual_review_not_admitted",
   "base": "3e2ed3ca6c5203d2e86b525e07c154e894ff67cd",
   "candidates": [
     {
@@ -44,17 +44,27 @@
       "suggestedSubject": "recette:amok-trey",
       "status": "pending_visual_and_rights_review",
       "missing": [
-        "distinct_original_verified",
         "subject_verified",
         "rights_and_caption_attribution_review",
         "source_fingerprint",
         "original_and_derivative_sha256",
-        "public_and_delivery_jpeg_receipts"
+        "public_and_delivery_jpeg_receipts",
+        "original_lineage_and_rights_review",
+        "square_crop_review"
       ],
       "documentaryReview": {
         "status": "generated_editorial_candidate",
         "source": "scripts/check-v17-accueil-contract.mjs",
         "note": "Identifié comme généré ; original distinct et droits à confirmer."
+      },
+      "visualReview": {
+        "status": "distinct_scene_observed",
+        "method": "Original binary retrieved with GitHub base64 and visually inspected alongside reference",
+        "name": "v17-hero-amok-genere.webp",
+        "candidateBlob": "e8fbfae3caa20ba612d2091f6c09eaffe303f2c2",
+        "referenceBlob": "d7892557e3bb64209b1260165de722bb84c6f7e5",
+        "reference": "v19-amok-trey-1440.webp",
+        "description": "Amok en feuilles de bananier, aromates, fleurs et silhouette d’Angkor ; composition distincte du plat sur table et du bol de riz V19. Illustration décorative, ne pas présenter comme reportage."
       }
     },
     {
@@ -62,17 +72,27 @@
       "suggestedSubject": "recette:lok-lak",
       "status": "pending_visual_and_rights_review",
       "missing": [
-        "distinct_original_verified",
         "subject_verified",
         "rights_and_caption_attribution_review",
         "source_fingerprint",
         "original_and_derivative_sha256",
-        "public_and_delivery_jpeg_receipts"
+        "public_and_delivery_jpeg_receipts",
+        "original_lineage_and_rights_review",
+        "square_crop_review"
       ],
       "documentaryReview": {
         "status": "generated_editorial_candidate",
         "source": "scripts/check-v17-accueil-contract.mjs",
         "note": "Identifié comme généré ; original distinct et droits à confirmer."
+      },
+      "visualReview": {
+        "status": "distinct_scene_observed",
+        "method": "Original binary retrieved with GitHub base64 and visually inspected alongside reference",
+        "name": "v17-lok-lak-genere.webp",
+        "candidateBlob": "5ae591376ba69e42306f877af2c1012f3365007e",
+        "referenceBlob": "44dfc77e947b81c7ba28d21a9d61bcbbd8c73fce",
+        "reference": "v19-lok-lak-1440.webp",
+        "description": "Bœuf, riz, tomates, sauce, fleurs et décor d’Angkor ; composition différente de l’assiette V19 sur table. Illustration décorative, non documentaire."
       }
     },
     {
