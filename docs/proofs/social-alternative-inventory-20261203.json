@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "eight_candidates_visually_reviewed_not_admitted",
+  "status": "visual_review_complete_art_direction_revised_not_admitted",
   "base": "3e2ed3ca6c5203d2e86b525e07c154e894ff67cd",
   "candidates": [
     {
@@ -77,6 +77,14 @@
         "referenceBlob": "d7892557e3bb64209b1260165de722bb84c6f7e5",
         "reference": "v19-amok-trey-1440.webp",
         "description": "Amok en feuilles de bananier, aromates, fleurs et silhouette d’Angkor ; composition distincte du plat sur table et du bol de riz V19. Illustration décorative, ne pas présenter comme reportage."
+      },
+      "editorialDecision": {
+        "status": "excluded_art_direction",
+        "reason": "Owner rejects artificial promotional compositions, temple backgrounds and decorative montage effects."
+      },
+      "ownerProvenance": {
+        "status": "reported_internal_ai_generation_tentative",
+        "note": "Owner recalls internally generated imagery; no external stock attribution inferred. Not a definitive chain-of-rights proof."
       }
     },
     {
@@ -105,6 +113,14 @@
         "referenceBlob": "44dfc77e947b81c7ba28d21a9d61bcbbd8c73fce",
         "reference": "v19-lok-lak-1440.webp",
         "description": "Bœuf, riz, tomates, sauce, fleurs et décor d’Angkor ; composition différente de l’assiette V19 sur table. Illustration décorative, non documentaire."
+      },
+      "editorialDecision": {
+        "status": "excluded_art_direction",
+        "reason": "Owner rejects artificial promotional compositions, temple backgrounds and decorative montage effects."
+      },
+      "ownerProvenance": {
+        "status": "reported_internal_ai_generation_tentative",
+        "note": "Owner recalls internally generated imagery; no external stock attribution inferred. Not a definitive chain-of-rights proof."
       }
     },
     {
@@ -129,6 +145,14 @@
         "blob": "d11d23f1f6becaf3c211e41eeaa668d5d4419e93",
         "description": "Porc grillé sur riz, pickles et herbes, assiette verte, distinct du V19 sur table turquoise.",
         "method": "Original binary retrieved from GitHub base64 and visually inspected"
+      },
+      "ownerProvenance": {
+        "status": "reported_internal_ai_generation",
+        "note": "Owner identifies this as internally generated imagery. Preserve internal provenance, no invented external author or license."
+      },
+      "editorialDecision": {
+        "status": "candidate_pending_natural_photo_standard",
+        "reason": "Reassess against natural professional food photography standard before admission."
       }
     },
     {
@@ -208,5 +232,6 @@
   "referenceComparisons": {
     "baiSachChrouk": "4657ca82b93ff18c0a82b8ad9bcba40c1bd96572",
     "kep": "b3da0996835201634b0930c3c4ce586ccac7f6e1"
-  }
+  },
+  "artDirection": "Natural professional editorial food photography; no decorative montage, artificial temple backdrop, oversaturation or excessive retouching. Generated imagery permitted, not represented as documentary photography."
 }
