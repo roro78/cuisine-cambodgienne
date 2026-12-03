@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "status": "inventory_only_not_admitted",
+  "base": "3e2ed3ca6c5203d2e86b525e07c154e894ff67cd",
+  "candidates": [
+    {
+      "path": "public/images/cuisine/amok-alt-1600.webp",
+      "suggestedSubject": "recette:amok-trey",
+      "status": "pending_visual_and_rights_review",
+      "missing": [
+        "distinct_original_verified",
+        "subject_verified",
+        "rights_and_caption_attribution_review",
+        "source_fingerprint",
+        "original_and_derivative_sha256",
+        "public_and_delivery_jpeg_receipts"
+      ]
+    },
+    {
+      "path": "public/images/cuisine/v17-amok-rice-1920.jpg",
+      "suggestedSubject": "recette:amok-trey",
+      "status": "pending_visual_and_rights_review",
+      "missing": [
+        "distinct_original_verified",
+        "subject_verified",
+        "rights_and_caption_attribution_review",
+        "source_fingerprint",
+        "original_and_derivative_sha256",
+        "public_and_delivery_jpeg_receipts"
+      ]
+    },
+    {
+      "path": "public/images/cuisine/v17-hero-amok-genere.webp",
+      "suggestedSubject": "recette:amok-trey",
+      "status": "pending_visual_and_rights_review",
+      "missing": [
+        "distinct_original_verified",
+        "subject_verified",
+        "rights_and_caption_attribution_review",
+        "source_fingerprint",
+        "original_and_derivative_sha256",
+        "public_and_delivery_jpeg_receipts"
+      ]
+    },
+    {
+      "path": "public/images/cuisine/v17-lok-lak-genere.webp",
+      "suggestedSubject": "recette:lok-lak",
+      "status": "pending_visual_and_rights_review",
+      "missing": [
+        "distinct_original_verified",
+        "subject_verified",
+        "rights_and_caption_attribution_review",
+        "source_fingerprint",
+        "original_and_derivative_sha256",
+        "public_and_delivery_jpeg_receipts"
+      ]
+    },
+    {
+      "path": "public/images/cuisine/v18-bai-sach-chrouk-premium.webp",
+      "suggestedSubject": "recette:bai-sach-chrouk",
+      "status": "pending_visual_and_rights_review",
+      "missing": [
+        "distinct_original_verified",
+        "subject_verified",
+        "rights_and_caption_attribution_review",
+        "source_fingerprint",
+        "original_and_derivative_sha256",
+        "public_and_delivery_jpeg_receipts"
+      ]
+    },
+    {
+      "path": "public/images/cuisine/v18-bai-sach-chrouk.webp",
+      "suggestedSubject": "recette:bai-sach-chrouk",
+      "status": "pending_visual_and_rights_review",
+      "missing": [
+        "distinct_original_verified",
+        "subject_verified",
+        "rights_and_caption_attribution_review",
+        "source_fingerprint",
+        "original_and_derivative_sha256",
+        "public_and_delivery_jpeg_receipts"
+      ]
+    },
+    {
+      "path": "public/images/cuisine/kep-market-1600.webp",
+      "suggestedSubject": "culture:kep-marche-crabe-poivre",
+      "status": "pending_visual_and_rights_review",
+      "missing": [
+        "distinct_original_verified",
+        "subject_verified",
+        "rights_and_caption_attribution_review",
+        "source_fingerprint",
+        "original_and_derivative_sha256",
+        "public_and_delivery_jpeg_receipts"
+      ]
+    },
+    {
+      "path": "public/images/cuisine/carnet-prahok-tonle-sap-1536.webp",
+      "suggestedSubject": "ingredient:prahok",
+      "status": "pending_visual_and_rights_review",
+      "missing": [
+        "distinct_original_verified",
+        "subject_verified",
+        "rights_and_caption_attribution_review",
+        "source_fingerprint",
+        "original_and_derivative_sha256",
+        "public_and_delivery_jpeg_receipts"
+      ]
+    }
+  ],
+  "admitted": []
+}
