@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "partial_visual_review_not_admitted",
+  "status": "eight_candidates_visually_reviewed_not_admitted",
   "base": "3e2ed3ca6c5203d2e86b525e07c154e894ff67cd",
   "candidates": [
     {
@@ -19,6 +19,12 @@
         "status": "distinct_family_documented_rights_unverified",
         "source": "docs/inventaire-medias-cuisine.md",
         "note": "Portrait 1600 × 3556 ; recadrage carré à vérifier."
+      },
+      "visualReview": {
+        "status": "reserve",
+        "blob": "87288efda92d5434d0142c1107cf6fc0ac1dd8ea",
+        "description": "Quatre portions en feuilles, crème blanche, piments, assiette sur nappe rouge. Scène distincte de V19, portrait très allongé ; cadrage et droits ouverts.",
+        "method": "Original binary retrieved from GitHub base64 and visually inspected"
       }
     },
     {
@@ -37,6 +43,12 @@
         "status": "stock_origin_unverified",
         "source": "scripts/check-v17-accueil-contract.mjs",
         "note": "Présence contrôlée comme stock, aucune licence démontrée."
+      },
+      "visualReview": {
+        "status": "candidate",
+        "blob": "c35c43f2947e32123829e012256a6bc89b510a27",
+        "description": "Portion en feuille et riz sur assiette turquoise, distinct de V19 ; licence non établie.",
+        "method": "Original binary retrieved from GitHub base64 and visually inspected"
       }
     },
     {
@@ -111,6 +123,12 @@
         "status": "untraced",
         "source": null,
         "note": "Aucune référence textuelle trouvée par recherche de nom exact."
+      },
+      "visualReview": {
+        "status": "priority_candidate",
+        "blob": "d11d23f1f6becaf3c211e41eeaa668d5d4419e93",
+        "description": "Porc grillé sur riz, pickles et herbes, assiette verte, distinct du V19 sur table turquoise.",
+        "method": "Original binary retrieved from GitHub base64 and visually inspected"
       }
     },
     {
@@ -129,6 +147,12 @@
         "status": "untraced",
         "source": null,
         "note": "Aucune référence textuelle trouvée par recherche de nom exact."
+      },
+      "visualReview": {
+        "status": "reserve",
+        "blob": "69fb52aa457d41c8201c4ac7198684912855c211",
+        "description": "Composition panoramique, riz en dôme, porc et légumes ; distinct du V19 mais recadrage carré défavorable.",
+        "method": "Original binary retrieved from GitHub base64 and visually inspected"
       }
     },
     {
@@ -147,6 +171,12 @@
         "status": "provenance_explicitly_unresolved",
         "source": "docs/carnets/REGISTRE-SOURCES-DECISIONS-M2-2026-10-22.md",
         "note": "Localisation et provenance à vérifier ; également référencé par le catalogue social."
+      },
+      "visualReview": {
+        "status": "hold",
+        "blob": "3eb4adebc8d9fa8566b50a081e97ae2e17537dfa",
+        "description": "Sacs de poivres, aucun crabe visible. Distinct du marché V19 mais localisation non vérifiée ; ne pas présenter comme marché de Kep confirmé.",
+        "method": "Original binary retrieved from GitHub base64 and visually inspected"
       }
     },
     {
@@ -165,8 +195,18 @@
         "status": "editorial_illustration_not_ingredient_photo",
         "source": "docs/carnets/ICONOGRAPHIE-C03-C06-LOT-2026-10-22.md",
         "note": "Illustration de vie lacustre ; ne pas présenter comme photo documentaire ni comme représentation directe de l'ingrédient."
+      },
+      "visualReview": {
+        "status": "culture_only",
+        "blob": "cfc7fc7207a4be58013f589f81b0bb80d3ab7b0c",
+        "description": "Scène illustrative lacustre avec pêcheurs et poissons ; pas de prahok identifiable. Pas de reportage réel, sujet culturel seulement.",
+        "method": "Original binary retrieved from GitHub base64 and visually inspected"
       }
     }
   ],
-  "admitted": []
+  "admitted": [],
+  "referenceComparisons": {
+    "baiSachChrouk": "4657ca82b93ff18c0a82b8ad9bcba40c1bd96572",
+    "kep": "b3da0996835201634b0930c3c4ce586ccac7f6e1"
+  }
 }
