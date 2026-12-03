@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "inventory_only_not_admitted",
+  "status": "documentary_review_only_not_admitted",
   "base": "3e2ed3ca6c5203d2e86b525e07c154e894ff67cd",
   "candidates": [
     {
@@ -14,7 +14,12 @@
         "source_fingerprint",
         "original_and_derivative_sha256",
         "public_and_delivery_jpeg_receipts"
-      ]
+      ],
+      "documentaryReview": {
+        "status": "distinct_family_documented_rights_unverified",
+        "source": "docs/inventaire-medias-cuisine.md",
+        "note": "Portrait 1600 × 3556 ; recadrage carré à vérifier."
+      }
     },
     {
       "path": "public/images/cuisine/v17-amok-rice-1920.jpg",
@@ -27,7 +32,12 @@
         "source_fingerprint",
         "original_and_derivative_sha256",
         "public_and_delivery_jpeg_receipts"
-      ]
+      ],
+      "documentaryReview": {
+        "status": "stock_origin_unverified",
+        "source": "scripts/check-v17-accueil-contract.mjs",
+        "note": "Présence contrôlée comme stock, aucune licence démontrée."
+      }
     },
     {
       "path": "public/images/cuisine/v17-hero-amok-genere.webp",
@@ -40,7 +50,12 @@
         "source_fingerprint",
         "original_and_derivative_sha256",
         "public_and_delivery_jpeg_receipts"
-      ]
+      ],
+      "documentaryReview": {
+        "status": "generated_editorial_candidate",
+        "source": "scripts/check-v17-accueil-contract.mjs",
+        "note": "Identifié comme généré ; original distinct et droits à confirmer."
+      }
     },
     {
       "path": "public/images/cuisine/v17-lok-lak-genere.webp",
@@ -53,7 +68,12 @@
         "source_fingerprint",
         "original_and_derivative_sha256",
         "public_and_delivery_jpeg_receipts"
-      ]
+      ],
+      "documentaryReview": {
+        "status": "generated_editorial_candidate",
+        "source": "scripts/check-v17-accueil-contract.mjs",
+        "note": "Identifié comme généré ; original distinct et droits à confirmer."
+      }
     },
     {
       "path": "public/images/cuisine/v18-bai-sach-chrouk-premium.webp",
@@ -66,7 +86,12 @@
         "source_fingerprint",
         "original_and_derivative_sha256",
         "public_and_delivery_jpeg_receipts"
-      ]
+      ],
+      "documentaryReview": {
+        "status": "untraced",
+        "source": null,
+        "note": "Aucune référence textuelle trouvée par recherche de nom exact."
+      }
     },
     {
       "path": "public/images/cuisine/v18-bai-sach-chrouk.webp",
@@ -79,7 +104,12 @@
         "source_fingerprint",
         "original_and_derivative_sha256",
         "public_and_delivery_jpeg_receipts"
-      ]
+      ],
+      "documentaryReview": {
+        "status": "untraced",
+        "source": null,
+        "note": "Aucune référence textuelle trouvée par recherche de nom exact."
+      }
     },
     {
       "path": "public/images/cuisine/kep-market-1600.webp",
@@ -92,11 +122,16 @@
         "source_fingerprint",
         "original_and_derivative_sha256",
         "public_and_delivery_jpeg_receipts"
-      ]
+      ],
+      "documentaryReview": {
+        "status": "provenance_explicitly_unresolved",
+        "source": "docs/carnets/REGISTRE-SOURCES-DECISIONS-M2-2026-10-22.md",
+        "note": "Localisation et provenance à vérifier ; également référencé par le catalogue social."
+      }
     },
     {
       "path": "public/images/cuisine/carnet-prahok-tonle-sap-1536.webp",
-      "suggestedSubject": "ingredient:prahok",
+      "suggestedSubject": "culture:prahok-fermentation-umami",
       "status": "pending_visual_and_rights_review",
       "missing": [
         "distinct_original_verified",
@@ -105,7 +140,12 @@
         "source_fingerprint",
         "original_and_derivative_sha256",
         "public_and_delivery_jpeg_receipts"
-      ]
+      ],
+      "documentaryReview": {
+        "status": "editorial_illustration_not_ingredient_photo",
+        "source": "docs/carnets/ICONOGRAPHIE-C03-C06-LOT-2026-10-22.md",
+        "note": "Illustration de vie lacustre ; ne pas présenter comme photo documentaire ni comme représentation directe de l'ingrédient."
+      }
     }
   ],
   "admitted": []
