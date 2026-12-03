@@ -1,17 +1,30 @@
+import {randomUUID} from 'node:crypto';
 /** Generic revision preparation. No I/O, model call, publication or approval.
  * Callers must reserve the matching version atomically before sending a form.
  */
-import {randomUUID} from 'node:crypto';
 const fail=message=>{throw new Error(message)};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const targets=new Set(['facebook','instagram','image']);
 const sha=/^[a-f0-9]{64}$/;
-const credited=(text,rights)=>{
- if(!rights.generated&&rights.license!=='CC0 1.0'&&!text.endsWith(rights.credit))text+='\n\n'+rights.credit;
- if(text.length>2200)fail('revision_caption_too_long_with_credit');
- return text;
+// Attribution stays in the rights record and on the source site, not in social
+// copy. Only remove known credits; never rewrite ordinary editorial text.
+const captionWithoutPhotoCredit=(text,source)=>{
+ const {socialRights:rights={},url}=source;
+ const credit=typeof rights.credit==='string'?rights.credit.trim():'';
+ let caption=text;
+ if(credit&&caption.includes(credit))caption=caption.split(credit).join('').trimEnd();
+ if(typeof url==='string'&&url){
+  caption=caption.split(url+'#credit-photo').join(url);
+ }
+ if(!caption.trim()||caption.length>2200||!caption.split(url||'__no_canonical_link__').join('').trim())fail('revision_caption_invalid');
+ const author=typeof rights.author==='string'?rights.author.trim().toLowerCase():'';
+ if(/wikimedia|creativecommons[.]org|#credit-photo|\bCC\s+BY(?:-SA)?\b|\bCC0\b|\bphoto\s*[:©]/i.test(caption)||
+    (author&&caption.toLowerCase().includes(author)&&/photo|crédit|©/i.test(caption))||
+    (author&&caption.split(/\r?\n/).some(line=>line.trim().toLowerCase()===author))||
+    [rights.original,rights.licenseUrl].some(link=>typeof link==='string'&&link!==url&&caption.includes(link)))fail('revision_photo_credit_remaining');
+ return caption;
 };
-export function prepareSocialRevision(current,request,{qualifiedImage=null,nonce=randomUUID()}={}){
+export function prepareSocialRevision(current,request,{qualifiedImage=null,nonce=randomUUID(),allowUnchanged=false}={}){
  if(!current||!['draft','revision_requested'].includes(current.status)||
     current.fb_state!=='pending'||current.ig_state!=='pending'||
     ['facebook_post_id','instagram_container_id','instagram_post_id','publishing_started_at','published_at','approved_at'].some(k=>current[k]!=null))fail('revision_publication_started');
@@ -31,7 +44,7 @@ export function prepareSocialRevision(current,request,{qualifiedImage=null,nonce
   if(scope.includes(field)){
    const text=request[key];
    if(typeof text!=='string'||!text.trim()||text.length>2200||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(text))fail('revision_caption_invalid');
-   next[key]=credited(text.trim(),prior.socialRights);
+   next[key]=captionWithoutPhotoCredit(text.trim(),prior);
   }else if(request[key]!==undefined&&request[key]!==current[key])fail('revision_outside_scope');
  }
  if(scope.includes('image')){
@@ -42,25 +55,34 @@ export function prepareSocialRevision(current,request,{qualifiedImage=null,nonce
      q.verifiedSha256!==q.rights?.sha256||!sha.test(q.verifiedSha256??'')||
      q.rights.approved!==true||!sha.test(q.rights.originalSha256??'')||
      !['author','license','original','adaptation','credit'].every(k=>typeof q.rights[k]==='string'&&q.rights[k].trim()))fail('revision_image_not_qualified');
-  const address=new URL(q.imageUrl);
-  const site=address.origin==='https://www.cuisine-du-cambodge.com'&&/^\/social-assets\/[a-z0-9-]+\.jpg$/.test(address.pathname);
-  const transport=address.origin==='https://n8n.orvekio.com'&&address.pathname==='/cdc-social-media/sha256/'+q.verifiedSha256+'.jpg';
-  if((!site&&!transport)||address.search||address.hash||address.username||address.password)fail('revision_image_url_invalid');
+  const priorImages=[current,...(prior._social_approval_history??[])];
+  if(priorImages.some(p=>p.image_url===q.imageUrl||p.source_snapshot?.socialRights?.sha256===q.verifiedSha256||p.source_snapshot?.socialRights?.originalSha256===q.rights.originalSha256||p.source_snapshot?.socialRights?.original===q.rights.original))fail('revision_image_already_refused');
+  if(q.rights.generated!==true&&q.rights.license!=='CC0 1.0'&&q.rights.captionCreditRequired!==false&&q.rights.attributionOnSiteQualified!==true)fail('revision_image_caption_rights_unqualified');
+  // The installed Code sandbox has no global URL constructor. Match the
+  // complete permitted addresses, including their origin and empty suffix.
+  const site=typeof q.imageUrl==='string'&&/^https:\/\/www\.cuisine-du-cambodge\.com\/social-assets\/[a-z0-9-]+\.jpg$/.test(q.imageUrl);
+  const transport=q.imageUrl==='https://n8n.orvekio.com/cdc-social-media/sha256/'+q.verifiedSha256+'.jpg';
+  if(!site&&!transport)fail('revision_image_url_invalid');
   next.image_url=q.imageUrl;next.source_snapshot.socialRights=structuredClone(q.rights);
-  for(const field of ['facebook_caption','instagram_caption']){
-   const oldCredit=prior.socialRights?.credit;
-   if(oldCredit&&next[field].endsWith(oldCredit))next[field]=next[field].slice(0,-oldCredit.length).trimEnd();
-   next[field]=credited(next[field],q.rights);
-  }
  }else if(qualifiedImage!==null)fail('revision_outside_scope');
- if(next.facebook_caption===current.facebook_caption&&next.instagram_caption===current.instagram_caption&&next.image_url===current.image_url&&same(next.source_snapshot.socialRights,prior.socialRights))fail('revision_unchanged');
+ // Also clean the untouched network if this draft predates the policy.
+ for(const field of ['facebook_caption','instagram_caption']){
+  if(scope.includes('image')||!scope.includes(field.split('_')[0])){
+   const clean=captionWithoutPhotoCredit(next[field],prior);
+   next[field]=scope.includes('image')?captionWithoutPhotoCredit(clean,next.source_snapshot):clean;
+  }
+ }
+ if(!allowUnchanged&&next.facebook_caption===current.facebook_caption&&next.instagram_caption===current.instagram_caption&&next.image_url===current.image_url&&same(next.source_snapshot.socialRights,prior.socialRights))fail('revision_unchanged');
  // The full old row is retained by the SQL statement under its row lock.
  // Do not nest previous history in the new active snapshot.
  delete next.source_snapshot._social_approval_seal;
  delete next.source_snapshot._social_approval_history;
  // Delivery belongs to the old version; its reservation is retained in history.
  delete next.source_snapshot._social_validation_delivery;
+ delete next.source_snapshot._social_revision_pending;
+ delete next.source_snapshot._social_revision_block_notice;
  next.source_snapshot._social_approval_revision=nonce;
+ next.source_snapshot._social_revision_dispatch={revision:nonce,purpose:'revision_awaiting_validation'};
  next.source_snapshot._social_revision_request={targets:[...scope],note:request.note.trim(),parent:beforeRevision};
  next.status='draft';next.human_decision=null;next.human_note=null;next.decided_at=null;next.approved_at=null;
  return {id:String(current.id),expectedRevision:beforeRevision,expectedSnapshot:structuredClone(prior),expectedFacebook:current.facebook_caption,expectedInstagram:current.instagram_caption,expectedImage:current.image_url,candidate:next};

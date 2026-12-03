@@ -51,7 +51,7 @@ return [{json:{id,decision,note,approvalRevision:saved.approval_revision,revisio
  guard.parameters.conditions.conditions[0].leftValue='={{$json.stale === false}}';
  persist.parameters.query=persist.parameters.query.replace("AND NOT (source_snapshot ? '_social_approval_revision')","AND COALESCE(source_snapshot->>'_social_approval_revision','initial')=$4 AND fb_state='pending' AND ig_state='pending' AND facebook_post_id IS NULL AND instagram_container_id IS NULL AND instagram_post_id IS NULL AND publishing_started_at IS NULL AND published_at IS NULL");
  persist.parameters.options.queryReplacement='={{[$json.decision,$json.note,$json.id,$json.approvalRevision]}}';
- const module=readFileSync(new URL('./social-revision-contract.mjs',import.meta.url),'utf8').replace(/^import .*?;\n/m,'').replaceAll('export ','');
+ const module=readFileSync(new URL('./social-revision-contract.mjs',import.meta.url),'utf8').replace(/^import .*?;\r?\n/m,'').replaceAll('export ','');
  const prepare=code('cdc-prepare-scoped-revision','Préparer la correction ciblée',`const structuredClone=value=>JSON.parse(JSON.stringify(value));
 const persisted=$input.first().json;
 if(persisted.status!=='revision_requested')return [];

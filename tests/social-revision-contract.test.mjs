@@ -8,15 +8,15 @@ test('Facebook revision preserves Instagram, source facts, photo and original ro
  assert.deepEqual(current,before);assert.equal(p.id,current.id);assert.equal(p.candidate.instagram_caption,current.instagram_caption);
  assert.equal(p.candidate.image_url,current.image_url);assert.deepEqual(p.candidate.source_snapshot.facts,current.source_snapshot.facts);
  assert.deepEqual(p.candidate.source_snapshot.socialRights,current.source_snapshot.socialRights);
- assert.ok(p.candidate.facebook_caption.endsWith(rights.credit));
+ assert.equal(p.candidate.facebook_caption,'New Facebook text');assert.ok(!p.candidate.facebook_caption.includes(rights.credit));
  assert.equal(p.candidate.status,'draft');assert.equal(p.candidate.approved_at,null);assert.equal(p.candidate.human_decision,null);
  assert.ok(!('_social_approval_seal' in p.candidate.source_snapshot));assert.ok(!('_social_approval_history' in p.candidate.source_snapshot));
  assert.deepEqual(p.expectedSnapshot,current.source_snapshot);assert.equal(revisionParameters(p).length,10);
 });
-test('Instagram-only and combined revisions keep mandatory attribution',()=>{
+test('Instagram-only and combined revisions retain rights internally without caption attribution',()=>{
  for(const scope of [['instagram'],['facebook','instagram']]){
   const r={...request(),targets:scope,instagram_caption:'New Instagram text'};if(!scope.includes('facebook'))delete r.facebook_caption;
-  const p=prepareSocialRevision(row(),r);assert.ok(p.candidate.instagram_caption.endsWith(rights.credit));
+  const p=prepareSocialRevision(row(),r);assert.equal(p.candidate.instagram_caption,'New Instagram text');assert.deepEqual(p.candidate.source_snapshot.socialRights,rights);
   if(!scope.includes('facebook'))assert.equal(p.candidate.facebook_caption,'Facebook old');
  }
 });
@@ -26,19 +26,19 @@ for(const [field,value] of [['status','published'],['status','publishing'],['sta
 test('stale version, missing note, empty scope and edits outside scope fail',()=>{
  for(const patch of [{expectedRevision:'old'},{note:''},{targets:[]},{targets:['facebook','facebook']},{instagram_caption:'out of scope'}])assert.throws(()=>prepareSocialRevision(row(),{...request(),...patch}));
 });
-test('qualified image can change only its scope; new credits replace the old credit',()=>{
+test('qualified image changes only its scope and removes old caption credits',()=>{
  const current=row();for(const key of ['facebook_caption','instagram_caption'])current[key]+='\n\n'+rights.credit;
- const nextRights={...rights,sha256:'c'.repeat(64),author:'Another photographer',credit:'Another photographer · CC BY-SA 2.0'};
+ const nextRights={...rights,sha256:'c'.repeat(64),originalSha256:'d'.repeat(64),original:'https://example.invalid/another.jpg',generated:true,license:'CC0 1.0',author:'Another photographer',credit:'Another photographer · CC0 1.0'};
  const image={sourceId:current.source_id,fingerprint:current.source_fingerprint,verifiedSha256:nextRights.sha256,rights:nextRights,imageUrl:'https://n8n.orvekio.com/cdc-social-media/sha256/'+nextRights.sha256+'.jpg'};
  const p=prepareSocialRevision(current,{expectedRevision:'initial',targets:['image'],note:'A qualified alternative'}, {qualifiedImage:image});
- for(const key of ['facebook_caption','instagram_caption']){assert.ok(p.candidate[key].endsWith(nextRights.credit));assert.ok(!p.candidate[key].includes(rights.credit));}
+ for(const key of ['facebook_caption','instagram_caption']){assert.equal(p.candidate[key],key==='facebook_caption'?'Facebook old':'Instagram old');assert.ok(!p.candidate[key].includes(rights.credit));assert.ok(!p.candidate[key].includes(nextRights.credit));}
  assert.equal(p.candidate.source_snapshot.socialRights.sha256,nextRights.sha256);
  assert.throws(()=>prepareSocialRevision(current,request(),{qualifiedImage:image}),/revision_outside_scope/);
  assert.throws(()=>prepareSocialRevision(current,{expectedRevision:'initial',targets:['image'],note:'Change image'}),/not_qualified/);
  for(const patch of [{sourceId:'recette:other'},{verifiedSha256:'d'.repeat(64)},{imageUrl:'https://evil.example/a.jpg'}])assert.throws(()=>prepareSocialRevision(current,{expectedRevision:'initial',targets:['image'],note:'Change image'},{qualifiedImage:{...image,...patch}}));
 });
-test('credit length, control bytes and identical content cannot create a fake revision',()=>{
- assert.throws(()=>prepareSocialRevision(row(),{...request(),facebook_caption:'x'.repeat(2200)}),/too_long_with_credit/);
+test('caption length, control bytes and identical content cannot create a fake revision',()=>{
+ assert.throws(()=>prepareSocialRevision(row(),{...request(),facebook_caption:'x'.repeat(2201)}),/caption_invalid/);
  assert.throws(()=>prepareSocialRevision(row(),{...request(),facebook_caption:'abc\u0000def'}),/caption_invalid/);
  const current=row();current.source_snapshot.socialRights={...rights,generated:true};
  assert.throws(()=>prepareSocialRevision(current,{...request(),facebook_caption:current.facebook_caption}),/unchanged/);
