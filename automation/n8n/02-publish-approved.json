@@ -189,7 +189,7 @@
         "operation": "executeQuery",
         "query": "WITH recorded AS (UPDATE cuisine_social.posts SET fb_state='published',facebook_post_id=$1,updated_at=NOW() WHERE id=$2 AND fb_state='submitting' AND $1 ~ '^[1-9][0-9]*(_[1-9][0-9]*)?$' RETURNING *) SELECT * FROM recorded",
         "options": {
-          "queryReplacement": "={{[String($json.id||$json.post_id||''),$('Claim atomique uniquement si validé').first().json.id]}}"
+          "queryReplacement": "={{ [$json.metaId, $json.postId] }}"
         }
       }
     },
@@ -298,7 +298,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const replies = $input.all();\nconst response = replies.length === 1 ? replies[0].json : null;\nconst body = response?.body;\nconst status = response?.statusCode;\nconst id = body?.id;\nconst error = body?.error;\nif (Number.isInteger(status) && status >= 200 && status < 300 &&\n    typeof id === 'string' && /^[1-9][0-9]*$/.test(id) && !error) {\n  return [{json:{outcome:'created',containerId:id}}];\n}\nif (status === 400 && body && !Object.hasOwn(body,'id') &&\n    error?.code === 9004 && error.error_subcode === 2207052 &&\n    error.type === 'OAuthException') {\n  return [{json:{outcome:'rejected_before_create',containerId:''}}];\n}\nreturn [{json:{outcome:'manual_review',containerId:''}}];"
+        "jsCode": "function normalizeMetaBody(body){try{if(typeof body==='string'){if(body.length>65536)return null;body=JSON.parse(body);}else if(body&&typeof body==='object'&&Object.hasOwn(body,'_readableState')){if(Object.hasOwn(body,'id')||Object.hasOwn(body,'error'))return null;const state=body._readableState,chunks=state?.buffer;if(!Array.isArray(chunks)||!chunks.length||chunks.length>256)return null;const bytes=[];for(const chunk of chunks){const part=Array.isArray(chunk)?chunk:chunk?.type==='Buffer'?chunk.data:null;if(!Array.isArray(part)||!part.length||bytes.length+part.length>65536||!part.every(b=>Number.isInteger(b)&&b>=0&&b<=255))return null;for(const b of part)bytes.push(b);}if(typeof state.length==='number'&&state.length!==bytes.length)return null;body=JSON.parse(decodeURIComponent(bytes.map(b=>'%'+b.toString(16).padStart(2,'0')).join('')));}return body&&typeof body==='object'&&!Array.isArray(body)?body:null;}catch{return null;}}\nconst replies = $input.all();\nconst response = replies.length === 1 ? replies[0].json : null;\nconst body = normalizeMetaBody(response?.body);\nconst status = response?.statusCode;\nconst id = body?.id;\nconst error = body?.error;\nif (Number.isInteger(status) && status >= 200 && status < 300 &&\n    typeof id === 'string' && /^[1-9][0-9]*$/.test(id) && !Object.hasOwn(body,'error')) {\n  return [{json:{outcome:'created',containerId:id}}];\n}\nif (status === 400 && body === response?.body && body && !Object.hasOwn(body,'id') &&\n    error?.code === 9004 && error.error_subcode === 2207052 &&\n    error.type === 'OAuthException') {\n  return [{json:{outcome:'rejected_before_create',containerId:''}}];\n}\nreturn [{json:{outcome:'manual_review',containerId:''}}];"
       }
     },
     {
@@ -332,6 +332,19 @@
           "combinator": "and"
         },
         "options": {}
+      }
+    },
+    {
+      "id": "b52c4100-1210-4000-8000-000000000002",
+      "name": "Normaliser réponse Facebook",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2060,
+        120
+      ],
+      "parameters": {
+        "jsCode": "const rows=$input.all();const source=$(\"Claim atomique uniquement si validé\").first().json;if(rows.length!==1||!source.id)throw Error('réponse ou claim ambigu');const $json=rows[0].json;const metaId=(()=>{const b=(function normalizeMetaBody(body){try{if(body&&typeof body==='object'&&(Object.hasOwn(body,'body')||Object.hasOwn(body,'statusCode'))){if(!Object.hasOwn(body,'body')||!Object.hasOwn(body,'statusCode')||!Number.isInteger(body.statusCode)||body.statusCode<200||body.statusCode>=300||['id','post_id','status_code','error','_readableState'].some(k=>Object.hasOwn(body,k)))return null;body=body.body;}if(typeof body==='string'){if(body.length>65536)return null;body=JSON.parse(body);}else if(body&&typeof body==='object'&&Object.hasOwn(body,'_readableState')){if(Object.hasOwn(body,'id')||Object.hasOwn(body,'error'))return null;const state=body._readableState,chunks=state?.buffer;if(!Array.isArray(chunks)||!chunks.length||chunks.length>256)return null;const bytes=[];for(const chunk of chunks){const part=Array.isArray(chunk)?chunk:chunk?.type==='Buffer'?chunk.data:null;if(!Array.isArray(part)||!part.length||bytes.length+part.length>65536||!part.every(b=>Number.isInteger(b)&&b>=0&&b<=255))return null;for(const b of part)bytes.push(b);}if(typeof state.length==='number'&&state.length!==bytes.length)return null;body=JSON.parse(decodeURIComponent(bytes.map(b=>'%'+b.toString(16).padStart(2,'0')).join('')));}return body&&typeof body==='object'&&!Array.isArray(body)&&!Object.hasOwn(body,'body')&&!Object.hasOwn(body,'statusCode')?body:null;}catch{return null;}})($json);if(!b||Object.hasOwn(b,'error'))return '';const id=b.id??b.post_id;return typeof id==='string'?id:'';})();return [{json:{metaId,postId:source.id},pairedItem:{item:0}}];"
       }
     }
   ],
@@ -428,7 +441,7 @@
       "main": [
         [
           {
-            "node": "Mémoriser le résultat Facebook",
+            "node": "Normaliser réponse Facebook",
             "type": "main",
             "index": 0
           }
@@ -502,6 +515,17 @@
         [
           {
             "node": "Préparer le traitement Instagram ciblé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normaliser réponse Facebook": {
+      "main": [
+        [
+          {
+            "node": "Mémoriser le résultat Facebook",
             "type": "main",
             "index": 0
           }

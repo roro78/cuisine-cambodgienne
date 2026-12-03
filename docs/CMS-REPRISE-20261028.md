@@ -1,5 +1,13 @@
 # Reprise du Studio — 28 octobre 2026
 
+## Point de reprise social #121 — 4 décembre 2026
+
+La consolidation sociale est portée par la [PR #272](https://github.com/roro78/cuisine-cambodgienne/pull/272). Les dix qualifications natives complémentaires sont PASS et les trois workflows LIVE sont strictement conformes, actifs à 07 h / 12 h / chaque heure, en Europe/Paris, avec liaison 02 → 03 conservée. Aucun redéploiement. Les 65 tests JavaScript restent acquis.
+
+La régularisation Instagram du nº 9 reste bloquée par le garde PostgreSQL commun recette/atelier, malgré une approbation et un sceau valides : conteneur expiré, aucun média Instagram de l'atelier trouvé. Aucun contournement ni écriture métier ou Meta. Le nº 13 reste approuvé et en attente, inchangé. Le workflow temporaire de lecture est supprimé ; le rappel nº 9 reste nécessaire.
+
+Lire la [réception technique #121](SOCIAL-PRODUCTION-RECEPTION-121.md) et le [point de reprise détaillé](SOCIAL-REVISIONS-121-FINALISATION-20261203.md). Les SHA de fusion GitHub et des deux worktrees, le remplacement vérifié de #271 et la réception finale après synchronisation sont consignés dans le [registre #121](https://github.com/roro78/cuisine-cambodgienne/issues/121). Le chantier global reste ouvert sur le blocage nº 9. Les sections Studio ci-dessous conservent leur date et leur périmètre historiques.
+
 ## Reprise du 29 octobre — C1 fusionné, raccordement C2
 
 Revue complète de #150 : aucun blocage identifié, tête `0eea28f` et CI complète

@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-03",
+  "local_javascript": {
+    "new_tests_passed": 30,
+    "adapted_credit_tests_passed": 4,
+    "distinct_passed": 34,
+    "failed": 0
+  },
+  "native_integration": {
+    "passed": 26,
+    "failed": 0,
+    "unexecuted_cases_in_bank": 0,
+    "real_engines": [
+      "n8n 2.32.7",
+      "PostgreSQL",
+      "Wait/Form HTTP"
+    ],
+    "simulated_services": [
+      "Resend",
+      "JPEG download endpoints"
+    ],
+    "production_io": false,
+    "cases": [
+      {
+        "case": "CLI manual dispatch leaves genuine waiting execution",
+        "pass": true
+      },
+      {
+        "case": "Genuine HTTP form available with mobile viewport",
+        "pass": true
+      },
+      {
+        "case": "Exactly one simulated Resend request with version key",
+        "pass": true
+      },
+      {
+        "case": "Old real HTTP form cannot approve latest version",
+        "pass": true
+      },
+      {
+        "case": "Latest real HTTP approval persists sealed decision",
+        "pass": true
+      },
+      {
+        "case": "Repeated owner dispatch sends no duplicate",
+        "pass": true
+      },
+      {
+        "case": "Unrelated Instagram caption and image preserved",
+        "pass": true
+      },
+      {
+        "case": "Real HTTP refusal persists rejected without approval",
+        "pass": true
+      },
+      {
+        "case": "Real HTTP facebook revision sends a new form",
+        "pass": true
+      },
+      {
+        "case": "Real HTTP facebook preserves untargeted copy/media/rights",
+        "pass": true
+      },
+      {
+        "case": "Real HTTP instagram revision sends a new form",
+        "pass": true
+      },
+      {
+        "case": "Real HTTP instagram preserves untargeted copy/media/rights",
+        "pass": true
+      },
+      {
+        "case": "Real HTTP both revision sends a new form",
+        "pass": true
+      },
+      {
+        "case": "Real HTTP both preserves untargeted copy/media/rights",
+        "pass": true
+      },
+      {
+        "case": "Successive real HTTP correction 1 has fresh nonce/history",
+        "pass": true
+      },
+      {
+        "case": "Successive real HTTP correction 2 has fresh nonce/history",
+        "pass": true
+      },
+      {
+        "case": "Successive real HTTP correction 3 has fresh nonce/history",
+        "pass": true
+      },
+      {
+        "case": "Real HTTP image correction verifies JPEG/SHA and preserves captions",
+        "pass": true
+      },
+      {
+        "case": "Previously refused visual is not selected again; owner informed",
+        "pass": true
+      },
+      {
+        "case": "No qualified alternative produces one owner notice and no approval",
+        "pass": true
+      },
+      {
+        "case": "Real engine retries rejected request once and retains provider receipt",
+        "pass": true
+      },
+      {
+        "case": "Ambiguous response retry delivers once with identical body/key",
+        "pass": true
+      },
+      {
+        "case": "Double-click real HTTP creates exactly one new revision",
+        "pass": true
+      },
+      {
+        "case": "Double-click sends no duplicate proposal",
+        "pass": true
+      },
+      {
+        "case": "Approval concurrent with revision has one consistent winner",
+        "pass": true
+      },
+      {
+        "case": "All revised fake captions remain free of photo credits",
+        "pass": true
+      }
+    ],
+    "started": "2026-12-02T23:56:28.887889+00:00",
+    "finished": "2026-12-03T00:01:58.440145+00:00",
+    "cli_serialization_warnings_with_stored_waiting_status": 12
+  },
+  "instagram_repair_postgresql": {
+    "passed": 5,
+    "failed": 0,
+    "isolated": true
+  },
+  "acquired_qualifications_not_replayed": [
+    "26 JavaScript",
+    "4 PostgreSQL",
+    "n8n #687",
+    "API and restoration method"
+  ],
+  "not_executed": [
+    "Physical Android device acceptance",
+    "Real 72-hour waiting period (backdated-clock local assertion instead)"
+  ],
+  "deployment": {
+    "workflow": "01",
+    "published_version": "e1bd8f8d-9de1-4aea-b869-26aa7b379446",
+    "active": true,
+    "nodes": 49,
+    "daily_schedule": "07:00 Europe/Paris",
+    "02_03_v3_unchanged": true,
+    "other_services_unchanged": true,
+    "backup_sha256": "fb13ed76b1dffbbffa1f6547752d343ec3c7a076c9858e7d3eab53f78cb4b723",
+    "rollback_observed_and_verified_during_first_delivery_attempt": true,
+    "first_attempt_difference": "n8n generated a webhookId on the new timer node; identity is now supplied explicitly; strict graph comparison retained",
+    "qualified_graph_difference": "Only fixture profiles/alternative media and explicit timer identity differ; executable logic unchanged"
+  },
+  "post12": {
+    "status": "draft",
+    "revision": "owner-resend-12-20261203-v3",
+    "resend_id": "01a2393a-d35e-793f-a1c4-ed856e59c687",
+    "form_get_http": 200,
+    "agent_approval": false,
+    "captions_image_rights_preserved": true
+  },
+  "post11": {
+    "status": "published",
+    "facebook_post_id": "1601426968683580",
+    "instagram_post_id": "18125674562319581",
+    "instagram_container_id": "18458381350120388",
+    "instagram_permalink": "https://www.instagram.com/p/DgcZanWFCJX/",
+    "meta_db_match": true,
+    "facebook_not_republished": true
+  },
+  "production_qualified_alternative_images": 0,
+  "lab_containers_removed": true,
+  "source_sha256_lf_utf8": {
+    "scripts/complete-social-revisions.mjs": "1098a27d832bd43e8968d29aa9521ff0d9da5f1207cc01dd43c2e41fbe611838",
+    "scripts/prepare-social-revision-dispatch.mjs": "66179b2cec3ff0905e655bca091e58ec5c9d621d880e19f1ccae087990edb935",
+    "scripts/prepare-social-android-revisions.mjs": "9a21abf6309733f0a80b23e70b2203467ba37b9dc2e2e4ce47185a93f1d13896",
+    "scripts/social-revision-contract.mjs": "e05d1f09fe7c875a2ff921083799706bfcc9ac19e5a97b22c3c886e40a1779d7"
+  }
+}

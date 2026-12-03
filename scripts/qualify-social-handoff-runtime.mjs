@@ -28,7 +28,7 @@ for(const state of ['FINISHED','IN_PROGRESS','ERROR','EMPTY']){
    'Vérifier le statut conteneur':`return [{json:{id:'99992',status_code:'${state}'}}];`,
    'Enregistrer READY ou reporter':"const r=$input.first().json;return [{json:{id:r.id,instagram_container_id:r.containerId,ig_state:r.status==='FINISHED'?'submitting':r.status==='IN_PROGRESS'?'container_created':'manual_review'}}];",
    'Publier Instagram une seule fois':"if($input.first().json.ig_state!=='submitting')throw Error('fixture_publish_not_ready');return [{json:{id:'99993'}}];",
-   'Persister publication Instagram':"return [{json:{fixturePublished:true,id:$input.first().json.id}}];",
+   'Persister publication Instagram':"const r=$input.first().json;if(r.metaId!=='99993'||r.postId!=='99991')throw Error('fixture_normalized_publication_mismatch');return [{json:{fixturePublished:true,id:r.metaId,postId:r.postId}}];",
   }[n.name];
   if(fake){n.type='n8n-nodes-base.code';n.typeVersion=2;n.parameters={mode:'runOnceForAllItems',jsCode:fake};}
  }
