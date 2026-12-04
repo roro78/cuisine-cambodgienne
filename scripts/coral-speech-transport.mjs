@@ -1,6 +1,6 @@
 /**
  * Candidate private OpenAI Speech transport for a Coral preview.
- * Not wired to the Studio, production worker or automated jobs.
+ * Normal production startup does not instantiate this transport.
  * Caller MUST verify live Studio authority, cumulative durable budget reserve
  * and a unique irrevocable attempt checkpoint BEFORE invoking.
  * No retry, logging, public URLs, key in PHP, or Squaia dependency.
@@ -8,6 +8,10 @@
 import {createHash} from 'node:crypto';
 import {readCoralOpenAISecret} from './coral-openai-secret.mjs';
 const ENDPOINT='https://api.openai.com/v1/audio/speech';
+const RETIRES_AT=Date.parse('2027-01-06T00:00:00Z');
+function requireAvailableModel(){
+ if(Date.now()>=RETIRES_AT)throw Error('CORAL_SPEECH_MODEL_RETIRED');
+}
 const MAX_FRAGMENT_CODEPOINTS=320,MAX_FRAGMENT_BYTES=1280,MAX_WAV_BYTES=32000000;
 const HEX64=/^[a-f0-9]{64}$/,ID48=/^[a-f0-9]{48}$/;
 const INSTRUCTIONS='Narration culinaire naturelle en français de France. Voix féminine Coral chaleureuse et spontanée. Expliquer le geste comme une vraie cuisinière encourageante, avec un rythme convivial. Ne pas inventer de quantités ni prétendre interagir en direct.';
@@ -85,6 +89,7 @@ export function createCoralSpeechTransport({enabled=false,authorize,reserve,
  return {kind:'openai-speech-coral-candidate',paid:true,qualified:false,
   async synthesize(fragment){
    const identity=validateFragment(fragment);
+   requireAvailableModel();
    let allowed=false;try{allowed=await authorize(identity);}catch{}
    if(allowed!==true)throw Error('CORAL_SPEECH_AUTHORITY');
    let key;try{key=await readKey();}catch{throw Error('CORAL_SPEECH_SECRET_UNAVAILABLE');}
@@ -102,9 +107,10 @@ export function createCoralSpeechTransport({enabled=false,authorize,reserve,
     throw Error('CORAL_SPEECH_RESERVATION_REQUIRED');
    const body={model:identity.model,voice:identity.voice,speed:0.93,response_format:'wav',
     instructions:INSTRUCTIONS,input:fragment.text};
+   requireAvailableModel();
    // Exactly ONE billable dispatch; every subsequent failure is uncertain.
    try{
-    const response=await fetcher(ENDPOINT,{method:'POST',headers:{
+    const response=await fetcher(ENDPOINT,{method:'POST',redirect:'error',headers:{
      Authorization:'Bearer '+key,'Content-Type':'application/json',
      Accept:'audio/wav','Cache-Control':'no-store'
     },body:JSON.stringify(body),signal:AbortSignal.timeout(timeoutMs)});

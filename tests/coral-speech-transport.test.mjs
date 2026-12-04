@@ -15,6 +15,10 @@ function wav(rate=24000,channels=1){
 const reservation={request_id,fragment_index:0,text_sha256:coralSpeechSha256(text),
  model:CORAL_SPEECH_PROFILE.model,voice:'coral',reserved_microusd:10000,durable_attempt_written:true};
 const fakeKey='sk-'+'x'.repeat(25);
+const preRetirement=Date.parse('2027-01-05T23:59:59Z');
+const retirement=Date.parse('2027-01-06T00:00:00Z');
+test.beforeEach(t=>{ t.mock.method(Date,'now',()=>preRetirement); });
+
 function harness({authorize=async()=>true,reserve=async()=>reservation,readKey=()=>fakeKey,fetcher}={}){
  return createCoralSpeechTransport({enabled:true,authorize,reserve,readKey,
   fetcher:fetcher||(async()=>new Response(wav(),{status:200,headers:{'content-type':'audio/wav'}}))});
@@ -45,7 +49,7 @@ test('one fake HTTP exchange uses correct model, voice, speed and returns privat
   reserve:async()=>{order.push('reserve');return reservation;},
   fetcher:async(url,opts)=>{
    order.push('fetch');calls++;assert.equal(url,'https://api.openai.com/v1/audio/speech');
-   assert.equal(opts.method,'POST');assert.equal(opts.headers.Authorization,'Bearer '+fakeKey);
+   assert.equal(opts.method,'POST');assert.equal(opts.redirect,'error');assert.equal(opts.headers.Authorization,'Bearer '+fakeKey);
    const body=JSON.parse(opts.body);
    assert.equal(body.model,'gpt-4o-mini-tts');assert.equal(body.voice,'coral');
    assert.equal(body.speed,0.93);assert.equal(body.response_format,'wav');assert.equal(body.input,text);
@@ -77,4 +81,17 @@ test('invalid text and malformed fragments do not reach the provider',async()=>{
  await assert.rejects(x.synthesize({...fragment,text:long,text_sha256:coralSpeechSha256(long)}),/FRAGMENT_INVALID/);
  assert.throws(()=>planCoralSpeechFragments('\u0000'+text),/TEXT/);
  assert.equal(calls,0);
+});
+
+test('retirement stops dispatch before reading the secret or checking the reserve',async()=>{
+ Date.now.mock.mockImplementation(()=>retirement);
+ const never=()=>assert.fail('provider, secret and reserve must not be used');
+ await assert.rejects(harness({authorize:never,reserve:never,readKey:never,fetcher:never}).synthesize(fragment),/CORAL_SPEECH_MODEL_RETIRED/);
+});
+test('retirement reached while waiting for authority or reserve cannot call the provider',async()=>{
+ const p=harness({reserve:async()=>{
+  Date.now.mock.mockImplementation(()=>retirement);
+  return reservation;
+ },fetcher:()=>assert.fail('provider must not be used')});
+ await assert.rejects(p.synthesize(fragment),/CORAL_SPEECH_MODEL_RETIRED/);
 });
