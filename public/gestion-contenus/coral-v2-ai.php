@@ -90,8 +90,8 @@ function cmsCoralTtsBinding(array $record,array $catalog,array $canonical,array 
 }
 /** Compatible append-only human journal, never imported into content drafts. */
 function cmsCoralTtsJournal(string $dir,string $id,string $kind): array {
-  if(!cmsCreationId($id)||!in_array($kind,['rights','listening','voice-rights'],true))throw new RuntimeException('TTS_JOURNAL_ID');
-  $rightsKind=$kind!=='listening';$real=$kind==='voice-rights';
+  if(!cmsCreationId($id)||!in_array($kind,['rights','listening','voice-rights','real-listening'],true))throw new RuntimeException('TTS_JOURNAL_ID');
+  $rightsKind=in_array($kind,['rights','voice-rights'],true);$real=in_array($kind,['voice-rights','real-listening'],true);
   $events=[];$previous='';$files=glob($dir.'/tts-'.$kind.'-'.$id.'.*.json');
   if(!is_array($files)||count($files)>9998)throw new RuntimeException('TTS_JOURNAL_STORE');
   foreach($files as $file){
@@ -115,26 +115,28 @@ function cmsCoralTtsJournal(string $dir,string $id,string $kind): array {
 }
 function cmsCoralTtsDecision(string $private,string $id,int $expected,string $kind,string $action,
   array $checks,string $note,bool $confirmed,bool $authenticated,array $catalog,array $canonical,array $guided,
-  string $artifactSha=''): array {
+  string $artifactSha='',?callable $currentAuthority=null): array {
   if(!$authenticated||!$confirmed)throw new RuntimeException('TTS_HUMAN_CONFIRM_REQUIRED');
-  $rightsKind=$kind!=='listening';
+  $rightsKind=in_array($kind,['rights','voice-rights'],true);
   $required=$rightsKind?['voice','content','private_audio']:['full_listening','chapter_order'];
-  if(!in_array($kind,['rights','listening','voice-rights'],true)||!in_array($action,['approve','revoke'],true)
+  if(!in_array($kind,['rights','listening','voice-rights','real-listening'],true)||!in_array($action,['approve','revoke'],true)
     ||($action==='approve'?(array_keys($checks)!==$required||array_values($checks)!==array_fill(0,count($required),'1')):$checks!==[]))
     throw new InvalidArgumentException('TTS_RIGHTS_CHECKS');
   $note=cmsCreationText($note,900);if(mbLen($note)<20)throw new InvalidArgumentException('TTS_HUMAN_NOTE');
   if(($rightsKind&&$artifactSha!=='')||(!$rightsKind&&!preg_match('/^[a-f0-9]{64}$/D',$artifactSha)))throw new InvalidArgumentException('TTS_ARTIFACT');
-  return cmsCoralTtsLocked($private,$id,static function($dir,$record)use($private,$id,$expected,$kind,$action,$checks,$note,$catalog,$canonical,$guided,$artifactSha){
+  return cmsCoralTtsLocked($private,$id,static function($dir,$record)use($private,$id,$expected,$kind,$action,$checks,$note,$catalog,$canonical,$guided,$artifactSha,$currentAuthority){
     if($record['version']!==$expected)throw new RuntimeException('TTS_VERSION_STALE');
+    if($currentAuthority!==null&&$currentAuthority($record)!==true)throw new RuntimeException('TTS_VERSION_STALE');
     $binding=cmsCoralTtsBinding($record,$catalog,$canonical,$guided);$j=cmsCoralTtsJournal($dir,$id,$kind);$n=count($j['events'])+1;
-    $real=$kind==='voice-rights';
+    $real=in_array($kind,['voice-rights','real-listening'],true);
     if($real){
-      if($action==='approve'&&time()>=strtotime('2027-01-06T00:00:00Z'))throw new RuntimeException('TTS_PROFILE_EXPIRED');
-      if($action==='approve'&&!cmsCoralFinalStatus($private,$record,$catalog,$canonical,$guided)['approved'])
+      if($kind==='voice-rights'&&$action==='approve'&&time()>=strtotime('2027-01-06T00:00:00Z'))throw new RuntimeException('TTS_PROFILE_EXPIRED');
+      if($kind==='voice-rights'&&$action==='approve'&&!cmsCoralFinalStatus($private,$record,$catalog,$canonical,$guided)['approved'])
         throw new RuntimeException('TTS_FINAL_REVIEW_REQUIRED');
       $last=$j['events']?end($j['events']):null;
       if($last&&$last['action']===$action&&$last['creation_version']===$expected
-        &&$last['binding_sha256']===$binding['binding_sha256'])throw new RuntimeException('TTS_DECISION_ALREADY_SET');
+        &&$last['binding_sha256']===$binding['binding_sha256']
+        &&$last['artifact_sha256']===$artifactSha)throw new RuntimeException('TTS_DECISION_ALREADY_SET');
     }
     if($n>9998)throw new RuntimeException('TTS_JOURNAL_CAPACITY');
     $r=['contract'=>'cdc-coral-tts-'.$kind.'-v1','creation_id'=>$id,'creation_version'=>$expected,
@@ -234,10 +236,23 @@ function cmsCoralTtsAuthorityCheck(string $private,array $cfg,string $method,str
     if(strlen($body)>6000||!preg_match('~^application/json(?:;\s*charset=utf-8)?$~iD',$contentType))
       return [422,['error'=>'TTS_AUTHORITY_REQUEST']];
     $q=json_decode($body,true,20,JSON_THROW_ON_ERROR);
-    if(!is_array($q)||count($q)!==3||($q['contract']??null)!=='cdc-coral-tts-authority-check-v1'
+    if(!is_array($q)||!in_array(count($q),[3,4],true)||array_diff(array_keys($q),['contract','challenge','request','preview_sha256'])||($q['contract']??null)!=='cdc-coral-tts-authority-check-v1'
       ||!is_string($q['challenge']??null)||!preg_match('/^[a-f0-9]{64}$/D',$q['challenge'])
       ||!is_array($q['request']??null))return [422,['error'=>'TTS_AUTHORITY_REQUEST']];
-    $r=$q['request'];$allowed=false;if(!cmsCoralTtsAuthoritySelectorValid($r))return [422,['error'=>'TTS_AUTHORITY_REQUEST']];
+    $r=$q['request'];$allowed=false;
+    if(($r['contract']??null)==='cdc-coral-private-speech-request-v1'
+      &&function_exists('cmsCoralRealSpeechAuthorityAllowed')){
+      $job=$r['request_id']??null;
+      if(!is_string($job)||!preg_match('/^[a-f0-9]{48}$/D',$job))return [422,['error'=>'TTS_AUTHORITY_REQUEST']];
+      $previewSha=$q['preview_sha256']??null;
+      if(count($q)===4&&(!is_string($previewSha)||!preg_match('/^[a-f0-9]{64}$/D',$previewSha)))
+        return [422,['error'=>'TTS_AUTHORITY_REQUEST']];
+      $allowed=cmsCoralRealSpeechSettings($cfg,$private)!==null
+        &&cmsCoralRealSpeechAuthorityAllowed($private,$r,$catalog,$canonical,$guided,$previewSha);
+      return [200,['contract'=>'cdc-coral-tts-authority-check-v1','challenge'=>$q['challenge'],
+        'request_id'=>$job,'authorized'=>$allowed]];
+    }
+    if(count($q)!==3||!cmsCoralTtsAuthoritySelectorValid($r))return [422,['error'=>'TTS_AUTHORITY_REQUEST']];
     // The request is a selector, NEVER an authorization. Rebuild from CURRENT server journals.
     $id=cmsCreationId($r['creation_id']??null);$job=$r['request_id']??'';
     if($id!==null&&is_string($job)&&preg_match('/^[a-f0-9]{48}$/D',$job)){
@@ -360,12 +375,12 @@ function cmsCoralRealTtsReadiness(string $private,array $record,array $catalog,a
       'REAL_PROVIDER_NOT_QUALIFIED','PROJECT_PERMISSIONS_AND_BUDGET_UNCONFIRMED',
       'EXPLICIT_SPENDING_APPROVAL_REQUIRED','SEVEN_CHAPTER_AUDIO_DELIVERY_NOT_RECEIVED']))];
 }
-function cmsCoralRealTtsPanel(string $private,array $record,array $catalog,array $canonical,array $guided,string $csrf,string $filtersUrl=''): string {
+function cmsCoralRealTtsPanel(string $private,array $record,array $catalog,array $canonical,array $guided,string $csrf,string $filtersUrl='',bool $speechWired=false): string {
   try{$state=cmsCoralRealTtsReadiness($private,$record,$catalog,$canonical,$guided);}
   catch(Throwable $e){return '<section id="cms-real-tts"><h2>Sept MP3 parlés</h2><p>Préparation indisponible. Aucune génération ni dépense autorisée.</p></section>';}
   $id=$record['id'];$version=(int)$record['version'];$base='?new=1&amp;cid='.cmsEsc($id).($filtersUrl!==''?'&amp;'.cmsEsc($filtersUrl):'');
   $html='<section id="cms-real-tts" data-coral-real-tts-preparation><h2>Préparer les sept MP3 parlés</h2>'
-    .'<p><strong>Préparation uniquement — voix réelle indisponible.</strong> Aucun signal de test ne sera présenté comme une narration. Aucun appel payant.</p>'
+    .($speechWired?'<p>Contrôlez les droits et visas ci-dessous avant la préécoute privée.</p>':'<p><strong>Préparation uniquement — voix réelle indisponible.</strong> Aucun signal de test ne sera présenté comme une narration. Aucun appel payant.</p>')
     .'<p>Textes approuvés : '.(int)$state['text_visas_count'].'/7. Revue culinaire : '.($state['culinary_review_current']?'validée':'absente ou périmée').'.</p>'
     .'<p>Visa final de la version '.$version.' : '.($state['final_review_current']?'enregistré et courant':'absent ou périmé').'. '
     .'Droits pour la voix proposée : '.($state['rights_current']?'enregistrés pour cette version':'à confirmer personnellement').'.</p>'
@@ -391,7 +406,7 @@ function cmsCoralRealTtsPanel(string $private,array $record,array $catalog,array
       .'<button name="tts_action" value="'.($state['rights_current']?'revoke_voice_rights':'approve_voice_rights').'">'
       .($state['rights_current']?'Révoquer les droits pour cette voix':'Valider les droits audio pour cette voix').'</button></form>';
   }
-  $html.='<p><strong>Génération bloquée :</strong> fournisseur réel, accès et budget OpenAI, accord explicite de dépense et livraison des sept MP3 encore non qualifiés.</p>'
+  if(!$speechWired)$html.='<p><strong>Génération bloquée :</strong> fournisseur réel, accès et budget OpenAI, accord explicite de dépense et livraison des sept MP3 encore non qualifiés.</p>'
     .'<button type="button" disabled aria-disabled="true">Générer les sept MP3 parlés — indisponible</button>'
     .'<p>Aucun MP3 parlé produit par ce parcours. Aucun fichier à écouter ou à approuver ici.</p>'
     .'<a href="'.$base.'#cms-real-tts">Revenir à cette préparation sans relancer de génération</a>'
@@ -402,9 +417,14 @@ function cmsCoralRealTtsPanel(string $private,array $record,array $catalog,array
     .'<p>Les six MP3 historiques restent conservés. Toute publication nécessite une décision distincte.</p></section>';
   return $html;
 }
-function cmsCoralTtsPanel(string $private,?array $record,array $catalog,array $canonical,array $guided,string $csrf,?array $settings,string $filtersUrl=''): string {
+function cmsCoralTtsPanel(string $private,?array $record,array $catalog,array $canonical,array $guided,string $csrf,?array $settings,string $filtersUrl='',?array $realSettings=null): string {
   if(!$record||($record['kind']??null)!=='atelier')return '';
-  $preparation=cmsCoralRealTtsPanel($private,$record,$catalog,$canonical,$guided,$csrf,$filtersUrl);
+  $speech='';
+  if($realSettings!==null&&function_exists('cmsCoralRealSpeechProductionPanel')){
+    try{$speech=cmsCoralRealSpeechProductionPanel($private,$record,$catalog,$canonical,$guided,$csrf,$realSettings,$filtersUrl);}
+    catch(Throwable $e){/* Refuse; the existing rights/readiness panel still explains why. */}
+  }
+  $preparation=cmsCoralRealTtsPanel($private,$record,$catalog,$canonical,$guided,$csrf,$filtersUrl,$speech!=='').$speech;
   if($settings===null)return $preparation;
   $id=$record['id'];$version=$record['version'];$dir=cmsCreationDir($private);
   $base='?new=1&amp;cid='.cmsEsc($id).($filtersUrl!==''?'&amp;'.cmsEsc($filtersUrl):'');$binding=null;$ready=null;$rights=null;

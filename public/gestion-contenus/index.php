@@ -3,6 +3,8 @@ declare(strict_types=1);
 /** Private editorial CMS P0: preview and immutable drafts only, no publishing. */
 require_once __DIR__.'/lib.php';
 require_once __DIR__.'/coral-v2-ai.php';
+require_once __DIR__.'/coral-real-speech-request.php';
+require_once __DIR__.'/coral-real-speech-bridge.php';
 require_once __DIR__.'/narrations-export.php';
 require_once __DIR__.'/publication-gap-audit.php';
 ini_set('display_errors','0');
@@ -259,6 +261,7 @@ if(isset($_GET['session_status'])){
     exit;
 }
 $ttsSettings=cmsCoralTtsSettings($cfg);
+try{$realTtsSettings=cmsCoralRealSpeechSettings($cfg,$private);}catch(Throwable $e){$realTtsSettings=null;}
 // Opening a public PHP directory is not proof of private acceptance.
 $publicationsReady=($cfg['social_dashboard_received']??false)===true;
 foreach(['index.php','catalog-readonly.php','n8n-wait-readonly.php','diagnostic-cli.php','.htaccess'] as $socialFile)
@@ -309,6 +312,28 @@ $studioReturnUrl='?'.http_build_query($studioReturnFields,'','&',PHP_QUERY_RFC39
 if(isset($studioReturnFields['final_audit']))$studioReturnUrl.='#final-review';
 elseif(isset($studioReturnFields['recipe_audit']))$studioReturnUrl.='#canonical-review';
 // Same session and source gates as the shared Studio; no public audio URL.
+if($method==='GET'&&(isset($_GET['tts_real_preview'])||isset($_GET['tts_real_audio']))){
+    if(!$auth){http_response_code(403);exit('Connexion privée requise.');}
+    try{
+        $preview=isset($_GET['tts_real_preview']);
+        if($realTtsSettings===null||($preview&&isset($_GET['tts_real_audio'])))throw new RuntimeException('REAL_TTS_DISABLED');
+        $id=cmsCreationId($_GET['cid']??null);$job=$_GET[$preview?'tts_real_preview':'tts_real_audio'];
+        if($id===null||!is_string($job))throw new RuntimeException('REAL_TTS_JOB');
+        $feed=cmsSourceList(cmsGetFeed()??[]);$canon=cmsCanonicalSourceList(cmsGetEditorialIndex()??[],$feed);
+        $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canon);cmsAssertGuidedCoverage($guides,$canon);
+        $bytes=$preview
+            ?cmsCoralRealSpeechPreview($private,$id,$job,$realTtsSettings,$feed,$canon,$guides)
+            :cmsCoralRealSpeechAudio($private,$id,$job,$realTtsSettings,$feed,$canon,$guides);
+        $etag='"'.hash('sha256',$bytes).'"';
+        [$code,$start,$end]=cmsCoralTtsByteRange(
+            isset($_SERVER['HTTP_IF_RANGE'])&&$_SERVER['HTTP_IF_RANGE']!==$etag?null:($_SERVER['HTTP_RANGE']??null),strlen($bytes));
+        header('Accept-Ranges: bytes');header('ETag: '.$etag);
+        if($code===416){header('Content-Range: bytes */'.strlen($bytes));http_response_code(416);exit;}
+        header('Content-Type: '.($preview?'audio/wav':'audio/mpeg'));header('Content-Length: '.($end-$start+1));
+        if($code===206)header('Content-Range: bytes '.$start.'-'.$end.'/'.strlen($bytes));
+        http_response_code($code);echo substr($bytes,$start,$end-$start+1);exit;
+    }catch(Throwable $e){http_response_code(404);exit('Audio privé indisponible.');}
+}
 if($method==='GET'&&isset($_GET['tts_file'])){
     if(!$auth){http_response_code(403);exit('Connexion privée requise.');}
     try{
@@ -610,6 +635,14 @@ if($auth){
                 if(in_array($action,['approve_voice_rights','revoke_voice_rights'],true)){
                     cmsCoralTtsDecision($private,$creation['id'],$version,'voice-rights',$action==='approve_voice_rights'?'approve':'revoke',
                         $checks,$note,$confirm,$auth,$catalog,$canonicalById,$guides);
+                }elseif(in_array($action,['generate_real','approve_real_preview','approve_real_audio','revoke_real_audio'],true)){
+                    if($realTtsSettings===null||!$auth||!$confirm||$createKind!=='atelier')throw new RuntimeException('REAL_TTS_DISABLED');
+                    $sha=is_string($_POST['tts_sha']??null)?$_POST['tts_sha']:'';
+                    if($action==='generate_real')cmsCoralRealSpeechStart($private,$creation,$realTtsSettings,$catalog,$canonicalById,$guides);
+                    elseif($action==='approve_real_preview')cmsCoralRealSpeechApprovePreview($private,$creation,$job,$sha,$realTtsSettings,$catalog,$canonicalById,$guides);
+                    else cmsCoralRealSpeechListeningAction($private,$creation,$job,$sha,
+                        $action==='approve_real_audio'?'approve':'revoke',$checks,$note,$confirm,$auth,
+                        $realTtsSettings,$catalog,$canonicalById,$guides);
                 }elseif(in_array($action,['approve_rights','revoke_rights'],true)){
                     cmsCoralTtsDecision($private,$creation['id'],$version,'rights',$action==='approve_rights'?'approve':'revoke',
                         $checks,$note,$confirm,$auth,$catalog,$canonicalById,$guides);
@@ -622,7 +655,7 @@ if($auth){
                     else throw new RuntimeException('TTS_ACTION');
                 }
                 header('Location: ?new=1&cid='.rawurlencode($creation['id']).'&'.$filtersUrl
-                    .(in_array($action,['approve_voice_rights','revoke_voice_rights'],true)?'#cms-real-tts':'#cms-tts'),true,303);exit;
+                    .(in_array($action,['approve_voice_rights','revoke_voice_rights'],true)?'#cms-real-tts':(str_contains($action,'_real')?'#cms-real-speech-private':'#cms-tts')),true,303);exit;
             }catch(Throwable $e){
                 http_response_code(409);$error='Action audio refusée ou accusé incertain. Aucun renvoi automatique : vérifiez le suivi, la version, les droits et les validations. Les anciens MP3 sont conservés.';
             }
@@ -1960,14 +1993,14 @@ Le bouton ci-dessous produit uniquement des textes privés : il ne lance aucune 
 <?php if($coralSettings!==null): ?>
 <?php $prepareComplete=($coralSettings['workshop_complete_qualified']??false)===true
     &&!cmsAtelierPhaseDetailsComplete($creation['atelier_phase_details']??null); ?>
-<button name="coral_prepare" value="1" formnovalidate data-coral-prepare><?= $prepareComplete?'Préparer l’atelier et ses 7 textes':'Préparer les 7 narrations' ?></button>
+<button name="coral_prepare" value="1" formnovalidate data-coral-prepare>Préparer le MP3</button>
 <?php if($prepareComplete): ?><p class="small muted">Proposition complète depuis la recette choisie : contenu, six phases détaillées et sept textes à relire. Vérifiez puis enregistrez explicitement le brouillon privé. Aucun visa, MP3 ou publication.</p><?php endif; ?>
 <p class="small muted">Un seul clic prépare sept propositions de textes parlés depuis l’atelier enregistré,
 sa recette de référence et les deux référentiels Coral V2. Relisez les textes,
 corrigez-les et enregistrez leur nouvelle version privée avant tout visa.
 Aucune synthèse audio ni publication n’est lancée.</p>
 <?php else: ?>
-<button type="button" disabled aria-disabled="true">Préparer les 7 narrations</button>
+<button type="button" disabled aria-disabled="true">Préparer le MP3</button>
 <p class="small muted">La génération est désactivée : le fournisseur éditorial privé
 doit d'abord être qualifié pour Coral V2. Aucun texte artificiel n'est proposé.</p>
 <?php endif; ?>
@@ -1997,7 +2030,7 @@ Cette zone n'est utile que pour préparer une nouvelle version privée après
 vérification de sa recette et de ses six phases. Aucun visa n'est repris.</p>
 <?php else: ?>
 <p class="small muted">Les sept champs ci-dessous sont les textes privés
-à corriger après « Préparer les 7 narrations ». Ils ne sont jamais approuvés automatiquement.</p>
+à corriger après « Préparer le MP3 ». Ils ne sont jamais approuvés automatiquement.</p>
 <?php endif; ?>
 <?= cmsAtelierScriptsHtml($createForm['atelier_scripts']??null,
     is_array($createForm['fields']??null)?$createForm['fields']:[],
@@ -2048,7 +2081,7 @@ des sept textes complets dans cette fiche.</p>
 <?php endif; ?>
 <?php if($creation!==null&&$creation['kind']==='atelier'): ?>
 <?php try{$ttsGuides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);
-echo cmsCoralTtsPanel($private,$creation,$catalog,$canonicalById,$ttsGuides,(string)$_SESSION['csrf'],$ttsSettings,$filtersUrl);
+echo cmsCoralTtsPanel($private,$creation,$catalog,$canonicalById,$ttsGuides,(string)$_SESSION['csrf'],$ttsSettings,$filtersUrl,$realTtsSettings);
 }catch(Throwable $e){echo '<p>Audio privé indisponible : aucune génération autorisée.</p>';} ?>
 <?php endif; ?>
 <?= cmsVisualPanel($creation,$visualLatest,$visualDisplay,$visualInput,$visualSettings!==null,
@@ -2799,7 +2832,7 @@ Télécharger la demande de modification (JSON)</button>
 <?php if($selected['kind']==='atelier'): ?>
 <?php if($studioLinked!==null): ?>
 <p class="note">Les modifications et le guide audio facultatif sont réunis dans le brouillon lié. Cet écran conserve les versions antérieures en lecture seule.</p>
-<a class="btn" href="?new=1&amp;cid=<?= cmsEsc($studioLinked['id']) ?>&amp;<?= cmsEsc($filtersUrl) ?>#atelier-audio-draft">Préparer les narrations — 7 textes à relire</a>
+<a class="btn" href="?new=1&amp;cid=<?= cmsEsc($studioLinked['id']) ?>&amp;<?= cmsEsc($filtersUrl) ?>#atelier-audio-draft">Ouvrir la préparation du MP3</a>
 <a href="?new=1&amp;cid=<?= cmsEsc($studioLinked['id']) ?>&amp;<?= cmsEsc($filtersUrl) ?>#cms-quality">Contrôler l’atelier</a>
 <?php else: ?>
 <div data-coral-prereception>
