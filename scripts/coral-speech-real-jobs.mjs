@@ -268,4 +268,3 @@ export function createCoralRealSpeechJobs({
    try{return await f.handle.readFile();}finally{await f.handle.close();}
   }};
 }
-
