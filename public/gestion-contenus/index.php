@@ -467,6 +467,13 @@ if($auth){
     // hide the whole CMS or masquerade as an expired login. Fail closed for the
     // affected view, preserve all private drafts and report a safe diagnostic.
     if($calendarMode){
+        $calendarTopics=null;$calendarTopicsError='';
+        if($method==='GET'&&($_GET['topic_preview']??null)==='1'){
+            try{
+                $topicGuides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);
+                $calendarTopics=cmsCalendarTopicSuggestions($catalog,$canonicalById,$topicGuides,$creations);
+            }catch(Throwable $e){$calendarTopicsError='Catalogue éditorial indisponible ou incohérent. Aucun sujet proposé.';}
+        }
         try{
             $s=cmsCoralSettings($cfg);
             if(($s['workshop_complete_qualified']??false)===true){
@@ -546,6 +553,22 @@ if($auth){
         }
         $createForm=$creation??[];
         $createExpected=(int)($creation['version']??0);
+        if($method==='GET'&&isset($_GET['topic'])&&$cid===null&&count($_GET)===2){
+            try{
+                if(!is_string($_GET['topic'])||!preg_match('/^[a-f0-9]{32}$/D',$_GET['topic']))throw new RuntimeException('TOPIC_STALE');
+                $topicGuides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);
+                $topics=cmsCalendarTopicSuggestions($catalog,$canonicalById,$topicGuides,$creations);$topic=null;
+                foreach($topics as $candidate)if($candidate['id']===$_GET['topic']){$topic=$candidate;break;}
+                if($topic===null)throw new RuntimeException('TOPIC_STALE');
+                $createKind=$topic['kind'];$createForm=['title'=>$topic['title'],'angle'=>$topic['angle'],
+                    'research_note'=>"Pistes de catalogue (non vérifiées comme sources externes) :\n".implode("\n",array_column($topic['sources'],'url'))];
+                $aiContentInputForm=['objective'=>$topic['angle'],'reference_id'=>$topic['sources'][0]['id']];
+                if($createKind==='atelier')$createForm['atelier_reference']=cmsAtelierReferenceClean([
+                    'version'=>1,'recipeSlug'=>explode(':',$topic['sources'][0]['id'],2)[1]],$catalog);
+                $notice='Sujet proposé à partir du catalogue. Vérifiez les variantes et complétez le dossier documentaire ; aucun brouillon ni contenu généré.';
+            }catch(Throwable $e){http_response_code(409);$error='Suggestion indisponible ou devenue obsolète. Retournez dans le calendrier pour actualiser les sujets.';}
+        }
+
         if($method==='POST'&&isset($_POST['export_narrations'])){
             try {
                 if(!$auth||$creation===null||$createKind!=='atelier'
@@ -584,7 +607,10 @@ if($auth){
                 $checks=is_array($_POST['tts_checks']??null)?$_POST['tts_checks']:[];
                 $note=is_string($_POST['tts_note']??null)?$_POST['tts_note']:'';
                 $job=is_string($_POST['tts_job']??null)?$_POST['tts_job']:'';
-                if(in_array($action,['approve_rights','revoke_rights'],true)){
+                if(in_array($action,['approve_voice_rights','revoke_voice_rights'],true)){
+                    cmsCoralTtsDecision($private,$creation['id'],$version,'voice-rights',$action==='approve_voice_rights'?'approve':'revoke',
+                        $checks,$note,$confirm,$auth,$catalog,$canonicalById,$guides);
+                }elseif(in_array($action,['approve_rights','revoke_rights'],true)){
                     cmsCoralTtsDecision($private,$creation['id'],$version,'rights',$action==='approve_rights'?'approve':'revoke',
                         $checks,$note,$confirm,$auth,$catalog,$canonicalById,$guides);
                 }else{
@@ -595,7 +621,8 @@ if($auth){
                         $action==='approve_audio'?'approve':'revoke',$checks,$note,$confirm,$auth,$ttsSettings,$catalog,$canonicalById,$guides);
                     else throw new RuntimeException('TTS_ACTION');
                 }
-                header('Location: ?new=1&cid='.rawurlencode($creation['id']).'&'.$filtersUrl.'#cms-tts',true,303);exit;
+                header('Location: ?new=1&cid='.rawurlencode($creation['id']).'&'.$filtersUrl
+                    .(in_array($action,['approve_voice_rights','revoke_voice_rights'],true)?'#cms-real-tts':'#cms-tts'),true,303);exit;
             }catch(Throwable $e){
                 http_response_code(409);$error='Action audio refusée ou accusé incertain. Aucun renvoi automatique : vérifiez le suivi, la version, les droits et les validations. Les anciens MP3 sont conservés.';
             }
@@ -1558,6 +1585,108 @@ $monthGridStart=$monthFirst->modify('-'.$monthOffset.' days');
 $monthCellCount=(int)(ceil(($monthOffset+(int)$monthFirst->format('t'))/7)*7);
 $monthToday=(new DateTimeImmutable('now',new DateTimeZone('Europe/Paris')))->format('Y-m-d');
 ?>
+<?php
+// Explicit opt-in to a read-only preview. No saved revision or session receipt.
+$calendarPreview=null;$calendarPreviewError='';$calendarPreviewWeeks=4;$calendarPreviewCadence=2;$calendarPreviewIds=[];
+$calendarPreviewStart=(new DateTimeImmutable('next monday',new DateTimeZone('Europe/Paris')))->format('Y-m-d');
+$calendarPreviewEligible=array_filter($creations,static fn(array $item):bool=>
+    ($item['target_date']??null)===null&&!isset($item['source_binding'])
+        &&!($item['kind']==='atelier'&&isset($item['atelier_scripts'])));
+if($method==='GET'&&($_GET['plan_preview']??null)==='1'){
+    try{
+        $weeksRaw=$_GET['plan_weeks']??'4';$cadenceRaw=$_GET['plan_cadence']??'2';
+        $idsRaw=$_GET['plan_ids']??[];
+        if(!is_string($weeksRaw)||!preg_match('/^[1-6]$/D',$weeksRaw)
+            ||!is_string($cadenceRaw)||!preg_match('/^[12]$/D',$cadenceRaw)
+            ||!is_array($idsRaw)||!array_is_list($idsRaw)||count($idsRaw)>250)
+            throw new InvalidArgumentException('CALENDAR_PREVIEW_INPUT');
+        $calendarPreviewWeeks=(int)$weeksRaw;$calendarPreviewCadence=(int)$cadenceRaw;
+        $calendarPreview=cmsCalendarSuggest($creations,$catalog,$idsRaw,
+            $calendarPreviewStart,$calendarPreviewWeeks,$calendarPreviewCadence);
+        $calendarPreviewIds=$idsRaw;
+    }catch(Throwable $ignored){
+        $calendarPreviewError='Impossible de préparer cette proposition. Rouvrez le calendrier et sélectionnez des projets actuels.';
+    }
+}
+?>
+<details class="guided-group"<?= isset($_GET['topic_preview'])?' open':'' ?>>
+<summary>Découvrir de nouveaux sujets</summary>
+<p class="small muted">Suggestions fondées sur le catalogue et les projets privés, non sur des faits inventés. Aucun appel IA, enregistrement ou publication. Une proposition n'est pas une preuve d'originalité.</p>
+<form method="get" class="stack">
+<input type="hidden" name="calendar" value="1">
+<input type="hidden" name="month" value="<?= cmsEsc($calendarMonth) ?>">
+<button name="topic_preview" value="1">Proposer des sujets inédits</button>
+</form>
+<?php if($calendarTopicsError!==''): ?><p class="notice" role="alert"><?= cmsEsc($calendarTopicsError) ?></p>
+<?php elseif($calendarTopics!==null): ?>
+<?php if(!$calendarTopics): ?><p>Aucune lacune suffisamment distincte détectée.</p><?php endif; ?>
+<?php foreach($calendarTopics as $topic): ?>
+<article class="panel">
+<strong><?= cmsEsc(cmsCreationKinds()[$topic['kind']]) ?> — <?= cmsEsc($topic['title']) ?></strong>
+<p class="small"><?= cmsEsc($topic['angle']) ?></p>
+<p class="small muted">Références du catalogue à examiner :</p>
+<ul><?php foreach($topic['sources'] as $source): ?><li><a href="<?= cmsEsc($source['url']) ?>" target="_blank" rel="noopener noreferrer"><?= cmsEsc($source['title']) ?></a></li><?php endforeach; ?></ul>
+<a href="?new=1&amp;topic=<?= cmsEsc($topic['id']) ?>">Ouvrir le formulaire de ce sujet</a>
+</article>
+<?php endforeach; ?>
+<?php endif; ?>
+</details>
+<details class="guided-group"<?= isset($_GET['plan_preview'])?' open':'' ?>>
+<summary>Proposer un programme éditorial</summary>
+<p class="small muted">Répartir les brouillons sélectionnés entre les catégories, à partir du lundi
+<?= cmsEsc($calendarPreviewStart) ?>. Les dates existantes restent intactes.
+La prévisualisation ne modifie aucune date. Aucune génération IA ou publication.</p>
+<?php if(!$calendarPreviewEligible): ?>
+<p class="small muted">Aucun brouillon non daté à sélectionner. Créez un projet depuis le Studio.</p>
+<?php else: ?>
+<form method="get" class="stack">
+<input type="hidden" name="calendar" value="1">
+<input type="hidden" name="month" value="<?= cmsEsc($calendarMonth) ?>">
+<input type="hidden" name="calendar_kind" value="<?= cmsEsc($calendarKind) ?>">
+<input type="hidden" name="calendar_status" value="<?= cmsEsc($calendarStatus) ?>">
+<input type="hidden" name="plan_preview" value="1">
+<label>Nombre de semaines<select name="plan_weeks">
+<?php for($n=1;$n<=6;$n++): ?>
+<option value="<?= $n ?>"<?= $calendarPreviewWeeks===$n?' selected':'' ?>><?= $n ?></option>
+<?php endfor; ?>
+</select></label>
+<label>Projets maximum par semaine<select name="plan_cadence">
+<?php foreach([1,2] as $n): ?>
+<option value="<?= $n ?>"<?= $calendarPreviewCadence===$n?' selected':'' ?>><?= $n ?></option>
+<?php endforeach; ?>
+</select></label>
+<fieldset><legend>Choisir les brouillons à planifier</legend>
+<?php foreach($calendarPreviewEligible as $item): ?>
+<p><label><input type="checkbox" name="plan_ids[]" value="<?= cmsEsc($item['id']) ?>"
+<?= in_array($item['id'],$calendarPreviewIds,true)?' checked':'' ?>>
+<?= cmsEsc($item['title']) ?> · <?= cmsEsc(cmsCreationKinds()[$item['kind']]) ?></label></p>
+<?php endforeach; ?>
+</fieldset>
+<button type="submit">Prévisualiser les dates</button>
+</form>
+<?php endif; ?>
+<?php if($calendarPreviewError!==''): ?>
+<p role="alert" class="notice"><?= cmsEsc($calendarPreviewError) ?></p>
+<?php elseif($calendarPreview!==null): ?>
+<h3>Proposition à valider</h3>
+<?php if(!$calendarPreview['proposals']): ?><p>Aucune date proposée.</p><?php endif; ?>
+<?php foreach($calendarPreview['proposals'] as $proposal): ?>
+<p><time datetime="<?= cmsEsc($proposal['target_date']) ?>"><?= cmsEsc($proposal['target_date']) ?></time> —
+<a href="?new=1&amp;cid=<?= cmsEsc($proposal['id']) ?>"><?= cmsEsc($proposal['title']) ?></a>
+· <?= cmsEsc(cmsCreationKinds()[$proposal['kind']]) ?></p>
+<?php endforeach; ?>
+<?php $previewReasons=['already_dated'=>'Date déjà renseignée','published_binding'=>'Fiche publique liée',
+'duplicate'=>'Doublon détecté','similar_title'=>'Titre proche : vérification nécessaire',
+'workshop_narrations'=>'Atelier avec narrations : dates à gérer dans la fiche',
+'version_unavailable'=>'Version non disponible']; ?>
+<?php foreach($calendarPreview['blocked'] as $blocked): ?>
+<p class="small muted"><?= cmsEsc($blocked['title']) ?> — <?= cmsEsc($previewReasons[$blocked['reason']]) ?></p>
+<?php endforeach; ?>
+<p class="small muted"><?= (int)$calendarPreview['remaining'] ?> projet(s) sans créneau disponible.
+Les dates déjà enregistrées et les projets écartés ne seront pas modifiés.</p>
+<p class="small muted">Aucune date n’a été enregistrée par cet aperçu. Pour fixer une date, ouvrez le brouillon concerné.</p>
+<?php endif; ?>
+</details>
 <div class="calendar-month" aria-label="Grille mensuelle <?= cmsEsc($calendarMonth) ?>">
 <div class="calendar-weekdays">
 <?php foreach(['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'] as $weekday): ?>
@@ -1917,7 +2046,7 @@ des sept textes complets dans cette fiche.</p>
 <?php endif; ?>
 </section>
 <?php endif; ?>
-<?php if($creation!==null&&$creation['kind']==='atelier'&&$ttsSettings!==null): ?>
+<?php if($creation!==null&&$creation['kind']==='atelier'): ?>
 <?php try{$ttsGuides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);
 echo cmsCoralTtsPanel($private,$creation,$catalog,$canonicalById,$ttsGuides,(string)$_SESSION['csrf'],$ttsSettings,$filtersUrl);
 }catch(Throwable $e){echo '<p>Audio privé indisponible : aucune génération autorisée.</p>';} ?>

@@ -258,6 +258,23 @@ try{
   assert.equal(await page.locator('[data-calendar-date="2028-02-29"]').count(),1,'leap day is visible');
   await page.goto(origin+'/gestion-contenus/?calendar=1&month=2026-11');
   assert.equal(await page.locator(`a[href*="cid=${cid}"]`).count(),1,'calendar retains linked project');
+  const calendarFiles=async()=>Object.fromEntries(await Promise.all(
+    (await readdir(privateDir)).filter(n=>n.endsWith('.json')).sort().map(async n=>[n,await hash(path.join(privateDir,n))])));
+  const calendarBefore=await calendarFiles();
+  const planner=origin+'/gestion-contenus/?calendar=1&month=2026-11';
+  await page.goto(planner+'&plan_preview=1&plan_ids%5B%5D='+encodeURIComponent(cid));
+  assert.match(await page.locator('#editorial-calendar').innerText(),/Aucune date proposée/,'linked content remains protected');
+  assert.equal(await page.locator('button[name=calendar_confirm]').count(),0,'private date preview cannot write');
+  await page.goto(planner+'&topic_preview=1');
+  const topic=page.getByRole('link',{name:'Ouvrir le formulaire de ce sujet'}).first();
+  assert.ok(await topic.getAttribute('href'),'catalogue suggests a traceable topic');
+  await topic.click();
+  assert.ok((await page.locator('#cms-new-editor [name=title]').inputValue()).length>4,'existing editor prefilled without save');
+  assert.match(await page.locator('#cms-new-editor [name=research_note]').inputValue(),/Pistes de catalogue/);
+  const staleTopic=await context.request.get(origin+'/gestion-contenus/?new=1&topic='+ 'f'.repeat(32));
+  assert.equal(staleTopic.status(),409,'unissued topic rejected');
+  assert.deepEqual(await calendarFiles(),calendarBefore,'calendar projections and topic prefill never change private revisions');
+  await page.goto(planner);
   await page.locator(`a[href*="cid=${cid}"]`).click();
   assert.equal(new URL(page.url()).searchParams.get('cid'),cid);
   response=await context.request.post(origin+'/gestion-contenus/?id='+encodeURIComponent(fixture.id),{form:post,maxRedirects:0});
