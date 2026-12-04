@@ -1046,6 +1046,220 @@ function cmsCultureEvidenceClean(mixed $raw): ?array {
     }
     return ['version'=>1,'items'=>$out];
 }
+/** Private documentary controls recovered selectively from #259. */
+/** Candidate external visuals, with explicit human-supplied provenance. No
+ * downloads, remote fetches, asset writes, rights grants or publication. */
+function cmsVisualReferencesClean(mixed $raw): ?array {
+    if($raw===null)return null;
+    if(!is_array($raw)||array_diff(array_keys($raw),['version','items'])
+        ||!in_array($raw['version']??null,[1,'1'],true))throw new InvalidArgumentException('VISUAL_REFERENCE_SCHEMA');
+    $items=$raw['items']??[];
+    if(!is_array($items)||!array_is_list($items)||count($items)>8)throw new InvalidArgumentException('VISUAL_REFERENCE_SCHEMA');
+    $out=[];$seen=[];
+    foreach($items as $row){
+        if(!is_array($row)||array_diff(array_keys($row),['caption','source_url','credit','licence','rights_evidence_url','status','checked_on']))
+            throw new InvalidArgumentException('VISUAL_REFERENCE_SCHEMA');
+        $entry=[];
+        foreach(['caption'=>350,'source_url'=>700,'credit'=>250,'licence'=>350,'rights_evidence_url'=>700,'checked_on'=>10] as $key=>$max)
+            $entry[$key]=cmsCreationText($row[$key]??'',$max);
+        $entry['status']=cmsCreationText($row['status']??'pending',20);
+        if(!in_array($entry['status'],['pending','checked_private','rejected'],true))throw new InvalidArgumentException('VISUAL_REFERENCE_STATUS');
+        if(count(array_filter(array_diff_key($entry,['status'=>true]),static fn(string $v):bool=>$v!==''))===0
+            &&$entry['status']==='pending')continue;
+        if($entry['caption']===''||$entry['source_url']==='')throw new InvalidArgumentException('VISUAL_REFERENCE_SOURCE');
+        foreach(['source_url','rights_evidence_url'] as $key){
+            if($entry[$key]==='')continue;
+            $url=parse_url($entry[$key]);
+            if(!is_array($url)||($url['scheme']??null)!=='https'||!is_string($url['host']??null)
+                ||!preg_match('/^(?:[a-z0-9-]+\.)+[a-z]{2,}$/iD',$url['host'])
+                ||isset($url['user'])||isset($url['pass'])||isset($url['port'])||isset($url['query'])||isset($url['fragment']))
+                throw new InvalidArgumentException('VISUAL_REFERENCE_SOURCE');
+        }
+        if($entry['checked_on']!==''&&(!preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D',$entry['checked_on'])
+            ||!checkdate((int)substr($entry['checked_on'],5,2),(int)substr($entry['checked_on'],8,2),(int)substr($entry['checked_on'],0,4))))
+            throw new InvalidArgumentException('VISUAL_REFERENCE_DATE');
+        if($entry['status']==='checked_private'&&($entry['credit']===''||$entry['licence']===''
+            ||$entry['rights_evidence_url']===''||$entry['checked_on']===''))throw new InvalidArgumentException('VISUAL_REFERENCE_RIGHTS');
+        if(isset($seen[$entry['source_url']]))throw new InvalidArgumentException('VISUAL_REFERENCE_DUPLICATE');
+        $seen[$entry['source_url']]=true;$out[]=$entry;
+    }
+    return ['version'=>1,'items'=>$out];
+}
+function cmsVisualReferencesHtml(mixed $raw,string $kind,string $title): string {
+    $rows=is_array($raw)&&is_array($raw['items']??null)?array_slice($raw['items'],0,8):[];
+    $idea=match($kind){
+        'culture'=>'Chercher une photographie documentaire authentique du sujet, avec lieu et contexte vérifiés.',
+        'recette'=>'Chercher une photographie du plat réellement préparé ou de ses ingrédients.',
+        'atelier'=>'Chercher une photographie réelle du geste et des étapes de préparation.',
+        'ingredient'=>'Chercher une photographie identifiant sans ambiguïté cet ingrédient.',
+        default=>'Chercher une photographie réelle du geste ou du résultat technique.'};
+    $html='<details class="guided-group" data-visual-references><summary>Photographies proposées — crédits et droits</summary>'
+        .'<p class="small muted">'.cmsEsc($idea).' '.cmsEsc($title).'</p>'
+        .'<p class="small muted">Enregistrez seulement des pistes privées. Le Studio ne télécharge ni ne vérifie automatiquement les photographies ; une illustration IA ne constitue jamais une preuve documentaire. Aucun droit de publication n’est accordé.</p>'
+        .'<input type="hidden" name="visual_references[version]" value="1">';
+    for($i=0,$count=min(8,max(3,count($rows)+1));$i<$count;$i++){
+        $row=$rows[$i]??[];$base='visual_references[items]['.$i.']';
+        $html.='<fieldset><legend>Photographie candidate '.($i+1).'</legend>';
+        foreach(['caption'=>['Légende / sujet',350],'source_url'=>['Page source HTTPS',700],
+            'credit'=>['Auteur et crédit exact',250],'licence'=>['Licence ou autorisation à vérifier',350],
+            'rights_evidence_url'=>['Lien HTTPS justificatif des droits',700],'checked_on'=>['Date de vérification AAAA-MM-JJ',10]] as $key=>[$label,$max])
+            $html.='<label>'.cmsEsc($label).'<textarea rows="2" maxlength="'.$max.'" name="'.$base.'['.$key.']">'
+                .cmsEsc((string)($row[$key]??'')).'</textarea></label>';
+        $html.='<label>État<select name="'.$base.'[status]">';
+        foreach(['pending'=>'À vérifier','checked_private'=>'Crédit et droits vérifiés manuellement (privé)','rejected'=>'Écartée'] as $key=>$label)
+            $html.='<option value="'.$key.'"'.(($row['status']??'pending')===$key?' selected':'').'>'.cmsEsc($label).'</option>';
+        $html.='</select></label></fieldset>';
+    }
+    return $html.'</details>';
+}
+
+/** A free, bounded bibliographic search; no model/API key and no arbitrary URL.
+ * Results remain unverified private evidence in the existing Carnet dossier. */
+function cmsCultureResearchQuery(mixed $raw): string {
+    $query=cmsCreationText($raw,180);
+    if(mbLen($query)<4||!preg_match('/^[\p{L}\p{N} .,’\'\-]+$/uD',$query))
+        throw new InvalidArgumentException('CULTURE_RESEARCH_QUERY');
+    return $query;
+}
+function cmsCultureResearchText(mixed $raw): string {
+    if(!is_string($raw)||strlen($raw)>100000||!preg_match('//u',$raw))return '';
+    $text=html_entity_decode(strip_tags(str_replace(['</jats:p>','</p>'],' ', $raw)),ENT_QUOTES|ENT_HTML5,'UTF-8');
+    return trim((string)preg_replace('/\s+/u',' ',$text));
+}
+function cmsCultureResearchClip(string $s,int $max): string {
+    if(mbLen($s)<=$max)return $s;
+    if(function_exists('mb_substr'))return mb_substr($s,0,$max,'UTF-8');
+    $out='';
+    foreach(preg_split('//u',$s,-1,PREG_SPLIT_NO_EMPTY)?:[] as $char){
+        if(strlen($out.$char)>$max)break;
+        $out.=$char;
+    }
+    return $out;
+}
+function cmsCultureResearchTerms(string $query): array {
+    preg_match_all('/[\p{L}\p{N}]{4,}/u',$query,$matches);
+    $terms=[];
+    foreach($matches[0] as $term){
+        $term=function_exists('mb_strtolower')?mb_strtolower($term,'UTF-8'):strtolower($term);
+        if(!in_array($term,['cambodia','cambodian','cambodge','cambodgien','cambodgienne','khmer','khmère',
+            'culture','cultural','tradition','traditional','traditionnelle','cuisine','food','histoire','history',
+            'dans','pour','avec','entre','autour','from','with','about','carnet'],true))$terms[$term]=true;
+    }
+    return array_keys($terms);
+}
+function cmsCultureResearchMatches(string $text,array $terms): bool {
+    foreach($terms as $term)if(preg_match('/(?<![\p{L}\p{N}])'.preg_quote($term,'/').'(?![\p{L}\p{N}])/iu',$text))return true;
+    return false;
+}
+function cmsCultureResearchCandidates(array $data,string $query): array {
+    $terms=cmsCultureResearchTerms(cmsCultureResearchQuery($query));
+    if(!$terms)throw new InvalidArgumentException('CULTURE_RESEARCH_QUERY');
+    if(($data['status']??null)!=='ok'||($data['message-type']??null)!=='work-list'
+        ||!is_array($data['message']['items']??null)||!array_is_list($data['message']['items'])
+        ||count($data['message']['items'])>8)throw new RuntimeException('CULTURE_RESEARCH_RESPONSE');
+    $items=[];$seen=[];
+    foreach($data['message']['items'] as $work){
+        if(!is_array($work)||($work['type']??null)!=='journal-article')continue;
+        $doi=$work['DOI']??null;
+        if(!is_string($doi)||strlen($doi)>200||!preg_match('~^10\.[0-9]{4,9}/[-._;()/:a-z0-9]+$~iD',$doi))continue;
+        $key=strtolower($doi);if(isset($seen[$key]))continue;
+        $title=cmsCultureResearchText($work['title'][0]??null);
+        $journal=cmsCultureResearchText($work['container-title'][0]??null);
+        $abstract=cmsCultureResearchText($work['abstract']??null);
+        $text=$title.' '.$abstract;
+        // A metadata search is not evidence that an article is about Cambodia.
+        if($title===''||$journal===''||$abstract===''||preg_match('/[\x00-\x1f\x7f]/',$text)
+           ||!preg_match('/\b(?:Cambodia(?:n)?|Cambodge|cambodgien(?:ne)?s?|Khmer(?:s)?|khmère(?:s)?)\b/iu',$text)
+           ||!cmsCultureResearchMatches($text,$terms))continue;
+        $url='https://doi.org/'.implode('/',array_map('rawurlencode',explode('/',$key)));
+        // One short verbatim sentence at most, visibly unverified. Never make
+        // up a quote or truncate a long sentence into a misleading claim.
+        $excerpt='';
+        foreach(preg_split('/(?<=[.!?])\s+/u',$abstract)?:[] as $sentence){
+            $words=preg_split('/\s+/u',trim($sentence),-1,PREG_SPLIT_NO_EMPTY)?:[];
+            if(mbLen($sentence)>=35&&mbLen($sentence)<=350&&count($words)<=25
+                &&preg_match('/[.!?]$/uD',$sentence)&&cmsCultureResearchMatches($sentence,$terms)){
+                $excerpt=$sentence;break;
+            }
+        }
+        $year=$work['published']['date-parts'][0][0]??null;
+        $label=cmsCultureResearchClip($title.' — '.$journal.(is_int($year)?' ('.$year.')':''),200);
+        $claim=$excerpt!==''?$excerpt:'Pertinence et faits à vérifier dans : '.cmsCultureResearchClip($title,250);
+        $note='Repérage Crossref '.gmdate('Y-m-d').' ; '.($excerpt!==''?'court extrait du résumé déposé, à reformuler et recouper. ':'aucune phrase courte pertinente extraite ; lire le texte original. ')
+            .'Vérifier contexte, fiabilité et éventuelles corrections/rétractations. Métadonnées, pas validation documentaire.';
+        $items[]=['claim'=>$claim,'source_label'=>$label,'source_url'=>$url,
+            'checked_on'=>'','note'=>$note,'status'=>'pending'];
+        $seen[$key]=true;if(count($items)>=5)break;
+    }
+    return cmsCultureEvidenceClean(['version'=>1,'items'=>$items])['items'];
+}
+function cmsCultureResearchFetch(string $query,?callable $fetcher=null): array {
+    $query=cmsCultureResearchQuery($query);
+    if(!cmsCultureResearchTerms($query))throw new InvalidArgumentException('CULTURE_RESEARCH_QUERY');
+    $url='https://api.crossref.org/works?'.http_build_query([
+        'query.bibliographic'=>$query.' Cambodia Khmer',
+        'filter'=>'type:journal-article,has-abstract:true','rows'=>8,
+        'select'=>'DOI,title,container-title,abstract,published,type'], '', '&',PHP_QUERY_RFC3986);
+    if($fetcher!==null)$raw=$fetcher($url);
+    else{
+        if(!function_exists('curl_init'))throw new RuntimeException('CULTURE_RESEARCH_UNAVAILABLE');
+        $c=curl_init($url);if($c===false)throw new RuntimeException('CULTURE_RESEARCH_UNAVAILABLE');$raw='';
+        curl_setopt_array($c,[CURLOPT_HTTPGET=>true,CURLOPT_FOLLOWLOCATION=>false,
+            CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_CONNECTTIMEOUT=>4,
+            CURLOPT_TIMEOUT=>10,CURLOPT_HTTPHEADER=>['Accept: application/json'],
+            CURLOPT_USERAGENT=>'Cuisine-du-Cambodge-Studio/1.0',
+            CURLOPT_WRITEFUNCTION=>static function($ch,string $chunk)use(&$raw):int{
+                if(strlen($raw)+strlen($chunk)>350000)return 0;
+                $raw.=$chunk;return strlen($chunk);
+            }]);
+        if(defined('CURLOPT_PROTOCOLS_STR'))curl_setopt($c,constant('CURLOPT_PROTOCOLS_STR'),'https');
+        elseif(defined('CURLOPT_PROTOCOLS'))curl_setopt($c,constant('CURLOPT_PROTOCOLS'),CURLPROTO_HTTPS);
+        $ok=curl_exec($c);$status=(int)curl_getinfo($c,CURLINFO_RESPONSE_CODE);curl_close($c);
+        if($ok!==true||$status!==200)throw new RuntimeException('CULTURE_RESEARCH_UNAVAILABLE');
+    }
+    if(!is_string($raw)||strlen($raw)>350000)throw new RuntimeException('CULTURE_RESEARCH_RESPONSE');
+    $data=json_decode($raw,true,32,JSON_THROW_ON_ERROR);
+    if(!is_array($data))throw new RuntimeException('CULTURE_RESEARCH_RESPONSE');
+    return cmsCultureResearchCandidates($data,$query);
+}
+function cmsCultureResearchMerge(mixed $saved,array $candidates): array {
+    $base=cmsCultureEvidenceClean($saved)??['version'=>1,'items'=>[]];
+    $key=static fn(string $url):string=>str_starts_with(strtolower($url),'https://doi.org/')?strtolower($url):$url;
+    $seen=array_fill_keys(array_map($key,array_column($base['items'],'source_url')),true);
+    $added=0;
+    foreach(cmsCultureEvidenceClean(['version'=>1,'items'=>$candidates])['items'] as $item){
+        if($item['status']!=='pending'||$item['checked_on']!=='')throw new RuntimeException('CULTURE_RESEARCH_RESPONSE');
+        $urlKey=$key($item['source_url']);
+        if(isset($seen[$urlKey])||count($base['items'])>=12)continue;
+        $base['items'][]=$item;$seen[$urlKey]=true;$added++;
+    }
+    return ['dossier'=>$base,'added'=>$added];
+}
+
+/** Prepare exactly the checked claims / public URLs for the existing C2 pilot.
+ * No external fetch, provider, quota reservation or disclosure is performed.
+ * The owner must still read the text and confirm the separate transmission. */
+function cmsCultureEvidenceContext(mixed $raw): string {
+    $evidence=cmsCultureEvidenceClean($raw);$facts=[];$sources=[];
+    foreach($evidence['items']??[] as $item){
+        if($item['status']!=='checked')continue;
+        $claim=$item['claim'];$url=$item['source_url'];$parsed=parse_url($url);
+        // Never silently send query parameters or transform claim boundaries.
+        if(!is_array($parsed)||isset($parsed['query'])||str_contains($url,';')
+            ||preg_match('/[;\x00-\x1f\x7f]/',$claim))
+            throw new RuntimeException('AI_CONTENT_EVIDENCE_REQUIRED');
+        if(!isset($sources[$url]))$sources[$url]=count($sources)+1;
+        $facts[$claim][$sources[$url]]=true;
+    }
+    $mapping=[];$i=0;
+    foreach($facts as $indices)$mapping[]=(++$i).'='.implode(',',array_keys($indices));
+    $context='Sources : '.implode('; ',array_keys($sources))."\nFaits autorisés : ".implode('; ',array_keys($facts))
+        ."\nCorrespondances : ".implode('; ',$mapping);
+    if(mbLen($context)>2000)throw new RuntimeException('AI_CONTENT_EVIDENCE_REQUIRED');
+    cmsAiContentRequireCultureDossier($context);
+    return $context;
+}
+
 /** The shared Studio exposes only the private research inputs to the owner. */
 function cmsCultureEvidenceHtml(mixed $raw=null): string {
     $rows=is_array($raw)&&is_array($raw['items']??null)
@@ -2179,6 +2393,7 @@ function cmsCreationSave(string $private,array $posted,array $catalog,
         if($kind!=='culture' && isset($posted['culture_evidence']))
             throw new InvalidArgumentException('CULTURE_EVIDENCE_SCHEMA');
         // Optional, append-only human evidence. Legacy forms preserve it.
+        $visualReferences=cmsVisualReferencesClean($posted['visual_references']??($previous['visual_references']??null));
         $cultureEvidence=$kind==='culture'
             ?cmsCultureEvidenceClean(
                 $posted['culture_evidence']??($previous['culture_evidence']??null))
@@ -2257,6 +2472,8 @@ function cmsCreationSave(string $private,array $posted,array $catalog,
         if($recipeAstro!==null)$record['recipe_astro']=$recipeAstro;
         if($recipeDetails!==null)$record['recipe_astro_details']=$recipeDetails;
         if($cultureEvidence!==null)$record['culture_evidence']=$cultureEvidence;
+        if($visualReferences!==null&&($visualReferences['items']!==[]||isset($previous['visual_references'])))
+            $record['visual_references']=$visualReferences;
         if($techniqueLinks!==null)$record['technique_links']=$techniqueLinks;
         if($atelierRef!==null)$record['atelier_reference']=$atelierRef;
         if($atelierPhaseDetails!==null)$record['atelier_phase_details']=$atelierPhaseDetails;
@@ -2604,6 +2821,7 @@ function cmsCreationPosted(array $raw): array {
     $posted['recipe_astro']=$raw['recipe_astro']??null;
     $posted['recipe_astro_details']=$raw['recipe_astro_details']??null;
     $posted['culture_evidence']=$raw['culture_evidence']??null;
+    $posted['visual_references']=$raw['visual_references']??null;
     $posted['technique_links']=$raw['technique_links']??null;
     $posted['atelier_reference']=$raw['atelier_reference']??null;
     $posted['atelier_phase_details']=$raw['atelier_phase_details']??null;
@@ -2739,6 +2957,28 @@ function cmsAiContentRequireCultureDossier(string $context): void {
         if(mbLen($fact)<35||mbLen($fact)>450||preg_match('/[\x00-\x1f\x7f]/',$fact))
             $invalid();
     }
+    $mappingCount=preg_match_all('/^Correspondances[ \t]*:[ \t]*([^\r\n]*)\r?$/miu',$context,$mapping);
+    if($mappingCount===false)$invalid();
+    if($mappingCount===0)return; // Existing manual documentary briefs remain valid.
+    if(preg_match_all('/^Sources?(?:[^\r\n:]{0,45})[ \t]*:/miu',$context)!==1
+        ||preg_match_all('/^Faits (?:autorisés|documentés|vérifiés)[ \t]*:/miu',$context)!==1)$invalid();
+    $pairs=array_map('trim',explode(';',$mapping[1][0]));
+    if($mappingCount!==1||count($pairs)!==count($facts))$invalid();
+    foreach($sources as $source){
+        $url=parse_url($source);
+        if(isset($url['query'])||isset($url['port']))$invalid();
+    }
+    $used=[];
+    foreach($pairs as $i=>$pair){
+        if(!preg_match('/^([1-4])=([1-3](?:,[1-3])*)$/D',$pair,$match)||(int)$match[1]!==$i+1)$invalid();
+        $indices=explode(',',$match[2]);
+        if(count(array_unique($indices))!==count($indices))$invalid();
+        foreach($indices as $index){
+            if((int)$index>count($sources))$invalid();
+            $used[$index]=true;
+        }
+    }
+    if(count($used)!==count($sources))$invalid();
 }
 
 /** Generate once, validate, and return a session candidate. NO draft is saved. */
@@ -2756,7 +2996,13 @@ function cmsAiContentPrepare(string $private,array $raw,array $catalog,array $cf
     // The opt-in culture-only pilot must not silently fall back to the legacy
     // single giant Ollama call for a context without a documentary dossier.
     // Reject before reserving a quota or sending anything to the worker.
-    if($settings['allowed_kinds']===['culture'])cmsAiContentRequireCultureDossier($input['context']);
+    $mappedCulture=$input['kind']==='culture'
+        &&preg_match('/^Correspondances[ \t]*:/miu',$input['context'])===1;
+    // The mapped brief must take the worker path that excludes its links
+    // and correspondences from model input. Never fall back to a sync adapter.
+    if($mappedCulture&&$settings['mode']!=='async')throw new RuntimeException('AI_CONTENT_UNAVAILABLE');
+    if($mappedCulture||$settings['allowed_kinds']===['culture'])
+        cmsAiContentRequireCultureDossier($input['context']);
     cmsAiContentPreflight($private,$input['kind'],$input['title'],$catalog,$id,$expected);
     // Same persistent global ledger/cooldown/lock as briefs, strictest active limit.
     if($reserve)cmsAiBriefReserve($private,$settings['max_attempts_per_day']);

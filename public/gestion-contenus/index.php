@@ -384,6 +384,10 @@ if($method==='POST'){
         'ai_content_discard','review_action','culinary_action','save','studio_transition','export_review','visual_action','coral_prepare','prepare_next_workshop','final_review_action','correction_action','login','logout'],array_keys($_POST)))!==1){
         http_response_code(422);exit('Action invalide.');
     }
+    if(isset($_POST['culture_research']) && (count($_POST)!==7||array_diff(array_keys($_POST),
+        ['csrf','culture_research','creation_id','expected_version','research_query','research_consent','research_token']))){
+        http_response_code(422);exit('Action documentaire invalide.');
+    }
     if(isset($_POST['visual_action']) && count(array_intersect(['visual_action','create_save','ai_brief_generate','ai_content_generate','ai_content_discard','review_action','culinary_action','final_review_action','correction_action','save','studio_transition','export_review','login','logout'],array_keys($_POST)))!==1){http_response_code(422);exit('Action invalide.');}
     if(!is_string($_POST['csrf']??null)
         || !hash_equals((string)$_SESSION['csrf'],$_POST['csrf'])){
@@ -435,7 +439,7 @@ $filtersUrl=http_build_query($filters,'','&',PHP_QUERY_RFC3986);
 $newMode=isset($_GET['new']) || ($method==='POST'
     && (isset($_POST['tts_action']) || isset($_POST['visual_action']) || isset($_POST['create_save']) || isset($_POST['ai_brief_generate'])
         || isset($_POST['ai_content_generate']) || isset($_POST['ai_content_discard'])
-        || isset($_POST['review_action']) || isset($_POST['culinary_action']) || isset($_POST['final_review_action']) || isset($_POST['correction_action']) || isset($_POST['export_narrations'])));
+        || isset($_POST['review_action']) || isset($_POST['culinary_action']) || isset($_POST['final_review_action']) || isset($_POST['correction_action']) || isset($_POST['export_narrations']) || isset($_POST['culture_research'])));
 $createKind=is_string($_POST['kind']??null)?$_POST['kind']:
     (is_string($_GET['kind']??null)?$_GET['kind']:'recette');
 if(!isset(cmsCreationKinds()[$createKind]))$createKind='recette';
@@ -578,6 +582,39 @@ if($auth){
         }
         $createForm=$creation??[];
         $createExpected=(int)($creation['version']??0);
+        if($method==='POST'&&isset($_POST['culture_research'])){
+            try{
+                if(($cfg['culture_research_enabled']??false)!==true||!$auth||$creation===null||$createKind!=='culture'||isset($creation['source_binding'])
+                   ||($_POST['culture_research']??null)!=='1'||($_POST['research_consent']??null)!=='1'
+                   ||($_POST['creation_id']??null)!==$creation['id']
+                   ||(string)$creation['version']!==($_POST['expected_version']??null)
+                   ||array_diff(array_keys($_GET),['new','cid'])
+                   ||($_GET['cid']??null)!==$creation['id']
+                   ||($_SESSION['culture_research_revision']??null)!==$creation['id'].':'.$creation['version']
+                   ||!is_string($_POST['research_token']??null)
+                   ||!is_string($_SESSION['culture_research_token']??null)
+                   ||!hash_equals($_SESSION['culture_research_token'],$_POST['research_token']))
+                    throw new RuntimeException('CULTURE_RESEARCH_STALE');
+                unset($_SESSION['culture_research_token'],$_SESSION['culture_research_revision']);
+                $query=cmsCultureResearchQuery($_POST['research_query']??null);
+                if(time()-(int)($_SESSION['culture_research_last']??0)<30)
+                    throw new RuntimeException('CULTURE_RESEARCH_COOLDOWN');
+                if(count($creation['culture_evidence']['items']??[])>=12)
+                    throw new RuntimeException('CULTURE_RESEARCH_FULL');
+                $_SESSION['culture_research_last']=time();
+                $candidates=cmsCultureResearchFetch($query);
+                $latestSaved=cmsCreationRead($creationDir,$creation['id']);
+                if($latestSaved!==$creation)throw new RuntimeException('CULTURE_RESEARCH_STALE');
+                $merged=cmsCultureResearchMerge($creation['culture_evidence']??null,$candidates);
+                $createForm['culture_evidence']=$merged['dossier'];
+                $notice=$merged['added']>0
+                    ?$merged['added'].' piste(s) documentaire(s) ajoutée(s) au formulaire, À VÉRIFIER. Relisez puis enregistrez la nouvelle version privée. Aucun fait n’est validé.'
+                    :'Aucune nouvelle piste documentaire suffisamment pertinente. Le dossier enregistré reste inchangé.';
+            }catch(Throwable $e){
+                http_response_code(422);
+                $error='Recherche documentaire indisponible, non autorisée, trop récente ou dossier obsolète/complet. Aucun brouillon modifié.';
+            }
+        }
         if($method==='GET'&&isset($_GET['topic'])&&$cid===null&&count($_GET)===2){
             try{
                 if(!is_string($_GET['topic'])||!preg_match('/^[a-f0-9]{32}$/D',$_GET['topic']))throw new RuntimeException('TOPIC_STALE');
@@ -594,6 +631,18 @@ if($auth){
             }catch(Throwable $e){http_response_code(409);$error='Suggestion indisponible ou devenue obsolète. Retournez dans le calendrier pour actualiser les sujets.';}
         }
 
+        if($method==='GET'&&($_GET['dossier_context']??null)==='1'&&count($_GET)===3
+            &&($_GET['cid']??null)===$cid){
+            try{
+                if($creation===null||$createKind!=='culture'||isset($creation['source_binding']))
+                    throw new RuntimeException('AI_CONTENT_EVIDENCE_REQUIRED');
+                $aiContentInputForm=['objective'=>$creation['angle'],
+                    'context'=>cmsCultureEvidenceContext($creation['culture_evidence']??null)];
+                $notice='Contexte préparé à partir des faits vérifiés enregistrés. Relisez les seules informations proposées avant toute transmission.';
+            }catch(Throwable $e){
+                http_response_code(422);$error='Dossier insuffisant ou incompatible : enregistrez deux à quatre faits vérifiés (35 à 450 caractères chacun) et une à trois sources HTTPS publiques sans paramètres. Aucun appel IA.';
+            }
+        }
         if($method==='POST'&&isset($_POST['export_narrations'])){
             try {
                 if(!$auth||$creation===null||$createKind!=='atelier'
@@ -765,6 +814,7 @@ if($auth){
                         $createForm['atelier_phase_details']=$pendingContent['before_form']['atelier_phase_details']??null;
                     if($createKind==='atelier')
                         $createForm['atelier_scripts']=$pendingContent['before_form']['atelier_scripts']??null;
+                    $createForm['visual_references']=$pendingContent['before_form']['visual_references']??null;
                     // Keep an explicit human planning date; the model cannot set one.
                     $createForm['target_date']=$pendingContent['before_form']['target_date']??'';
                 }
@@ -1061,6 +1111,7 @@ if($auth){
                         'recipe_astro'=>$_POST['recipe_astro']??null,
                         'recipe_astro_details'=>$_POST['recipe_astro_details']??null,
                         'culture_evidence'=>$_POST['culture_evidence']??null,
+                        'visual_references'=>$_POST['visual_references']??null,
                         'technique_links'=>$_POST['technique_links']??null,
                         'atelier_reference'=>$_POST['atelier_reference']??null,
                         'atelier_phase_details'=>$_POST['atelier_phase_details']??null,
@@ -1909,6 +1960,27 @@ Vous pouvez créer le contenu manuellement ci-dessous.</p>
 <?php endif; ?>
 </details>
 <?php endif; ?>
+<?php if(($cfg['culture_research_enabled']??false)===true&&$creation!==null&&$createKind==='culture'&&!isset($creation['source_binding'])&&$pendingContent===null&&$candidateToken===''): ?>
+<details class="guided-group" id="cms-research"<?= isset($_POST['culture_research'])?' open':'' ?>>
+<summary>Rechercher automatiquement des sources documentaires</summary>
+<p class="small muted">Recherche bibliographique gratuite dans Crossref, avec DOI et résumés déposés. Les extraits et pistes sont proposés dans le dossier privé, jamais marqués vérifiés. Vérifiez leur pertinence, les sources originales et reformulez les faits en français. Enregistrez vos modifications avant cette recherche.</p>
+<form method="post" class="stack" action="?new=1&amp;cid=<?= cmsEsc($creation['id']) ?>#cms-research">
+<input type="hidden" name="csrf" value="<?= cmsEsc($_SESSION['csrf']) ?>">
+<input type="hidden" name="creation_id" value="<?= cmsEsc($creation['id']) ?>">
+<input type="hidden" name="expected_version" value="<?= (int)$creation['version'] ?>">
+<?php $currentResearchRevision=$creation['id'].':'.$creation['version'];
+if(($_SESSION['culture_research_revision']??null)!==$currentResearchRevision){
+    $_SESSION['culture_research_token']=bin2hex(random_bytes(24));
+    $_SESSION['culture_research_revision']=$currentResearchRevision;
+} ?>
+<input type="hidden" name="research_token" value="<?= cmsEsc($_SESSION['culture_research_token']) ?>">
+<label>Mots-clés publics (en français ou anglais ; « Cambodia Khmer » est ajouté à la requête)
+<input type="text" name="research_query" maxlength="180" required></label>
+<label><input type="checkbox" name="research_consent" value="1" required> J’autorise l’envoi de ces seuls mots-clés publics à Crossref. Aucune note ni brouillon privé transmis.</label>
+<button name="culture_research" value="1">Rechercher les sources</button>
+</form>
+</details>
+<?php endif; ?>
 <form method="post" class="stack" id="cms-new-editor" data-studio-edit>
 <input type="hidden" name="csrf" value="<?= cmsEsc($_SESSION['csrf']) ?>">
 <input type="hidden" name="creation_id" value="<?= cmsEsc($creation['id']??'') ?>">
@@ -1938,6 +2010,9 @@ les notes privées ne sont pas transmis. Le résultat restera à relire et à en
 <label>Objectif pour le lecteur<textarea name="objective" maxlength="700" rows="3"><?= cmsEsc($aiContentInputForm['objective']??'') ?></textarea></label>
 <label>Contexte à transmettre pour cette demande uniquement<textarea name="context" maxlength="2000" rows="3"><?= cmsEsc($aiContentInputForm['context']??'') ?></textarea></label>
 <?php if($createKind==='culture'): ?>
+<?php if($creation!==null&&($aiContentSettings['mode']??null)==='async'): ?>
+<p class="small"><a href="?new=1&amp;cid=<?= cmsEsc($creation['id']) ?>&amp;dossier_context=1#cms-general">Préparer le contexte à partir du dossier vérifié</a> — utilise seulement les faits vérifiés et les liens du dossier enregistré ; relisez-les avant toute transmission. Enregistrez vos corrections au préalable.</p>
+<?php endif; ?>
 <p class="small muted">Pour le mode Carnet progressif, indiquez dans ce contexte deux lignes :
 <strong>Sources :</strong> des URL HTTPS publiques séparées par « ; », puis
 <strong>Faits autorisés :</strong> de deux à quatre faits précis, également séparés par « ; ».
@@ -2040,6 +2115,7 @@ vérification de sa recette et de ses six phases. Aucun visa n'est repris.</p>
 <?php if($publishedCoral!==null): ?></details><?php endif; ?>
 <?php endif; ?>
 <details class="guided-group"><summary>Notes et calendrier — facultatifs</summary>
+<?= cmsVisualReferencesHtml($createForm['visual_references']??null,$createKind,(string)($createForm['title']??'')) ?>
 <label>Notes de recherche privées (jamais publiées)
 <textarea name="research_note" rows="3" maxlength="3000"><?= cmsEsc((string)($createForm['research_note']??'')) ?></textarea></label>
 <label>Date cible du calendrier éditorial (facultative)
