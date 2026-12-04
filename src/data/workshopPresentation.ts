@@ -40,12 +40,28 @@ const presentation: Record<string,Presentation> = {
   },
   'num-banh-chok':{portionKind:'bol'}
 };
-export function getWorkshopPresentation(guide:{sourceRecipeSlug:string;slug:string}) {
+type WorkshopPresentationGuide = {
+  sourceRecipeSlug:string;
+  slug:string;
+  audio?:{status?:string;asset?:{audioUrl?:string;sha256?:string}};
+  releaseAuthorization?:{scope?:string};
+};
+/** New Studio-derived workshops have their own route, not the legacy short alias. */
+export function hasScopedStudioWorkshopAudio(guide:WorkshopPresentationGuide): boolean {
+  const sha=guide.audio?.asset?.sha256;
+  return guide.slug!=='amok-trey'&&guide.sourceRecipeSlug!=='amok-trey'
+    && /^[a-z0-9][a-z0-9-]{2,99}$/.test(guide.slug)
+    && typeof sha==='string'&&/^[a-f0-9]{64}$/.test(sha)
+    && guide.releaseAuthorization?.scope==='studio-coral-atelier-pratique-'+guide.slug
+    && guide.audio?.asset?.audioUrl==='/audio/workshops/atelier-pratique-'+guide.slug+
+      '/atelier-coral-'+sha.slice(0,12)+'.mp3';
+}
+export function getWorkshopPresentation(guide:WorkshopPresentationGuide) {
   const options=presentation[guide.sourceRecipeSlug] ?? {};
   const portionKind=options.portionKind ?? 'assiette';
   const singular=portionKind==='pot'?'petit pot':portionKind==='bol'?'bol':'assiette';
   return {
-    publicSlug:options.publicSlug ?? guide.slug,
+    publicSlug:hasScopedStudioWorkshopAudio(guide)?guide.slug:options.publicSlug ?? guide.slug,
     portionKind,
     singular,
     heroCaption:options.heroCaption ?? 'Visuel éditorial de la préparation.',
