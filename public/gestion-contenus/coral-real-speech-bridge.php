@@ -15,7 +15,8 @@ function cmsCoralRealSpeechSettings(array $cfg,string $private): ?array {
     return ['fixture'=>$test];
   $s=$cfg['editorial_real_speech']??null;
   if(!is_array($s)||($s['enabled']??false)!==true)return null;
-  if(($s['qualified']??false)!==true||($s['budget_verified']??false)!==true
+  if(($s['consolidated_release_authorized']??false)!==true
+    ||($s['qualified']??false)!==true||($s['budget_verified']??false)!==true
     ||($s['base']??null)!=='https://n8n.orvekio.com/editorial-ai/v1/jobs')
     throw new RuntimeException('REAL_TTS_DISABLED');
   $file=$s['token_file']??null;

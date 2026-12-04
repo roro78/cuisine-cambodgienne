@@ -9,6 +9,7 @@ if($mode==='init'){
 }
 $private=$root.'/.cuisine-asset-portal';$public=$root.'/site/public/gestion-contenus';
 require_once $public.'/publication-gap-audit.php';require_once $public.'/coral-v2-ai.php';
+require_once $public.'/coral-real-speech-request.php';
 $catalog=cmsSourceList(json_decode(file_get_contents($root.'/social-feed.json'),true));
 $canonical=cmsCanonicalSourceList(json_decode(file_get_contents($root.'/editorial-source-index.json'),true),$catalog);
 $guided=cmsGuidedSourceList(json_decode(file_get_contents($root.'/editorial-guided-fields.json'),true),$canonical);
@@ -208,6 +209,16 @@ if($mode==='voice-rights'||$mode==='revoke-voice-rights'){
 if($mode==='authorize'){
     $request=json_decode(stream_get_contents(STDIN),true,32,JSON_THROW_ON_ERROR);
     echo json_encode(cmsCoralTtsAuthorize($private,$request,$catalog,$canonical,$guided));exit;
+}
+if($mode==='authorize-real'){
+    $data=json_decode(stream_get_contents(STDIN),true,32,JSON_THROW_ON_ERROR);
+    $selector=cmsCoralRealSpeechAuthorityProjection($data['request']);
+    echo json_encode(cmsCoralRealSpeechAuthorityAllowed($private,$selector,$catalog,$canonical,$guided,
+        $data['preview_sha256']??null));exit;
+}
+if($mode==='request-real'){
+    echo json_encode(cmsCoralRealSpeechApprovedRequest($private,$record,$catalog,$canonical,$guided),
+        JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);exit;
 }
 if($mode==='confirm'){
     $settings=['enabled'=>true,'test_only'=>true,'mode'=>'simulated','submit'=>static fn($r,$id)=>['id'=>$id],
