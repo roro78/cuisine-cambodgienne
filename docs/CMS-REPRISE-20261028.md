@@ -1,5 +1,13 @@
 # Reprise du Studio — 28 octobre 2026
 
+## Reprise après correction du faux doublon — 4 décembre 2026
+
+Le correctif de la [PR #273](https://github.com/roro78/cuisine-cambodgienne/pull/273) est livré : comparaison SQL et génération 01 distinguent une paire fiable recette/atelier ; clés, verrous, trigger et workflow 02/03 conservés. Version 01 active a9f5ecd8-8bbd-4677-8f32-282f42a54426, 49 nœuds, 07 h Europe/Paris.
+
+Nº 9 régularisé sur Instagram : **18095961266206213**, [publication vérifiée](https://www.instagram.com/p/DggXkSaiHOg/), conteneur 18458594101120388, Meta/PostgreSQL concordants. Facebook, contenu approuvé, nº 8 et nº 13 inchangés. Le rappel quotidien nº 9 peut être désactivé. Les sauvegardes actuelles sont restaurables et les environnements temporaires supprimés.
+
+Lire [la réception détaillée](SOCIAL-PRODUCTION-RECEPTION-121.md) pour cause, 20 tests PostgreSQL/12 contrôles du sélecteur, livraison, rollback et archives. Les SHA GitHub/locaux finaux figurent dans #121 après synchronisation. Les mentions de blocage nº 9 ci-dessous sont historiques et dépassées. La réception technique est reçue ; Android physique et révision réelle restent deux critères contractuels du propriétaire. Ne pas déclarer la réception opérationnelle complète ni fermer #121 avant ces preuves.
+
 ## Point de reprise social #121 — 4 décembre 2026
 
 La consolidation sociale est portée par la [PR #272](https://github.com/roro78/cuisine-cambodgienne/pull/272). Les dix qualifications natives complémentaires sont PASS et les trois workflows LIVE sont strictement conformes, actifs à 07 h / 12 h / chaque heure, en Europe/Paris, avec liaison 02 → 03 conservée. Aucun redéploiement. Les 65 tests JavaScript restent acquis.
