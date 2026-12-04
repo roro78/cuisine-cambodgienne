@@ -1957,7 +1957,21 @@ function cmsCreationDir(string $private): string {
 function cmsCreationId(mixed $id): ?string {
     return is_string($id)&&preg_match('/^c-[0-9a-f]{24}$/D',$id)?$id:null;
 }
+/** Preserve the legacy revision files while rejecting observations during batch
+ * commit/recovery. The generation marker detects a complete batch between reads. */
+function cmsCreationGeneration(string $dir): string {
+    $pending=$dir.'/.calendar-batch-pending';$stamp=$dir.'/.calendar-batch-generation';
+    clearstatcache(true,$pending);clearstatcache(true,$stamp);
+    if(is_link($pending)||file_exists($pending)||is_link($stamp))
+        throw new RuntimeException('CALENDAR_BATCH_PENDING');
+    if(!file_exists($stamp))return 'initial';
+    $value=is_file($stamp)?@file_get_contents($stamp,false,null,0,33):false;
+    if(!is_string($value)||!preg_match('/^[a-f0-9]{32}$/D',$value))
+        throw new RuntimeException('CALENDAR_BATCH_PENDING');
+    return $value;
+}
 function cmsCreationVersions(string $dir,string $id): array {
+    $generation=cmsCreationGeneration($dir);
     if(!cmsCreationId($id))throw new RuntimeException('CREATION_ID');
     $paths=glob($dir.'/'.$id.'.*.json');
     if(!is_array($paths)||count($paths)>9999)throw new RuntimeException('CREATION_FILES');
@@ -1971,14 +1985,20 @@ function cmsCreationVersions(string $dir,string $id): array {
     rsort($versions,SORT_NUMERIC);
     if($versions && ($versions[count($versions)-1]!==1 || count($versions)!==$versions[0]))
         throw new RuntimeException('CREATION_GAP');
+    if(cmsCreationGeneration($dir)!==$generation)
+        throw new RuntimeException('CALENDAR_BATCH_PENDING');
     return $versions;
 }
 function cmsCreationRead(string $dir,string $id,?int $version=null): ?array {
     if(!cmsCreationId($id))return null;
+    $generation=cmsCreationGeneration($dir);
     $versions=cmsCreationVersions($dir,$id);
     $version=$version??($versions[0]??null);
-    if($version===null)return null;
-    if(!in_array($version,$versions,true))return null;
+    if($version===null||!in_array($version,$versions,true)){
+        if(cmsCreationGeneration($dir)!==$generation)
+            throw new RuntimeException('CALENDAR_BATCH_PENDING');
+        return null;
+    }
     $path=$dir.'/'.$id.'.'.sprintf('%04d',$version).'.json';
     if(is_link($path)||!is_file($path)||filesize($path)>100000)
         throw new RuntimeException('CREATION_FILE');
@@ -1987,9 +2007,12 @@ function cmsCreationRead(string $dir,string $id,?int $version=null): ?array {
     $data=json_decode($raw,true,32,JSON_THROW_ON_ERROR);
     if(!is_array($data)||($data['id']??null)!==$id||($data['version']??null)!==$version)
         throw new RuntimeException('CREATION_FILE');
+    if(cmsCreationGeneration($dir)!==$generation)
+        throw new RuntimeException('CALENDAR_BATCH_PENDING');
     return $data;
 }
 function cmsCreationList(string $dir): array {
+    $generation=cmsCreationGeneration($dir);
     $paths=glob($dir.'/c-*.0001.json');
     if(!is_array($paths)||count($paths)>250)throw new RuntimeException('CREATION_CAPACITY');
     $out=[];
@@ -2002,6 +2025,8 @@ function cmsCreationList(string $dir): array {
     }
     uasort($out,static fn(array $a,array $b):int=>
         strcmp((string)$b['recorded_at'],(string)$a['recorded_at']));
+    if(cmsCreationGeneration($dir)!==$generation)
+        throw new RuntimeException('CALENDAR_BATCH_PENDING');
     return $out;
 }
 function cmsCreationDuplicateCheck(string $kind,string $slug,
@@ -2320,6 +2345,25 @@ function cmsStudioNavigationHtml(bool $creation=false,bool $atelier=false): stri
     foreach($anchors as $id=>$label)$html.='<a href="#'.$id.'">'.$label.'</a>';
     return $html.'</nav>';
 }
+/** Same atomic mutex for ordinary saves and calendar batches. OVH flock
+ * alone is insufficient; retain it for coordination with pre-existing readers. */
+function cmsCreationWriteLocked(string $dir,callable $operation): mixed {
+    $mutex=$dir.'/.creation-writer';
+    if(!@mkdir($mutex,0700))throw new RuntimeException('CREATION_LOCK');
+    $lock=null;
+    try{
+        cmsCreationGeneration($dir);
+        $lockPath=$dir.'/catalog.lock';
+        if(is_link($lockPath))throw new RuntimeException('CREATION_LOCK');
+        $lock=@fopen($lockPath,'c');
+        if(!is_resource($lock)||!@flock($lock,LOCK_EX|LOCK_NB)||!@chmod($lockPath,0600))
+            throw new RuntimeException('CREATION_LOCK');
+        return $operation();
+    }finally{
+        if(is_resource($lock)){flock($lock,LOCK_UN);fclose($lock);}
+        @rmdir($mutex);
+    }
+}
 function cmsCreationSave(string $private,array $posted,array $catalog,
     int $expected,?string $id=null,?array $aiBrief=null,?array $aiContent=null,
     ?array $sourceBinding=null,array $canonical=[]): array {
@@ -2345,12 +2389,8 @@ function cmsCreationSave(string $private,array $posted,array $catalog,
         throw new InvalidArgumentException('CREATION_INCOMPLETE');
     $slug=cmsCreationSlug($title);
     $dir=cmsCreationDir($private);
-    $lockPath=$dir.'/catalog.lock';
-    if(is_link($lockPath))throw new RuntimeException('CREATION_LOCK');
-    $lock=fopen($lockPath,'c');
-    if(!$lock || !flock($lock,LOCK_EX))throw new RuntimeException('CREATION_LOCK');
-    try{
-        if(!@chmod($lockPath,0600))throw new RuntimeException('CREATION_LOCK');
+    return cmsCreationWriteLocked($dir,static function()use($dir,$id,$expected,$kind,$title,
+        $angle,$summary,$note,$date,$state,$fields,$slug,$posted,$catalog,$canonical,$sourceBinding,$aiBrief,$aiContent):array{
         $all=cmsCreationList($dir);
         $previous=$id===null?null:($all[$id]??null);
         // Relationship is trusted server metadata. It cannot be introduced,
@@ -2497,7 +2537,7 @@ function cmsCreationSave(string $private,array $posted,array $catalog,
                 throw new RuntimeException('CREATION_STORE');
         }finally{if(is_file($temp))@unlink($temp);}
         return $record;
-    }finally{flock($lock,LOCK_UN);fclose($lock);}
+    });
 }
 /** P1C-B: provider-independent brief contract. No model or transport is enabled by default. */
 function cmsAiDailyLimit(array $cfg,int $limit): int {
@@ -3351,6 +3391,13 @@ function cmsCalendarPlan(array $creations,string $month,
        'undated_count'=>count($undated)];
 }
 
+/** Workshop dates are managed individually. Even a workshop with no scripts
+ * may have pending Coral work or alter the next-workshop ordering. */
+function cmsCalendarBatchEligible(array $item): bool {
+    return ($item['target_date']??null)===null&&!isset($item['source_binding'])
+        &&($item['kind']??null)!=='atelier'&&($item['reviewed']??null)===false
+        &&($item['contract']??null)==='cdc-editorial-new-content-v1';
+}
 /** Read-only editorial schedule preview. Explicitly selected private drafts only;
  * never create content, mutate dates, call a provider or authorize publication. */
 function cmsCalendarSuggest(array $creations,array $catalog,array $selected,
@@ -3384,7 +3431,8 @@ function cmsCalendarSuggest(array $creations,array $catalog,array $selected,
         $item=$records[$id];$reason=null;
         if(($item['target_date']??null)!==null)$reason='already_dated';
         elseif(isset($item['source_binding']))$reason='published_binding';
-        elseif($item['kind']==='atelier'&&isset($item['atelier_scripts']))$reason='workshop_narrations';
+        elseif($item['kind']==='atelier')$reason='workshop_individual';
+        elseif(!cmsCalendarBatchEligible($item))$reason='version_unavailable';
         elseif(!is_int($item['version']??null)||$item['version']<1||$item['version']>=9999)
             $reason='version_unavailable';
         else{
@@ -3429,6 +3477,86 @@ function cmsCalendarSuggest(array $creations,array $catalog,array $selected,
     usort($proposals,static fn(array $a,array $b):int=>strcmp($a['target_date'],$b['target_date']));
     return ['proposals'=>$proposals,'blocked'=>$blocked,'remaining'=>count($pool),
         'publication_authorized'=>false];
+}
+
+/** Adapted from #259: re-propose under the same writer lock, stage every
+ * immutable revision, then commit with a replay guard and no overwrite. */
+function cmsCalendarApply(string $private,array $catalog,array $selected,string $start,
+    int $weeks,int $cadence,array $expectedProposals): array {
+    if(!$expectedProposals||count($expectedProposals)>12)
+        throw new InvalidArgumentException('CALENDAR_CONFIRM_INPUT');
+    $dir=cmsCreationDir($private);
+    return cmsCreationWriteLocked($dir,static function()use($dir,$catalog,$selected,$start,
+        $weeks,$cadence,$expectedProposals):array{
+        $current=cmsCreationList($dir);
+        $now=cmsCalendarSuggest($current,$catalog,$selected,$start,$weeks,$cadence);
+        if($now['proposals']!==$expectedProposals)
+            throw new RuntimeException('CALENDAR_CONFIRM_STALE');
+        $generation=bin2hex(random_bytes(16));
+        $stage=$dir.'/.calendar-stage-'.$generation;$pending=$dir.'/.calendar-batch-pending';
+        if(!@mkdir($stage,0700))throw new RuntimeException('CREATION_STORE');
+        $hashes=[];$installed=[];$pendingOwned=false;$sealed=false;$keepJournal=false;
+        $write=static function(string $path,string $contents):void {
+            if(file_put_contents($path,$contents,LOCK_EX)!==strlen($contents)||!@chmod($path,0600))
+                throw new RuntimeException('CREATION_STORE');
+        };
+        try{
+            foreach($expectedProposals as $proposal){
+                $old=$current[$proposal['id']];
+                if(!cmsCalendarBatchEligible($old))throw new RuntimeException('CALENDAR_CONFIRM_STALE');
+                $next=$old;$next['target_date']=$proposal['target_date'];
+                $next['version']=$old['version']+1;$next['recorded_at']=gmdate('Y-m-d\TH:i:s\Z');
+                $name=$old['id'].'.'.sprintf('%04d',$next['version']).'.json';
+                if(file_exists($dir.'/'.$name)||is_link($dir.'/'.$name))
+                    throw new RuntimeException('CALENDAR_CONFIRM_STALE');
+                $json=json_encode($next,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+                if(strlen($json)>100000)throw new RuntimeException('CREATION_SIZE');
+                $hashes[$name]=hash('sha256',$json);$write($stage.'/'.$name,$json);
+            }
+            $write($stage.'/manifest.json',json_encode(['generation'=>$generation,
+                'new_sha256'=>$hashes],JSON_THROW_ON_ERROR));
+            $write($stage.'/generation',$generation);
+            if(!@rename($stage,$pending))throw new RuntimeException('CREATION_STORE');
+            $pendingOwned=true;
+            foreach($hashes as $name=>$sha){
+                if(!@link($pending.'/'.$name,$dir.'/'.$name))throw new RuntimeException('CREATION_STORE');
+                $installed[]=$name;
+            }
+            if(!@rename($pending.'/generation',$dir.'/.calendar-batch-generation'))
+                throw new RuntimeException('CREATION_STORE');
+            $sealed=true;
+            // Publish all revisions together from the readers' perspective.
+            // Retire via directory rename, so crash recovery metadata always
+            // remains intact until publication is atomically visible.
+            if(!@rename($pending,$stage))throw new RuntimeException('CALENDAR_CONFIRM_RECHECK');
+            $pendingOwned=false;
+            return $expectedProposals;
+        }catch(Throwable $error){
+            if($pendingOwned&&!$sealed){
+                foreach($installed as $name){
+                    $path=$dir.'/'.$name;
+                    if(is_link($path)||@hash_file('sha256',$path)!==$hashes[$name]||!@unlink($path))
+                        $keepJournal=true;
+                }
+                // Even a rolled-back batch may have raced an earlier reader.
+                // Bump generation before removing the pending marker so that
+                // no observation of those transient files can be accepted.
+                if(!$keepJournal){
+                    $write($pending.'/generation',bin2hex(random_bytes(16)));
+                    if(@rename($pending.'/generation',$dir.'/.calendar-batch-generation')
+                        &&@rename($pending,$stage))$pendingOwned=false;
+                }
+            }
+            if($pendingOwned)throw new RuntimeException('CALENDAR_CONFIRM_RECHECK',0,$error);
+            throw $error;
+        }finally{
+            if(!$pendingOwned){
+                foreach(array_merge(array_keys($hashes),['generation','manifest.json']) as $name)
+                    if(is_file($stage.'/'.$name))@unlink($stage.'/'.$name);
+                @rmdir($stage);
+            }
+        }
+    });
 }
 
 /** Catalogue-grounded discovery: ideas and research questions, never claims.

@@ -8,7 +8,7 @@ function idea(string $id,string $kind,string $title,?string $date,
     string $state='draft'):array{
     return ['contract'=>'cdc-editorial-new-content-v1','id'=>$id,
         'kind'=>$kind,'title'=>$title,'target_date'=>$date,'state'=>$state,
-        'version'=>1,'origin'=>'manual'];
+        'version'=>1,'origin'=>'manual','reviewed'=>false];
 }
 $items=[
  'c-000000000000000000000001'=>idea('c-000000000000000000000001',
@@ -129,7 +129,9 @@ foreach([
     catch(InvalidArgumentException $e){$rejected=$e->getMessage()==='CALENDAR_PREVIEW_INPUT';}
     requireCalendar($rejected,'PREVIEW_INVALID_INPUT');
 }
-// Grouped confirmation against real append-only private files.
+// Workshops cannot enter batch planning, even before narration is generated.
+requireCalendar(cmsCalendarSuggest($records,$existing,[$unselected['id']],'2026-11-30',2,2)['blocked'][0]['reason']
+    ==='workshop_individual','WORKSHOP_BATCH_EXCLUDED');
 $topicCatalog=[];$topicCanonical=[];$topicGuides=[];
 foreach([
     ['recette:amok-trey','recette','Amok Trey','recipes'],

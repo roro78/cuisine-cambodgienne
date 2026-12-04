@@ -374,6 +374,12 @@ if($method==='POST'){
         header('Content-Type: text/plain; charset=UTF-8');
         if(!$auth){http_response_code(403);exit('Connexion privée requise. Rechargez le Studio et reconnectez-vous.');}
     }
+    if(isset($_POST['calendar_confirm'])&&(!$auth||!isset($_GET['calendar'])
+        ||isset($_GET['new'])||isset($_GET['publications'])
+        ||count($_POST)!==4||array_diff(array_keys($_POST),
+            ['calendar_confirm','calendar_token','calendar_consent','csrf']))){
+        http_response_code($auth?422:403);exit('Action calendrier invalide.');
+    }
     // Export is intentionally READ ONLY: accept no other form action or fields.
     if(isset($_POST['export_narrations']) &&
         (count($_POST)!==4 || array_diff(array_keys($_POST),
@@ -492,7 +498,7 @@ if($auth){
         $creationDir=cmsCreationDir($private);
         $creations=cmsCreationList($creationDir);
     }catch(Throwable $e){cmsUnavailable();}
-    // A calendar is only a READ-ONLY view. A failure in its projection must not
+    // Calendar GET is read-only. A failure in its projection must not
     // hide the whole CMS or masquerade as an expired login. Fail closed for the
     // affected view, preserve all private drafts and report a safe diagnostic.
     if($calendarMode){
@@ -502,6 +508,29 @@ if($auth){
                 $topicGuides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);
                 $calendarTopics=cmsCalendarTopicSuggestions($catalog,$canonicalById,$topicGuides,$creations);
             }catch(Throwable $e){$calendarTopicsError='Catalogue éditorial indisponible ou incohérent. Aucun sujet proposé.';}
+        }
+        if($method==='POST'&&isset($_POST['calendar_confirm'])){
+            try{
+                $pending=$_SESSION['calendar_confirmation']??null;
+                if($_POST['calendar_confirm']!=='1'||($_POST['calendar_consent']??null)!=='1'
+                    ||!is_array($pending)||!is_string($_POST['calendar_token']??null)
+                    ||!hash_equals($pending['token'],$_POST['calendar_token'])
+                    ||$pending['expires']<time()
+                    ||$pending['start']!==(new DateTimeImmutable('next monday',new DateTimeZone('Europe/Paris')))->format('Y-m-d'))
+                    throw new RuntimeException('CALENDAR_CONFIRM_STALE');
+                unset($_SESSION['calendar_confirmation']);
+                $saved=cmsCalendarApply($private,$catalog,$pending['selected'],$pending['start'],
+                    $pending['weeks'],$pending['cadence'],$pending['proposals']);
+                $_SESSION['calendar_saved_count']=count($saved);
+                header('Location: ?calendar=1&month='.substr($saved[0]['target_date'],0,7),true,303);exit;
+            }catch(Throwable $e){
+                http_response_code(409);
+                $error='Dates non confirmées ou stockage occupé. Vérifiez le calendrier actuel, puis préparez une nouvelle proposition. Aucune publication lancée.';
+            }
+        }
+        if(isset($_SESSION['calendar_saved_count'])){
+            $notice=(int)$_SESSION['calendar_saved_count'].' date(s) enregistrée(s) dans les brouillons privés. Aucune publication autorisée.';
+            unset($_SESSION['calendar_saved_count']);
         }
         try{
             $s=cmsCoralSettings($cfg);
@@ -1670,13 +1699,13 @@ $monthCellCount=(int)(ceil(($monthOffset+(int)$monthFirst->format('t'))/7)*7);
 $monthToday=(new DateTimeImmutable('now',new DateTimeZone('Europe/Paris')))->format('Y-m-d');
 ?>
 <?php
-// Explicit opt-in to a read-only preview. No saved revision or session receipt.
+// Explicit preview: no revision saved. The confirmation receipt is session-only.
 $calendarPreview=null;$calendarPreviewError='';$calendarPreviewWeeks=4;$calendarPreviewCadence=2;$calendarPreviewIds=[];
 $calendarPreviewStart=(new DateTimeImmutable('next monday',new DateTimeZone('Europe/Paris')))->format('Y-m-d');
-$calendarPreviewEligible=array_filter($creations,static fn(array $item):bool=>
-    ($item['target_date']??null)===null&&!isset($item['source_binding'])
-        &&!($item['kind']==='atelier'&&isset($item['atelier_scripts'])));
+$calendarPreviewEligible=array_filter($creations,'cmsCalendarBatchEligible');
+$calendarConfirmToken=null;
 if($method==='GET'&&($_GET['plan_preview']??null)==='1'){
+    unset($_SESSION['calendar_confirmation']);
     try{
         $weeksRaw=$_GET['plan_weeks']??'4';$cadenceRaw=$_GET['plan_cadence']??'2';
         $idsRaw=$_GET['plan_ids']??[];
@@ -1688,6 +1717,12 @@ if($method==='GET'&&($_GET['plan_preview']??null)==='1'){
         $calendarPreview=cmsCalendarSuggest($creations,$catalog,$idsRaw,
             $calendarPreviewStart,$calendarPreviewWeeks,$calendarPreviewCadence);
         $calendarPreviewIds=$idsRaw;
+        if($calendarPreview['proposals']){
+            $calendarConfirmToken=bin2hex(random_bytes(24));
+            $_SESSION['calendar_confirmation']=['token'=>$calendarConfirmToken,'expires'=>time()+900,
+                'selected'=>$idsRaw,'start'=>$calendarPreviewStart,'weeks'=>$calendarPreviewWeeks,
+                'cadence'=>$calendarPreviewCadence,'proposals'=>$calendarPreview['proposals']];
+        }
     }catch(Throwable $ignored){
         $calendarPreviewError='Impossible de préparer cette proposition. Rouvrez le calendrier et sélectionnez des projets actuels.';
     }
@@ -1719,7 +1754,7 @@ if($method==='GET'&&($_GET['plan_preview']??null)==='1'){
 <summary>Proposer un programme éditorial</summary>
 <p class="small muted">Répartir les brouillons sélectionnés entre les catégories, à partir du lundi
 <?= cmsEsc($calendarPreviewStart) ?>. Les dates existantes restent intactes.
-La prévisualisation ne modifie aucune date. Aucune génération IA ou publication.</p>
+La prévisualisation ne modifie aucune date. Les dates d’atelier se règlent dans leur fiche pour protéger le suivi Coral. Aucune génération IA ou publication.</p>
 <?php if(!$calendarPreviewEligible): ?>
 <p class="small muted">Aucun brouillon non daté à sélectionner. Créez un projet depuis le Studio.</p>
 <?php else: ?>
@@ -1761,14 +1796,24 @@ La prévisualisation ne modifie aucune date. Aucune génération IA ou publicati
 <?php endforeach; ?>
 <?php $previewReasons=['already_dated'=>'Date déjà renseignée','published_binding'=>'Fiche publique liée',
 'duplicate'=>'Doublon détecté','similar_title'=>'Titre proche : vérification nécessaire',
-'workshop_narrations'=>'Atelier avec narrations : dates à gérer dans la fiche',
+'workshop_individual'=>'Atelier : dates à gérer dans la fiche',
 'version_unavailable'=>'Version non disponible']; ?>
 <?php foreach($calendarPreview['blocked'] as $blocked): ?>
 <p class="small muted"><?= cmsEsc($blocked['title']) ?> — <?= cmsEsc($previewReasons[$blocked['reason']]) ?></p>
 <?php endforeach; ?>
 <p class="small muted"><?= (int)$calendarPreview['remaining'] ?> projet(s) sans créneau disponible.
 Les dates déjà enregistrées et les projets écartés ne seront pas modifiés.</p>
-<p class="small muted">Aucune date n’a été enregistrée par cet aperçu. Pour fixer une date, ouvrez le brouillon concerné.</p>
+<p class="small muted">Aucune date n’a été enregistrée par cet aperçu.</p>
+<?php if($calendarConfirmToken!==null): ?>
+<form method="post" action="?calendar=1&amp;month=<?= cmsEsc($calendarMonth) ?>" class="stack">
+<input type="hidden" name="csrf" value="<?= cmsEsc($_SESSION['csrf']) ?>">
+<input type="hidden" name="calendar_token" value="<?= cmsEsc($calendarConfirmToken) ?>">
+<input type="hidden" name="calendar_confirm" value="1">
+<label><input type="checkbox" name="calendar_consent" value="1" required>
+Confirmer uniquement les dates proposées, dans les brouillons privés.</label>
+<button type="submit">Enregistrer les dates proposées</button>
+</form>
+<?php endif; ?>
 <?php endif; ?>
 </details>
 <div class="calendar-month" aria-label="Grille mensuelle <?= cmsEsc($calendarMonth) ?>">

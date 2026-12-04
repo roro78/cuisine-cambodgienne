@@ -274,6 +274,45 @@ try{
   const staleTopic=await context.request.get(origin+'/gestion-contenus/?new=1&topic='+ 'f'.repeat(32));
   assert.equal(staleTopic.status(),409,'unissued topic rejected');
   assert.deepEqual(await calendarFiles(),calendarBefore,'calendar projections and topic prefill never change private revisions');
+  // Confirm through the real PHP entry point with two independent sessions.
+  const scheduledId=Object.keys(calendarBefore).find(n=>n.endsWith('.0001.json')&&n!==cid+'.0001.json').slice(0,-10);
+  const planUrl=planner+'&plan_preview=1&plan_ids%5B%5D='+encodeURIComponent(scheduledId);
+  const confirmationData=async p=>{
+    const f=p.locator('form:has([name=calendar_confirm])');
+    return await f.evaluate(form=>({...Object.fromEntries(new FormData(form)),calendar_consent:'1'}));
+  };
+  await page.goto(planUrl);
+  const confirmForm=await confirmationData(page);
+  assert.deepEqual(await calendarFiles(),calendarBefore,'issuing a receipt does not change revisions');
+  const staleContext=await browser.newContext();
+  await staleContext.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const stalePage=await staleContext.newPage();
+  await stalePage.goto(origin+'/gestion-contenus/');
+  await stalePage.locator('[name=username]').fill('fixture-admin');
+  await stalePage.locator('[name=password]').fill('synthetic-login-only');
+  await stalePage.locator('button[name=login]').click();
+  await stalePage.locator('.ux-home').waitFor();
+  await stalePage.goto(planUrl);
+  const staleCalendarForm=await confirmationData(stalePage);
+  const forged=await context.request.post(planner,{form:{...confirmForm,calendar_token:'f'.repeat(48)},maxRedirects:0});
+  assert.equal(forged.status(),409,'unissued receipt rejected');
+  const badCsrf=await context.request.post(planner,{form:{...confirmForm,csrf:'f'.repeat(48)},maxRedirects:0});
+  assert.equal(badCsrf.status(),403,'calendar action is protected by CSRF');
+  const multipleActions=await context.request.post(planner,{form:{...confirmForm,prepare_next_workshop:'1'},maxRedirects:0});
+  assert.equal(multipleActions.status(),422,'calendar cannot piggyback on Coral');
+  await page.getByRole('checkbox',{name:/Confirmer uniquement les dates/}).check();
+  await page.getByRole('button',{name:'Enregistrer les dates proposées'}).click();
+  await page.getByText('1 date(s) enregistrée(s) dans les brouillons privés. Aucune publication autorisée.').waitFor();
+  const staleConfirm=await staleContext.request.post(planner,{form:staleCalendarForm,maxRedirects:0});
+  assert.equal(staleConfirm.status(),409,'other session cannot confirm the old revision');
+  await staleContext.close();
+  const duplicateConfirm=await context.request.post(planner,{form:confirmForm,maxRedirects:0});
+  assert.equal(duplicateConfirm.status(),409,'confirmation receipt cannot be reused');
+  const afterConfirm=await calendarFiles();
+  assert.deepEqual(Object.keys(afterConfirm).filter(n=>!(n in calendarBefore)),[scheduledId+'.0002.json']);
+  for(const [name,sha] of Object.entries(calendarBefore))assert.equal(afterConfirm[name],sha,'immutable prior revision');
+  console.log('CMS_CALENDAR_CONFIRM_BROWSER_PASS');
+
   await page.goto(planner);
   await page.locator(`a[href*="cid=${cid}"]`).click();
   assert.equal(new URL(page.url()).searchParams.get('cid'),cid);
