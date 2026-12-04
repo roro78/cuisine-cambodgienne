@@ -1,0 +1,158 @@
+{
+  "date_paris": "2026-12-04",
+  "pull_request": 273,
+  "initial_source_sha": "5210c12f5df1b57cac799f3973133e061657e2e3",
+  "root_cause": "Reference overlap was treated as identity, both in subject_conflict and workflow01 selection.",
+  "fix": "Keep subject_keys, locks and trigger. Exempt only a verified recipe/workshop pair, using source_id and matching snapshot.id/kind; preserve conservative behavior for unknown or contradictory cases.",
+  "schema_columns_changed": false,
+  "historical_editorial_data_rewritten": false,
+  "hardcoded_post_exception": false,
+  "qualification": {
+    "existing_postgres": 6,
+    "new_postgres": 14,
+    "selector_javascript_distinct": 12,
+    "all_pass": true,
+    "concurrency_overlap_asserted": true,
+    "historical_rows_restored": 12,
+    "before_bug_reproduced": true,
+    "forward_rollback_reapply_preserved_all_rows_keys_trigger": true,
+    "expired_reconcile": {
+      "pass": true,
+      "exact_historical_9_claimed_once": true,
+      "repeat_claim_empty": true,
+      "confirmed_publication_refused": true,
+      "all_other_rows_unchanged": true,
+      "facebook_preserved": true,
+      "production_io": false
+    },
+    "isolated_version": "PostgreSQL 16.14",
+    "target_version": "PostgreSQL 17.11",
+    "network": "none",
+    "production_io_during_qualification": false,
+    "prior_75_not_replayed_as_a_block": true
+  },
+  "delivery": {
+    "at": "2026-12-04T00:00:11.788836+00:00",
+    "status": "DELIVERED_VERIFIED",
+    "sql_applied": true,
+    "01_applied": true,
+    "before": {
+      "conflict8": true,
+      "conflict9": true,
+      "conflict_sha256": "2ec7f1f24b9b0bbcb92b824cda2cd05b3347fbf51d2e2acc3523a9332332ab66",
+      "keys_sha256": "1f51d1fcb4d8fe41f8f08b8b35d154bc4cabeddc88298e5700baa5c227afeadd",
+      "rows_checksum": "7c3865d3e34c52f91d443e72bfba5be2",
+      "trigger_sha256": "d5c054398dca268d6344f4807de50c153fe90b6e38a9e471477df7e53cadce23"
+    },
+    "after": {
+      "conflict8": false,
+      "conflict9": false,
+      "conflict_sha256": "a22662ed161c180453c21a6835aef13015f9b5ce4ff912cd4063ea1f08b68148",
+      "keys_sha256": "1f51d1fcb4d8fe41f8f08b8b35d154bc4cabeddc88298e5700baa5c227afeadd",
+      "rows_checksum": "7c3865d3e34c52f91d443e72bfba5be2",
+      "trigger_sha256": "d5c054398dca268d6344f4807de50c153fe90b6e38a9e471477df7e53cadce23"
+    },
+    "application_role_checks": [
+      {
+        "id": "8",
+        "editorial_kind": "recette",
+        "conflict": false
+      },
+      {
+        "id": "9",
+        "editorial_kind": "atelier",
+        "conflict": false
+      },
+      {
+        "id": "13",
+        "editorial_kind": "recette",
+        "conflict": false
+      }
+    ],
+    "published_01_version": "a9f5ecd8-8bbd-4677-8f32-282f42a54426",
+    "node_count": 49,
+    "other_workflows_unchanged": true,
+    "business_rows_unchanged": true,
+    "forward_sha256": "7c0e5b6d143e33f27c335425d472d2409ac1066d3f1d8b93705949d823a202f2"
+  },
+  "publication_9": {
+    "at": "2026-12-04T00:05:54.989247+00:00",
+    "status": "PUBLISHED_META_DB_VERIFIED",
+    "post": 9,
+    "old_container": "18457903471120388",
+    "new_container": "18458594101120388",
+    "instagram_post_id": "18095961266206213",
+    "instagram_permalink": "https://www.instagram.com/p/DggXkSaiHOg/",
+    "facebook_post_id": "1597867495706194",
+    "facebook_not_republished": true,
+    "approved_content_unchanged": true,
+    "all_other_rows_unchanged": true,
+    "post_8_unchanged": true,
+    "post_13": {
+      "status": "approved",
+      "fb_state": "pending",
+      "ig_state": "pending",
+      "facebook_post_id": null,
+      "instagram_post_id": null,
+      "source_id": "recette:num-banh-chok"
+    },
+    "normal_atomic_reservation_ready_transition_and_persistence": true,
+    "reminder_can_be_disabled": true
+  },
+  "current_restoration_point": {
+    "sha256": "49e8c75fc3b55233e921876011a14456ba0830ac827b85f884647b88cbbbd9a4",
+    "crc_verified": true,
+    "restore_qualified": {
+      "pass": true,
+      "restored_current_rows": 12,
+      "rows_checksum": "98e593aa82218c0161c340f5301da95e",
+      "function_definitions_exact": true,
+      "published_9_id_exact": true,
+      "postgresql": "16.14 isolated, target 17.11",
+      "network": "none"
+    },
+    "workflows": {
+      "01": {
+        "id": "G7jJCMw6bLQE7dD4",
+        "active": true,
+        "activeVersionId": "a9f5ecd8-8bbd-4677-8f32-282f42a54426",
+        "nodes": 49,
+        "sha256": "6b18e38f8a0dc125465090a708c4d30bb7470a1f7f7f207228152aa5998393c9"
+      },
+      "02": {
+        "id": "AVEoRlWHNF5oBlkS",
+        "active": true,
+        "activeVersionId": "e3703e48-ae76-402c-a1d4-308aad2f2b89",
+        "nodes": 17,
+        "sha256": "7f1970fd897cc1f1c131b2542123888060025c70d66f18ae35854410ded168c8"
+      },
+      "03": {
+        "id": "JGqZbuNzma9ZpD7H",
+        "active": true,
+        "activeVersionId": "a2503cc6-ff84-4901-8ea2-caa7f1ffc104",
+        "nodes": 23,
+        "sha256": "b158be3bc7b3e9e9dfed124a93a185347a2f0e70e4f570d41e30bb3fda696f70"
+      }
+    },
+    "credentials_exported": false,
+    "historical_original": false,
+    "previous_package_sha256": "86815d57c13ff8ef170f23a637b1d8afc086cf93de1b62c50422beeff29660fc",
+    "schema_columns_and_targeted_rollback_included": true
+  },
+  "before_backup_sha256": "5ff13910463095475d845ff23fcadcbf7fa92224bfa54a601a91938016d284da",
+  "private_backup_location": "LOCALAPPDATA/CuisineDuCambodge/receptions/identity-121-20261204/",
+  "historical_search": {
+    "result": "No match among 165 additional bounded JSON checks. Exact paths remain in private report. Historical fingerprints preserved in social-final-reception-20261204.json.",
+    "duration_seconds": 43.5,
+    "credentials_or_vault_accessed": false,
+    "reconstructed_original_claimed": false
+  },
+  "cleanup": {
+    "temporary_workflow_deleted_verified": "H0kPl3zjsb81oeNB",
+    "isolated_container_removed": true
+  },
+  "technical_reception": "PASS",
+  "operational_reception": "PENDING_OWNER_PHYSICAL_ANDROID_AND_REAL_REVISION",
+  "reminder_9_can_be_disabled": true,
+  "final_github_and_local_shas": "Recorded after merge/synchronization in final issue121 comment; not guessed before operations."
+}

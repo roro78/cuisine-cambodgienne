@@ -9,12 +9,25 @@ RETURNS text[] LANGUAGE sql IMMUTABLE STRICT AS $$
     WHERE reference ~ '^https://www[.]cuisine-du-cambodge[.]com/recettes/[a-z0-9-]+/$'
   ) keys
 $$;
+CREATE OR REPLACE FUNCTION cuisine_social.editorial_kind(source text, snapshot jsonb)
+RETURNS text LANGUAGE sql IMMUTABLE AS $$
+  SELECT CASE WHEN source ~ '^(recette|atelier|ingredient|technique|culture):[a-z0-9]+(-[a-z0-9]+)*$'
+    AND snapshot->>'id'=source
+    AND snapshot->>'kind'=split_part(source,':',1)
+    THEN snapshot->>'kind' END
+$$;
 CREATE OR REPLACE FUNCTION cuisine_social.subject_conflict(post_id bigint, source text, snapshot jsonb)
 RETURNS boolean LANGUAGE sql STABLE AS $$
   SELECT EXISTS (
     SELECT 1 FROM cuisine_social.posts other
     WHERE other.id<>post_id AND
       cuisine_social.subject_keys(other.source_id,other.source_snapshot) && cuisine_social.subject_keys(source,snapshot)
+      AND NOT COALESCE(
+        (cuisine_social.editorial_kind(source,snapshot)='recette'
+          AND cuisine_social.editorial_kind(other.source_id,other.source_snapshot)='atelier')
+        OR (cuisine_social.editorial_kind(source,snapshot)='atelier'
+          AND cuisine_social.editorial_kind(other.source_id,other.source_snapshot)='recette'),
+        FALSE)
   )
 $$;
 CREATE OR REPLACE FUNCTION cuisine_social.enforce_subject_guard()

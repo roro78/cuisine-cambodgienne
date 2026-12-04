@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
+import {fileURLToPath} from 'node:url';
 
 const read = file => JSON.parse(readFileSync(new URL('../automation/n8n/'+file, import.meta.url)));
 const draft = read('01-drafts-email-approval.json');
@@ -118,7 +119,7 @@ test('all twelve reviewed sources use verified square assets and accept only gro
   const {createHash}=await import('node:crypto');
   const {readdirSync}=await import('node:fs');
   const bundle=await build({
-    entryPoints:[new URL('../src/data/socialCatalog.ts',import.meta.url).pathname],
+    entryPoints:[fileURLToPath(new URL('../src/data/socialCatalog.ts',import.meta.url))],
     platform:'node',format:'esm',bundle:true,write:false,logLevel:'error',
   });
   const {getSocialCatalog}=await import('data:text/javascript;base64,'+
@@ -210,12 +211,47 @@ test('all twelve reviewed sources use verified square assets and accept only gro
   assert.deepEqual([...families].sort(),['atelier','culture','ingredient','recette','technique']);
 });
 
-test('recipe history excludes its atelier even when source IDs and JPEGs differ',()=>{
+test('history without a verified editorial nature keeps the conservative recipe/workshop overlap guard',()=>{
   const atelier={...samples[3],sourceReferences:[site+'/recettes/lok-lak/']};
   assert.throws(()=>take([atelier],[{source_id:'recette:lok-lak'}]),/aucune_source_inedite/);
   assert.throws(()=>take([samples[0]],[{source_id:'atelier:amok-demonstration',subject_keys:['atelier:amok-demonstration','recette:amok-trey']}]),/aucune_source_inedite/);
   const unrelated=take([atelier,samples[1]],[{source_id:'recette:lok-lak'}])[0];
   assert.equal(unrelated.json.sourceId,'ingredient:tamarin');
+});
+
+test('verified recipe and workshop history remain independent in both directions',()=>{
+  const atelier={...samples[3],sourceReferences:[site+'/recettes/lok-lak/']};
+  assert.equal(take([atelier],[{
+    source_id:'recette:lok-lak',editorial_kind:'recette',subject_keys:['recette:lok-lak'],
+  }])[0].json.sourceId,atelier.id);
+  assert.equal(take([samples[0]],[{
+    source_id:'atelier:amok-demonstration',editorial_kind:'atelier',
+    subject_keys:['atelier:amok-demonstration','recette:amok-trey'],
+  }])[0].json.sourceId,samples[0].id);
+});
+
+test('verified editorial nature does not permit duplicate recipes or duplicate workshops',()=>{
+  for(const source of [samples[0],{...samples[3],sourceReferences:[site+'/recettes/lok-lak/']}]){
+    assert.throws(()=>take([source],[{
+      source_id:source.id,editorial_kind:source.kind,subject_keys:[source.id],
+    }]),/aucune_source_inedite/);
+  }
+  assert.throws(()=>take([{...samples[3],sourceReferences:[site+'/recettes/lok-lak/']}],[{
+    source_id:'atelier:another-lok-lak-workshop',editorial_kind:'atelier',
+    subject_keys:['atelier:another-lok-lak-workshop','recette:lok-lak'],
+  }]),/aucune_source_inedite/);
+});
+
+test('missing, unknown and contradictory history families never grant a cross-family exemption',()=>{
+  const atelier={...samples[3],sourceReferences:[site+'/recettes/lok-lak/']};
+  for(const editorial_kind of [null,undefined,'unknown','atelier']){
+    assert.throws(()=>take([atelier],[{
+      source_id:'recette:lok-lak',editorial_kind,subject_keys:['recette:lok-lak'],
+    }]),/aucune_source_inedite/);
+  }
+  assert.throws(()=>take([{...atelier,kind:undefined}],[{
+    source_id:'recette:lok-lak',editorial_kind:'recette',subject_keys:['recette:lok-lak'],
+  }]),/aucune_source_inedite/);
 });
 
 test('recipe links require the canonical site and full recipe path',()=>{

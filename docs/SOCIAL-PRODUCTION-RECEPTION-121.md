@@ -1,5 +1,46 @@
 # Réception technique et restauration — #121
 
+## Correction métier reçue — 4 décembre 2026
+
+Ce point prévaut sur la réception partielle ci-dessous. La [PR #273](https://github.com/roro78/cuisine-cambodgienne/pull/273) corrige durablement la distinction recette/atelier et porte les preuves de livraison. Les SHA GitHub et locaux finaux sont consignés dans le [registre #121](https://github.com/roro78/cuisine-cambodgienne/issues/121) après fusion et synchronisation.
+
+### Cause et correction
+
+subject_keys rapproche une identité et ses références. Ce rapprochement servait également de verdict définitif dans subject_conflict et dans le sélecteur JavaScript de 01. Ainsi l'atelier Lok Lak nº 9 était assimilé à la recette nº 8.
+
+Les anciennes clés, les verrous consultatifs ordonnés, le trigger, les contraintes et les signatures sont conservés. Le helper SQL additif editorial_kind(source,snapshot) reconnaît uniquement un source_id typé valide dont snapshot.id et snapshot.kind concordent. subject_conflict ignore l'intersection seulement entre une recette et un atelier tous deux fiables, dans les deux sens. Même famille, nature inconnue, identité contradictoire et historique incomplet gardent la protection conservatrice. COALESCE(...,FALSE) empêche un NULL SQL d'affaiblir ce contrôle. Aucune colonne, catégorie, exception nº 9 ou référence historique modifiée.
+
+Le SQL seul ne suffisait pas : le sélecteur de 01 construisait indépendamment le même faux doublon. L'historique ne projette désormais que la nature vérifiée, sans exporter le snapshot complet. Le différentiel publié touche deux nœuds de 01 sur 49, avec identifiants, paramètres persistants, credentials référencés, horaires et graphe conservés. Version active de 01 : a9f5ecd8-8bbd-4677-8f32-282f42a54426. 02/03 restent strictement inchangés, actifs à midi/chaque heure ; 01 reste actif à 07 h Europe/Paris et la liaison 02 → 03 est conservée.
+
+### Qualification et régularisation nº 9
+
+Défaut reproduit sur les 12 lignes LIVE restaurées dans PostgreSQL isolé 16.14, sans réseau ni montage de production. Forward, rollback puis réapplication conservent les empreintes des lignes, des clés et du trigger. 6 tests PostgreSQL directement concernés et 14 tests ciblés PASS : doublons de chaque famille, deux directions recette/atelier, inconnus, historiques incomplets, concurrence réelle avec chevauchement prouvé, publication confirmée et reprise idempotente. Les 12 contrôles distincts du sélecteur sont reçus ; le chemin de fixture Windows utilise fileURLToPath. Les 75 qualifications acquises ne sont pas rejouées en bloc. Cible LIVE PostgreSQL 17.11, fonctions appliquées et relues avec le rôle applicatif.
+
+Livraison via le canal administrateur Supabase CLI déjà authentifié du projet Cuisine, puis API officielle n8n pour le seul différentiel 01. Les 12 lignes métier restent strictement inchangées pendant cette livraison. Aucune nouvelle clé, élévation de rôle, désactivation du garde ou restauration de lignes.
+
+Après nouvelle preuve Meta sans doublon, ancien conteneur 18457903471120388 confirmé expiré, approbation/droits/sceau et JPEG immuable vérifiés, une réservation atomique conditionnelle réconcilie la ligne partiellement publiée. Le SQL opérateur générique social-instagram-expired-reconcile.sql refuse un second claim et une publication déjà confirmée ; il n'est pas ajouté à un cron. Création et persistance utilisent les interpréteurs et gardes habituels ; réservation, READY, submitting, publication et persistance reprennent le parcours 03 ciblé. Dans le workflow temporaire, la revue des conflits est seulement restreinte davantage à l'identifiant ciblé.
+
+**Nº 9 publié et vérifié :** conteneur 18458594101120388, identifiant Instagram **18095961266206213**, [publication](https://www.instagram.com/p/DggXkSaiHOg/). Meta confirme le conteneur PUBLISHED et la légende exactement approuvée ; PostgreSQL indique global/FB/IG published. Facebook reste 1597867495706194, sans nouvel appel de publication Facebook. Nº 8 et toutes les autres lignes sont strictement inchangés. Le nº 13 recette:num-banh-chok reste approved, FB/IG pending, sans identifiants Meta, en attente nominale du cycle naturel. **Le rappel quotidien nº 9 peut être désactivé** ; aucune automatisation de rappel n'est modifiée par cette mission.
+
+### Restauration et nettoyage
+
+Migration : automation/n8n/sql/social-editorial-identity.sql, transaction avec verrou de table et délais bornés. Rollback exact qualifié : restaurer d'abord la version 01 sauvegardée et sa version publiée d'origine, puis appliquer social-editorial-identity-rollback.sql. Le helper additif reste présent pour les exécutions déjà en vol. Ne jamais utiliser ici le script historique qui désinstalle tout le garde. Un rollback de définition ne retire ni publication Meta ni identifiant définitivement enregistré et ne doit jamais écraser une décision intervenue depuis.
+
+Recherche finale bornée : 165 JSON supplémentaires, dont 66 locaux et 99 VPS, en 43,5 secondes ; aucune correspondance avec les trois empreintes historiques, aucune erreur ou limite atteinte. Les chemins précis restent dans le rapport privé ; les anciennes empreintes restent conservées dans la preuve précédente. Aucun fichier reconstruit n'est présenté comme original.
+
+Un point actuel complet du périmètre contient les trois exports LIVE, quatre définitions de fonctions, trigger, contraintes, index et les 12 lignes après publication. Restauration réellement vérifiée dans PostgreSQL isolé : empreinte globale et définitions exactes, nº 9 publié sous le bon ID. Archive CRC vérifiée, SHA-256 49e8c75fc3b55233e921876011a14456ba0830ac827b85f884647b88cbbbd9a4. Point avant modification et point actuel conservés hors Git dans LOCALAPPDATA/CuisineDuCambodge/receptions/identity-121-20261204/. Les credentials restent dans les mécanismes existants ; aucune valeur exportée.
+
+Le workflow temporaire inactif H0kPl3zjsb81oeNB est supprimé, absence vérifiée HTTP 404. Le conteneur PostgreSQL de qualification est supprimé. [Preuve expurgée et résultats](proofs/social-editorial-identity-20261204.json).
+
+### Réception restant au propriétaire
+
+Opérations techniques restantes : **reçues**. Réception opérationnelle complète : **non déclarée**, car deux critères contractuels restent à réaliser :
+
+1. Sur un téléphone Android physique, ouvrir le dernier formulaire réel reçu, vérifier image/légendes, champs lisibles, boutons, défilement et confirmation de la décision choisie par le propriétaire. Aucun test physique n'est simulé par le contrôle HTTP.
+2. Sur un prochain brouillon que le propriétaire souhaite réellement corriger, demander une révision légitime depuis ce formulaire ; vérifier le renvoi immédiat, la nouvelle version non approuvée, le contenu demandé et l'historique conservé. Vérifier qu'un ancien formulaire ne peut plus décider, puis faire prendre au propriétaire l'approbation ou le refus réel. Ne pas modifier le nº 13 pour fabriquer cette recette ni créer de publication factice.
+
+Le registre #121 reste ouvert pour cette réception propriétaire. Aucun nouveau coût payant, déploiement OVH ou chantier photographique associé.
+
 ## Finalisation autorisée — 4 décembre 2026
 
 La [PR #272](https://github.com/roro78/cuisine-cambodgienne/pull/272) consolide la branche `chore/social-technical-release-121` vers `main`. Cette réception complète et prévaut sur les conditions historiques ci-dessous. Le SHA de fusion GitHub, les SHA locaux et le sort définitif de #271 sont consignés dans le commentaire final du [registre #121](https://github.com/roro78/cuisine-cambodgienne/issues/121), après exécution des opérations. Le rapport de reprise est [la finalisation existante](SOCIAL-REVISIONS-121-FINALISATION-20261203.md).
