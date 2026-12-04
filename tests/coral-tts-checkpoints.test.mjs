@@ -8,8 +8,8 @@ import {backupCoralMedia,restoreCoralMedia} from '../scripts/coral-media-backup.
 function fixtureText(){return 'Texte fictif de qualification, sans recommandation culinaire ni voix réelle. '.repeat(18);}
 function fakeExchange({cut=false,onCall=()=>{}}={}){let calls=0;return {count:()=>calls,exchange:async({event})=>{
  calls++;onCall(calls);const id='resp_fake_'+calls,text=event.response.input[0].content[0].text;
- return {async *[Symbol.asyncIterator](){yield {type:'response.created',response:{id}};yield {type:'response.output_audio.delta',response_id:id,delta:Buffer.alloc(4800).toString('base64')};if(cut)return;
-  yield {type:'response.output_audio.done',response_id:id};yield {type:'response.output_audio_transcript.done',response_id:id,transcript:text};
+ return {async *[Symbol.asyncIterator](){yield {type:'response.created',response:{id}};yield {type:'response.output_audio.delta',response_id:id,item_id:'item_narration',output_index:0,content_index:0,delta:Buffer.alloc(4800).toString('base64')};if(cut)return;
+  yield {type:'response.output_audio.done',response_id:id,item_id:'item_narration',output_index:0,content_index:0};yield {type:'response.output_audio_transcript.done',response_id:id,item_id:'item_narration',output_index:0,content_index:0,transcript:text};
   yield {type:'response.done',response:{id,status:'completed',usage:{input_tokens:20,output_tokens:22,input_token_details:{text_tokens:20,audio_tokens:0},output_token_details:{text_tokens:2,audio_tokens:20}}}};
  }};
 }};}
