@@ -429,13 +429,14 @@ export async function createJobGateway({root,token,provider,ttsJobs=null,realTts
     release:{method:'stageRelease',max:16000},
     'build-inputs':{method:'stageBuildInputs',max:CORAL_BUILD_PACKET_MAX}
   };
+  const stagingEngine=realStagingJobs??realTtsJobs;
   async function stageCompletedJob(id,route,body){
-    if(!realStagingJobs||active.has(id))throw Error('JOB_REAL_STAGING_DISABLED_OR_BUSY');
+    if(!stagingEngine||active.has(id))throw Error('JOB_REAL_STAGING_DISABLED_OR_BUSY');
     const folder=path(id),saved=JSON.parse(await safeRead(join(folder,'request.json')));
     if(!isRealSpeech(saved.request))throw Error('JOB_REAL_STAGING_CONTRACT');
     const lock=join(folder,'.'+route+'-operation.lock');
     await mkdir(lock,{mode:0o700});
-    try{return await realStagingJobs[stageMethods[route].method](saved.request,id,folder,body);}
+    try{return await stagingEngine[stageMethods[route].method](saved.request,id,folder,body);}
     finally{await rmdir(lock);}
   }
   const server=createServer(async(req,res)=>{
@@ -448,7 +449,7 @@ export async function createJobGateway({root,token,provider,ttsJobs=null,realTts
     if(!match||!((match[2]==='resume'||stage)?req.method==='POST':match[2]?req.method==='GET':['GET','PUT'].includes(req.method)))return send(404,{error:'NOT_FOUND'});
     try{
       if(stage){
-        if(!realStagingJobs)return send(404,{error:'NOT_FOUND'});
+        if(!stagingEngine)return send(404,{error:'NOT_FOUND'});
         let bytes=0;const chunks=[];
         for await(const chunk of req){bytes+=chunk.length;if(bytes>stage.max)return send(413,{error:'REQUEST_SIZE'});chunks.push(chunk);}
         return send(202,await stageCompletedJob(match[1],match[2],JSON.parse(Buffer.concat(chunks).toString('utf8'))));
@@ -495,6 +496,11 @@ export function editorialJobRuntimeConfig(env=process.env){
   if(existsSync(join(root,'.restore-review-required')))throw Error('JOB_RESTORE_REVIEW_REQUIRED');
   const providerKind=env.CDC_EDITORIAL_JOB_PROVIDER||'ollama';
   if(!['ollama','openai-coral'].includes(providerKind))throw Error('JOB_PROVIDER_KIND');
+  const permanentWorkshop=env.CDC_CORAL_PERMANENT_WORKSHOP_ENABLED==='true';
+  if(permanentWorkshop&&(env.CDC_CORAL_COMPLETE_WORKSHOP_ENABLED==='true'
+    ||env.CDC_CORAL_COMPLETE_WORKSHOP_QUALIFIED!=='true'||providerKind!=='openai-coral'
+    ||env.CDC_CORAL_EXTERNAL_MODEL!=='gpt-6-luna'
+    ||Number(env.CDC_CORAL_EXTERNAL_MONTHLY_USD)!==.75))throw Error('JOB_WORKSHOP_NOT_QUALIFIED');
   if(env.CDC_CORAL_COMPLETE_WORKSHOP_ENABLED==='true'&&(env.CDC_CORAL_COMPLETE_WORKSHOP_QUALIFIED!=='true'
     ||providerKind!=='openai-coral'||env.CDC_CORAL_EXTERNAL_MODEL!=='gpt-6-luna'
     ||!/^c-[a-f0-9]{24}$/.test(env.CDC_CORAL_COMPLETE_WORKSHOP_CREATION_ID||'')
@@ -517,12 +523,18 @@ export function editorialJobRuntimeConfig(env=process.env){
     accessSync(budget,constants.R_OK|constants.W_OK|constants.X_OK);
   }
   const token=readEditorialJobToken(env,bindHost);
-  return {bindHost,root,providerKind,token};
+  return {bindHost,root,providerKind,token,permanentWorkshop};
 }
 
 const studioSpeechAuthorityEndpoint='https://www.cuisine-du-cambodge.com/gestion-contenus/?tts_authority=1';
 
-function runtimeSpeechJobs(env,config){
+/** Recheck revocable Studio authority on each use and fail closed on errors. */
+export function currentStudioSpeechApproval(authority){
+  if(typeof authority!=='function')throw Error('CORAL_REAL_AUTHORITY_CONFIG');
+  return async (...args)=>{try{return await authority(...args)===true;}catch{return false;}};
+}
+
+function runtimeSpeechJobs(env,config,authorityFactory){
   const paid=env.CDC_CORAL_REAL_TTS_ENABLED==='true';
   const staging=env.CDC_CORAL_RELEASE_STAGING_ENABLED==='true';
   if(!paid&&!staging)return {};
@@ -537,7 +549,7 @@ function runtimeSpeechJobs(env,config){
     ||typeof authorityFile!=='string'||!isAbsolute(authorityFile)
     ||(env.CDC_EDITORIAL_JOB_TOKEN_FILE&&resolve(authorityFile)===resolve(env.CDC_EDITORIAL_JOB_TOKEN_FILE)))
     throw Error('CORAL_REAL_AUTHORITY_CONFIG');
-  const authority=createStudioTtsAuthority({endpoint:studioSpeechAuthorityEndpoint,tokenFile:authorityFile});
+  const authority=currentStudioSpeechApproval(authorityFactory({endpoint:studioSpeechAuthorityEndpoint,tokenFile:authorityFile}));
   const realStagingJobs=staging?createCoralRealSpeechStagingJobs({
     authorize:r=>env.CDC_CORAL_RELEASE_STAGING_ENABLED==='true'&&authority(r)
   }):null;
@@ -561,9 +573,9 @@ function runtimeSpeechJobs(env,config){
   return {realTtsJobs,realStagingJobs};
 }
 
-export async function startEditorialJobRuntime(env=process.env,{listenPort=18678}={}){
+export async function startEditorialJobRuntime(env=process.env,{authorityFactory=createStudioTtsAuthority,listenPort=18678}={}){
   const config=editorialJobRuntimeConfig(env);
-  const speechJobs=runtimeSpeechJobs(env,config);
+  const speechJobs=runtimeSpeechJobs(env,config,authorityFactory);
   // Never switch to paid text generation implicitly: qualification + explicit
   // operator go-live gate + authenticated secret + private spending ledger.
   const editorialProvider=ollamaJobProvider({model:env.CDC_EDITORIAL_JOB_MODEL||'llama3.2:latest'});
@@ -585,7 +597,7 @@ export async function startEditorialJobRuntime(env=process.env,{listenPort=18678
   }
   const selected=provider;
   provider=(request,id)=>{
-    if(request.contract===COMPLETE_WORKSHOP_CONTRACT&&(env.CDC_CORAL_COMPLETE_WORKSHOP_ENABLED!=='true'
+    if(request.contract===COMPLETE_WORKSHOP_CONTRACT&&!config.permanentWorkshop&&(env.CDC_CORAL_COMPLETE_WORKSHOP_ENABLED!=='true'
       ||env.CDC_CORAL_COMPLETE_WORKSHOP_QUALIFIED!=='true'))throw Error('JOB_WORKSHOP_NOT_QUALIFIED');
     if(env.CDC_CORAL_COMPLETE_WORKSHOP_ENABLED==='true'&&[COMPLETE_WORKSHOP_CONTRACT,'cdc-coral-v2-script-request-v1'].includes(request.contract)
       &&(request.creation_id!==env.CDC_CORAL_COMPLETE_WORKSHOP_CREATION_ID

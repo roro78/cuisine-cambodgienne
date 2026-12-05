@@ -138,8 +138,10 @@ export function createCoralRealSpeechJobs({
     throw Error('CORAL_REAL_BUDGET_STATE');
    let global=0;
    for(let ci=0;ci<7;ci++){
+    await authority(r);
     const chapter=r.chapters[ci],fragments=plan.chapters[ci];
     for(let pi=0;pi<fragments.length;pi++,global++){
+     await authority(r);
      const part=fragments[pi],stem=filename(ci,pi);
      const receipt=await optional(join(dir,stem+'.receipt.json'));
      if(receipt)continue;
@@ -381,7 +383,7 @@ export function createCoralRealSpeechJobs({
   return state(r,id,folder);
  }
  if(stagingOnly)return Object.freeze({state,stageRelease,stageBuildInputs});
- return {state,run,resume,audioStream,previewStream,
+ return {state,run,resume,stageRelease,stageBuildInputs,audioStream,previewStream,
   audio:async(r,id,folder)=>{
    const f=await audioStream(r,id,folder);
    try{return await f.handle.readFile();}finally{await f.handle.close();}

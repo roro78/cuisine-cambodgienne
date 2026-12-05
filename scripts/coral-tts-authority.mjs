@@ -6,6 +6,7 @@ import {validateTtsRequest} from './coral-tts-jobs.mjs';
 import {REAL_SPEECH_REQUEST_CONTRACT,coralRealSpeechAuthorityProjection} from './coral-real-speech-request.mjs';
 export const AUTHORITY_CONTRACT='cdc-coral-tts-authority-check-v1';
 export function ttsAuthorityProjection(request){
+ if(request?.contract===REAL_SPEECH_REQUEST_CONTRACT)return coralRealSpeechAuthorityProjection(request);
  validateTtsRequest(request);
  return {...request,chapters:request.chapters.map(({id,sha256})=>({id,sha256}))};
 }
@@ -21,7 +22,7 @@ export function createStudioTtsAuthority({endpoint,tokenFile,timeoutMs=3000,test
   try{
    const real=request?.contract===REAL_SPEECH_REQUEST_CONTRACT;
    if(previewSha!==null&&(!real||typeof previewSha!=='string'||!/^[a-f0-9]{64}$/.test(previewSha)))return false;
-   const projection=real?coralRealSpeechAuthorityProjection(request):ttsAuthorityProjection(request);
+   const projection=ttsAuthorityProjection(request);
    const challenge=randomBytes(32).toString('hex');
    // Read on EACH check so removal/rotation fails closed immediately.
    const token=readPrivateRuntimeSecret(tokenFile,{minBytes:64,maxBytes:66,
