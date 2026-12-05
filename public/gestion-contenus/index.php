@@ -3,8 +3,10 @@ declare(strict_types=1);
 /** Private editorial CMS P0: preview and immutable drafts only, no publishing. */
 require_once __DIR__.'/lib.php';
 require_once __DIR__.'/coral-v2-ai.php';
-$realSpeechModulesPresent=is_file(__DIR__.'/coral-real-speech-request.php')
-    &&is_file(__DIR__.'/coral-real-speech-bridge.php');
+require_once __DIR__.'/coral-astro-review.php';
+require_once __DIR__.'/coral-scoped-staging.php';
+require_once __DIR__.'/coral-scoped-studio-release.php';
+$realSpeechModulesPresent=is_file(__DIR__.'/coral-real-speech-request.php')&&is_file(__DIR__.'/coral-real-speech-bridge.php');
 if($realSpeechModulesPresent){
     require_once __DIR__.'/coral-real-speech-request.php';
     require_once __DIR__.'/coral-real-speech-bridge.php';
@@ -33,6 +35,40 @@ if(!is_array($cfg) || !is_string($cfg['admin_user']??null)
     || !is_string($cfg['password_hash']??null)
     || !(str_starts_with($cfg['password_hash'],'$2')
         || str_starts_with($cfg['password_hash'],'$argon')))cmsUnavailable();
+// Separate MACHINE-ONLY POST for prebuilt five-file bundles. Does not open an
+// owner session and has no path to cmsCoralPublishBundle or the TTS provider.
+if(isset($_GET['coral_stage'])){
+    header('Content-Type: application/json; charset=UTF-8');
+    header('Cache-Control: no-store, private, max-age=0');
+    try{
+        if(count($_GET)!==1||$_GET['coral_stage']!=='1'
+            ||(string)($_SERVER['REQUEST_METHOD']??'')!=='POST'
+            ||isset($_SERVER['HTTP_ORIGIN'])
+            ||!preg_match('~^application/json(?:;\\s*charset=utf-8)?$~i',
+                trim((string)($_SERVER['CONTENT_TYPE']??'')))
+            ||isset($_SERVER['HTTP_CONTENT_ENCODING']))
+            throw new RuntimeException('CORAL_STAGE_ROUTE');
+        cmsCoralStageAuthenticate($private,$cfg,
+            (string)($_SERVER['HTTP_AUTHORIZATION']??''));
+        $raw=file_get_contents('php://input',false,null,0,380001);
+        if(!is_string($raw)||$raw===''||strlen($raw)>380000)
+            throw new RuntimeException('CORAL_STAGE_BODY');
+        $request=json_decode($raw,true,32,JSON_THROW_ON_ERROR);
+        if(!is_array($request))throw new RuntimeException('CORAL_STAGE_JSON');
+        if(($request['op']??null)==='begin'){
+            $pinned=$cfg['coral_scoped_source_commit']??null;
+            if(!is_string($pinned)||!preg_match('/^[a-f0-9]{40}$/D',$pinned)
+                ||!is_string($request['manifest']['sourceCommit']??null)
+                ||!hash_equals($pinned,$request['manifest']['sourceCommit']))
+                throw new RuntimeException('CORAL_STAGE_SOURCE_PIN');
+        }
+        $result=cmsCoralStageOperation($private,dirname(__DIR__),$request);
+        echo json_encode($result,JSON_THROW_ON_ERROR);exit;
+    }catch(Throwable $e){
+        // No token, private path, manifest or error detail is ever reflected.
+        http_response_code(404);exit('{"error":"CORAL_STAGING_UNAVAILABLE"}');
+    }
+}
 // Separate machine READ only; disabled by default. Never creates an admin session.
 if(isset($_GET['tts_authority'])){
     header('Content-Type: application/json; charset=UTF-8');
@@ -316,28 +352,6 @@ $studioReturnUrl='?'.http_build_query($studioReturnFields,'','&',PHP_QUERY_RFC39
 if(isset($studioReturnFields['final_audit']))$studioReturnUrl.='#final-review';
 elseif(isset($studioReturnFields['recipe_audit']))$studioReturnUrl.='#canonical-review';
 // Same session and source gates as the shared Studio; no public audio URL.
-if($method==='GET'&&(isset($_GET['tts_real_preview'])||isset($_GET['tts_real_audio']))){
-    if(!$auth){http_response_code(403);exit('Connexion privée requise.');}
-    try{
-        $preview=isset($_GET['tts_real_preview']);
-        if($realTtsSettings===null||($preview&&isset($_GET['tts_real_audio'])))throw new RuntimeException('REAL_TTS_DISABLED');
-        $id=cmsCreationId($_GET['cid']??null);$job=$_GET[$preview?'tts_real_preview':'tts_real_audio'];
-        if($id===null||!is_string($job))throw new RuntimeException('REAL_TTS_JOB');
-        $feed=cmsSourceList(cmsGetFeed()??[]);$canon=cmsCanonicalSourceList(cmsGetEditorialIndex()??[],$feed);
-        $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canon);cmsAssertGuidedCoverage($guides,$canon);
-        $bytes=$preview
-            ?cmsCoralRealSpeechPreview($private,$id,$job,$realTtsSettings,$feed,$canon,$guides)
-            :cmsCoralRealSpeechAudio($private,$id,$job,$realTtsSettings,$feed,$canon,$guides);
-        $etag='"'.hash('sha256',$bytes).'"';
-        [$code,$start,$end]=cmsCoralTtsByteRange(
-            isset($_SERVER['HTTP_IF_RANGE'])&&$_SERVER['HTTP_IF_RANGE']!==$etag?null:($_SERVER['HTTP_RANGE']??null),strlen($bytes));
-        header('Accept-Ranges: bytes');header('ETag: '.$etag);
-        if($code===416){header('Content-Range: bytes */'.strlen($bytes));http_response_code(416);exit;}
-        header('Content-Type: '.($preview?'audio/wav':'audio/mpeg'));header('Content-Length: '.($end-$start+1));
-        if($code===206)header('Content-Range: bytes '.$start.'-'.$end.'/'.strlen($bytes));
-        http_response_code($code);echo substr($bytes,$start,$end-$start+1);exit;
-    }catch(Throwable $e){http_response_code(404);exit('Audio privé indisponible.');}
-}
 if($method==='GET'&&isset($_GET['tts_file'])){
     if(!$auth){http_response_code(403);exit('Connexion privée requise.');}
     try{
@@ -356,6 +370,112 @@ if($method==='GET'&&isset($_GET['tts_file'])){
         if($code===206)header('Content-Range: bytes '.$start.'-'.$end.'/'.strlen($bytes));
         http_response_code($code);echo substr($bytes,$start,$end-$start+1);exit;
     }catch(Throwable $e){http_response_code(404);exit('Audio privé indisponible.');}
+}
+// Private authenticated WAV intro preview; HTTP Range supports Android playback.
+if($method==='GET'&&isset($_GET['tts_real_preview'])){
+    if(!$auth){http_response_code(403);exit('Connexion privée requise.');}
+    try{
+        if($realTtsSettings===null)throw new RuntimeException('REAL_TTS_DISABLED');
+        $id=cmsCreationId($_GET['cid']??null);
+        $job=is_string($_GET['tts_real_preview'])?$_GET['tts_real_preview']:'';
+        if($id===null||!preg_match('/^[a-f0-9]{48}$/D',$job))throw new RuntimeException('REAL_TTS_JOB');
+        $feed=cmsSourceList(cmsGetFeed()??[]);
+        $canon=cmsCanonicalSourceList(cmsGetEditorialIndex()??[],$feed);
+        $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canon);cmsAssertGuidedCoverage($guides,$canon);
+        $bytes=cmsCoralRealSpeechPreview($private,$id,$job,$realTtsSettings,$feed,$canon,$guides);
+        $etag='"'.hash('sha256',$bytes).'"';
+        [$code,$start,$end]=cmsCoralTtsByteRange(
+          isset($_SERVER['HTTP_IF_RANGE'])&&$_SERVER['HTTP_IF_RANGE']!==$etag
+          ?null:($_SERVER['HTTP_RANGE']??null),strlen($bytes));
+        header('Accept-Ranges: bytes');header('ETag: '.$etag);
+        if($code===416){header('Content-Range: bytes */'.strlen($bytes));http_response_code(416);exit;}
+        header('Content-Type: audio/wav');header('Content-Length: '.($end-$start+1));
+        if($code===206)header('Content-Range: bytes '.$start.'-'.$end.'/'.strlen($bytes));
+        http_response_code($code);echo substr($bytes,$start,$end-$start+1);exit;
+    }catch(Throwable $e){http_response_code(404);exit('Préécoute Coral privée indisponible.');}
+}
+// Private authenticated MP3 proxy. Bearer is used only server-to-server.
+if($method==='GET'&&isset($_GET['tts_real_audio'])){
+    if(!$auth){http_response_code(403);exit('Connexion privée requise.');}
+    try{
+        if($realTtsSettings===null)throw new RuntimeException('REAL_TTS_DISABLED');
+        $id=cmsCreationId($_GET['cid']??null);
+        $job=is_string($_GET['tts_real_audio'])?$_GET['tts_real_audio']:'';
+        if($id===null||!preg_match('/^[a-f0-9]{48}$/D',$job))throw new RuntimeException('REAL_TTS_JOB');
+        $feed=cmsSourceList(cmsGetFeed()??[]);
+        $canon=cmsCanonicalSourceList(cmsGetEditorialIndex()??[],$feed);
+        $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canon);
+        cmsAssertGuidedCoverage($guides,$canon);
+        $bytes=cmsCoralRealSpeechAudio($private,$id,$job,$realTtsSettings,$feed,$canon,$guides);
+        $etag='"'.hash('sha256',$bytes).'"';
+        [$code,$start,$end]=cmsCoralTtsByteRange(
+          isset($_SERVER['HTTP_IF_RANGE'])&&$_SERVER['HTTP_IF_RANGE']!==$etag
+          ?null:($_SERVER['HTTP_RANGE']??null),strlen($bytes));
+        header('Accept-Ranges: bytes');header('ETag: '.$etag);
+        if($code===416){header('Content-Range: bytes */'.strlen($bytes));http_response_code(416);exit;}
+        header('Content-Type: audio/mpeg');header('Content-Length: '.($end-$start+1));
+        if($code===206)header('Content-Range: bytes '.$start.'-'.$end.'/'.strlen($bytes));
+        http_response_code($code);echo substr($bytes,$start,$end-$start+1);exit;
+    }catch(Throwable $e){http_response_code(404);exit('MP3 Coral privé indisponible.');}
+}
+// Authenticated, read-only and revocation-aware release-intent export.
+// This does NOT enqueue, publish or modify any public Astro/OVH file.
+if($method==='GET'&&isset($_GET['tts_real_release'])){
+    if(!$auth){http_response_code(403);exit('Connexion privée requise.');}
+    try{
+        if($realTtsSettings===null)throw new RuntimeException('CORAL_RELEASE_DISABLED');
+        $id=cmsCreationId($_GET['cid']??null);
+        $job=is_string($_GET['tts_real_release'])?$_GET['tts_real_release']:'';
+        if($id===null||!preg_match('/^[a-f0-9]{48}$/D',$job))
+            throw new RuntimeException('CORAL_RELEASE_JOB');
+        $record=cmsCreationRead(cmsCreationDir($private),$id);
+        if(!is_array($record))throw new RuntimeException('CORAL_RELEASE_DRAFT');
+        $feed=cmsSourceList(cmsGetFeed()??[]);
+        $canon=cmsCanonicalSourceList(cmsGetEditorialIndex()??[],$feed);
+        $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canon);
+        cmsAssertGuidedCoverage($guides,$canon);
+        $intent=cmsCoralRealSpeechReleaseIntent(
+            $private,$record,$job,$realTtsSettings,$feed,$canon,$guides);
+        $json=json_encode($intent,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+        header('Content-Type: application/json; charset=UTF-8');
+        header('Content-Disposition: attachment; filename="coral-publication-intent-'.substr($job,0,12).'.json"');
+        header('Cache-Control: no-store, private, max-age=0');
+        header('X-Content-Type-Options: nosniff');
+        echo $json;exit;
+    }catch(Throwable $e){http_response_code(404);exit('Préparation de publication indisponible.');}
+}
+// Private read-only export of the EXACT currently approved native Astro profile.
+// A file download, not a publish or a raw public source exposure.
+if($method==='GET'&&isset($_GET['astro_review_profile'])){
+    if(!$auth){http_response_code(403);exit('Connexion privée requise.');}
+    try {
+        if($realTtsSettings===null)throw new RuntimeException('ASTRO_REVIEW_DISABLED');
+        $id=cmsCreationId($_GET['cid']??null);
+        $job=is_string($_GET['astro_review_profile'])?$_GET['astro_review_profile']:'';
+        if($id===null||!preg_match('/^[a-f0-9]{48}$/D',$job))
+            throw new RuntimeException('ASTRO_REVIEW_JOB');
+        $record=cmsCreationRead(cmsCreationDir($private),$id);
+        if(!is_array($record))throw new RuntimeException('ASTRO_REVIEW_DRAFT');
+        $feed=cmsSourceList(cmsGetFeed()??[]);
+        $canon=cmsCanonicalSourceList(cmsGetEditorialIndex()??[],$feed);
+        $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canon);
+        cmsAssertGuidedCoverage($guides,$canon);
+        $request=cmsCoralRealSpeechApprovedRequest($private,$record,$feed,$canon,$guides);
+        if(!hash_equals($request['request_id'],$job))throw new RuntimeException('ASTRO_REVIEW_STALE');
+        $state=cmsCoralRealSpeechObserve(
+            $private,$id,$job,$realTtsSettings,$feed,$canon,$guides);
+        if(($state['status']??null)!=='succeeded'||!is_array($state['manifest']??null))
+            throw new RuntimeException('ASTRO_REVIEW_AUDIO');
+        $profile=cmsCoralAstroReviewCurrent(
+            $private,$record,$state['manifest'],$feed,$canon,$guides);
+        if($profile===null)throw new RuntimeException('ASTRO_REVIEW_NOT_APPROVED');
+        $json=json_encode($profile,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+        header('Content-Type: application/json; charset=UTF-8');
+        header('Content-Disposition: attachment; filename="coral-astro-review-'.substr($job,0,12).'.json"');
+        header('Cache-Control: no-store, private, max-age=0');
+        header('X-Content-Type-Options: nosniff');
+        echo $json;exit;
+    }catch(Throwable $e){http_response_code(404);exit('Profil Astro privé indisponible.');}
 }
 // Authenticated binary reads must not rerun editor/AI intent initialization.
 if($method==='GET'&&$auth&&isset($_GET['visual_file'])){
@@ -390,7 +510,8 @@ if($method==='POST'){
             ['csrf','export_narrations','creation_id','expected_version']))) {
         http_response_code(422);exit('Action invalide.');
     }
-    if(isset($_POST['tts_action'])&&count(array_intersect(['tts_action','create_save','ai_brief_generate','ai_content_generate',
+    if(isset($_POST['astro_review_action'])&&count(array_intersect(['astro_review_action','tts_action','culture_research','calendar_confirm','create_save','visual_action','review_action','culinary_action','final_review_action','correction_action','save','studio_transition','login','logout'],array_keys($_POST)))!==1){http_response_code(422);exit('Action invalide.');}
+    if(isset($_POST['tts_action'])&&count(array_intersect(['tts_action','astro_review_action','culture_research','calendar_confirm','create_save','ai_brief_generate','ai_content_generate',
         'ai_content_discard','review_action','culinary_action','save','studio_transition','export_review','visual_action','coral_prepare','prepare_next_workshop','final_review_action','correction_action','login','logout'],array_keys($_POST)))!==1){
         http_response_code(422);exit('Action invalide.');
     }
@@ -447,7 +568,7 @@ $filtersUrl=http_build_query($filters,'','&',PHP_QUERY_RFC3986);
 // A new editorial idea is deliberately distinct from a published source ID.
 // Both paths still use the SAME authenticated Studio and shared field renderer.
 $newMode=isset($_GET['new']) || ($method==='POST'
-    && (isset($_POST['tts_action']) || isset($_POST['visual_action']) || isset($_POST['create_save']) || isset($_POST['ai_brief_generate'])
+    && (isset($_POST['tts_action']) || isset($_POST['astro_review_action']) || isset($_POST['visual_action']) || isset($_POST['create_save']) || isset($_POST['ai_brief_generate'])
         || isset($_POST['ai_content_generate']) || isset($_POST['ai_content_discard'])
         || isset($_POST['review_action']) || isset($_POST['culinary_action']) || isset($_POST['final_review_action']) || isset($_POST['correction_action']) || isset($_POST['export_narrations']) || isset($_POST['culture_research'])));
 $createKind=is_string($_POST['kind']??null)?$_POST['kind']:
@@ -544,7 +665,8 @@ if($auth){
         }catch(Throwable $ignored){$calendarWorkshopSettings=null;$calendarWorkshop=null;}
         if($method==='POST'&&isset($_POST['prepare_next_workshop'])){
             try{
-                if($calendarWorkshopSettings===null||$calendarWorkshop===null||count($_SESSION['coral_jobs']??[])>=2)
+                if($calendarWorkshopSettings===null||$calendarWorkshop===null
+                    ||($calendarWorkshopSettings['workshop_permanent']??false)||count($_SESSION['coral_jobs']??[])>=2)
                     throw new RuntimeException('CORAL_WORKSHOP_SCOPE');
                 $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);cmsAssertGuidedCoverage($guides,$canonicalById);
                 $job=cmsCoralStart($calendarWorkshop,$catalog,$canonicalById,$guides,$private,$calendarWorkshopSettings);
@@ -615,6 +737,33 @@ if($auth){
         }
         $createForm=$creation??[];
         $createExpected=(int)($creation['version']??0);
+        if($method==='POST'&&isset($_POST['export_narrations'])){
+            try {
+                if(!$auth||$creation===null||$createKind!=='atelier'
+                   ||($_POST['export_narrations']??null)!=='1'
+                   ||($_POST['creation_id']??null)!==$creation['id'])
+                    throw new RuntimeException('NARRATIONS_EXPORT_FORBIDDEN');
+                $version=filter_var($_POST['expected_version']??null,FILTER_VALIDATE_INT,
+                    ['options'=>['min_range'=>1,'max_range'=>9999]]);
+                // Re-read the actual latest saved revision: never export a browser draft
+                // or silently substitute a different version after a concurrent edit.
+                $latestSaved=cmsCreationRead($creationDir,$creation['id']);
+                if($version===false||!is_array($latestSaved)
+                   ||$latestSaved['version']!==$version||$latestSaved!==$creation)
+                    throw new RuntimeException('NARRATIONS_EXPORT_STALE');
+                $export=cmsAtelierNarrationsExport($latestSaved);
+                header('Content-Type: text/plain; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="'.$export['filename'].'"');
+                header('Content-Length: '.strlen($export['content']));
+                header('Cache-Control: no-store, private, max-age=0');
+                echo $export['content'];
+                exit;
+            }catch(Throwable $e){
+                http_response_code(409);
+                exit('Export des narrations refusé : version modifiée, textes incomplets ou session expirée. '
+                    .'Actualisez la fiche puis réessayez. Aucun texte ni MP3 modifié.');
+            }
+        }
         if($method==='POST'&&isset($_POST['culture_research'])){
             try{
                 if(($cfg['culture_research_enabled']??false)!==true||!$auth||$creation===null||$createKind!=='culture'||isset($creation['source_binding'])
@@ -703,13 +852,43 @@ if($auth){
                     .'Actualisez la fiche puis réessayez. Aucun texte ni MP3 modifié.');
             }
         }
+        if($method==='POST'&&isset($_POST['astro_review_action'])){
+            try{
+                if(!$auth||$creation===null||$createKind!=='atelier'||!$studioSourceCurrent
+                    ||$realTtsSettings===null)throw new RuntimeException('ASTRO_REVIEW_DISABLED');
+                $version=filter_var($_POST['expected_version']??null,FILTER_VALIDATE_INT,
+                    ['options'=>['min_range'=>1,'max_range'=>9999]]);
+                if($version===false||$version!==$creation['version'])
+                    throw new RuntimeException('ASTRO_REVIEW_STALE');
+                $job=is_string($_POST['tts_job']??null)?$_POST['tts_job']:'';
+                $action=is_string($_POST['astro_review_action']??null)
+                    ?$_POST['astro_review_action']:'';
+                $form=is_array($_POST['astro_review']??null)?$_POST['astro_review']:[];
+                $note=is_string($_POST['astro_review_note']??null)
+                    ?$_POST['astro_review_note']:'';
+                $checked=($_POST['astro_review_confirm']??null)==='1';
+                $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);
+                cmsAssertGuidedCoverage($guides,$canonicalById);
+                cmsCoralAstroReviewAction($private,$creation,$job,$action,$form,$note,
+                    $checked,$auth,$realTtsSettings,$catalog,$canonicalById,$guides);
+                header('Location: ?new=1&cid='.rawurlencode($creation['id'])
+                    .'&'.$filtersUrl.'#cms-astro-review',true,303);exit;
+            }catch(Throwable $e){
+                http_response_code(409);
+                $error='Validation Astro refusée : contrôlez le visuel, les droits, les tests réels, le MP3 et la version du brouillon. Aucune publication.';
+            }
+        }
         if($method==='POST'&&isset($_POST['tts_action'])){
             try{
-                if($creation===null||!$studioSourceCurrent)throw new RuntimeException('TTS_SOURCE');
+                $action=is_string($_POST['tts_action'])?$_POST['tts_action']:'';
+                if($creation===null||(!$studioSourceCurrent&&$action!=='recover_real_publish'))
+                    throw new RuntimeException('TTS_SOURCE');
                 $version=filter_var($_POST['expected_version']??null,FILTER_VALIDATE_INT);
                 if($version===false||$version!==$creation['version'])throw new RuntimeException('TTS_VERSION_STALE');
-                $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);cmsAssertGuidedCoverage($guides,$canonicalById);
-                $action=is_string($_POST['tts_action'])?$_POST['tts_action']:'';
+                if($action!=='recover_real_publish'){
+                    $guides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);
+                    cmsAssertGuidedCoverage($guides,$canonicalById);
+                }
                 $confirm=($_POST['tts_confirm']??null)==='1';
                 $checks=is_array($_POST['tts_checks']??null)?$_POST['tts_checks']:[];
                 $note=is_string($_POST['tts_note']??null)?$_POST['tts_note']:'';
@@ -725,6 +904,38 @@ if($auth){
                     else cmsCoralRealSpeechListeningAction($private,$creation,$job,$sha,
                         $action==='approve_real_audio'?'approve':'revoke',$checks,$note,$confirm,$auth,
                         $realTtsSettings,$catalog,$canonicalById,$guides);
+                }elseif(in_array($action,['approve_real_publication','revoke_real_publication'],true)){
+                    if($realTtsSettings===null||!$auth||!$confirm)throw new RuntimeException('CORAL_RELEASE_DISABLED');
+                    cmsCoralRealSpeechPublicationAction($private,$creation,$job,
+                        $action==='approve_real_publication'?'approve':'revoke',
+                        $checks,$note,$confirm,$auth,
+                        $realTtsSettings,$catalog,$canonicalById,$guides);
+                    // The only network dispatch sends the approved no-text
+                    // intent to the EXISTING private gateway; it cannot deploy.
+                    if($action==='approve_real_publication')
+                        cmsCoralRealSpeechStageRelease($private,$creation,$job,
+                            $realTtsSettings,$catalog,$canonicalById,$guides);
+                }elseif($action==='recover_real_publish'){
+                    if(!$auth||!$confirm
+                        ||($_POST['publish_restore_confirm']??null)!=='1')
+                        throw new RuntimeException('CORAL_RECOVERY_NOT_CONFIRMED');
+                    cmsCoralStudioRecover($private,dirname(__DIR__),$job,$creation['id'],
+                        $auth,$confirm,$cfg);
+                }elseif($action==='publish_real'){
+                    if($realTtsSettings===null||!$auth||!$confirm
+                        ||($_POST['publish_confirm']??null)!=='1')
+                        throw new RuntimeException('CORAL_PUBLISH_NOT_CONFIRMED');
+                    $receipt=cmsCoralStudioPublish(
+                        $private,dirname(__DIR__),$creation,$job,$auth,$confirm,
+                        $cfg,$realTtsSettings,$catalog,$canonicalById,$guides);
+                    if(!in_array($receipt['fileCount']??null,[5,9,10],true))
+                        throw new RuntimeException('CORAL_PUBLISH_RECEIPT');
+                    $_SESSION['coral_published_local']=$job;
+                }elseif($action==='stage_real_release'){
+                    if($realTtsSettings===null||!$auth||!$confirm)
+                        throw new RuntimeException('CORAL_RELEASE_DISABLED');
+                    cmsCoralRealSpeechStageRelease($private,$creation,$job,
+                        $realTtsSettings,$catalog,$canonicalById,$guides);
                 }elseif(in_array($action,['approve_rights','revoke_rights'],true)){
                     cmsCoralTtsDecision($private,$creation['id'],$version,'rights',$action==='approve_rights'?'approve':'revoke',
                         $checks,$note,$confirm,$auth,$catalog,$canonicalById,$guides);
@@ -737,7 +948,7 @@ if($auth){
                     else throw new RuntimeException('TTS_ACTION');
                 }
                 header('Location: ?new=1&cid='.rawurlencode($creation['id']).'&'.$filtersUrl
-                    .(in_array($action,['approve_voice_rights','revoke_voice_rights'],true)?'#cms-real-tts':(str_contains($action,'_real')?'#cms-real-speech-private':'#cms-tts')),true,303);exit;
+                    .(in_array($action,['approve_voice_rights','revoke_voice_rights','generate_real','approve_real_preview','approve_real_audio','revoke_real_audio','approve_real_publication','revoke_real_publication','stage_real_release','publish_real','recover_real_publish'],true)?'#cms-real-tts':'#cms-tts'),true,303);exit;
             }catch(Throwable $e){
                 http_response_code(409);$error='Action audio refusée ou accusé incertain. Aucun renvoi automatique : vérifiez le suivi, la version, les droits et les validations. Les anciens MP3 sont conservés.';
             }
@@ -768,11 +979,10 @@ if($auth){
         if($method==='GET' && isset($_GET['coral_job'])){
             try{
                 $coralJobToken=is_string($_GET['coral_job'])?$_GET['coral_job']:'';
-                $coralJob=$_SESSION['coral_jobs'][$coralJobToken]??null;
-                if($creation===null||$coralSettings===null||!is_array($coralJob)
+                if($creation===null||$coralSettings===null
                    ||!preg_match('/^[0-9a-f]{48}$/D',$coralJobToken))
                     throw new RuntimeException('CORAL_JOB_MISSING');
-                $proposal=cmsCoralPoll($coralJob,$creation,$coralSettings,$canonicalById,$catalog);
+                [$coralJob,$proposal]=cmsCoralObserveSaved($private,$coralJobToken,$creation,$coralSettings,$canonicalById,$catalog);
                 $_SESSION['coral_jobs'][$coralJobToken]=$coralJob;
                 if($proposal!==null){
                     $token=bin2hex(random_bytes(24));
@@ -887,7 +1097,7 @@ if($auth){
                 $guides=cmsGuidedSourceList($feed,$canonicalById);
                 cmsAssertGuidedCoverage($guides,$canonicalById);
                 $job=cmsCoralStart($creation,$catalog,$canonicalById,$guides,
-                    $private,$coralSettings);
+                    $private,$coralSettings,is_array($_POST['coral_sources']??null)?$_POST['coral_sources']:null);
                 $_SESSION['coral_jobs'][$job['token']]=$job;
                 header('Location: ?new=1&cid='.rawurlencode($creation['id'])
                     .'&coral_job='.$job['token'].'#cms-audio',true,303);exit;
@@ -1640,7 +1850,9 @@ La création de contenus et le calendrier restent disponibles.</p>
 <h2>Calendrier éditorial — <?= cmsEsc($calendarMonth) ?></h2>
 <p class="small muted">Dates cibles des projets de nouvelles pages.
 Elles ne déclenchent aucune publication sur le site, Facebook ou Instagram.</p>
-<?php if($calendarWorkshopSettings!==null&&$calendarWorkshop!==null): ?>
+<?php if(($calendarWorkshopSettings['workshop_permanent']??false)&&$calendarWorkshop!==null): ?>
+<p>Prochain atelier à préparer : <a href="?new=1&amp;cid=<?= cmsEsc($calendarWorkshop['id']) ?>#atelier-audio-draft"><?= cmsEsc($calendarWorkshop['title']) ?></a>.</p>
+<?php elseif($calendarWorkshopSettings!==null&&$calendarWorkshop!==null): ?>
 <form method="post" class="stack">
 <input type="hidden" name="csrf" value="<?= cmsEsc($_SESSION['csrf']) ?>">
 <p>Prochain atelier éligible : <strong><?= cmsEsc($calendarWorkshop['title']) ?></strong>.
@@ -2117,7 +2329,30 @@ Le bouton ci-dessous produit uniquement des textes privés : il ne lance aucune 
 <?php if($coralSettings!==null): ?>
 <?php $prepareComplete=($coralSettings['workshop_complete_qualified']??false)===true
     &&!cmsAtelierPhaseDetailsComplete($creation['atelier_phase_details']??null); ?>
-<button name="coral_prepare" value="1" formnovalidate data-coral-prepare>Préparer le MP3</button>
+<?php
+$permanentJob=null;
+if($prepareComplete&&($coralSettings['workshop_permanent']??false)){
+    try{$permanentJob=cmsCoralPermanentJobSummary($private,$creation);}
+    catch(Throwable $ignored){}
+}
+?>
+<?php if($permanentJob!==null): ?>
+<p role="status"><?= cmsEsc($permanentJob['status']) ?> ·
+<a href="?new=1&amp;cid=<?= cmsEsc($creation['id']) ?>&amp;coral_job=<?= cmsEsc($permanentJob['token']) ?>#atelier-audio-draft">Reprendre le suivi de cette version</a></p>
+<?php else: ?>
+<?php if($prepareComplete&&($coralSettings['workshop_permanent']??false)): ?>
+<fieldset><legend>Deux sources culinaires consultées pour cette recette</legend>
+<?php for($sourceNumber=0;$sourceNumber<2;$sourceNumber++): ?>
+<div class="stack">
+<label>Titre <input name="coral_sources[<?= $sourceNumber ?>][title]" maxlength="180"></label>
+<label>Lien HTTPS <input type="url" name="coral_sources[<?= $sourceNumber ?>][url]" maxlength="500"></label>
+<label>Points vérifiés <textarea name="coral_sources[<?= $sourceNumber ?>][note]" maxlength="2000"></textarea></label>
+</div>
+<?php endfor; ?>
+</fieldset>
+<?php endif; ?>
+<button name="coral_prepare" value="1" formnovalidate data-coral-prepare><?= $prepareComplete?'Préparer l’atelier et ses 7 textes':'Préparer le MP3' ?></button>
+<?php endif; ?>
 <?php if($prepareComplete): ?><p class="small muted">Proposition complète depuis la recette choisie : contenu, six phases détaillées et sept textes à relire. Vérifiez puis enregistrez explicitement le brouillon privé. Aucun visa, MP3 ou publication.</p><?php endif; ?>
 <p class="small muted">Un seul clic prépare sept propositions de textes parlés depuis l’atelier enregistré,
 sa recette de référence et les deux référentiels Coral V2. Relisez les textes,
@@ -2154,7 +2389,7 @@ Cette zone n'est utile que pour préparer une nouvelle version privée après
 vérification de sa recette et de ses six phases. Aucun visa n'est repris.</p>
 <?php else: ?>
 <p class="small muted">Les sept champs ci-dessous sont les textes privés
-à corriger après « Préparer le MP3 ». Ils ne sont jamais approuvés automatiquement.</p>
+à corriger après « Préparer les 7 narrations ». Ils ne sont jamais approuvés automatiquement.</p>
 <?php endif; ?>
 <?= cmsAtelierScriptsHtml($createForm['atelier_scripts']??null,
     is_array($createForm['fields']??null)?$createForm['fields']:[],
@@ -2207,6 +2442,8 @@ des sept textes complets dans cette fiche.</p>
 <?php if($creation!==null&&$creation['kind']==='atelier'): ?>
 <?php try{$ttsGuides=cmsGuidedSourceList(cmsGetGuidedFields()??[],$canonicalById);
 echo cmsCoralTtsPanel($private,$creation,$catalog,$canonicalById,$ttsGuides,(string)$_SESSION['csrf'],$ttsSettings,$filtersUrl,$realTtsSettings);
+echo cmsCoralStudioPublishPanel($private,$creation,(string)$_SESSION['csrf'],$cfg,
+    $realTtsSettings,$catalog,$canonicalById,$ttsGuides);
 }catch(Throwable $e){echo '<p>Audio privé indisponible : aucune génération autorisée.</p>';} ?>
 <?php endif; ?>
 <?= cmsVisualPanel($creation,$visualLatest,$visualDisplay,$visualInput,$visualSettings!==null,
@@ -2957,7 +3194,7 @@ Télécharger la demande de modification (JSON)</button>
 <?php if($selected['kind']==='atelier'): ?>
 <?php if($studioLinked!==null): ?>
 <p class="note">Les modifications et le guide audio facultatif sont réunis dans le brouillon lié. Cet écran conserve les versions antérieures en lecture seule.</p>
-<a class="btn" href="?new=1&amp;cid=<?= cmsEsc($studioLinked['id']) ?>&amp;<?= cmsEsc($filtersUrl) ?>#atelier-audio-draft">Ouvrir la préparation du MP3</a>
+<a class="btn" href="?new=1&amp;cid=<?= cmsEsc($studioLinked['id']) ?>&amp;<?= cmsEsc($filtersUrl) ?>#atelier-audio-draft">Préparer les narrations — 7 textes à relire</a>
 <a href="?new=1&amp;cid=<?= cmsEsc($studioLinked['id']) ?>&amp;<?= cmsEsc($filtersUrl) ?>#cms-quality">Contrôler l’atelier</a>
 <?php else: ?>
 <div data-coral-prereception>

@@ -40,9 +40,27 @@ DirectoryIndex index.php
   Require all denied
 </Files>
 
+# Real Coral controls remain include-only and cannot be requested directly.
+<Files "coral-real-speech-request.php">
+  Require all denied
+</Files>
 <Files "coral-real-speech-bridge.php">
   Require all denied
 </Files>
-<Files "coral-real-speech-request.php">
+
+# CORAL_AUTH_HEADER_V1
+CGIPassAuth On
+
+# CORAL_SCOPED_STUDIO_MODULES_V2
+<Files "coral-astro-review.php">
+  Require all denied
+</Files>
+<Files "coral-scoped-staging.php">
+  Require all denied
+</Files>
+<Files "coral-scoped-studio-release.php">
+  Require all denied
+</Files>
+<Files "coral-scoped-publisher.php">
   Require all denied
 </Files>

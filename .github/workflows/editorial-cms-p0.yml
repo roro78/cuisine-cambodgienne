@@ -93,6 +93,7 @@ jobs:
           npm run build
       - name: CMS and editorial Node regression tests
         run: |
+          php tests/php/coral-scoped-staging-smoke.php
           node --test tests/coral-complete-workshop.test.mjs
           php tests/php/editorial-complete-workshop-smoke.php dist
           node --test tests/editorial-cms-contract.test.mjs

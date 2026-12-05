@@ -7,7 +7,7 @@ import { copyFile, mkdir, readFile, realpath, rm, stat, writeFile } from 'node:f
 import { createHash } from 'node:crypto';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { cmsReception } from './check-cms-ovh-readiness.mjs';
+import { cmsReception, studioCoralModules } from './check-cms-ovh-readiness.mjs';
 
 const publicIndexes=['social-feed.json','editorial-source-index.json','editorial-guided-fields.json'];
 const studioFiles=[
@@ -19,8 +19,7 @@ const studioFiles=[
  'gestion-contenus/coral-v2-contract.json',
  'gestion-contenus/coral-v2-ai.php',
  'gestion-contenus/narrations-export.php',
- 'gestion-contenus/coral-real-speech-bridge.php',
- 'gestion-contenus/coral-real-speech-request.php'
+ ...studioCoralModules.map(name=>'gestion-contenus/'+name)
 ];
 function containsPath(parent,child){
  const path=relative(parent,child);

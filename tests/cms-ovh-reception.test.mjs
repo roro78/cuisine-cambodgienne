@@ -23,7 +23,11 @@ function fixture(){
  return {'social-feed.json':social,'editorial-source-index.json':canonical,
   'editorial-guided-fields.json':guided};
 }
-const speechModules=['coral-real-speech-bridge.php','coral-real-speech-request.php'];
+const speechModules=[
+ 'coral-real-speech-bridge.php','coral-real-speech-request.php',
+ 'coral-astro-review.php','coral-scoped-staging.php',
+ 'coral-scoped-studio-release.php','coral-scoped-publisher.php'
+];
 const login='<html><p>Connexion administrateur</p><input name="csrf"><input name="password"></html>';
 const safeHeaders=new Headers({'content-type':'text/html; charset=UTF-8',
  'cache-control':'no-store, private','x-robots-tag':'noindex, nofollow',
@@ -82,7 +86,7 @@ test('remote verification fetches only public pages and checks library denial',a
  };
  const result=await cmsReception({url:'https://www.cuisine-du-cambodge.com/',fetcher});
  assert.deepEqual(result,{social:1,canonical:1,guided:1,login:'protected',library:'blocked'});
- assert.equal(requested.length,15);
+ assert.equal(requested.length,13+speechModules.length);
  for(const name of speechModules)assert.ok(requested.includes('/gestion-contenus/'+name));
  assert.ok(requested.includes('/gestion-contenus/publication-gap-audit.php'));
  assert.ok(requested.includes('/gestion-contenus/content-gateway-adapter.php'));
@@ -135,7 +139,7 @@ test('release package retains the historical scope and offers a Studio-only deli
   const apachePath=join(dist,'gestion-contenus','.htaccess');
   await writeFile(apachePath,apache);
   const packageInfo=await packageCmsRelease({dist,out});
-  assert.equal(packageInfo.files.length,13);
+  assert.equal(packageInfo.files.length,17);
   assert.equal(packageInfo.scope,undefined);
   assert.ok(packageInfo.files.some(item=>item.path==='gestion-contenus/publication-gap-audit.php'));
   assert.ok(packageInfo.files.some(item=>item.path==='gestion-contenus/narrations-export.php'));
@@ -161,10 +165,13 @@ test('release package retains the historical scope and offers a Studio-only deli
     new RegExp('CMS_APACHE_PROTECTION_MISSING_'+name));
    await writeFile(apachePath,apache);
   }
+  await writeFile(apachePath,apache.replace('CGIPassAuth On','# CGIPassAuth On'));
+  await assert.rejects(packageCmsRelease({dist,out,studioOnly:true}),/CMS_APACHE_CGI_AUTH_MISSING/);
+  await writeFile(apachePath,apache);
   await assert.rejects(packageCmsRelease({dist,out:root,studioOnly:true}),/INVALID_DESTINATION/);
   const studio=await packageCmsRelease({dist,out,studioOnly:true});
   assert.equal(studio.scope,'studio-only');
-  assert.equal(studio.files.length,10);
+  assert.equal(studio.files.length,14);
   assert.deepEqual((await readdir(out)).sort(),['CMS-OVH-MANIFEST.json','README.txt','gestion-contenus']);
   assert.deepEqual((await readdir(join(out,'gestion-contenus'))).sort(),
    studio.files.map(file=>file.path.split('/')[1]).sort());

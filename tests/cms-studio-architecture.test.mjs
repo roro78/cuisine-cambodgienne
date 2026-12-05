@@ -86,7 +86,11 @@ test('Coral Studio keeps workshop content before narration and MP3 as separate a
  assert.match(ui,/1\. Enregistrer et vérifier la recette et les six phases/);
  assert.match(ui,/2\. Préparer et relire les sept narrations/);
  assert.match(ui,/3\. Générer le MP3 Coral après les validations humaines/);
- assert.equal((ui.match(/<button name="coral_prepare" value="1" formnovalidate data-coral-prepare>Préparer le MP3<\/button>/gu)||[]).length,1);
+ assert.equal((ui.match(/<button name="coral_prepare" value="1" formnovalidate data-coral-prepare>/gu)||[]).length,1);
+ assert.match(ui,/Préparer l’atelier et ses 7 textes/);
+ assert.match(ui,/cmsCoralPermanentJobSummary/);
+ assert.match(ui,/Reprendre le suivi de cette version/);
+ assert.match(ui,/cmsCoralStudioPublishPanel/);
  assert.ok(ui.includes("$prepareComplete=($coralSettings['workshop_complete_qualified']??false)===true"));
  assert.match(ui,/<button type="button" disabled aria-disabled="true">Préparer le MP3<\/button>/);
  assert.match(ui,/Proposition complète depuis la recette choisie.*Aucun visa, MP3 ou publication/);

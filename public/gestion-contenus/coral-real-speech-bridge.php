@@ -15,8 +15,7 @@ function cmsCoralRealSpeechSettings(array $cfg,string $private): ?array {
     return ['fixture'=>$test];
   $s=$cfg['editorial_real_speech']??null;
   if(!is_array($s)||($s['enabled']??false)!==true)return null;
-  if(($s['consolidated_release_authorized']??false)!==true
-    ||($s['qualified']??false)!==true||($s['budget_verified']??false)!==true
+  if(($s['qualified']??false)!==true||($s['budget_verified']??false)!==true
     ||($s['base']??null)!=='https://n8n.orvekio.com/editorial-ai/v1/jobs')
     throw new RuntimeException('REAL_TTS_DISABLED');
   $file=$s['token_file']??null;
@@ -27,16 +26,18 @@ function cmsCoralRealSpeechSettings(array $cfg,string $private): ?array {
   if(!is_string($raw)||strlen($raw)<32||strlen($raw)>513)throw new RuntimeException('REAL_TTS_TOKEN');
   $token=rtrim($raw,"\r\n");
   if(!preg_match('/^[\x21-\x7e]{32,512}$/D',$token))throw new RuntimeException('REAL_TTS_TOKEN');
-  return ['base'=>$s['base'],'token'=>$token];
+  return ['base'=>$s['base'],'token'=>$token,
+    'dispatch_authorized'=>($s['consolidated_release_authorized']??false)===true];
 }
 function cmsCoralRealSpeechDispatchAllowed(array $settings): bool {
   // After retirement, existing private audio may remain readable, but Speech
   // is never used for new/resumed synthesis. Realtime needs a separate contract.
-  return isset($settings['fixture'])||time()<strtotime('2027-01-06T00:00:00Z');
+  return isset($settings['fixture'])||(($settings['dispatch_authorized']??false)===true
+    &&time()<strtotime('2027-01-06T00:00:00Z'));
 }
 function cmsCoralRealSpeechTransport(array $settings,string $job,string $verb,?array $request=null): array|string {
   if(!preg_match('/^[a-f0-9]{48}$/D',$job)
-    ||!in_array($verb,['submit','poll','audio','preview','resume'],true)
+    ||!in_array($verb,['submit','poll','audio','preview','resume','release','build-inputs'],true)
     ||(in_array($verb,['submit','resume'],true)&&!cmsCoralRealSpeechDispatchAllowed($settings)))
     throw new RuntimeException('REAL_TTS_GATEWAY');
   if(isset($settings['fixture']))return $settings['fixture']($job,$verb,$request);
@@ -81,7 +82,7 @@ function cmsCoralRealSpeechTransport(array $settings,string $job,string $verb,?a
       throw new RuntimeException('REAL_TTS_RESPONSE');
     $state=json_decode($raw,true,24,JSON_THROW_ON_ERROR);
     if(!is_array($state)||($state['id']??null)!==$job
-      ||!in_array($state['status']??null,['queued','running','awaiting_preview_approval','interrupted','uncertain','succeeded'],true))
+      ||!in_array($state['status']??null,['queued','running','awaiting_preview_approval','interrupted','uncertain','failed','succeeded'],true))
       throw new RuntimeException('REAL_TTS_RESPONSE');
     return $state;
   }finally{curl_close($curl);}
@@ -131,7 +132,7 @@ function cmsCoralRealSpeechObserve(
     throw new RuntimeException('REAL_TTS_AUTHORITY');
   $state=cmsCoralRealSpeechTransport($settings,$job,'poll');
   if(!is_array($state)||($state['id']??null)!==$job
-    ||!in_array($state['status']??null,['queued','running','awaiting_preview_approval','interrupted','uncertain','succeeded'],true))
+    ||!in_array($state['status']??null,['queued','running','awaiting_preview_approval','interrupted','uncertain','failed','succeeded'],true))
     throw new RuntimeException('REAL_TTS_STATE');
   if($state['status']==='succeeded'){
     $m=json_decode($state['result']??'',true,32,JSON_THROW_ON_ERROR);
@@ -264,6 +265,184 @@ function cmsCoralRealSpeechListeningAction(
     static fn(array $saved)=>cmsCoralRealSpeechApprovedRequest($private,$saved,$catalog,$canonical,$guided)===$r);
 }
 
+/**
+ * Separate release intent. This is NOT an OVH deployment command: no remote
+ * backup channel is proven, and this private creation has not yet been
+ * projected into a reviewed native Astro blueprint.
+ * Consent stays revocable, bound to the latest Studio authority and MP3 SHA.
+ */
+function cmsCoralRealSpeechPublicationApproved(
+ string $private,array $record,array $manifest,array $catalog,array $canonical,array $guided
+): bool {
+  if(!cmsCoralRealSpeechListeningApproved($private,$record,$manifest,$catalog,$canonical,$guided)
+     ||!function_exists('cmsCoralAstroReviewCurrent')
+     ||!is_array(cmsCoralAstroReviewCurrent(
+         $private,$record,$manifest,$catalog,$canonical,$guided)))
+    return false;
+  $dir=cmsCreationDir($private);
+  $listening=cmsCoralTtsJournal($dir,$record['id'],'real-listening');
+  // Audio revocation/re-approval invalidates ALL older publication approvals.
+  $consentSha=hash('sha256',(string)$manifest['sha256'].'|'.$listening['last_hash']);
+  $events=cmsCoralTtsJournal($dir,$record['id'],'real-publication')['events'];
+  $last=$events?end($events):null;
+  $binding=cmsCoralTtsBinding($record,$catalog,$canonical,$guided);
+  return is_array($last)&&($last['action']??null)==='approve'
+    &&($last['creation_version']??null)===$record['version']
+    &&hash_equals($binding['binding_sha256'],(string)($last['binding_sha256']??''))
+    &&hash_equals($consentSha,(string)($last['artifact_sha256']??''));
+}
+
+/** Independent, authenticated and revocable human publication intent. */
+function cmsCoralRealSpeechPublicationAction(
+ string $private,array $record,string $job,string $action,array $checks,string $note,
+ bool $confirmed,bool $authenticated,array $settings,
+ array $catalog,array $canonical,array $guided
+): void {
+  if(!$authenticated||!$confirmed||!in_array($action,['approve','revoke'],true))
+    throw new RuntimeException('CORAL_RELEASE_CONFIRM');
+  $request=cmsCoralRealSpeechApprovedRequest($private,$record,$catalog,$canonical,$guided);
+  if(!hash_equals($request['request_id'],$job))throw new RuntimeException('CORAL_RELEASE_JOB');
+  $state=cmsCoralRealSpeechObserve($private,$record['id'],$job,$settings,$catalog,$canonical,$guided);
+  if(($state['status']??null)!=='succeeded'||!is_array($state['manifest']??null))
+    throw new RuntimeException('CORAL_RELEASE_AUDIO_NOT_READY');
+  if($action==='approve'&&!cmsCoralRealSpeechListeningApproved(
+    $private,$record,$state['manifest'],$catalog,$canonical,$guided))
+    throw new RuntimeException('CORAL_RELEASE_LISTENING_REQUIRED');
+  if($action==='approve'&&(!function_exists('cmsCoralAstroReviewCurrent')
+     ||!is_array(cmsCoralAstroReviewCurrent(
+       $private,$record,$state['manifest'],$catalog,$canonical,$guided))))
+    throw new RuntimeException('CORAL_RELEASE_NATIVE_REVIEW_REQUIRED');
+  // Check the actual immutable audio, not just the gateway status/manifest.
+  cmsCoralRealSpeechAudio($private,$record['id'],$job,$settings,$catalog,$canonical,$guided);
+  $listenJournal=cmsCoralTtsJournal(cmsCreationDir($private),$record['id'],'real-listening');
+  $consentSha=hash('sha256',$state['manifest']['sha256'].'|'.$listenJournal['last_hash']);
+  cmsCoralTtsDecision($private,$record['id'],$record['version'],'real-publication',
+    $action,$checks,$note,$confirmed,$authenticated,
+    $catalog,$canonical,$guided,$consentSha);
+}
+
+/**
+ * No-text, no-secret machine envelope for a future scoped Astro publisher.
+ * This only describes an approved source, never sets publication_ready=true.
+ * An executor MUST separately prove the Astro blueprint, production backup,
+ * target mapping, live SHA preconditions, rollback and current Studio consent.
+ */
+/** Pure projection: never include private text, a bearer or publication authority. */
+function cmsCoralRealSpeechReleaseEnvelope(array $r,array $m,mixed $ref,array $record): array {
+  $job=$r['request_id'];
+  if(!is_array($ref)||!is_string($ref['recipeSlug']??null)
+    ||!preg_match('/^[a-z0-9-]{3,100}$/D',$ref['recipeSlug']))
+    throw new RuntimeException('CORAL_RELEASE_RECIPE');
+  $publicSlug=$record['slug']??null;
+  if(!is_string($publicSlug)||!preg_match('/^[a-z0-9][a-z0-9-]{2,99}$/D',$publicSlug)
+    ||cmsCreationSlug((string)($record['title']??''))!==$publicSlug)
+    throw new RuntimeException('CORAL_RELEASE_SLUG');
+  $workshopSlug='atelier-pratique-'.$publicSlug;
+  $audioPath='audio/workshops/'.$workshopSlug.'/atelier-coral-'.substr($m['sha256'],0,12).'.mp3';
+  $chapters=[];
+  foreach($r['chapters'] as $i=>$chapter){
+    if(($m['chapters'][$i]['id']??null)!==$chapter['id'])
+      throw new RuntimeException('CORAL_RELEASE_CHAPTER');
+    $chapters[]=['id'=>$chapter['id'],'text_sha256'=>$chapter['sha256'],
+      'startSec'=>$m['chapters'][$i]['start'],'endSec'=>$m['chapters'][$i]['end']];
+  }
+  // No private narration text and no bearer token in this export.
+  return ['contract'=>'cdc-coral-studio-release-intent-v1',
+    'creation_id'=>$r['creation_id'],'creation_version'=>$r['creation_version'],
+    'request_id'=>$job,'binding_sha256'=>$r['binding_sha256'],
+    'recipe_sha256'=>$r['recipe_sha256'],'recipe_slug'=>$ref['recipeSlug'],
+    'candidate_public_slug'=>$publicSlug,
+    'candidate_workshop_slug'=>$workshopSlug,
+    'candidate_audio_path'=>$audioPath,
+    'voice'=>'coral','model'=>'gpt-4o-mini-tts','speed_milli'=>930,
+    'mp3_sha256'=>$m['sha256'],'mp3_bytes'=>$m['bytes'],
+    'mp3_duration_seconds'=>$m['duration'],
+    'chapters'=>$chapters,
+    'human_publication_consent'=>true,
+    'publication_ready'=>false,'deployment_triggered'=>false,
+    'pending'=>['native_astro_blueprint','approved_media_rights',
+      'targeted_public_bundle','live_backup_and_rollback','authenticated_deploy_channel']];
+}
+
+function cmsCoralRealSpeechReleaseIntent(
+ string $private,array $record,string $job,array $settings,
+ array $catalog,array $canonical,array $guided
+): array {
+  $r=cmsCoralRealSpeechApprovedRequest($private,$record,$catalog,$canonical,$guided);
+  if(!hash_equals($r['request_id'],$job))throw new RuntimeException('CORAL_RELEASE_JOB');
+  $state=cmsCoralRealSpeechObserve($private,$record['id'],$job,$settings,$catalog,$canonical,$guided);
+  $m=$state['manifest']??null;
+  if(($state['status']??null)!=='succeeded'||!is_array($m)
+    ||!cmsCoralRealSpeechPublicationApproved($private,$record,$m,$catalog,$canonical,$guided))
+    throw new RuntimeException('CORAL_RELEASE_NOT_AUTHORIZED');
+  $ref=cmsAtelierReferenceClean($record['atelier_reference']??null,$catalog);
+  return cmsCoralRealSpeechReleaseEnvelope($r,$m,$ref,$record);
+}
+
+/** Exact PRIVATE workshop and human Astro review for the existing Coral worker.
+ * Never writes to public Git, static assets or a browser URL.
+ * The worker merely stores immutable inputs for a separately verified build.
+ */
+function cmsCoralRealSpeechBuildInputs(
+ string $private,array $record,string $job,array $intent,array $settings,
+ array $catalog,array $canonical,array $guided
+): array {
+  $fresh=cmsCreationRead(cmsCreationDir($private),$record['id']);
+  if(!is_array($fresh)||$fresh!==$record)
+    throw new RuntimeException('CORAL_BUILD_SOURCE_STALE');
+  $state=cmsCoralRealSpeechObserve(
+    $private,$record['id'],$job,$settings,$catalog,$canonical,$guided);
+  if(($state['status']??null)!=='succeeded'||!is_array($state['manifest']??null))
+    throw new RuntimeException('CORAL_BUILD_AUDIO_NOT_READY');
+  $profile=cmsCoralAstroReviewCurrent(
+    $private,$record,$state['manifest'],$catalog,$canonical,$guided);
+  if(!is_array($profile)
+    ||!cmsCoralRealSpeechPublicationApproved(
+      $private,$record,$state['manifest'],$catalog,$canonical,$guided))
+    throw new RuntimeException('CORAL_BUILD_REVIEW_STALE');
+  $source=array_intersect_key($record,array_flip([
+    'id','version','kind','slug','title','fields',
+    'atelier_reference','atelier_phase_details','atelier_scripts'
+  ]));
+  if(count($source)!==9||!is_array($source['atelier_scripts']['chapters']??null)
+    ||count($source['atelier_scripts']['chapters'])!==7)
+    throw new RuntimeException('CORAL_BUILD_SOURCE_INCOMPLETE');
+  $packet=['contract'=>'cdc-coral-studio-private-build-inputs-v1',
+    'intent'=>$intent,'profile'=>$profile,'source'=>$source];
+  if(isset($profile['privateVisualVersion'])){
+    $asset=cmsCoralAstroSelectedVisual($private,$record);
+    if($asset===null||$asset['version']!==$profile['privateVisualVersion']
+        ||$asset['url']!==$profile['media']['finishedPreparationImage']
+        ||$asset['sha']!==$profile['visualSha256'])
+      throw new RuntimeException('CORAL_BUILD_REVIEW_STALE');
+    $packet['visual']=base64_encode($asset['bytes']);
+  }
+  return $packet;
+}
+
+/** The Studio submits a consented, no-text release intent to its EXISTING
+ * private HTTPS worker. The worker stores it but MUST NOT publish to OVH.
+ * Replays of the same intent are idempotent, no speech is regenerated.
+ */
+function cmsCoralRealSpeechStageRelease(
+ string $private,array $record,string $job,array $settings,
+ array $catalog,array $canonical,array $guided
+): array {
+  $intent=cmsCoralRealSpeechReleaseIntent(
+    $private,$record,$job,$settings,$catalog,$canonical,$guided);
+  $state=cmsCoralRealSpeechTransport($settings,$job,'release',$intent);
+  if(!is_array($state)||($state['release_staged']??false)!==true)
+    throw new RuntimeException('CORAL_RELEASE_NOT_STAGED');
+  // Transmit the exact private source only after the no-text intent is staged.
+  // Same job, same token, no Speech rerun or automatic publication.
+  $packet=cmsCoralRealSpeechBuildInputs(
+    $private,$record,$job,$intent,$settings,$catalog,$canonical,$guided);
+  $staged=cmsCoralRealSpeechTransport($settings,$job,'build-inputs',$packet);
+  if(!is_array($staged)||($staged['build_inputs_staged']??false)!==true)
+    throw new RuntimeException('CORAL_BUILD_INPUTS_NOT_STAGED');
+  return $staged;
+}
+
 function cmsCoralRealSpeechProductionPanel(
  string $private,array $record,array $catalog,array $canonical,array $guided,
  string $csrf,array $settings,string $filtersUrl=''
@@ -280,7 +459,7 @@ function cmsCoralRealSpeechProductionPanel(
  }
  $html='<section id="cms-real-speech-private" data-real-speech-production><h3>MP3 Coral de cet atelier</h3>';
  if(isset($settings['fixture']))$html.='<p>Simulation locale : cet audio n’est pas une voix Coral réelle.</p>';
- if(!$recorded && !cmsCoralRealSpeechDispatchAllowed($settings))return $html.'<p>Ancien modèle retiré : aucune nouvelle synthèse.</p></section>';
+ if(!$recorded && !cmsCoralRealSpeechDispatchAllowed($settings))return $html.'<p>Nouvelle synthèse indisponible pour cette configuration.</p></section>';
  if(!$recorded) {
    $html.='<form method="post" class="stack" action="'.$url.'#cms-real-tts">'
      .'<input type="hidden" name="csrf" value="'.cmsEsc($csrf).'">'
@@ -312,7 +491,7 @@ function cmsCoralRealSpeechProductionPanel(
          .'<input type="hidden" name="tts_sha" value="'.cmsEsc($s['preview']['sha256']).'">'
          .'<label><input type="checkbox" name="tts_confirm" value="1" required> '
          .'J’ai écouté et validé la préécoute Coral ; j’autorise la suite de la génération des sept chapitres.</label>'
-         .'<button type="submit" name="tts_action" value="approve_real_preview">Valider la préécoute et poursuivre</button></form>':'<p>Ancien modèle retiré : la synthèse ne reprendra pas.</p>');
+         .'<button type="submit" name="tts_action" value="approve_real_preview">Valider la préécoute et poursuivre</button></form>':'<p>Reprise de la synthèse indisponible pour cette configuration.</p>');
      }
      if($s['status']==='succeeded'){
        $src='?new=1&amp;cid='.cmsEsc($id).'&amp;tts_real_audio='.cmsEsc($job);
@@ -339,6 +518,63 @@ function cmsCoralRealSpeechProductionPanel(
          .($approved?'revoke_real_audio':'approve_real_audio').'">'
          .($approved?'Révoquer l’approbation audio':'Approuver le MP3 écouté').'</button></form>'
          .'<p>Le visa audio n’est pas un ordre de publication.</p>';
+       if($approved){
+         $html.=cmsCoralAstroReviewPanel(
+           $private,$record,$request,$s['manifest'],
+           $catalog,$canonical,$guided,$csrf,$url);
+         $nativeReview=cmsCoralAstroReviewCurrent(
+           $private,$record,$s['manifest'],$catalog,$canonical,$guided);
+         if($nativeReview===null){
+           $html.='<p data-astro-review-gate="blocked">Terminez la validation '
+             .'du visuel, de ses droits et des essais sur appareils avant de '
+             .'demander la préparation de publication.</p>';
+         }else{
+         $releaseApproved=cmsCoralRealSpeechPublicationApproved(
+           $private,$record,$s['manifest'],$catalog,$canonical,$guided);
+         $html.='<h4>Autorisation de publication distincte</h4>'
+           .'<p>'.($releaseApproved
+             ?'Accord éditorial enregistré ; publication technique non déclenchée.'
+             :'Une autorisation séparée est requise avant de préparer une livraison publique.').'</p>'
+           .'<form method="post" class="stack" action="'.$url.'#cms-real-tts">'
+           .'<input type="hidden" name="csrf" value="'.cmsEsc($csrf).'">'
+           .'<input type="hidden" name="creation_id" value="'.cmsEsc($id).'">'
+           .'<input type="hidden" name="expected_version" value="'.(int)$version.'">'
+           .'<input type="hidden" name="tts_job" value="'.cmsEsc($job).'">';
+         if(!$releaseApproved){
+           $html.='<label><input type="checkbox" name="tts_checks[reviewed_page]" value="1" required> '
+             .'J’ai relu le contenu public et ses informations culinaires.</label>'
+             .'<label><input type="checkbox" name="tts_checks[audio_checksum]" value="1" required> '
+             .'Je confirme l’empreinte et les sept chapitres du MP3 validé.</label>'
+             .'<label><input type="checkbox" name="tts_checks[publish_requested]" value="1" required> '
+             .'Je demande distinctement la préparation d’une publication publique.</label>';
+         }
+         $html.='<label>Justification de la décision (minimum 20 caractères)'
+           .'<textarea name="tts_note" minlength="20" maxlength="900" required></textarea></label>'
+           .'<label><input type="checkbox" name="tts_confirm" value="1" required>'
+           .($releaseApproved?' Je révoque l’autorisation de préparer la publication.'
+             :' J’autorise la préparation du dossier de publication, sans transfert OVH.').'</label>'
+           .'<button type="submit" name="tts_action" value="'
+           .($releaseApproved?'revoke_real_publication':'approve_real_publication').'">'
+           .($releaseApproved?'Révoquer l’autorisation':'Valider la préparation de publication').'</button></form>';
+         if($releaseApproved){
+           $intentUrl='?new=1&amp;cid='.cmsEsc($id).'&amp;tts_real_release='.cmsEsc($job);
+           $html.='<p><a href="'.$intentUrl.'">Exporter le contrat privé de publication (sans textes ni secrets)</a></p>';
+           if(($s['release_staged']??false)===true){
+             $html.='<p data-real-release-stage="ready">Contrat transmis à la file privée, aucun fichier public remplacé.</p>';
+           }else{
+             $html.='<p data-real-release-stage="pending">Accord enregistré, contrat pas encore reçu par la file privée.</p>'
+               .'<form method="post" class="stack" action="'.$url.'#cms-real-tts">'
+               .'<input type="hidden" name="csrf" value="'.cmsEsc($csrf).'">'
+               .'<input type="hidden" name="creation_id" value="'.cmsEsc($id).'">'
+               .'<input type="hidden" name="expected_version" value="'.(int)$version.'">'
+               .'<input type="hidden" name="tts_job" value="'.cmsEsc($job).'">'
+               .'<label><input type="checkbox" name="tts_confirm" value="1" required> '
+               .'Renvoyer le même contrat approuvé à la file privée, sans appel TTS ni publication OVH.</label>'
+               .'<button type="submit" name="tts_action" value="stage_real_release">Reprendre la mise en file privée</button></form>';
+           }
+         }
+         } // human Astro review must be current
+       }
      }
      $html.='<p><a href="'.$url.'#cms-real-tts">Actualiser le suivi sans relancer</a></p>';
    }catch(Throwable $e){
