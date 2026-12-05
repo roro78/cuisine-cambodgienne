@@ -39,3 +39,10 @@ DirectoryIndex index.php
 <Files "narrations-export.php">
   Require all denied
 </Files>
+
+<Files "coral-real-speech-bridge.php">
+  Require all denied
+</Files>
+<Files "coral-real-speech-request.php">
+  Require all denied
+</Files>

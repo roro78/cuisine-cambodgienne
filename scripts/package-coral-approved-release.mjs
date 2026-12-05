@@ -3,6 +3,9 @@
  * interpret client-provided approval fields as authenticated publish authority.
  * The retired model is accepted only as provenance for archived existing audio.
  */
+import {createHash} from 'node:crypto';
+
+const sha=value=>createHash('sha256').update(value).digest('hex');
 const IDS=Object.freeze(['intro','installer','preparer','assembler','maitriser','rectifier','terminer']);
 const SHA=/^[a-f0-9]{64}$/;
 const SLUG=/^[a-z0-9][a-z0-9-]{2,99}$/;
@@ -43,4 +46,27 @@ export function validateCoralStudioReleaseIntent(value){
   }
   if(Math.abs(end-value.mp3_duration_seconds)>0.2)fail('DURATION');
   return value;
+}
+
+export const CORAL_BUILD_PACKET_MAX=1500000;
+export function coralPrivateVisualPath(id,sha256){
+  if(!/^c-[a-f0-9]{24}$/.test(id??'')||!SHA.test(sha256??''))fail('PRIVATE_VISUAL_ID');
+  return 'images/cuisine/coral-'+id+'-'+sha256+'.webp';
+}
+export function validateCoralPrivateVisual(packet){
+  const profile=packet.profile;
+  if(profile?.privateVisualVersion===undefined){
+    if(Object.hasOwn(packet,'visual'))fail('PRIVATE_VISUAL_UNEXPECTED');
+    return null;
+  }
+  const version=profile.privateVisualVersion, encoded=packet.visual, hash=profile.visualSha256;
+  const path=coralPrivateVisualPath(packet.intent?.creation_id,hash);
+  if(!Number.isInteger(version)||version<1||version>9999||
+     profile.media?.finishedPreparationImage!=='/'+path||
+     typeof encoded!=='string'||encoded.length>1398104)fail('PRIVATE_VISUAL_CONTRACT');
+  const bytes=Buffer.from(encoded,'base64');
+  if(bytes.length>1048576||bytes.length<12||bytes.toString('base64')!==encoded||
+     bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP'||
+     bytes.readUInt32LE(4)+8!==bytes.length||sha(bytes)!==hash)fail('PRIVATE_VISUAL_SHA');
+  return {path,bytes,hash};
 }

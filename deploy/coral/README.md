@@ -6,7 +6,7 @@ Une fusion de PR ne vaut pas autorisation d'installation, d'activation ou d'appe
 
 ## Runtime et réseau
 
-L'image minimale ne contient que sept modules MJS et Node. Le Dockerfile épingle
+L’image du worker contient les 18 modules MJS autorisés, Node, FFmpeg et FFprobe. Le Dockerfile épingle
 la base linux/amd64 par digest ; `images.lock.json` consigne les références résolues.
 Construire depuis le commit revu avec `SOURCE_REVISION` égal à son SHA, enregistrer
 l'ID d'image produit et le conserver dans `config/release.json`. Fournir cet ID

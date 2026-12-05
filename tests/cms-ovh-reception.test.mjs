@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,readFile,readdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {verifyCmsIndexes,verifyCmsLogin,cmsReception} from '../scripts/check-cms-ovh-readiness.mjs';
@@ -23,6 +23,7 @@ function fixture(){
  return {'social-feed.json':social,'editorial-source-index.json':canonical,
   'editorial-guided-fields.json':guided};
 }
+const speechModules=['coral-real-speech-bridge.php','coral-real-speech-request.php'];
 const login='<html><p>Connexion administrateur</p><input name="csrf"><input name="password"></html>';
 const safeHeaders=new Headers({'content-type':'text/html; charset=UTF-8',
  'cache-control':'no-store, private','x-robots-tag':'noindex, nofollow',
@@ -72,7 +73,7 @@ test('remote verification fetches only public pages and checks library denial',a
   requested.push(pathname);
   if(['/gestion-contenus/lib.php','/gestion-contenus/publication-gap-audit.php',
    '/gestion-contenus/visual-provider-adapter.php','/gestion-contenus/content-gateway-adapter.php',
-   '/gestion-contenus/openai-brief-adapter.php','/gestion-contenus/atelier-narrations.json','/gestion-contenus/coral-v2-contract.json','/gestion-contenus/coral-v2-ai.php','/gestion-contenus/narrations-export.php'].includes(pathname))return new Response('Denied',{status:403});
+   '/gestion-contenus/openai-brief-adapter.php','/gestion-contenus/atelier-narrations.json','/gestion-contenus/coral-v2-contract.json','/gestion-contenus/coral-v2-ai.php','/gestion-contenus/narrations-export.php',...speechModules.map(name=>'/gestion-contenus/'+name)].includes(pathname))return new Response('Denied',{status:403});
   if(pathname==='/gestion-contenus/')return new Response(login,{status:200,headers:safeHeaders});
   const document=feeds[pathname.slice(1)];
   if(document)return new Response(JSON.stringify(document),{status:200,
@@ -81,7 +82,8 @@ test('remote verification fetches only public pages and checks library denial',a
  };
  const result=await cmsReception({url:'https://www.cuisine-du-cambodge.com/',fetcher});
  assert.deepEqual(result,{social:1,canonical:1,guided:1,login:'protected',library:'blocked'});
- assert.equal(requested.length,13);
+ assert.equal(requested.length,15);
+ for(const name of speechModules)assert.ok(requested.includes('/gestion-contenus/'+name));
  assert.ok(requested.includes('/gestion-contenus/publication-gap-audit.php'));
  assert.ok(requested.includes('/gestion-contenus/content-gateway-adapter.php'));
  assert.ok(requested.includes('/gestion-contenus/openai-brief-adapter.php'));
@@ -99,12 +101,20 @@ test('remote verification fetches only public pages and checks library denial',a
  await assert.rejects(cmsReception({
   url:'https://www.cuisine-du-cambodge.com/',fetcher:exposed}),
   /CMS_PRIVATE_MODULE_EXPOSED_publication-gap-audit.php/);
+ for(const name of speechModules){
+  for(const status of [200,302,500]){
+   const open=async url=>url.pathname==='/gestion-contenus/'+name
+    ?new Response('',{status}):fetcher(url);
+   await assert.rejects(cmsReception({url:'https://www.cuisine-du-cambodge.com/',fetcher:open}),
+    new RegExp('CMS_PRIVATE_MODULE_EXPOSED_'+name));
+  }
+ }
  const unavailable=async()=>new Response('',{status:404});
  await assert.rejects(cmsReception({url:'https://www.cuisine-du-cambodge.com/',fetcher:unavailable}),
   /HTTP_social-feed.json_404/);
  await assert.rejects(cmsReception({url:'http://example.com/',fetcher}),/HTTPS_HOST_REQUIRED/);
 });
-test('release package includes exactly eleven scoped files and private rollback manifest',async()=>{
+test('release package retains the historical scope and offers a Studio-only delivery',async()=>{
  const root=await mkdtemp(join(tmpdir(),'cdc-ovh-'));
  try{
   const dist=join(root,'dist'),out=join(root,'package');
@@ -119,18 +129,14 @@ test('release package includes exactly eleven scoped files and private rollback 
   await writeFile(join(dist,'gestion-contenus','coral-v2-ai.php'),'<?php // guarded private provider');
   await writeFile(join(dist,'gestion-contenus','narrations-export.php'),'<?php // guarded private narration export');
   await writeFile(join(dist,'gestion-contenus','coral-v2-contract.json'),JSON.stringify({contract:'cdc-coral-v2-complete-policy-v1',schemaVersion:1,structure:{text:'Contrat lexical bloquant',sha256:createHash('sha256').update('Contrat lexical bloquant').digest('hex')},narration:{text:'Contrat lexical bloquant',sha256:createHash('sha256').update('Contrat lexical bloquant').digest('hex')}}));
-  await writeFile(join(dist,'gestion-contenus','.htaccess'),
-   '<Files "lib.php">\nRequire all denied\n</Files>\n'+
-   '<Files "publication-gap-audit.php">\nRequire all denied\n</Files>\n'+
-   '<Files "visual-provider-adapter.php">\nRequire all denied\n</Files>\n'+
-   '<Files "content-gateway-adapter.php">\nRequire all denied\n</Files>\n'+
-   '<Files "openai-brief-adapter.php">\nRequire all denied\n</Files>\n'+
-   '<Files "atelier-narrations.json">\nRequire all denied\n</Files>\n'+
-   '<Files "coral-v2-contract.json">\nRequire all denied\n</Files>\n'+
-   '<Files "coral-v2-ai.php">\nRequire all denied\n</Files>\n'+
-   '<Files "narrations-export.php">\nRequire all denied\n</Files>\n');
+  for(const name of speechModules)
+   await writeFile(join(dist,'gestion-contenus',name),'<?php // guarded '+name);
+  const apache=await readFile(new URL('../public/gestion-contenus/.htaccess',import.meta.url),'utf8');
+  const apachePath=join(dist,'gestion-contenus','.htaccess');
+  await writeFile(apachePath,apache);
   const packageInfo=await packageCmsRelease({dist,out});
-  assert.equal(packageInfo.files.length,11);
+  assert.equal(packageInfo.files.length,13);
+  assert.equal(packageInfo.scope,undefined);
   assert.ok(packageInfo.files.some(item=>item.path==='gestion-contenus/publication-gap-audit.php'));
   assert.ok(packageInfo.files.some(item=>item.path==='gestion-contenus/narrations-export.php'));
   assert.equal(packageInfo.requires.manualUpload,true);
@@ -140,8 +146,29 @@ test('release package includes exactly eleven scoped files and private rollback 
   assert.match(await readFile(join(out,'README.txt'),'utf8'),/BACK UP/);
   assert.ok(packageInfo.files.some(file=>file.path==='gestion-contenus/publication-gap-audit.php'
     &&/^[0-9a-f]{64}$/.test(file.sha256)));
-  // The eleven-file package must not be accepted after an incomplete transfer.
-  await rm(join(out,'gestion-contenus','publication-gap-audit.php'));
-  await assert.rejects(cmsReception({dir:out}),/ENOENT|CMS_PHP_FILE_MISSING/);
+  for(const name of speechModules){
+   const path='gestion-contenus/'+name;
+   const bytes=await readFile(join(out,path));
+   assert.deepEqual(bytes,await readFile(join(dist,path)));
+   assert.deepEqual(packageInfo.files.find(file=>file.path===path),{
+    path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+   await rm(join(out,path));
+   await assert.rejects(cmsReception({dir:out}),/ENOENT|CMS_PHP_FILE_MISSING/);
+   await writeFile(join(out,path),bytes);
+   await writeFile(apachePath,apache.replace(
+    '<Files "'+name+'">\n  Require all denied','<Files "'+name+'">\n  # Require all denied'));
+   await assert.rejects(packageCmsRelease({dist,out,studioOnly:true}),
+    new RegExp('CMS_APACHE_PROTECTION_MISSING_'+name));
+   await writeFile(apachePath,apache);
+  }
+  await assert.rejects(packageCmsRelease({dist,out:root,studioOnly:true}),/INVALID_DESTINATION/);
+  const studio=await packageCmsRelease({dist,out,studioOnly:true});
+  assert.equal(studio.scope,'studio-only');
+  assert.equal(studio.files.length,10);
+  assert.deepEqual((await readdir(out)).sort(),['CMS-OVH-MANIFEST.json','README.txt','gestion-contenus']);
+  assert.deepEqual((await readdir(join(out,'gestion-contenus'))).sort(),
+   studio.files.map(file=>file.path.split('/')[1]).sort());
+  assert.deepEqual(studio.files,packageInfo.files.filter(file=>file.path.startsWith('gestion-contenus/')));
+  assert.ok((await readdir(dist)).includes('editorial-guided-fields.json'));
  }finally{await rm(root,{recursive:true,force:true})}
 });

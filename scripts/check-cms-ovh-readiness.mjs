@@ -10,7 +10,8 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const names=['social-feed.json','editorial-source-index.json','editorial-guided-fields.json'];
-const privateModules=['lib.php','publication-gap-audit.php','visual-provider-adapter.php','content-gateway-adapter.php','openai-brief-adapter.php','atelier-narrations.json','coral-v2-contract.json','coral-v2-ai.php','narrations-export.php'];
+const realSpeechModules=['coral-real-speech-bridge.php','coral-real-speech-request.php'];
+const privateModules=['lib.php','publication-gap-audit.php','visual-provider-adapter.php','content-gateway-adapter.php','openai-brief-adapter.php','atelier-narrations.json','coral-v2-contract.json','coral-v2-ai.php','narrations-export.php',...realSpeechModules];
 const sensitiveKeys=new Set(['audioScript','sources','sourceReferences','culinaryReferences',
   'github_token','password_hash','secret','private_config','service_role','access_token']);
 function plain(x){return x!==null&&typeof x==='object'&&!Array.isArray(x);}
@@ -157,7 +158,7 @@ async function getRemote(origin,{fetcher=fetch}={}){
     const result=await fetcher(new URL('gestion-contenus/'+privateModule,base),{
       method:'GET',redirect:'error',signal:AbortSignal.timeout(12000)});
     const body=await result.text();
-    if(result.status===200 || body.includes('<?php'))
+    if(![401,403,404].includes(result.status)||body.includes('<?php'))
       fail('CMS_PRIVATE_MODULE_EXPOSED_'+privateModule);
   }
   return {...counts,login:'protected',library:'blocked'};
@@ -186,7 +187,7 @@ async function getDist(dir){
       ||!Array.isArray(item.chapters)||item.chapters.length!==7)
       fail('CORAL_PRIVATE_SNAPSHOT_STALE');
   }
-  for(const name of ['index.php','lib.php','publication-gap-audit.php','coral-v2-ai.php','narrations-export.php','.htaccess']){
+  for(const name of ['index.php','lib.php','publication-gap-audit.php','coral-v2-ai.php','narrations-export.php','.htaccess',...realSpeechModules]){
     const path=join(dir,'gestion-contenus',name);
     if(!(await stat(path)).isFile())fail('CMS_PHP_FILE_MISSING_'+name);
   }
@@ -204,7 +205,7 @@ async function getDist(dir){
     const tag='<Files "'+module+'">';
     const begin=ht.indexOf(tag);
     const end=ht.indexOf('</Files>',begin);
-    if(begin<0||end<0||!ht.slice(begin,end).includes('Require all denied'))
+    if(begin<0||end<0||!/^\s*Require[ \t]+all[ \t]+denied\s*$/im.test(ht.slice(begin,end)))
       fail('CMS_APACHE_PROTECTION_MISSING_'+module);
   }
   return counts;

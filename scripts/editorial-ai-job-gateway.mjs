@@ -1,4 +1,7 @@
 import {REAL_SPEECH_REQUEST_CONTRACT,validateCoralRealSpeechRequest,coralRealSpeechSourceKey} from './coral-real-speech-request.mjs';
+import {CORAL_BUILD_PACKET_MAX} from './package-coral-approved-release.mjs';
+import {createCoralRealSpeechJobs,createCoralRealSpeechStagingJobs} from './coral-speech-real-jobs.mjs';
+import {createStudioTtsAuthority} from './coral-tts-authority.mjs';
 import {coralChapterVoiceProblems} from './coral-chapter-voice-checks.mjs';
 import {createExternalCoralJobProvider} from './coral-external-job-provider.mjs';
 import {readCoralOpenAISecret} from './coral-openai-secret.mjs';
@@ -286,11 +289,11 @@ export function routeEditorialJobProviders({editorialProvider,coralProvider}){
       ?coralProvider:editorialProvider)(request,id);
   };
 }
-export async function createJobGateway({root,token,provider,ttsJobs=null,realTtsJobs=null}){
+export async function createJobGateway({root,token,provider,ttsJobs=null,realTtsJobs=null,realStagingJobs=null}){
   if(typeof token!=='string'||token.length<32||token.length>512||!provider||!root)throw Error('JOB_CONFIG');
   const dir=resolve(root);await mkdir(dir,{mode:0o700,recursive:true});const info=await lstat(dir);
   if(!info.isDirectory()||info.isSymbolicLink()||(process.platform!=='win32'&&(info.mode&0o077)))throw Error('JOB_STORE');
-  const ttsFor=r=>isRealSpeech(r)?realTtsJobs:r?.contract===TTS_CONTRACT?ttsJobs:null;
+  const ttsFor=r=>isRealSpeech(r)?(realTtsJobs??realStagingJobs):r?.contract===TTS_CONTRACT?ttsJobs:null;
   const active=new Set();let working=false,timer=null;
   const ownerAlive=pid=>{if(!Number.isSafeInteger(pid)||pid<1)return false;try{process.kill(pid,0);return true;}catch(e){return e.code!=='ESRCH';}};
   const path=id=>{if(!idPattern.test(id))throw Error('JOB_ID');return join(dir,id);};
@@ -324,7 +327,8 @@ export async function createJobGateway({root,token,provider,ttsJobs=null,realTts
   }
   async function submit(id,request){
     validateJobRequest(request);const folder=path(id);const fingerprint=digest(JSON.stringify(request));
-    if(isTtsContract(request)&&(!ttsFor(request)||id!==request.request_id))throw Error('JOB_TTS_DISABLED_OR_ID');
+    const engine=isRealSpeech(request)?realTtsJobs:ttsFor(request);
+    if(isTtsContract(request)&&(!engine||id!==request.request_id))throw Error('JOB_TTS_DISABLED_OR_ID');
     if(isTtsContract(request)){
       // One synthesis per exact version/text/voice, even after renewed rights.
       const key=isRealSpeech(request)?coralRealSpeechSourceKey(request):ttsSourceKey(request);
@@ -357,6 +361,7 @@ export async function createJobGateway({root,token,provider,ttsJobs=null,realTts
       for(const id of (await readdir(dir)).filter(x=>idPattern.test(x)).sort()){
         if((await state(id)).status!=='queued')continue;
         const folder=path(id);
+        if(!realTtsJobs&&isRealSpeech(JSON.parse(await safeRead(join(folder,'request.json'))).request))continue;
         const control=join(folder,'.operation.lock');
         try{await mkdir(control,{mode:0o700});}catch(e){if(e.code==='EEXIST')continue;throw e;}
         let claimed=false;
@@ -403,7 +408,7 @@ export async function createJobGateway({root,token,provider,ttsJobs=null,realTts
   async function ttsOperation(id,operation,{stream=false}={}){
     if(active.has(id))throw Error('JOB_TTS_BUSY_OR_DISABLED');
     const folder=path(id),saved=JSON.parse(await safeRead(join(folder,'request.json')));
-    const engine=ttsFor(saved.request);if(!engine)throw Error('JOB_TTS_CONTRACT');
+    const engine=isRealSpeech(saved.request)?realTtsJobs:ttsFor(saved.request);if(!engine)throw Error('JOB_TTS_CONTRACT');
     if(operation==='audio')return stream?engine.audioStream(saved.request,id,folder):engine.audio(saved.request,id,folder);
     if(operation==='preview'){
       if(!isRealSpeech(saved.request)||typeof engine.previewStream!=='function')throw Error('JOB_TTS_PREVIEW_DISABLED');
@@ -420,14 +425,34 @@ export async function createJobGateway({root,token,provider,ttsJobs=null,realTts
       return s;
     }finally{await rmdir(lock);}
   }
+  const stageMethods={
+    release:{method:'stageRelease',max:16000},
+    'build-inputs':{method:'stageBuildInputs',max:CORAL_BUILD_PACKET_MAX}
+  };
+  async function stageCompletedJob(id,route,body){
+    if(!realStagingJobs||active.has(id))throw Error('JOB_REAL_STAGING_DISABLED_OR_BUSY');
+    const folder=path(id),saved=JSON.parse(await safeRead(join(folder,'request.json')));
+    if(!isRealSpeech(saved.request))throw Error('JOB_REAL_STAGING_CONTRACT');
+    const lock=join(folder,'.'+route+'-operation.lock');
+    await mkdir(lock,{mode:0o700});
+    try{return await realStagingJobs[stageMethods[route].method](saved.request,id,folder,body);}
+    finally{await rmdir(lock);}
+  }
   const server=createServer(async(req,res)=>{
     res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');
     const send=(status,body)=>{res.writeHead(status);res.end(JSON.stringify(body));};
     const supplied=typeof req.headers.authorization==='string'?req.headers.authorization:'';
     if(!timingSafeEqual(Buffer.from(digest(supplied)),Buffer.from(digest('Bearer '+token))))return send(401,{error:'UNAUTHORIZED'});
-    const match=/^\/editorial-ai\/v1\/jobs\/([a-f0-9]{48})(?:\/(resume|audio|preview))?$/.exec(req.url??'');
-    if(!match||!(match[2]==='resume'?req.method==='POST':match[2]?req.method==='GET':['GET','PUT'].includes(req.method)))return send(404,{error:'NOT_FOUND'});
+    const match=/^\/editorial-ai\/v1\/jobs\/([a-f0-9]{48})(?:\/(resume|audio|preview|release|build-inputs))?$/.exec(req.url??'');
+    const stage=match?.[2]&&stageMethods[match[2]];
+    if(!match||!((match[2]==='resume'||stage)?req.method==='POST':match[2]?req.method==='GET':['GET','PUT'].includes(req.method)))return send(404,{error:'NOT_FOUND'});
     try{
+      if(stage){
+        if(!realStagingJobs)return send(404,{error:'NOT_FOUND'});
+        let bytes=0;const chunks=[];
+        for await(const chunk of req){bytes+=chunk.length;if(bytes>stage.max)return send(413,{error:'REQUEST_SIZE'});chunks.push(chunk);}
+        return send(202,await stageCompletedJob(match[1],match[2],JSON.parse(Buffer.concat(chunks).toString('utf8'))));
+      }
       if(match[2]){
         const stream=['audio','preview'].includes(match[2]);
         const result=await ttsOperation(match[1],match[2],{stream});
@@ -495,8 +520,50 @@ export function editorialJobRuntimeConfig(env=process.env){
   return {bindHost,root,providerKind,token};
 }
 
-export async function startEditorialJobRuntime(env=process.env){
+const studioSpeechAuthorityEndpoint='https://www.cuisine-du-cambodge.com/gestion-contenus/?tts_authority=1';
+
+function runtimeSpeechJobs(env,config){
+  const paid=env.CDC_CORAL_REAL_TTS_ENABLED==='true';
+  const staging=env.CDC_CORAL_RELEASE_STAGING_ENABLED==='true';
+  if(!paid&&!staging)return {};
+  const spendApproved=()=>env.CDC_CORAL_REAL_TTS_ENABLED==='true'
+    &&env.CDC_CORAL_REAL_TTS_MODEL_QUALIFIED==='true'
+    &&env.CDC_CORAL_REAL_TTS_SPEND_APPROVED==='true';
+  const budgetVerified=()=>env.CDC_CORAL_REAL_TTS_PROJECT_BUDGET_VERIFIED==='true';
+  if(paid&&(!spendApproved()||!budgetVerified()))throw Error('CORAL_REAL_TTS_NOT_APPROVED');
+
+  const authorityFile=env.CDC_CORAL_REAL_TTS_AUTHORITY_TOKEN_FILE;
+  if(env.CDC_CORAL_REAL_TTS_AUTHORITY_ENDPOINT!==studioSpeechAuthorityEndpoint
+    ||typeof authorityFile!=='string'||!isAbsolute(authorityFile)
+    ||(env.CDC_EDITORIAL_JOB_TOKEN_FILE&&resolve(authorityFile)===resolve(env.CDC_EDITORIAL_JOB_TOKEN_FILE)))
+    throw Error('CORAL_REAL_AUTHORITY_CONFIG');
+  const authority=createStudioTtsAuthority({endpoint:studioSpeechAuthorityEndpoint,tokenFile:authorityFile});
+  const realStagingJobs=staging?createCoralRealSpeechStagingJobs({
+    authorize:r=>env.CDC_CORAL_RELEASE_STAGING_ENABLED==='true'&&authority(r)
+  }):null;
+  if(!paid)return {realStagingJobs};
+  const budgetDir=env.CDC_CORAL_EXTERNAL_BUDGET_DIR;
+  if(typeof budgetDir!=='string'||!isAbsolute(budgetDir)||resolve(budgetDir)===resolve(config.root))
+    throw Error('CORAL_REAL_BUDGET_DIR');
+  const budget=lstatSync(budgetDir);
+  if(!budget.isDirectory()||budget.isSymbolicLink()||(process.platform!=='win32'
+    &&((budget.mode&0o077)!==0||budget.uid!==process.geteuid())))throw Error('CORAL_REAL_BUDGET_DIR');
+  accessSync(budgetDir,constants.R_OK|constants.W_OK|constants.X_OK);
+  const maxDailyUsd=Number(env.CDC_CORAL_EXTERNAL_DAILY_USD);
+  const maxMonthlyUsd=Number(env.CDC_CORAL_EXTERNAL_MONTHLY_USD);
+  const permitted=()=>spendApproved()&&budgetVerified();
+  const realTtsJobs=createCoralRealSpeechJobs({
+    authorize:r=>permitted()&&authority(r),
+    authorizePreview:(r,sha)=>permitted()&&/^[a-f0-9]{64}$/.test(sha||'')&&authority(r,sha),
+    spendingApproved:spendApproved,externalProjectBudgetVerified:budgetVerified,
+    budgetDir,maxDailyUsd,maxMonthlyUsd
+  });
+  return {realTtsJobs,realStagingJobs};
+}
+
+export async function startEditorialJobRuntime(env=process.env,{listenPort=18678}={}){
   const config=editorialJobRuntimeConfig(env);
+  const speechJobs=runtimeSpeechJobs(env,config);
   // Never switch to paid text generation implicitly: qualification + explicit
   // operator go-live gate + authenticated secret + private spending ledger.
   const editorialProvider=ollamaJobProvider({model:env.CDC_EDITORIAL_JOB_MODEL||'llama3.2:latest'});
@@ -525,18 +592,18 @@ export async function startEditorialJobRuntime(env=process.env){
         ||request.canonical_fingerprint!==env.CDC_CORAL_COMPLETE_WORKSHOP_SOURCE_SHA256))throw Error('JOB_WORKSHOP_SCOPE');
     return selected(request,id);
   };
-  // Speech worker integration is available to a qualified explicit caller,
-  // never from the normal runtime or an inherited environment flag.
-  const gateway=await createJobGateway({
-    root:config.root,token:config.token,
-    provider
-  });
+  const gateway=await createJobGateway({root:config.root,token:config.token,provider,...speechJobs});
   await new Promise((accept,reject)=>{
     gateway.server.once('error',reject);
-    gateway.server.listen(18678,config.bindHost,()=>{gateway.startWorker();accept();});
+    gateway.server.listen(listenPort,config.bindHost,()=>{gateway.startWorker();accept();});
   });
   const stop=()=>{gateway.stopWorker();gateway.server.close(()=>process.exit(0));};
   process.once('SIGTERM',stop);process.once('SIGINT',stop);
+  gateway.server.once('close',()=>{
+    gateway.stopWorker();
+    process.off('SIGTERM',stop);
+    process.off('SIGINT',stop);
+  });
   return gateway;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){

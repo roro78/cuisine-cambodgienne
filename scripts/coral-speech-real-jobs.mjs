@@ -4,6 +4,8 @@
  * no retry after an uncertain paid call, no automatic publish.
  */
 import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {validateCoralStudioReleaseIntent,validateCoralPrivateVisual,CORAL_BUILD_PACKET_MAX} from './package-coral-approved-release.mjs';
 import {mkdir,lstat} from 'node:fs/promises';
 import {reserveCoralBudget} from './coral-external-job-provider.mjs';
 import {createCoralSpeechTransport,planCoralSpeechFragments} from './coral-speech-transport.mjs';
@@ -11,6 +13,7 @@ import {validateCoralRealSpeechRequest,coralRealSpeechAssembleChapterWav} from '
 import {durableWrite,durableAudioCommit,atomicJson,privateAudioRead,privateAudioDigest,
   privateAudioVerifiedOpen,assemblePrivateMp3} from './coral-tts-audio.mjs';
 
+const digest=value=>createHash('sha256').update(value).digest('hex');
 const BUDGET_USD=0.75,MAX_PARTS=50;
 async function optional(file,max=120000){
  try{return JSON.parse((await privateAudioRead(file,max)).toString('utf8'));}
@@ -25,11 +28,12 @@ async function secureDir(path){
 const filename=(chapter,part)=>String(chapter).padStart(2,'0')+'-'+String(part).padStart(2,'0');
 export function createCoralRealSpeechJobs({
  authorize,authorizePreview,budgetDir,spendingApproved,externalProjectBudgetVerified,
- maxDailyUsd=0.75,maxMonthlyUsd=1,makeTransport=createCoralSpeechTransport,audioTools={}
+ maxDailyUsd=0.75,maxMonthlyUsd=1,makeTransport=createCoralSpeechTransport,audioTools={},stagingOnly=false
 }={}){
- if(typeof authorize!=='function'||typeof authorizePreview!=='function'||typeof makeTransport!=='function'||
-  typeof spendingApproved!=='function'||typeof externalProjectBudgetVerified!=='function'||!budgetDir||
-  maxDailyUsd!==0.75||maxMonthlyUsd!==1)
+ if(typeof authorize!=='function'||typeof makeTransport!=='function'||
+  (!stagingOnly&&(typeof authorizePreview!=='function'||typeof spendingApproved!=='function'
+   ||typeof externalProjectBudgetVerified!=='function'||!budgetDir))||
+  maxDailyUsd!==BUDGET_USD||![BUDGET_USD,1].includes(maxMonthlyUsd))
   throw Error('CORAL_REAL_DISABLED');
  const directory=folder=>join(folder,'real-tts');
  const authority=async r=>{let ok=false;try{ok=await authorize(r);}catch{}
@@ -78,9 +82,19 @@ export function createCoralRealSpeechJobs({
    const digest=await privateAudioDigest(join(dir,m.file));
    if(digest.sha256!==m.sha256)throw Error('CORAL_REAL_FINAL_SHA');
   }
+  const staged=await optional(join(dir,'release-intent.json'));
+  const buildInputs=await optional(join(dir,'private-build-inputs.json'),CORAL_BUILD_PACKET_MAX);
+  if(buildInputs&&(!staged||buildInputs.intent?.request_id!==id||
+     JSON.stringify(buildInputs.intent)!==JSON.stringify(staged)))
+    throw Error('CORAL_REAL_BUILD_INPUTS_STATE_INVALID');
+  if(staged&&(!s||s.status!=='succeeded'
+     ||staged.request_id!==id||staged.binding_sha256!==r.binding_sha256
+     ||staged.mp3_sha256!==s.manifest_sha256))
+    throw Error('CORAL_REAL_RELEASE_STATE_INVALID');
   const preview=await optional(join(dir,'00-00.receipt.json'));
   return {id,status:s.status==='running'&&!active?'interrupted':s.status,
    completed_chapters:s.completed_chapters||0,
+   release_staged:Boolean(staged),build_inputs_staged:Boolean(buildInputs),
    ...(preview?{preview:{sha256:preview.wav_sha256,duration:preview.duration_seconds,reusable:true}}:{}),
    ...(s.error?{error:s.error}:{}),
    ...(s.status==='succeeded'?{result:JSON.stringify(await optional(join(dir,'manifest.json')))}:{})};
@@ -226,6 +240,110 @@ export function createCoralRealSpeechJobs({
    return state(r,id,folder,true);
   }
  }
+ /**
+  * Separate, authenticated no-cost release staging. The request comes from
+  * the private Studio after its independent publication-approval journal;
+  * this stores ONLY hashes and references, never private narration texts.
+  * It MUST NOT deploy to OVH/GitHub or grant publication_ready.
+  */
+ async function stageRelease(r,id,folder,intent){
+  validateCoralRealSpeechRequest(r);if(id!==r.request_id)throw Error('CORAL_REAL_ID');
+  const candidate=validateCoralStudioReleaseIntent(intent);
+  await authority(r);
+  const s=await state(r,id,folder);
+  if(s.status!=='succeeded')throw Error('CORAL_REAL_RELEASE_NOT_GENERATED');
+  const dir=directory(folder),m=await optional(join(dir,'manifest.json'));
+  if(!m||candidate.creation_id!==r.creation_id
+    ||candidate.creation_version!==r.creation_version
+    ||candidate.request_id!==id
+    ||candidate.binding_sha256!==r.binding_sha256
+    ||candidate.recipe_sha256!==r.recipe_sha256
+    ||candidate.mp3_sha256!==m.sha256||candidate.mp3_bytes!==m.bytes
+    ||!Number.isFinite(m.duration)||Math.abs(candidate.mp3_duration_seconds-m.duration)>0.002
+    ||m.chapters?.length!==7)throw Error('CORAL_REAL_RELEASE_MISMATCH');
+  for(let i=0;i<7;i++){
+   const a=candidate.chapters[i],b=m.chapters[i],c=r.chapters[i];
+   if(a.id!==b.id||a.id!==c.id||a.text_sha256!==c.sha256
+     ||!Number.isFinite(b.start)||!Number.isFinite(b.end)
+     ||Math.abs(a.startSec-b.start)>0.002||Math.abs(a.endSec-b.end)>0.002)
+    throw Error('CORAL_REAL_RELEASE_CHAPTER');
+  }
+  // Status verification above includes the full final MP3 digest. Never use
+  // an intent alone to confirm a generation succeeded.
+  const file=join(dir,'release-intent.json'),previous=await optional(file);
+  if(previous){
+   if(JSON.stringify(previous)!==JSON.stringify(candidate))throw Error('CORAL_REAL_RELEASE_CONFLICT');
+   return state(r,id,folder,true); // safe duplicate; no paid retry
+  }
+  await authority(r);
+  try{await durableWrite(file,JSON.stringify(candidate));}
+  catch(e){
+   if(e.code!=='EEXIST')throw e;
+   const existing=await optional(file);
+   if(JSON.stringify(existing)!==JSON.stringify(candidate))throw Error('CORAL_REAL_RELEASE_CONFLICT');
+  }
+  return state(r,id,folder,true);
+ }
+ /**
+  * The existing authenticated Coral gateway accepts the exact PRIVATE Studio
+  * source and the current human review. No GitHub content, public URL or
+  * Astro deployment is created by this operation. A future builder must
+  * revalidate Git provenance, the current Studio consent and local image bytes.
+  */
+ async function stageBuildInputs(r,id,folder,packet){
+  validateCoralRealSpeechRequest(r);
+  if(id!==r.request_id||!packet||typeof packet!=='object'||Array.isArray(packet)
+    ||!['contract,intent,profile,source','contract,intent,profile,source,visual'].includes(Object.keys(packet).sort().join(','))
+    ||packet.contract!=='cdc-coral-studio-private-build-inputs-v1')
+    throw Error('CORAL_REAL_BUILD_INPUTS_CONTRACT');
+  const dir=directory(folder),staged=await optional(join(dir,'release-intent.json'));
+  if(!staged||JSON.stringify(packet.intent)!==JSON.stringify(staged))
+    throw Error('CORAL_REAL_BUILD_INPUTS_RELEASE_STALE');
+  const source=packet.source,profile=packet.profile;
+  if(!source||typeof source!=='object'||Array.isArray(source)||
+    !profile||typeof profile!=='object'||Array.isArray(profile)
+    ||source.kind!=='atelier'||source.id!==r.creation_id||
+    source.version!==r.creation_version||source.slug!==staged.candidate_public_slug||
+    source.atelier_reference?.recipeSlug!==staged.recipe_slug||
+    typeof source.title!=='string'||source.title.trim().length<18||
+    !Array.isArray(source.atelier_scripts?.chapters)||
+    source.atelier_scripts.chapters.length!==7||
+    profile.contract!=='cdc-coral-studio-reviewed-blueprint-v1'||
+    profile.creationId!==r.creation_id||profile.creationVersion!==r.creation_version||
+    profile.requestId!==id||profile.bindingSha256!==r.binding_sha256||
+    profile.media?.imageValidated!==true||profile.media?.rightsValidated!==true||
+    !/^[a-f0-9]{64}$/.test(profile.visualSha256??'')||
+    !profile.review||['recipeValidated','editorialValidated','audioListeningValidated',
+    'mobileValidated','desktopValidated','productionApproved'].some(k=>profile.review[k]!==true))
+    throw Error('CORAL_REAL_BUILD_INPUTS_REVIEW');
+  for(let i=0;i<7;i++){
+    const chapter=source.atelier_scripts.chapters[i],approved=r.chapters[i];
+    if(chapter?.id!==approved.id||chapter.index!==i||
+      typeof chapter.text!=='string'||digest(chapter.text)!==approved.sha256||
+      staged.chapters[i]?.text_sha256!==approved.sha256)
+      throw Error('CORAL_REAL_BUILD_INPUTS_NARRATION');
+  }
+  validateCoralPrivateVisual(packet);
+  const bytes=JSON.stringify(packet);
+  const {visual,...metadata}=packet;
+  if(Buffer.byteLength(bytes,'utf8')>CORAL_BUILD_PACKET_MAX||Buffer.byteLength(JSON.stringify(metadata))>85000)throw Error('CORAL_REAL_BUILD_INPUTS_SIZE');
+  await authority(r);
+  if((await state(r,id,folder)).status!=='succeeded')
+    throw Error('CORAL_REAL_BUILD_INPUTS_AUDIO');
+  const path=join(dir,'private-build-inputs.json'),previous=await optional(path,CORAL_BUILD_PACKET_MAX);
+  if(previous){
+    if(JSON.stringify(previous)!==bytes)throw Error('CORAL_REAL_BUILD_INPUTS_CONFLICT');
+    return state(r,id,folder,true);
+  }
+  await authority(r);
+  try{await durableWrite(path,bytes);}
+  catch(e){
+    if(e.code!=='EEXIST')throw e;
+    const existing=await optional(path,CORAL_BUILD_PACKET_MAX);
+    if(JSON.stringify(existing)!==bytes)throw Error('CORAL_REAL_BUILD_INPUTS_CONFLICT');
+  }
+  return state(r,id,folder,true);
+ }
  async function audioStream(r,id,folder){
   await authority(validateCoralRealSpeechRequest(r));
   if((await state(r,id,folder)).status!=='succeeded')throw Error('CORAL_REAL_NO_AUDIO');
@@ -262,9 +380,15 @@ export function createCoralRealSpeechJobs({
   await atomicJson(join(dir,'state.json'),{status:'queued',completed_chapters:saved.completed_chapters});
   return state(r,id,folder);
  }
+ if(stagingOnly)return Object.freeze({state,stageRelease,stageBuildInputs});
  return {state,run,resume,audioStream,previewStream,
   audio:async(r,id,folder)=>{
    const f=await audioStream(r,id,folder);
    try{return await f.handle.readFile();}finally{await f.handle.close();}
   }};
+}
+
+// The historic staging interface can only inspect or privately stage completed audio.
+export function createCoralRealSpeechStagingJobs({authorize}={}){
+ return createCoralRealSpeechJobs({authorize,stagingOnly:true});
 }

@@ -1,6 +1,6 @@
 /**
  * Candidate private OpenAI Speech transport for a Coral preview.
- * Normal production startup does not instantiate this transport.
+ * Runtime startup requires separate Speech, authority and budget approval.
  * Caller MUST verify live Studio authority, cumulative durable budget reserve
  * and a unique irrevocable attempt checkpoint BEFORE invoking.
  * No retry, logging, public URLs, key in PHP, or Squaia dependency.
