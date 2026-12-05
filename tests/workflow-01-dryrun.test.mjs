@@ -215,7 +215,7 @@ test('duplicate-date insert has an explicit IF guard before any Resend notificat
 test('Instagram status parsing and ready-container filtering use real code', () => {
   const status = execute(workflow03, 'Lire le statut Meta', {
     $: () => ({ first: () => ({ json: { id: 42, instagram_container_id: 'container-1' } }) }),
-    $input: { first: () => ({ json: { status_code: 'FINISHED' } }) },
+    $input: { all: () => [{ json: { status_code: 'FINISHED' } }] },
   });
   assert.equal(status[0].json.status, 'FINISHED');
   const ready = execute(workflow03, 'Ne garder que les conteneurs prêts', {
