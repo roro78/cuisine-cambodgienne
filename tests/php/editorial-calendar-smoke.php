@@ -8,7 +8,7 @@ function idea(string $id,string $kind,string $title,?string $date,
     string $state='draft'):array{
     return ['contract'=>'cdc-editorial-new-content-v1','id'=>$id,
         'kind'=>$kind,'title'=>$title,'target_date'=>$date,'state'=>$state,
-        'version'=>1,'origin'=>'manual'];
+        'version'=>1,'origin'=>'manual','reviewed'=>false];
 }
 $items=[
  'c-000000000000000000000001'=>idea('c-000000000000000000000001',
@@ -89,4 +89,89 @@ $unsafe['c-000000000000000000000001']['title']='<script>alert(1)</script>';
 $plan=cmsCalendarPlan($unsafe,'2026-11');
 requireCalendar(str_contains(cmsEsc($plan['days']['2026-11-01'][0]['title']),
     '&lt;script&gt;'),'ESCAPED_TITLES');
+$scheduled=idea('c-000000000000000000000010','recette','Soupe de poisson','2026-11-30');
+$review=idea('c-000000000000000000000011','culture','Les poteries de Kampong Chhnang',null,'review');
+$ingredient=idea('c-000000000000000000000012','ingredient','Le galanga',null);
+$culture=idea('c-000000000000000000000013','culture','La récolte du riz',null);
+$duplicate=idea('c-000000000000000000000014','ingredient','Poivre de Kampot',null);
+$bound=idea('c-000000000000000000000015','culture','Une fiche publique liée',null);
+$bound['source_binding']=['source_id'=>'culture:fiche-liee'];
+$unselected=idea('c-000000000000000000000016','atelier','Brouillon de test non sélectionné',null);
+$near=idea('c-000000000000000000000017','technique','Préparer le porc caramélisé',null);
+$existing=[['id'=>'ingredient:poivre-de-kampot','kind'=>'ingredient','title'=>'Poivre de Kampot'],
+    ['id'=>'technique:porc-caramelise','kind'=>'technique','title'=>'Cuisiner le porc caramélisé']];
+$records=[$scheduled,$review,$ingredient,$culture,$duplicate,$bound,$unselected,$near];
+$selected=array_column([$scheduled,$review,$ingredient,$culture,$duplicate,$bound,$near],'id');
+$before=json_encode($records,JSON_THROW_ON_ERROR);
+$preview=cmsCalendarSuggest($records,$existing,$selected,'2026-11-30',2,2);
+requireCalendar(array_column($preview['proposals'],'id')===[$review['id'],$ingredient['id'],$culture['id']],
+    'PREVIEW_BALANCE_REVIEW_PRIORITY');
+requireCalendar(array_column($preview['proposals'],'target_date')===['2026-12-03','2026-12-07','2026-12-10'],
+    'PREVIEW_EXISTING_CAPACITY_YEAR_MONTH');
+requireCalendar(array_column($preview['blocked'],'reason')===['already_dated','duplicate','published_binding','similar_title'],
+    'PREVIEW_BLOCKED_IDENTITIES');
+requireCalendar($preview['publication_authorized']===false&&$preview['remaining']===0
+    &&json_encode($records,JSON_THROW_ON_ERROR)===$before,'PREVIEW_NO_MUTATION');
+requireCalendar(cmsCalendarSuggest($records,$existing,$selected,'2026-11-30',1,1)['remaining']===3,
+    'PREVIEW_FULL_WEEK');
+requireCalendar(cmsCalendarSuggest($records,$existing,[],'2026-11-30',2,2)['proposals']===[],
+    'PREVIEW_EXPLICIT_SELECTION');
+foreach([
+    [[$review['id'],$review['id']],'2026-11-30',2,2],
+    [['c-000000000000000000000099'],'2026-11-30',2,2],
+    [[$review['id']],'2026-12-01',2,2],
+    [[$review['id']],'2026-11-30',7,2],
+    [[$review['id']],'2026-11-30',2,3],
+    [[[]],'2026-11-30',2,2],
+] as [$ids,$start,$weeks,$cadence]){
+    $rejected=false;
+    try{cmsCalendarSuggest($records,$existing,$ids,$start,$weeks,$cadence);}
+    catch(InvalidArgumentException $e){$rejected=$e->getMessage()==='CALENDAR_PREVIEW_INPUT';}
+    requireCalendar($rejected,'PREVIEW_INVALID_INPUT');
+}
+// Workshops cannot enter batch planning, even before narration is generated.
+requireCalendar(cmsCalendarSuggest($records,$existing,[$unselected['id']],'2026-11-30',2,2)['blocked'][0]['reason']
+    ==='workshop_individual','WORKSHOP_BATCH_EXCLUDED');
+$topicCatalog=[];$topicCanonical=[];$topicGuides=[];
+foreach([
+    ['recette:amok-trey','recette','Amok Trey','recipes'],
+    ['recette:lok-lak','recette','Lok Lak','recipes'],
+    ['recette:soupe-inspiree','recette','Soupe inspirée','recipes'],
+    ['ingredient:tamarin','ingredient','Tamarin','ingredients'],
+    ['culture:comprendre-amok','culture','L’amok, entre patrimoine et tables','culture'],
+    ['atelier:amok-trey','atelier','Atelier Amok Trey','cookingWorkshopGuides'],
+] as [$id,$kind,$title,$model]){
+    $fp=hash('sha256',$id);
+    $topicCatalog[$id]=['id'=>$id,'kind'=>$kind,'title'=>$title,'url'=>'https://www.cuisine-du-cambodge.com/'.explode(':',$id)[1].'/'];
+    $topicCanonical[$id]=['id'=>$id,'model'=>$model,'fingerprint'=>$fp];
+    $topicGuides[$id]=['id'=>$id,'model'=>$model,'fingerprint'=>$fp,'fields'=>$kind==='recette'?
+        ['ingredients'=>[['name'=>'Citronnelle'],['name'=>'Eau']],
+         'steps'=>[['title'=>'Faire revenir les aromates']]]:[]];
+}
+$linkedDraft=idea('c-000000000000000000000020','atelier','Un atelier privé sans titre commun',null);
+$linkedDraft['atelier_reference']=['recipeSlug'=>'lok-lak'];
+$topicRecords=[$linkedDraft];
+$input=json_encode([$topicCatalog,$topicCanonical,$topicGuides,$topicRecords],JSON_THROW_ON_ERROR);
+$topics=cmsCalendarTopicSuggestions($topicCatalog,$topicCanonical,$topicGuides,$topicRecords);
+requireCalendar($topics===cmsCalendarTopicSuggestions($topicCatalog,$topicCanonical,$topicGuides,$topicRecords),'TOPIC_DETERMINISTIC');
+requireCalendar(count(array_unique(array_column($topics,'kind')))===5,'TOPIC_FIVE_FAMILIES');
+requireCalendar(count($topics)<=10&&count(array_unique(array_column($topics,'id')))===count($topics),'TOPIC_BOUNDED');
+foreach($topics as $topic){
+    requireCalendar($topic['requires_human_review']===true&&$topic['publication_authorized']===false,'TOPIC_NO_AUTHORIZATION');
+    foreach($topic['sources'] as $source)requireCalendar($source['fingerprint']===$topicCanonical[$source['id']]['fingerprint'],'TOPIC_REAL_SOURCE');
+    if($topic['kind']==='atelier')requireCalendar($topic['sources'][0]['id']==='recette:soupe-inspiree','TOPIC_EXISTING_ATELIER');
+    if($topic['kind']==='culture')requireCalendar(!str_contains($topic['title'],'Amok'),'TOPIC_CULTURE_VARIANT');
+    if($topic['kind']==='ingredient')requireCalendar($topic['title']==='Citronnelle','TOPIC_RECURRENT_INGREDIENT');
+    if($topic['kind']==='technique')requireCalendar(count($topic['sources'])===3,'TOPIC_RECURRENT_TECHNIQUE');
+}
+requireCalendar($input===json_encode([$topicCatalog,$topicCanonical,$topicGuides,$topicRecords],JSON_THROW_ON_ERROR),'TOPIC_NO_MUTATION');
+$badGuides=$topicGuides;$badGuides['recette:amok-trey']['fingerprint']=str_repeat('0',64);
+$rejected=false;
+try{cmsCalendarTopicSuggestions($topicCatalog,$topicCanonical,$badGuides,$topicRecords);}
+catch(RuntimeException $e){$rejected=$e->getMessage()==='TOPIC_SOURCE_INVALID';}
+requireCalendar($rejected,'TOPIC_STALE_SOURCE');
+$existingIngredient=idea('c-000000000000000000000021','ingredient','La citronnelle en cuisine',null);
+$topics=cmsCalendarTopicSuggestions($topicCatalog,$topicCanonical,$topicGuides,[$linkedDraft,$existingIngredient]);
+requireCalendar(!in_array('ingredient',array_column($topics,'kind'),true),'TOPIC_EXISTING_INGREDIENT');
+echo "CMS_TOPIC_DISCOVERY_PASS\n";
 echo "CMS_CALENDAR_PRIVATE_PASS\n";

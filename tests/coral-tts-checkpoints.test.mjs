@@ -6,10 +6,10 @@ import {createSimulatedTtsJobs,ttsRequestId} from '../scripts/coral-tts-jobs.mjs
 import {execFile} from 'node:child_process';import {promisify} from 'node:util';
 import {backupCoralMedia,restoreCoralMedia} from '../scripts/coral-media-backup.mjs';
 function fixtureText(){return 'Texte fictif de qualification, sans recommandation culinaire ni voix réelle. '.repeat(18);}
-function fakeExchange({cut=false,onCall=()=>{}}={}){let calls=0;return {count:()=>calls,exchange:async({event})=>{
- calls++;onCall(calls);const id='resp_fake_'+calls,text=event.response.input[0].content[0].text;
- return {async *[Symbol.asyncIterator](){yield {type:'response.created',response:{id}};yield {type:'response.output_audio.delta',response_id:id,delta:Buffer.alloc(4800).toString('base64')};if(cut)return;
-  yield {type:'response.output_audio.done',response_id:id};yield {type:'response.output_audio_transcript.done',response_id:id,transcript:text};
+function fakeExchange({cut=false,onCall=()=>{},responseId=call=>'resp_fake_'+call}={}){let calls=0;return {count:()=>calls,exchange:async({event})=>{
+ calls++;onCall(calls);const id=responseId(calls),text=event.response.input[0].content[0].text;
+ return {async *[Symbol.asyncIterator](){yield {type:'response.created',response:{id}};yield {type:'response.output_audio.delta',response_id:id,item_id:'item_narration',output_index:0,content_index:0,delta:Buffer.alloc(4800).toString('base64')};if(cut)return;
+  yield {type:'response.output_audio.done',response_id:id,item_id:'item_narration',output_index:0,content_index:0};yield {type:'response.output_audio_transcript.done',response_id:id,item_id:'item_narration',output_index:0,content_index:0,transcript:text};
   yield {type:'response.done',response:{id,status:'completed',usage:{input_tokens:20,output_tokens:22,input_token_details:{text_tokens:20,audio_tokens:0},output_token_details:{text_tokens:2,audio_tokens:20}}}};
  }};
 }};}
@@ -32,6 +32,17 @@ test('durable receipts resume only missing sub-fragments and reject changed text
 test('unknown response remains uncertain across a new adapter, with no replay or leaked error',async t=>{
  const {p}=await setup(t),fake=fakeExchange({cut:true});const make=()=>createCoralCheckpointHarness({testOnly:true,exchange:fake.exchange,authorize:async()=>true});
  await assert.rejects(make().synthesize(p),/UNCERTAIN_NO_RETRY/);await assert.rejects(make().synthesize(p),/UNCERTAIN_NO_RETRY/);assert.equal(fake.count(),1);assert.equal((await make().checkpointStatus(p)).safe_to_resume,false);
+});
+test('a repeated Realtime response identity stops before dispatching more fragments',async t=>{
+ const {p}=await setup(t);
+ assert.ok(coralFragmentPlan(p.chapter).length>=3);
+ const fake=fakeExchange({responseId:()=> 'resp_duplicate'});
+ const create=()=>createCoralCheckpointHarness({testOnly:true,exchange:fake.exchange,authorize:async()=>true});
+ await assert.rejects(create().synthesize(p),/UNCERTAIN_NO_RETRY/);
+ assert.equal(fake.count(),2);
+ assert.equal((await create().checkpointStatus(p)).safe_to_resume,false);
+ await assert.rejects(create().synthesize(p),/UNCERTAIN_NO_RETRY/);
+ assert.equal(fake.count(),2);
 });
 test('two actual Node processes retain confirmed receipts and synthesize only missing fragments',async t=>{
  const {root}=await setup(t),exec=promisify(execFile),run=async stage=>JSON.parse((await exec(process.execPath,['tests/fixtures/coral-tts-subfragment-process.mjs',root,stage],{windowsHide:true,timeout:120000})).stdout);

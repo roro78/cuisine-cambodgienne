@@ -86,10 +86,15 @@ test('Coral Studio keeps workshop content before narration and MP3 as separate a
  assert.match(ui,/1\. Enregistrer et vérifier la recette et les six phases/);
  assert.match(ui,/2\. Préparer et relire les sept narrations/);
  assert.match(ui,/3\. Générer le MP3 Coral après les validations humaines/);
- assert.ok(ui.includes(`<button name="coral_prepare" value="1" formnovalidate data-coral-prepare><?= $prepareComplete?'Préparer l’atelier et ses 7 textes':'Préparer les 7 narrations' ?></button>`));
+ assert.equal((ui.match(/<button name="coral_prepare" value="1" formnovalidate data-coral-prepare>/gu)||[]).length,1);
+ assert.match(ui,/Préparer l’atelier et ses 7 textes/);
+ assert.match(ui,/cmsCoralPermanentJobSummary/);
+ assert.match(ui,/Reprendre le suivi de cette version/);
+ assert.match(ui,/cmsCoralStudioPublishPanel/);
  assert.ok(ui.includes("$prepareComplete=($coralSettings['workshop_complete_qualified']??false)===true"));
- assert.match(ui,/Préparer les narrations — 7 textes à relire/);
- assert.doesNotMatch(ui,/Préparer le MP3/);
+ assert.match(ui,/<button type="button" disabled aria-disabled="true">Préparer le MP3<\/button>/);
+ assert.match(ui,/Proposition complète depuis la recette choisie.*Aucun visa, MP3 ou publication/);
+ assert.match(ui,/data-coral-real-generate|generate_real/);
  assert.match(lib,/Sept textes vocaux — relecture préalable au MP3/);
  assert.match(lib,/Aucun MP3 n’est produit sur cette page/);
 });

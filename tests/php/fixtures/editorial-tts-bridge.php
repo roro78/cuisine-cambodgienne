@@ -9,6 +9,7 @@ if($mode==='init'){
 }
 $private=$root.'/.cuisine-asset-portal';$public=$root.'/site/public/gestion-contenus';
 require_once $public.'/publication-gap-audit.php';require_once $public.'/coral-v2-ai.php';
+require_once $public.'/coral-real-speech-request.php';
 $catalog=cmsSourceList(json_decode(file_get_contents($root.'/social-feed.json'),true));
 $canonical=cmsCanonicalSourceList(json_decode(file_get_contents($root.'/editorial-source-index.json'),true),$catalog);
 $guided=cmsGuidedSourceList(json_decode(file_get_contents($root.'/editorial-guided-fields.json'),true),$canonical);
@@ -127,6 +128,20 @@ if($mode==='safety'){
     foreach(cmsCoralFinalAudit($generic,$catalog,$canonical,$guided)['blocking'] as $item)
       if($item['code']==='FIXED_SERVINGS')throw new RuntimeException('GENERIC_SINGULAR_FALSE_POSITIVE');
     $passed[]='GENERIC_SINGULAR_CONTAINER_NOT_FIXED_SERVINGS';
+    foreach(['Réservez 1 c. à soupe de lait de coco.',
+        'Réservez 1/2 litre de lait de coco.',
+        'Réservez ½ litre de lait de coco.',
+        'Réservez la cuillerée prévue pour la finition.'] as $sentence){
+      $quantity=$record;
+      $quantity['atelier_scripts']['chapters'][1]['text']=$sentence.' '.$quantity['atelier_scripts']['chapters'][1]['text'];
+      if(!in_array('FIXED_INGREDIENT_QUANTITY',array_column(cmsCoralFinalAudit($quantity,$catalog,$canonical,$guided)['blocking'],'code'),true))
+        throw new RuntimeException('FIXED_VOICE_QUANTITY_NOT_BLOCKED');
+    }
+    $technical=$record;
+    $technical['atelier_scripts']['chapters'][5]['text']='Contrôlez au centre d’un ramequin : au moins 72 °C. La cuisson indicative dure 18 à 25 minutes. '.$technical['atelier_scripts']['chapters'][5]['text'];
+    foreach(cmsCoralFinalAudit($technical,$catalog,$canonical,$guided)['blocking'] as $item)
+      if(in_array($item['code'],['FIXED_SERVINGS','FIXED_INGREDIENT_QUANTITY'],true))throw new RuntimeException('TECHNICAL_REFERENCE_FALSE_POSITIVE');
+    $passed[]='VOICE_QUANTITIES_AND_INVARIANT_TECHNIQUE_DISTINGUISHED';
     $singlePerson=$record;
     $singlePerson['atelier_scripts']['chapters'][5]['text']='Cette recette est pour une personne. '
       .$singlePerson['atelier_scripts']['chapters'][5]['text'];
@@ -135,6 +150,30 @@ if($mode==='safety'){
       if($item['code']==='FIXED_SERVINGS')$hasFixedPerson=true;
     if(!$hasFixedPerson)throw new RuntimeException('FIXED_PERSON_NOT_BLOCKED');
     $passed[]='FIXED_PERSON_STILL_BLOCKED';
+    $recipeFields=$guided['recette:'.$record['atelier_reference']['recipeSlug']]['fields'];
+    $automatic=cmsCulinaryAutomaticAudit($record,$recipeFields);
+    if(array_keys($automatic['checks'])!==['portions','ingredients','durations','narrations','safety'])throw new RuntimeException('FIVE_CHECKS_REQUIRED');
+    foreach([1,2,4,8,12] as $n)if(!isset($automatic['portion_matrix'][$n]))throw new RuntimeException('PORTION_MATRIX_MISSING');
+    $unsafe=$record;$unsafe['atelier_scripts']['chapters'][5]['text']='Visez 50 °C au cœur. '.$unsafe['atelier_scripts']['chapters'][5]['text'];
+    $unsafeReport=cmsCoralFinalAudit($unsafe,$catalog,$canonical,$guided);
+    if($unsafeReport['automated_checks_pass']||!in_array('CORE_TEMPERATURE_TOO_LOW',array_column($unsafeReport['blocking'],'code'),true))throw new RuntimeException('UNSAFE_CORE_TEMPERATURE_ALLOWED');
+    $unsafe['atelier_scripts']['chapters'][5]['text']='Visez au moins cinquante degrés Celsius au cœur.';
+    $unsafeReport=cmsCoralFinalAudit($unsafe,$catalog,$canonical,$guided);
+    if($unsafeReport['automated_checks_pass']||!in_array('CORE_TEMPERATURE_TOO_LOW',array_column($unsafeReport['blocking'],'code'),true))throw new RuntimeException('SPELLED_UNSAFE_CORE_TEMPERATURE_ALLOWED');
+    $passed[]='DIGIT_AND_SPELLED_TEMPERATURE_VETO_FINAL_AUDIT';
+    $unknown=$record;$unknown['atelier_phase_details']['phases'][2]['ingredientNames'][]='ingr?dient ?tranger fictif';
+    if(!in_array('UNMATCHED_PHASE_INGREDIENT',array_column(cmsCulinaryAutomaticAudit($unknown,$recipeFields)['findings'],'code'),true))throw new RuntimeException('UNKNOWN_INGREDIENT_ALLOWED');
+    $recipeChange=['kind'=>'recette','fields'=>$recipeFields];$recipeChange['fields']['steps'][0]['text']='Ajoutez 800 ml de liquide.';
+    $changedReport=cmsCulinaryAutomaticAudit($recipeChange,$recipeFields);
+    if(!in_array('bloquant',array_column($changedReport['findings'],'severity'),true))throw new RuntimeException('CHANGED_FIXED_INSTRUCTION_ALLOWED');
+    $fakeSourceRows=$sourceRows;
+    $largeFetcher=static function(string $url)use($fixtureFetch):array{
+      $r=$fixtureFetch($url);if(str_contains($url,'squarespace'))$r['body'].=str_repeat(' ',600000);return $r;
+    };
+    if(count(cmsCoralFinalEvidence($fakeSourceRows,$largeFetcher))!==2)throw new RuntimeException('BOUNDED_LARGE_CHEF_PAGE_REJECTED');
+    $check(static fn()=>cmsCoralFinalEvidence($fakeSourceRows,static fn(string $url):array=>['status'=>200,'content_type'=>'text/html','body'=>str_repeat('x',1048577)]),'CORAL_FINAL_FETCH_UNAVAILABLE');
+    $passed[]='FIVE_UNIVERSAL_CHECKS_AND_BOUNDED_SOURCES';
+
     $posted=json_decode(file_get_contents($root.'/test-posted.json'),true);
     $posted['atelier_scripts']['chapters'][0]['text']='Préparez quatre ramequins. '.$posted['atelier_scripts']['chapters'][0]['text'];
     $v4=cmsCreationSave($private,$posted,$catalog,3,$id);
@@ -158,9 +197,28 @@ if($mode==='safety'){
     $passed[]='CORRECTION_REJECTION_VERSIONING_AND_VISA_INVALIDATION';
     echo json_encode(['passed'=>$passed]);exit;
 }
+if($mode==='voice-readiness'){
+    echo json_encode(cmsCoralRealTtsReadiness($private,$record,$catalog,$canonical,$guided),JSON_THROW_ON_ERROR);exit;
+}
+if($mode==='voice-rights'||$mode==='revoke-voice-rights'){
+    cmsCoralTtsDecision($private,$id,$record['version'],'voice-rights',$mode==='voice-rights'?'approve':'revoke',
+      $mode==='voice-rights'?['voice'=>'1','content'=>'1','private_audio'=>'1']:[],
+      'Décision fictive pour voix réelle proposée, aucun appel ni dépense.',true,true,$catalog,$canonical,$guided);
+    echo 'true';exit;
+}
 if($mode==='authorize'){
     $request=json_decode(stream_get_contents(STDIN),true,32,JSON_THROW_ON_ERROR);
     echo json_encode(cmsCoralTtsAuthorize($private,$request,$catalog,$canonical,$guided));exit;
+}
+if($mode==='authorize-real'){
+    $data=json_decode(stream_get_contents(STDIN),true,32,JSON_THROW_ON_ERROR);
+    $selector=cmsCoralRealSpeechAuthorityProjection($data['request']);
+    echo json_encode(cmsCoralRealSpeechAuthorityAllowed($private,$selector,$catalog,$canonical,$guided,
+        $data['preview_sha256']??null));exit;
+}
+if($mode==='request-real'){
+    echo json_encode(cmsCoralRealSpeechApprovedRequest($private,$record,$catalog,$canonical,$guided),
+        JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);exit;
 }
 if($mode==='confirm'){
     $settings=['enabled'=>true,'test_only'=>true,'mode'=>'simulated','submit'=>static fn($r,$id)=>['id'=>$id],

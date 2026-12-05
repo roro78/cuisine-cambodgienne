@@ -33,6 +33,15 @@ export function createCoralRealtimeContractHarness({testOnly=false,exchange,time
     const stream=await Promise.race([exchange({candidate:CORAL_REALTIME_CANDIDATE,event,signal:abort.signal}),deadline]);
     iterator=stream[Symbol.asyncIterator]();let id=null,audioDone=false,transcript=null,done=false,size=0,count=0,usage=null;
     const chunks=[];
+    let part=null;
+    const matchesPart=e=>{
+     if(!id||e.response_id!==id||typeof e.item_id!=='string'||!/^item_[A-Za-z0-9_]{1,100}$/.test(e.item_id)
+      ||!Number.isSafeInteger(e.output_index)||e.output_index<0
+      ||!Number.isSafeInteger(e.content_index)||e.content_index<0)return false;
+     const key=JSON.stringify([e.item_id,e.output_index,e.content_index]);
+     if(part===null)part=key;
+     return key===part;
+    };
     for(;;){
      const next=await Promise.race([iterator.next(),deadline]);if(next.done)break;
      const e=next.value;if(!e||typeof e.type!=='string'||++count>4096||done)throw Error('EVENT');
@@ -40,14 +49,14 @@ export function createCoralRealtimeContractHarness({testOnly=false,exchange,time
      if(e.type==='response.created'){
       if(id||!/^resp_[a-zA-Z0-9_]{1,100}$/.test(e.response?.id||''))throw Error('ID');id=e.response.id;
      }else if(e.type==='response.output_audio.delta'){
-      if(!id||e.response_id!==id||audioDone||typeof e.delta!=='string'||e.delta.length>1000000
+      if(!matchesPart(e)||audioDone||typeof e.delta!=='string'||e.delta.length>1000000
        ||!e.delta.length||!/^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(e.delta))throw Error('AUDIO');
       const b=Buffer.from(e.delta,'base64');if(b.length%2||b.toString('base64')!==e.delta)throw Error('PCM');
       size+=b.length;if(size+44>32000000)throw Error('SIZE');chunks.push(b);
      }else if(e.type==='response.output_audio.done'){
-      if(!id||e.response_id!==id||audioDone||!size)throw Error('END');audioDone=true;
+      if(!matchesPart(e)||audioDone||!size)throw Error('END');audioDone=true;
      }else if(e.type==='response.output_audio_transcript.done'){
-      if(!id||e.response_id!==id||transcript!==null||typeof e.transcript!=='string'||e.transcript.length>7000)throw Error('TRANSCRIPT');
+      if(!matchesPart(e)||transcript!==null||typeof e.transcript!=='string'||e.transcript.length>7000)throw Error('TRANSCRIPT');
       transcript=e.transcript;
      }else if(e.type==='response.done'){
       if(!id||e.response?.id!==id||e.response.status!=='completed'||!audioDone||transcript===null

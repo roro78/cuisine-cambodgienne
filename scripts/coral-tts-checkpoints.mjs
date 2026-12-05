@@ -44,12 +44,15 @@ export function createCoralCheckpointHarness({testOnly=false,exchange,authorize,
    const {texts,...plan}=identity(p),saved=await optional(join(p.checkpointDir,'plan.json'));
    if(!saved)await durableWrite(join(p.checkpointDir,'plan.json'),JSON.stringify(plan));
    let current=await inspect(p);
+   const responseIds=new Set(current.receipts.map(receipt=>receipt.response_id));
    for(let n=current.receipts.length;n<texts.length;n++){
     await authority(p);const fragment=texts[n],stem=String(n).padStart(2,'0');
     await durableWrite(join(p.checkpointDir,stem+'.attempt.json'),JSON.stringify({text_sha256:fragment.sha256,max_output_tokens:2048}));
     const wav=await inert.synthesize({chapter:{text:fragment.text}}),receipt=inert.lastReceipt();
     if(wav.length>10000000||receipt.text_sha256!==fragment.sha256||receipt.transcript_normalization!==CORAL_TRANSCRIPT_NORMALIZATION
-     ||receipt.transcript_sha256!==coralTranscriptSha(fragment.text))throw Error('CORAL_REALTIME_UNCERTAIN_NO_RETRY');
+     ||receipt.transcript_sha256!==coralTranscriptSha(fragment.text)||responseIds.has(receipt.response_id))
+     throw Error('CORAL_REALTIME_UNCERTAIN_NO_RETRY');
+    responseIds.add(receipt.response_id);
     await durableWrite(join(p.checkpointDir,stem+'.wav'),wav);
     await durableWrite(join(p.checkpointDir,stem+'.receipt.json'),JSON.stringify({...receipt,text_sha256:fragment.sha256,sha256:audioSha(wav),bytes:wav.length}));
     if(pauseAfter===n+1&&n+1<texts.length)throw Error('CORAL_CHECKPOINT_PAUSED');

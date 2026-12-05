@@ -6,9 +6,9 @@ import {createSimulatedTtsJobs} from '../scripts/coral-tts-jobs.mjs';
 const chapter={id:'intro',text:'Texte strictement fictif pour tester le contrat vocal sans fournisseur réel ni contenu destiné au public. '.repeat(2)};
 const usage={input_tokens:200,output_tokens:30,input_token_details:{text_tokens:200,audio_tokens:0},output_token_details:{text_tokens:10,audio_tokens:20}};
 function events(){return [{type:'response.created',response:{id:'resp_fixture'}},
- {type:'response.output_audio.delta',response_id:'resp_fixture',delta:Buffer.alloc(4800).toString('base64')},
- {type:'response.output_audio.done',response_id:'resp_fixture'},
- {type:'response.output_audio_transcript.done',response_id:'resp_fixture',transcript:chapter.text},
+ {type:'response.output_audio.delta',response_id:'resp_fixture',item_id:'item_narration',output_index:0,content_index:0,delta:Buffer.alloc(4800).toString('base64')},
+ {type:'response.output_audio.done',response_id:'resp_fixture',item_id:'item_narration',output_index:0,content_index:0},
+ {type:'response.output_audio_transcript.done',response_id:'resp_fixture',item_id:'item_narration',output_index:0,content_index:0,transcript:chapter.text},
  {type:'response.done',response:{id:'resp_fixture',status:'completed',usage:structuredClone(usage)}}];}
 function provider(rows=events()){
  let calls=0;return {p:createCoralRealtimeContractHarness({testOnly:true,exchange:async()=>{calls++;return {async *[Symbol.asyncIterator](){yield*rows;}};}}),calls:()=>calls};
@@ -44,4 +44,17 @@ test('pricing separates estimates, conditional output ceiling, unknown external 
  assert.equal(coralCostPlan({seconds:1579.872,textTokensEstimate:6000}).estimated_exceeds_output_capacity,true);
  assert.equal(coralUsageCostMicrousd(usage),544);assert.throws(()=>coralUsageCostMicrousd({...usage,input_tokens:201}),/UNCONFIRMED/);
  assert.throws(()=>coralCostPlan({seconds:600,textTokensEstimate:3000,maxOutputTokens:5000}),/INPUT/);
+});
+test('a chapter does not combine audio and a transcript from different response parts',async()=>{
+ for(const mutate of [
+  r=>r[3].item_id='item_other',
+  r=>r[2].content_index=1,
+  r=>r[1].output_index=1,
+  r=>delete r[1].item_id,
+  r=>r.splice(2,0,{...r[1],item_id:'item_other'}),
+ ]){
+  const rows=events();mutate(rows);const {p,calls}=provider(rows);
+  await assert.rejects(p.synthesize({chapter}),{message:'CORAL_REALTIME_UNCERTAIN_NO_RETRY'});
+  assert.equal(calls(),1);assert.equal(p.lastReceipt(),null);
+ }
 });

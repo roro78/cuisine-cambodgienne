@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
       - name: Private file, bootstrap, queue and encrypted recovery tests
-        run: node --test tests/editorial-job-runtime.test.mjs tests/coral-state-backup.test.mjs tests/coral-compose.test.mjs tests/coral-openai-secret.test.mjs tests/editorial-ai-job-gateway.test.mjs tests/coral-external-job-provider.test.mjs
+        run: node --test tests/editorial-job-runtime.test.mjs tests/coral-state-backup.test.mjs tests/coral-compose.test.mjs tests/coral-openai-secret.test.mjs tests/editorial-ai-job-gateway.test.mjs tests/coral-external-job-provider.test.mjs tests/coral-approved-release.test.mjs tests/coral-runtime-package.test.mjs
       - name: Isolated Docker and TLS with synthetic credentials only
         run: sudo --preserve-env=PATH,GITHUB_SHA node scripts/test-coral-runtime-docker.mjs
       - name: Package the exact reviewed worker without publishing or deploying

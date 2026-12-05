@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {editorialJobRuntimeConfig} from '../scripts/editorial-ai-job-gateway.mjs';
+import {currentStudioSpeechApproval,editorialJobRuntimeConfig} from '../scripts/editorial-ai-job-gateway.mjs';
 import {readEditorialJobToken} from '../scripts/private-runtime-secret.mjs';
 
 const token='synthetic-file-token-not-a-production-credential';
@@ -97,4 +97,36 @@ test('CLI startup errors do not disclose paths, file contents or environment val
     env:{...childEnv,...env,CDC_EDITORIAL_JOB_TOKEN:token},encoding:'utf8',timeout:10000});
   assert.equal(result.status,1);assert.equal(result.stderr,'JOB_STARTUP_REFUSED\n');
   assert.equal(result.stdout,'');assert.ok(!result.stderr.includes(secret));assert.ok(!result.stderr.includes(token));
+});
+
+test('the installed permanent workshop mode still enforces the model and budget gates',async t=>{
+  const {env,root}=await fixture(t),budget=join(root,'budget');
+  await mkdir(budget,{mode:0o700});
+  const permanent={...env,CDC_CORAL_PERMANENT_WORKSHOP_ENABLED:'true',
+    CDC_CORAL_COMPLETE_WORKSHOP_QUALIFIED:'true',
+    CDC_EDITORIAL_JOB_PROVIDER:'openai-coral',CDC_CORAL_EXTERNAL_MODEL:'gpt-6-luna',
+    CDC_CORAL_EXTERNAL_BUDGET_DIR:budget,CDC_CORAL_EXTERNAL_MONTHLY_USD:'.75',
+    CDC_CORAL_EXTERNAL_QUALIFIED:'true',CDC_CORAL_EXTERNAL_ENABLED:'true'};
+  assert.equal(editorialJobRuntimeConfig(permanent).permanentWorkshop,true);
+  for(const override of [
+    {CDC_CORAL_COMPLETE_WORKSHOP_ENABLED:'true'},
+    {CDC_CORAL_COMPLETE_WORKSHOP_QUALIFIED:'false'},
+    {CDC_CORAL_EXTERNAL_MONTHLY_USD:'1'},
+    {CDC_CORAL_EXTERNAL_MODEL:'unqualified-model'}
+  ])assert.throws(()=>editorialJobRuntimeConfig({...permanent,...override}),/WORKSHOP_NOT_QUALIFIED/);
+});
+test('revocable authority passes through the preview hash and rejects failures',async()=>{
+  const request={request_id:'1'.repeat(48)},sha='2'.repeat(64);
+  let result=true;
+  const authority=currentStudioSpeechApproval(async(received,preview)=>{
+    assert.deepEqual(received,request);
+    assert.equal(preview,sha);
+    if(result instanceof Error)throw result;
+    return result;
+  });
+  assert.equal(await authority(request,sha),true);
+  result='true';
+  assert.equal(await authority(request,sha),false);
+  result=new Error('upstream unavailable');
+  assert.equal(await authority(request,sha),false);
 });

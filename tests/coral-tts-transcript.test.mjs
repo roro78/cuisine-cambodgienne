@@ -8,8 +8,8 @@ import {backupCoralMedia,restoreCoralMedia} from '../scripts/coral-media-backup.
 import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
 function fakeExchange(transform=text=>text.trim()){let calls=0;return {calls:()=>calls,exchange:async({event})=>{
  calls++;const id='resp_transcript_'+calls,text=event.response.input[0].content[0].text;
- return {async *[Symbol.asyncIterator](){yield {type:'response.created',response:{id}};yield {type:'response.output_audio.delta',response_id:id,delta:Buffer.alloc(4800).toString('base64')};
-  yield {type:'response.output_audio.done',response_id:id};yield {type:'response.output_audio_transcript.done',response_id:id,transcript:transform(text)};
+ return {async *[Symbol.asyncIterator](){yield {type:'response.created',response:{id}};yield {type:'response.output_audio.delta',response_id:id,item_id:'item_narration',output_index:0,content_index:0,delta:Buffer.alloc(4800).toString('base64')};
+  yield {type:'response.output_audio.done',response_id:id,item_id:'item_narration',output_index:0,content_index:0};yield {type:'response.output_audio_transcript.done',response_id:id,item_id:'item_narration',output_index:0,content_index:0,transcript:transform(text)};
   yield {type:'response.done',response:{id,status:'completed',usage:{input_tokens:20,output_tokens:22,input_token_details:{text_tokens:20,audio_tokens:0},output_token_details:{text_tokens:2,audio_tokens:20}}}};}};
 }};}
 const sourceText=()=>('Texte   fictif de qualification.\nAucune voix réelle ni publication. ').repeat(20);

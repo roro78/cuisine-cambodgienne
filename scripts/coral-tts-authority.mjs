@@ -3,8 +3,10 @@ import {request as httpsRequest} from 'node:https';
 import {randomBytes} from 'node:crypto';
 import {readPrivateRuntimeSecret} from './private-runtime-secret.mjs';
 import {validateTtsRequest} from './coral-tts-jobs.mjs';
+import {REAL_SPEECH_REQUEST_CONTRACT,coralRealSpeechAuthorityProjection} from './coral-real-speech-request.mjs';
 export const AUTHORITY_CONTRACT='cdc-coral-tts-authority-check-v1';
 export function ttsAuthorityProjection(request){
+ if(request?.contract===REAL_SPEECH_REQUEST_CONTRACT)return coralRealSpeechAuthorityProjection(request);
  validateTtsRequest(request);
  return {...request,chapters:request.chapters.map(({id,sha256})=>({id,sha256}))};
 }
@@ -16,13 +18,16 @@ export function createStudioTtsAuthority({endpoint,tokenFile,timeoutMs=3000,test
   ||(!loopback&&(url.hostname!=='www.cuisine-du-cambodge.com'||(url.port&&url.port!=='443')))
   ||(loopback&&(!testOnly||!testCa))||(!loopback&&(testOnly||testCa))
   ||!tokenFile||!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>5000)throw Error('TTS_AUTHORITY_CONFIG');
- return async request=>{
+ return async (request,previewSha=null)=>{
   try{
-   const projection=ttsAuthorityProjection(request),challenge=randomBytes(32).toString('hex');
+   const real=request?.contract===REAL_SPEECH_REQUEST_CONTRACT;
+   if(previewSha!==null&&(!real||typeof previewSha!=='string'||!/^[a-f0-9]{64}$/.test(previewSha)))return false;
+   const projection=ttsAuthorityProjection(request);
+   const challenge=randomBytes(32).toString('hex');
    // Read on EACH check so removal/rotation fails closed immediately.
    const token=readPrivateRuntimeSecret(tokenFile,{minBytes:64,maxBytes:66,
     unavailable:'TTS_AUTHORITY_SECRET',invalid:'TTS_AUTHORITY_SECRET',validate:s=>/^[a-f0-9]{64}$/.test(s)});
-   const body=JSON.stringify({contract:AUTHORITY_CONTRACT,challenge,request:projection});
+   const body=JSON.stringify({contract:AUTHORITY_CONTRACT,challenge,request:projection,...(previewSha===null?{}:{preview_sha256:previewSha})});
    if(Buffer.byteLength(body)>6000)return false;
    const response=await new Promise((resolve,reject)=>{
     const req=httpsRequest(url,{method:'POST',...(testCa?{ca:testCa}:{}),

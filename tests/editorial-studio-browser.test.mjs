@@ -73,9 +73,13 @@ try{
   }
   await page.setViewportSize({width:390,height:844});
   await page.locator('.ux-home a[href="?publications=1"]').click();
+  // The Studio navigates to a new PHP document; wait for its visible section,
+  // rather than inspecting the outgoing page during the navigation.
+  await page.locator('#cms-publications-status').waitFor({state:'visible'});
   assert.equal(await page.locator('#cms-publications-status').count(),1,'unavailable social route remains inside private Studio');
   assert.equal(await page.locator('.cards, .create-card').count(),0);
   await page.locator('.ux-home a[href="?library=1"]').click();
+  await page.locator('[aria-label="Filtres de la bibliothèque"]').waitFor({state:'visible'});
   assert.equal(new URL(page.url()).searchParams.get('library'),'1');
   assert.equal(await page.locator('[aria-label="Filtres de la bibliothèque"]').count(),1);
   assert.ok(await page.locator('.create-card').count()>0,'existing private projects available in library');
@@ -189,8 +193,8 @@ try{
     // A private image must not rotate the text-generation intent of another form.
     await context.request.get(linkedUrl);
     const intentSnapshot=async()=>{
-      const names=await readdir(path.join(root,'sessions'));
-      const values=await Promise.all(names.map(name=>readFile(path.join(root,'sessions',name),'utf8')));
+      const names=await readdir(path.join(root,'.cuisine-asset-portal','cms-editorial-session-files'));
+      const values=await Promise.all(names.map(name=>readFile(path.join(root,'.cuisine-asset-portal','cms-editorial-session-files',name),'utf8')));
       return values.filter(raw=>raw.includes('authenticated_at|')).map(raw=>raw.match(/ai_content_intent\|s:48:"([0-9a-f]+)"/)?.[1]).filter(Boolean).sort();
     };
     const intentsBefore=await intentSnapshot();assert.ok(intentsBefore.length>0);
@@ -254,6 +258,62 @@ try{
   assert.equal(await page.locator('[data-calendar-date="2028-02-29"]').count(),1,'leap day is visible');
   await page.goto(origin+'/gestion-contenus/?calendar=1&month=2026-11');
   assert.equal(await page.locator(`a[href*="cid=${cid}"]`).count(),1,'calendar retains linked project');
+  const calendarFiles=async()=>Object.fromEntries(await Promise.all(
+    (await readdir(privateDir)).filter(n=>n.endsWith('.json')).sort().map(async n=>[n,await hash(path.join(privateDir,n))])));
+  const calendarBefore=await calendarFiles();
+  const planner=origin+'/gestion-contenus/?calendar=1&month=2026-11';
+  await page.goto(planner+'&plan_preview=1&plan_ids%5B%5D='+encodeURIComponent(cid));
+  assert.match(await page.locator('#editorial-calendar').innerText(),/Aucune date proposée/,'linked content remains protected');
+  assert.equal(await page.locator('button[name=calendar_confirm]').count(),0,'private date preview cannot write');
+  await page.goto(planner+'&topic_preview=1');
+  const topic=page.getByRole('link',{name:'Ouvrir le formulaire de ce sujet'}).first();
+  assert.ok(await topic.getAttribute('href'),'catalogue suggests a traceable topic');
+  await topic.click();
+  assert.ok((await page.locator('#cms-new-editor [name=title]').inputValue()).length>4,'existing editor prefilled without save');
+  assert.match(await page.locator('#cms-new-editor [name=research_note]').inputValue(),/Pistes de catalogue/);
+  const staleTopic=await context.request.get(origin+'/gestion-contenus/?new=1&topic='+ 'f'.repeat(32));
+  assert.equal(staleTopic.status(),409,'unissued topic rejected');
+  assert.deepEqual(await calendarFiles(),calendarBefore,'calendar projections and topic prefill never change private revisions');
+  // Confirm through the real PHP entry point with two independent sessions.
+  const scheduledId=Object.keys(calendarBefore).find(n=>n.endsWith('.0001.json')&&n!==cid+'.0001.json').slice(0,-10);
+  const planUrl=planner+'&plan_preview=1&plan_ids%5B%5D='+encodeURIComponent(scheduledId);
+  const confirmationData=async p=>{
+    const f=p.locator('form:has([name=calendar_confirm])');
+    return await f.evaluate(form=>({...Object.fromEntries(new FormData(form)),calendar_consent:'1'}));
+  };
+  await page.goto(planUrl);
+  const confirmForm=await confirmationData(page);
+  assert.deepEqual(await calendarFiles(),calendarBefore,'issuing a receipt does not change revisions');
+  const staleContext=await browser.newContext();
+  await staleContext.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const stalePage=await staleContext.newPage();
+  await stalePage.goto(origin+'/gestion-contenus/');
+  await stalePage.locator('[name=username]').fill('fixture-admin');
+  await stalePage.locator('[name=password]').fill('synthetic-login-only');
+  await stalePage.locator('button[name=login]').click();
+  await stalePage.locator('.ux-home').waitFor();
+  await stalePage.goto(planUrl);
+  const staleCalendarForm=await confirmationData(stalePage);
+  const forged=await context.request.post(planner,{form:{...confirmForm,calendar_token:'f'.repeat(48)},maxRedirects:0});
+  assert.equal(forged.status(),409,'unissued receipt rejected');
+  const badCsrf=await context.request.post(planner,{form:{...confirmForm,csrf:'f'.repeat(48)},maxRedirects:0});
+  assert.equal(badCsrf.status(),403,'calendar action is protected by CSRF');
+  const multipleActions=await context.request.post(planner,{form:{...confirmForm,prepare_next_workshop:'1'},maxRedirects:0});
+  assert.equal(multipleActions.status(),422,'calendar cannot piggyback on Coral');
+  await page.getByRole('checkbox',{name:/Confirmer uniquement les dates/}).check();
+  await page.getByRole('button',{name:'Enregistrer les dates proposées'}).click();
+  await page.getByText('1 date(s) enregistrée(s) dans les brouillons privés. Aucune publication autorisée.').waitFor();
+  const staleConfirm=await staleContext.request.post(planner,{form:staleCalendarForm,maxRedirects:0});
+  assert.equal(staleConfirm.status(),409,'other session cannot confirm the old revision');
+  await staleContext.close();
+  const duplicateConfirm=await context.request.post(planner,{form:confirmForm,maxRedirects:0});
+  assert.equal(duplicateConfirm.status(),409,'confirmation receipt cannot be reused');
+  const afterConfirm=await calendarFiles();
+  assert.deepEqual(Object.keys(afterConfirm).filter(n=>!(n in calendarBefore)),[scheduledId+'.0002.json']);
+  for(const [name,sha] of Object.entries(calendarBefore))assert.equal(afterConfirm[name],sha,'immutable prior revision');
+  console.log('CMS_CALENDAR_CONFIRM_BROWSER_PASS');
+
+  await page.goto(planner);
   await page.locator(`a[href*="cid=${cid}"]`).click();
   assert.equal(new URL(page.url()).searchParams.get('cid'),cid);
   response=await context.request.post(origin+'/gestion-contenus/?id='+encodeURIComponent(fixture.id),{form:post,maxRedirects:0});
