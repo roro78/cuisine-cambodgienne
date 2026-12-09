@@ -325,12 +325,29 @@ jobs:
         id: chrome
         uses: browser-actions/setup-chrome@v2
 
-      - name: Amok V4 portions and exact release reconstruction
+      - name: Amok V4 portions on the current build
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: node tests/amok-v4-portions-browser.mjs
+
+      - name: Amok V4 exact historical release reconstruction (isolated)
+        shell: bash
         run: |
-          node tests/amok-v4-portions-browser.mjs
-          node --test tests/amok-v4-packaging.test.mjs
+          set -euo pipefail
+          # The approved byte manifest belongs to the 20 November release,
+          # not to the evolving current site's shared HTML and navigation.
+          release_sha=c0eb5d2e2597d42ea2e6f2553a18c257417b9b93
+          historical="$RUNNER_TEMP/cdc-amok-v4-source"
+          git fetch --no-tags --depth=1 origin "$release_sha"
+          git worktree add --detach "$historical" "$release_sha"
+          trap 'git worktree remove --force "$historical"' EXIT
+          (
+            cd "$historical"
+            test "$(git rev-parse HEAD)" = "$release_sha"
+            npm ci --no-audit --no-fund
+            npm run build
+          )
+          AMOK_V4_FIXTURE_DIST="$historical/dist" node --test tests/amok-v4-packaging.test.mjs
 
       - name: Browser journey and A4 print styles
         env:

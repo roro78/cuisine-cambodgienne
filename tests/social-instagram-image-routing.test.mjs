@@ -54,7 +54,7 @@ test('approval metadata and media download fail closed before the atomic reserva
   const chain=['Tous les jours à 12 h','Lire une proposition approuvée','Préparer le JPEG approuvé',
     'Télécharger le JPEG à vérifier','Empreinte du JPEG social','Confirmer le JPEG et ses droits',
     'Claim atomique uniquement si validé','Vérifier la réservation avant Meta','Publier la photo Facebook',
-    'Mémoriser le résultat Facebook','Créer le conteneur Instagram'];
+    'Normaliser réponse Facebook','Mémoriser le résultat Facebook','Créer le conteneur Instagram'];
   for(let i=0;i<chain.length-1;i++) assert.deepEqual(next(chain[i]),[chain[i+1]]);
   const claim=node('Claim atomique uniquement si validé').parameters.query;
   assert.match(claim,/WHERE id=\$1/);
