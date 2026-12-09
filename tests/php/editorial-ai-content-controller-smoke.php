@@ -25,8 +25,14 @@ try{
         copy($dist.'/'.$name,$base.'/'.$name);
     copy(__DIR__.'/fixtures/editorial-ai-content.php',$base.'/fixture.php');
     copy(__DIR__.'/../../public/gestion-contenus/index.php',$public.'/index.php');
-    copy(__DIR__.'/../../public/gestion-contenus/coral-v2-ai.php',
-        $public.'/coral-v2-ai.php');
+    // Use the actual controller dependency graph, including the transitive
+    // publisher dependency. Keep the optional speech pair present as in source;
+    // no credentials or provider settings are copied into this fixture.
+    foreach(['coral-v2-ai.php','coral-astro-review.php','coral-scoped-staging.php',
+        'coral-scoped-studio-release.php','coral-scoped-publisher.php',
+        'coral-real-speech-request.php','coral-real-speech-bridge.php'] as $module){
+        httpCheck(copy(__DIR__.'/../../public/gestion-contenus/'.$module,$public.'/'.$module),'COPY_MODULE_'.$module);
+    }
     // The controller also requires this shared read-only Astro gap helper.
     copy(__DIR__.'/../../public/gestion-contenus/publication-gap-audit.php',
         $public.'/publication-gap-audit.php');
