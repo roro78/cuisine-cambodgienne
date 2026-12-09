@@ -1,5 +1,22 @@
 # Cuisine du Cambodge — Référentiel permanent de génération IA éditoriale et visuelle
 
+## Référence éditoriale validée — 9 décembre 2026
+
+Le propriétaire valide le Carnet C07 réécrit dans la [PR #276](https://github.com/roro78/cuisine-cambodgienne/pull/276) comme exemple de qualité rédactionnelle : **« Le repas cambodgien : riz, plats et partage »**. Texte canonique de référence : [src/data/culture.ts, entrée `construire-repas-cambodgien`](../src/data/culture.ts), version approuvée `5fe42dd072f71012b3c50b4f9226d155652fffda`. URL publique inchangée : https://www.cuisine-du-cambodge.com/culture/construire-repas-cambodgien/. Ce visa éditorial ne prouve pas sa livraison OVH.
+
+### Critères à appliquer aux générations et réécritures
+
+- Titre H1 explicite, sujet identifiable immédiatement ; H2 informatifs et complémentaires, pas de formules abstraites ou de promesses vagues.
+- Introduction répondant à l'intention du lecteur dès les premières phrases ; paragraphes courts, français naturel, vocabulaire culinaire concret, termes khmers expliqués à la première occurrence.
+- Une idée utile par paragraphe ; supprimer les répétitions, le métadiscours sur le fait d'écrire, les précautions redondantes et les conclusions creuses. Ne pas supprimer les nuances factuelles nécessaires.
+- Carnets : angle culturel documenté, sans menu prescriptif, liste d'ingrédients ni mode opératoire. Pas de scène observée fictive, de tradition universelle supposée ou de fait non étayé. Les exemples culinaires servent l'angle culturel.
+- SEO : intention et expression principale naturelles dans le H1, l'introduction et les titres pertinents ; variantes sémantiques sans bourrage ; description unique et concise, généralement autour de 140–160 caractères, sans en faire un seuil de classement. Conserver URL, canonique, gabarit et maillage existants lors d'une simple révision.
+- La référence C07 (six sections, environ 650 mots, lecture de trois minutes) illustre la qualité attendue, pas un format obligatoire pour tous les articles. Recettes, Ateliers, Ingrédients et Techniques conservent leurs contrats spécialisés et leurs exigences de sécurité.
+- Vérification documentaire interne, contrôle anti-doublons et revue humaine maintenus. S1 structure valide ne vaut pas S2 qualité éditoriale. En S2, comparer chaque proposition à ces critères ; rejeter une sortie qui invente, se répète, mélange les familles ou reste trop abstraite. Documenter les écarts et conserver la validation humaine avant publication.
+
+Intégration au prochain travail de qualification du générateur : utiliser ce texte comme exemple de style et la grille comme référence d'évaluation, sans recopier ses faits dans d'autres sujets. Ne pas modifier le moteur, ses prompts de production, les workflows sociaux ou activer une API au titre de cette seule décision.
+
+
 **Studio UX V3 — 29 octobre :** [audit, parcours et livraison ciblée](CMS-STUDIO-UX-V3-20261029.md).
 Le contenu est prioritaire ; le guide audio est facultatif ; les contrôles complets
 restent en mode avancé. Contrats, historiques et autorisations inchangés.

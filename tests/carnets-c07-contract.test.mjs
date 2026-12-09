@@ -12,12 +12,12 @@ const end=data.indexOf("\n  }",start);
 assert.ok(start>=0&&end>start,'C07 must retain its canonical URL');
 const c07=data.slice(start,end);
 
-assert.match(c07,/title: 'À la table cambodgienne, ce que partager veut dire'/);
+assert.match(c07,/title: 'Le repas cambodgien : riz, plats et partage'/);
 assert.match(c07,/eyebrow: 'Vie quotidienne'/);
 assert.equal([...c07.matchAll(/^        title: /gm)].length,6,'C07 must have six social-history chapters');
 assert.equal([...c07.matchAll(/^          '/gm)].length,18,'C07 must have eighteen cultural paragraphs');
-assert.match(c07,/La solidarité peut dépasser la maison/);
-assert.match(c07,/Des tables qui changent avec la vie/);
+assert.match(c07,/Le partage des repas entre proches et voisins/);
+assert.match(c07,/Les habitudes de table au Cambodge aujourd’hui/);
 assert.doesNotMatch(c07,/title: 'Composer à la maison'|Associer des goûts et des textures|Pour commencer simplement : un riz jasmin/,'No recipe or menu instruction in C07');
 assert.match(c07,/image: '\/images\/cuisine\/v19-table-partage-desktop-1440\.webp'/);
 assert.match(c07,/imageAlt: 'Illustration éditoriale de convives partageant des plats et du riz/);
