@@ -58,7 +58,7 @@ interface Props { preview?: boolean; }
           <p class="v17r-eyebrow">Des saveurs vraies, un voyage gourmand.</p>
           <h1 id="v17r-hero-title">LE CAMBODGE<br/>DANS VOTRE <span>ASSIETTE</span></h1>
           <p>Des recettes parfumées, des ingrédients à découvrir et des gestes pour cuisiner le Cambodge chez soi.</p>
-          <a class="v17r-pill" href="/recettes/">Découvrir les recettes <span aria-hidden="true">↗</span></a>
+          <a class="v17r-pill" href="/recettes/">Choisir mon plat <span aria-hidden="true">↗</span></a>
         </div>
         <div class="v17r-hero-media">
           <figure class="v17r-hero-dish">
@@ -85,8 +85,8 @@ interface Props { preview?: boolean; }
           <p class="v17r-kicker">01 — Les produits</p>
           <h2 id="v17r-market-title">TOUT PART DES <em>BONS PRODUITS.</em></h2>
           <p>Les marchés, les épices, les herbes fraîches : autant de parfums à apprivoiser.</p>
-          <a class="v17r-pill" href="/ingredients/">Explorer les ingrédients <span aria-hidden="true">↗</span></a>
-          <a class="v17r-underlink" href="/glossaire/">Voir aussi le glossaire <span aria-hidden="true">↗</span></a>
+          <a class="v17r-pill" href="/ingredients/">Rencontrer les parfums <span aria-hidden="true">↗</span></a>
+          <a class="v17r-underlink" href="/glossaire/">Ouvrir le glossaire des saveurs <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <div class="v17r-wave v17r-wave-green" aria-hidden="true"><svg viewBox="0 0 1440 95" preserveAspectRatio="none"><path d="M0 36C166 -3 330 66 499 35S848 6 1030 44 1271 85 1440 21v74H0Z" fill="#fff9ec"/></svg></div>
@@ -112,7 +112,7 @@ interface Props { preview?: boolean; }
             <figcaption>Le poivre de Kampot</figcaption>
           </figure>
         </div>
-        <a class="v17r-pill" href="/glossaire/">En savoir plus <span aria-hidden="true">↗</span></a>
+        <a class="v17r-pill" href="/glossaire/">Apprendre les parfums <span aria-hidden="true">↗</span></a>
       </section>
 
       <div class="v17r-handoff v17r-handoff--aroma" aria-hidden="true"><svg viewBox="0 0 1440 180" preserveAspectRatio="none" focusable="false"><path d="M0 128C206 139 303 53 476 74S755 170 972 94 1298 39 1440 70V180H0Z" fill="#143929"/></svg></div>
@@ -132,7 +132,7 @@ interface Props { preview?: boolean; }
           <p class="v17r-kicker">02 — Le savoir-faire</p>
           <h2 id="v17r-gestures-title"><span class="v17r-gesture-word">COUPER.</span><span class="v17r-gesture-word v17r-gesture-word--accent"><em>PILER.</em></span><span class="v17r-gesture-word">SENTIR.</span></h2>
           <p>Au mortier, les aromates s’écrasent, se mêlent et libèrent leurs parfums. Découvrez le geste qui donne vie au kroeung.</p>
-          <a class="v17r-pill" href={completeCookingWorkshopCutoverReady ? '/apprendre/pratique/kroeung-jaune/' : '/apprendre/piler-aromates-au-mortier/'}>Découvrir le geste <span aria-hidden="true">↗</span></a>
+          <a class="v17r-pill" href={completeCookingWorkshopCutoverReady ? '/apprendre/pratique/kroeung-jaune/' : '/apprendre/piler-aromates-au-mortier/'}>Piler le kroeung <span aria-hidden="true">↗</span></a>
         </div>
         <div class="v17r-gestures-progress" aria-hidden="true"><span></span></div>
       </section>
@@ -170,7 +170,7 @@ interface Props { preview?: boolean; }
                   <h3>{dish.title}</h3>
                   <p class="v17r-table-recipe-short">{dish.short}</p>
                   <p class="v17r-table-recipe-story">{dish.story}</p>
-                  <a href={dish.url} class="v17r-table-recipe-link" aria-label={`Voir la recette de ${dish.title}`}>Voir la recette <span aria-hidden="true">↗</span></a>
+                  <a href={dish.url} class="v17r-table-recipe-link" aria-label={`Voir la recette de ${dish.title}`}>Cuisiner ce plat <span aria-hidden="true">↗</span></a>
                 </div>
               </li>
             ))}
@@ -190,7 +190,7 @@ interface Props { preview?: boolean; }
             <button type="button" class="v17r-table-mobile-arrow" data-v17-carousel-next aria-label="Recette suivante"><span aria-hidden="true">→</span></button>
           </div>
           <p class="v17r-table-mobile-hint">Faites glisser pour découvrir les quatre recettes.</p>
-          <a class="v17r-table-culture" href="/culture/construire-repas-cambodgien/">Découvrir l’art du repas cambodgien <span aria-hidden="true">↗</span></a>
+          <a class="v17r-table-culture" href="/culture/construire-repas-cambodgien/">S’asseoir à la tablée <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -200,7 +200,7 @@ interface Props { preview?: boolean; }
           <p class="v17r-kicker">04 — Les douceurs</p>
           <h2 id="v17r-dessert-title">DES DESSERTS<br/>TOUT EN FINESSE.</h2>
           <p>Num Plae Ai, Num Kom, Chek Ktis… Riz gluant, coco et douceurs à partager pour prolonger le voyage.</p>
-          <a class="v17r-pill" href="/recettes/chek-ktis/">Découvrir le Chek Ktis <span aria-hidden="true">↗</span></a>
+          <a class="v17r-pill" href="/recettes/chek-ktis/">Garder une place pour le dessert <span aria-hidden="true">↗</span></a>
         </div>
         <div class="v17r-dessert-art v17r-dessert-art--generated">
           <figure class="v17r-dessert-generated">
@@ -229,8 +229,8 @@ interface Props { preview?: boolean; }
           <h2 id="v17r-finale-title">CUISINEZ,<br/>PARTAGEZ,<br/><em>VOYAGEZ.</em></h2>
           <p>Des recettes, des ateliers et des découvertes pour faire entrer les saveurs du Cambodge dans votre quotidien.</p>
           <div class="v17r-finale-actions">
-            <a class="v17r-pill" href="/apprendre/">Nos ateliers <span aria-hidden="true">↗</span></a>
-            <a class="v17r-pill v17r-pill-outline" href="/recettes/">Toutes les recettes <span aria-hidden="true">↗</span></a>
+            <a class="v17r-pill" href="/apprendre/">Apprendre en cuisinant <span aria-hidden="true">↗</span></a>
+            <a class="v17r-pill v17r-pill-outline" href="/recettes/">Tout goûter <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
