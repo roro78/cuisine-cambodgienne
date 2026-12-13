@@ -52,9 +52,21 @@ export function initMarcheTableeMotion(): void {
         preload.unobserve(entry.target);
       }
     },
-    { rootMargin: '120% 0px' },
+    { rootMargin: '60% 0px' },
   );
-  acts.forEach((act) => preload.observe(act.root));
+  // Le film hero ne se charge qu'au premier geste de scroll (ou en idle) :
+  // son poster et la bouchée portent le LCP sans concurrence réseau.
+  acts.slice(1).forEach((act) => preload.observe(act.root));
+  const heroFilm = acts[0]?.film;
+  if (heroFilm) {
+    const loadHero = () => {
+      if (heroFilm.preload !== 'auto') { heroFilm.preload = 'auto'; heroFilm.load(); }
+    };
+    window.addEventListener('scroll', loadHero, { once: true, passive: true });
+    window.addEventListener('touchstart', loadHero, { once: true, passive: true });
+    if ('requestIdleCallback' in window) requestIdleCallback(loadHero, { timeout: 4000 });
+    else setTimeout(loadHero, 4000);
+  }
 
   const updateAct = (act: ActState, progress: number): void => {
     if (act.film && Number.isFinite(act.film.duration) && act.film.duration > 0) {
