@@ -1,6 +1,7 @@
 ---
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import { completeCookingWorkshopCutoverReady } from '../data/cookingWorkshopGuides';
 import '../styles/marche-tablee-home.css';
 
 // « Du marché à la tablée » — refonte cinématographique de l'accueil,
@@ -13,10 +14,10 @@ import '../styles/marche-tablee-home.css';
 // Les films vivent dans public/videos/accueil/ (voir docs/ACCUEIL-FILMS.md).
 
 const aromatics = [
-  { name: 'Citronnelle', href: '/ingredients/citronnelle/', x: 14, y: 68 },
-  { name: 'Galanga', href: '/ingredients/galanga/', x: 30, y: 74 },
-  { name: 'Curcuma frais', href: '/ingredients/curcuma/', x: 46, y: 68 },
-  { name: 'Combava', href: '/ingredients/combava/', x: 62, y: 74 },
+  { name: 'Citronnelle', href: '/ingredients/kroeung/', x: 14, y: 68 },
+  { name: 'Galanga', href: '/ingredients/kroeung/', x: 30, y: 74 },
+  { name: 'Curcuma frais', href: '/ingredients/kroeung/', x: 46, y: 68 },
+  { name: 'Combava', href: '/ingredients/kroeung/', x: 62, y: 74 },
   { name: 'Ail', href: '/ingredients/', x: 77, y: 68 },
   { name: 'Échalotes', href: '/ingredients/', x: 90, y: 74 },
 ];
@@ -99,7 +100,7 @@ const dishes = [
             <span data-mt-word="2">SENTIR.</span>
           </h2>
           <p>Au mortier, les aromates s’écrasent, se mêlent et libèrent leurs parfums. Découvrez le geste qui donne vie au kroeung.</p>
-          <a class="mt-pill" href="/apprendre/piler-aromates-au-mortier/">Piler le kroeung <span aria-hidden="true">↗</span></a>
+          <a class="mt-pill" href={completeCookingWorkshopCutoverReady ? '/apprendre/pratique/kroeung-jaune/' : '/apprendre/piler-aromates-au-mortier/'}>Piler le kroeung <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
