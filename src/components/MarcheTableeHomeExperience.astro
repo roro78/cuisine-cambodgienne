@@ -1,0 +1,179 @@
+---
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import '../styles/marche-tablee-home.css';
+
+// « Du marché à la tablée » — refonte cinématographique de l'accueil,
+// prototype validé par le propriétaire le 13 décembre 2026.
+// Séquence pilotée au scroll : films plein écran bord à bord, fondus longs
+// entre actes, aucun vide ni coupe franche. Textes SEO, liens et rubriques
+// de l'accueil V17 conservés ; libellés CTA repris de la PR #277.
+// Aucun crédit d'image sur l'accueil : les visuels IA de cette page sont
+// déclarés sur /credits-photos/ (section « Illustrations créées avec l'IA »).
+// Les films vivent dans public/videos/accueil/ (voir docs/ACCUEIL-FILMS.md).
+
+const aromatics = [
+  { name: 'Citronnelle', href: '/ingredients/citronnelle/', x: 14, y: 68 },
+  { name: 'Galanga', href: '/ingredients/galanga/', x: 30, y: 74 },
+  { name: 'Curcuma frais', href: '/ingredients/curcuma/', x: 46, y: 68 },
+  { name: 'Combava', href: '/ingredients/combava/', x: 62, y: 74 },
+  { name: 'Ail', href: '/ingredients/', x: 77, y: 68 },
+  { name: 'Échalotes', href: '/ingredients/', x: 90, y: 74 },
+];
+
+const dishes = [
+  { slug: 'amok-trey', title: 'Amok Trey', short: 'Poisson, coco et kroeung', story: 'Une douceur parfumée, enveloppée dans la feuille de bananier.', center: 0.025 },
+  { slug: 'lok-lak', title: 'Lok Lak', short: 'Bœuf saisi au poivre', story: 'Le poivre et le citron vert réveillent le bœuf juste saisi.', center: 0.265 },
+  { slug: 'num-banh-chok', title: 'Num Banh Chok', short: 'Nouilles de riz et herbes fraîches', story: 'Des nouilles souples, une sauce chaude, des herbes croquantes.', center: 0.49 },
+  { slug: 'prahok-ktis', title: 'Prahok Ktis', short: 'Crème de prahok et crudités', story: 'Une bouchée pleine de caractère, adoucie par le coco.', center: 0.74 },
+];
+---
+<a class="mt-skip" href="#mt-main">Aller au contenu</a>
+<div class="mt-wrap" data-mt-home>
+  <SiteHeader />
+  <main class="mt" id="mt-main">
+
+    <section class="mt-act mt-hero" data-mt-act data-mt-scroll="320" aria-labelledby="mt-hero-title">
+      <div class="mt-stage">
+        <img class="mt-media mt-hero-bite" src="/images/cuisine/accueil-kuy-teav-bouchee.webp" width="1120" height="1400" fetchpriority="high" decoding="async" alt="Bouchée de kuy teav suspendue aux baguettes, nouilles de riz, crevette, herbes et citron vert sur fond vert profond" />
+        <video class="mt-media mt-film" data-mt-film muted playsinline preload="auto" poster="/images/cuisine/accueil-kuy-teav-hero-poster.webp" aria-hidden="true" tabindex="-1">
+          <source src="/videos/accueil/kuy-teav-hero.mp4" type="video/mp4" />
+        </video>
+        <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
+        <div class="mt-copy mt-copy--hero" data-mt-fade-out>
+          <p class="mt-eyebrow">Des saveurs vraies, un voyage gourmand.</p>
+          <h1 id="mt-hero-title">LE CAMBODGE<br />DANS VOTRE <span>ASSIETTE</span></h1>
+          <p>Des recettes parfumées, des ingrédients à découvrir et des gestes pour cuisiner le Cambodge chez soi.</p>
+          <a class="mt-pill" href="/recettes/">Choisir mon plat <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="mt-scroll-hint" aria-hidden="true">Faites défiler</p>
+      </div>
+    </section>
+
+    <section class="mt-act mt-market" data-mt-act data-mt-scroll="260" aria-labelledby="mt-market-title">
+      <div class="mt-stage">
+        <img class="mt-media" src="/images/cuisine/accueil-marche-khmer.webp" width="1120" height="1400" loading="lazy" decoding="async" alt="Étal de marché cambodgien : fruits du dragon, ramboutans, mangoustans, longanes, fruit du palmier et aromates du kroeung au premier plan" />
+        <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
+        <div class="mt-copy mt-copy--bottom">
+          <p class="mt-kicker">01 — Les produits</p>
+          <h2 id="mt-market-title">TOUT PART DES <em>BONS PRODUITS.</em></h2>
+          <p>Les marchés, les épices, les herbes fraîches : autant de parfums à apprivoiser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-act mt-palette" data-mt-act data-mt-scroll="340" aria-labelledby="mt-palette-title">
+      <div class="mt-stage">
+        <video class="mt-media mt-film" data-mt-film muted playsinline preload="metadata" poster="/images/cuisine/accueil-aromates-planche-poster.webp" aria-hidden="true" tabindex="-1">
+          <source src="/videos/accueil/aromates-planche.mp4" type="video/mp4" />
+        </video>
+        <div class="mt-shade mt-shade--top" aria-hidden="true"></div>
+        <div class="mt-copy mt-copy--top">
+          <p class="mt-kicker">Des parfums uniques</p>
+          <h2 id="mt-palette-title">UNE PALETTE D’INGRÉDIENTS D’EXCEPTION</h2>
+          <p>Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
+        </div>
+        <ul class="mt-labels" aria-label="Les six aromates du kroeung jaune">
+          {aromatics.map((item) => (
+            <li class="mt-label" style={`--x:${item.x}%;--y:${item.y}%`}>
+              <a href={item.href}><span class="mt-label-line" aria-hidden="true"></span>{item.name}</a>
+            </li>
+          ))}
+        </ul>
+        <a class="mt-pill mt-cta-float" href="/ingredients/">Rencontrer les parfums <span aria-hidden="true">→</span></a>
+        <a class="mt-underlink" href="/glossaire/">Ouvrir le glossaire des saveurs <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="mt-act mt-mortar" data-mt-act data-mt-scroll="320" aria-labelledby="mt-mortar-title">
+      <div class="mt-stage">
+        <video class="mt-media mt-film" data-mt-film muted playsinline preload="metadata" poster="/images/cuisine/accueil-mortier-kroeung-poster.webp" aria-hidden="true" tabindex="-1">
+          <source src="/videos/accueil/mortier-kroeung.mp4" type="video/mp4" />
+        </video>
+        <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
+        <div class="mt-copy mt-copy--bottom">
+          <p class="mt-kicker">02 — Le savoir-faire</p>
+          <h2 id="mt-mortar-title" class="mt-gesture-words">
+            <span data-mt-word="0">COUPER.</span>
+            <span data-mt-word="1"><em>PILER.</em></span>
+            <span data-mt-word="2">SENTIR.</span>
+          </h2>
+          <p>Au mortier, les aromates s’écrasent, se mêlent et libèrent leurs parfums. Découvrez le geste qui donne vie au kroeung.</p>
+          <a class="mt-pill" href="/apprendre/piler-aromates-au-mortier/">Piler le kroeung <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-act mt-table" data-mt-act data-mt-scroll="460" aria-labelledby="mt-table-title">
+      <div class="mt-stage">
+        <video class="mt-media mt-film" data-mt-film muted playsinline preload="metadata" poster="/images/cuisine/accueil-comptoir-recettes-poster.webp" aria-hidden="true" tabindex="-1">
+          <source src="/videos/accueil/comptoir-recettes.mp4" type="video/mp4" />
+        </video>
+        <div class="mt-shade mt-shade--top" aria-hidden="true"></div>
+        <header class="mt-copy mt-copy--top" data-mt-fade-out>
+          <p class="mt-kicker">03 — À table</p>
+          <h2 id="mt-table-title">LE GOÛT <em>DU PARTAGE.</em></h2>
+          <p>Quatre recettes, quatre histoires. Au Cambodge, le plaisir de manger commence quand les plats se partagent.</p>
+        </header>
+        <ol class="mt-dish-cards" aria-label="Quatre recettes de la tablée khmère">
+          {dishes.map((dish, index) => (
+            <li class="mt-dish-card" data-mt-dish data-center={dish.center}>
+              <p class="mt-dish-number" aria-hidden="true">{String(index + 1).padStart(2, '0')} / 04</p>
+              <h3>{dish.title}</h3>
+              <p class="mt-dish-short">{dish.short}</p>
+              <p class="mt-dish-story">{dish.story}</p>
+              <a class="mt-pill mt-dish-cta" href={`/recettes/${dish.slug}/`} aria-label={`Cuisiner ce plat : ${dish.title}`}>Cuisiner ce plat <span aria-hidden="true">→</span></a>
+              <span class="mt-dish-line" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-progress" aria-hidden="true">
+          <span data-mt-progress-label>01 / 04</span>
+          <span class="mt-progress-dots">
+            {dishes.map((dish, index) => <span data-mt-dot={index}></span>)}
+          </span>
+        </div>
+        <a class="mt-underlink mt-underlink--table" href="/culture/construire-repas-cambodgien/">S’asseoir à la tablée <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="mt-act mt-dessert" data-mt-act data-mt-scroll="300" aria-labelledby="mt-dessert-title">
+      <div class="mt-stage">
+        <video class="mt-media mt-film" data-mt-film muted playsinline preload="metadata" poster="/images/cuisine/accueil-desserts-chek-ktis-poster.webp" aria-hidden="true" tabindex="-1">
+          <source src="/videos/accueil/desserts-chek-ktis.mp4" type="video/mp4" />
+        </video>
+        <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
+        <div class="mt-copy mt-copy--bottom">
+          <p class="mt-kicker">04 — Les douceurs</p>
+          <h2 id="mt-dessert-title">DES DESSERTS TOUT EN FINESSE.</h2>
+          <p>Num Plae Ai, Num Kom, Chek Ktis… Riz gluant, coco et douceurs à partager pour prolonger le voyage.</p>
+          <a class="mt-pill" href="/recettes/chek-ktis/">Garder une place pour le dessert <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-act mt-finale" data-mt-act data-mt-scroll="300" aria-labelledby="mt-finale-title">
+      <div class="mt-stage">
+        <video class="mt-media mt-film" data-mt-film muted playsinline preload="metadata" poster="/images/cuisine/accueil-angkor-aube-poster.webp" aria-hidden="true" tabindex="-1">
+          <source src="/videos/accueil/angkor-aube.mp4" type="video/mp4" />
+        </video>
+        <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
+        <div class="mt-copy mt-copy--bottom">
+          <p class="mt-kicker">05 — À vous de jouer</p>
+          <h2 id="mt-finale-title">CUISINEZ, PARTAGEZ, <em>VOYAGEZ.</em></h2>
+          <p>Des recettes, des ateliers et des découvertes pour faire entrer les saveurs du Cambodge dans votre quotidien.</p>
+          <div class="mt-actions">
+            <a class="mt-pill" href="/apprendre/">Apprendre en cuisinant <span aria-hidden="true">↗</span></a>
+            <a class="mt-pill mt-pill--outline" href="/recettes/">Tout goûter <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <SiteFooter />
+</div>
+<script>
+  import { initMarcheTableeMotion } from '../scripts/marcheTableeMotion';
+  initMarcheTableeMotion();
+</script>
