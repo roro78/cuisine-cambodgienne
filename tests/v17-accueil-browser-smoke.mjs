@@ -981,13 +981,16 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
         JSON.stringify(metrics,null,2)+String.fromCharCode(10));
       console.log('V17 D7 lab metrics '+width+'px '+JSON.stringify(metrics));
     }
-    // D8: the public / is the real V17 site, with indexable canonical SEO.
+    // The public / renders the Marche-Tablee experience, with indexable
+    // canonical SEO; V17 remains the noindex preview checked above.
     // The preview stays noindex and has its own /v17-accueil-preview/ canonical.
     if(width===390||width===1440){
       const homeRes=await page.request.get(base+'/');
       assert.equal(homeRes.status(),200);
       const html=await homeRes.text();
-      assert.match(html,/id="v17r-hero-title"/,'Public / must render V17');
+      assert.match(html,/data-mt-home/,'Public / must render Marche-Tablee');
+      assert.match(html,/id="mt-hero-title"/,'Public / must render the Marche-Tablee hero');
+      assert.doesNotMatch(html,/id="v17r-hero-title"/,'Public / must not render legacy V17');
       assert.match(html,/name="robots" content="index,follow/,'Public / must be indexable');
       assert.doesNotMatch(html,/Prévisualisation technique V17 — non publiée/);
       const canonical=html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/)?.[1];
