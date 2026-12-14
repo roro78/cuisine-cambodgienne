@@ -25,6 +25,8 @@ interface ActState {
   frameBase: string;
   loadingStarted: boolean;
   fadeOut: HTMLElement | null;
+  handoff: HTMLElement | null;
+  fades: { el: HTMLElement; direction: 'in' | 'out'; start: number; end: number }[];
   words: HTMLElement[];
   dishes: HTMLElement[];
   dots: HTMLElement[];
@@ -58,6 +60,12 @@ export function initMarcheTableeMotion(): void {
       frameBase: canvas?.dataset.base ?? '',
       loadingStarted: false,
       fadeOut: root.querySelector<HTMLElement>('[data-mt-fade-out]'),
+      handoff: root.querySelector<HTMLElement>('[data-mt-handoff]'),
+      fades: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-fade]')).flatMap((el) => {
+        const [direction, start, end] = (el.dataset.mtFade ?? '').split(':');
+        if ((direction !== 'in' && direction !== 'out') || !start || !end) return [];
+        return [{ el, direction, start: Number(start), end: Number(end) }];
+      }),
       words: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-word]')),
       dishes: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-dish]')),
       dots: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-dot]')),
@@ -247,6 +255,25 @@ export function initMarcheTableeMotion(): void {
   };
 
   const updateCopy = (act: ActState, progress: number): void => {
+    // Relais marché : l'étal khmer apparaît en fondu plein cadre sur la
+    // fin du hero (légère approche d'échelle), puis l'acte suivant
+    // commence sur exactement la même image : aucune répétition, la
+    // jonction est invisible et le marché reste présent en continu
+    // jusqu'à sa transformation en planche d'aromates.
+    if (act.handoff) {
+      const reveal = clamp01((progress - 0.8) / 0.2);
+      act.handoff.style.opacity = String(reveal);
+      act.handoff.style.transform = `scale(${1.05 - reveal * 0.05})`;
+    }
+    // Fondus synchronisés sur la même progression lissée que l'image :
+    // copies marché/palette, voiles et CTA se relaient sans désalignement.
+    for (const fade of act.fades) {
+      const local = clamp01((progress - fade.start) / Math.max(0.0001, fade.end - fade.start));
+      const opacity = fade.direction === 'in' ? local : 1 - local;
+      fade.el.style.opacity = String(opacity);
+      fade.el.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
+      fade.el.style.pointerEvents = opacity > 0.5 ? '' : 'none';
+    }
     if (act.fadeOut) {
       const opacity = 1 - clamp01((progress - 0.08) / 0.22);
       act.fadeOut.style.opacity = String(opacity);
