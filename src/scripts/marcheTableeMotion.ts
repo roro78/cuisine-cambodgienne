@@ -252,6 +252,7 @@ export function initMarcheTableeMotion(): void {
     act.lastDrawn = frameFloat;
     act.needsDraw = false;
     act.canvas.classList.add('is-live');
+    act.root.classList.add('is-canvas-live');
   };
 
   const updateCopy = (act: ActState, progress: number): void => {
@@ -261,7 +262,10 @@ export function initMarcheTableeMotion(): void {
     // jonction est invisible et le marché reste présent en continu
     // jusqu'à sa transformation en planche d'aromates.
     if (act.handoff) {
-      const reveal = clamp01((progress - 0.8) / 0.2);
+      // Fenêtre avancée : le relais doit être plein cadre, opaque et
+      // à l'échelle 1 bien avant la fin de l'acte, sinon le retard du
+      // lissage le laisse délavé sur le bol au moment du relais.
+      const reveal = clamp01((progress - 0.68) / 0.2);
       act.handoff.style.opacity = String(reveal);
       act.handoff.style.transform = `scale(${1.05 - reveal * 0.05})`;
     }
@@ -327,6 +331,10 @@ export function initMarcheTableeMotion(): void {
     for (const act of acts) {
       const rect = act.root.getBoundingClientRect();
       if (rect.bottom < -viewport * 0.5 || rect.top > viewport * 1.5) continue;
+      // Scène palette visible seulement une fois épinglée en haut :
+      // avant, c'est le relais marché du hero, identique, qui montre
+      // l'étal — jamais les deux empilés.
+      act.root.classList.toggle('is-entered', rect.top <= 1);
       const travel = Math.max(1, rect.height - viewport);
       act.target = clamp01(-rect.top / travel);
       const delta = act.target - act.smoothed;
