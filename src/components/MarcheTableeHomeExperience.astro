@@ -11,7 +11,8 @@ import '../styles/marche-tablee-home.css';
 // de l'accueil V17 conservés ; libellés CTA repris de la PR #277.
 // Aucun crédit d'image sur l'accueil : les visuels IA de cette page sont
 // déclarés sur /credits-photos/ (section « Illustrations créées avec l'IA »).
-// Les films vivent dans public/videos/accueil/ (voir docs/ACCUEIL-FILMS.md).
+// Séquences de frames WebP sur canvas (le seek vidéo saccade sur mobile) :
+// public/images/cuisine/accueil-frames/ (voir docs/ACCUEIL-FILMS.md).
 
 const aromatics = [
   { name: 'Citronnelle', href: '/ingredients/kroeung/', x: 14, y: 68 },
@@ -37,9 +38,8 @@ const dishes = [
     <section class="mt-act mt-hero" data-mt-act data-mt-scroll="320" aria-labelledby="mt-hero-title">
       <div class="mt-stage">
         <img class="mt-media mt-hero-bite" src="/images/cuisine/accueil-kuy-teav-bouchee-720.webp" srcset="/images/cuisine/accueil-kuy-teav-bouchee-720.webp 720w, /images/cuisine/accueil-kuy-teav-bouchee-828.webp 828w, /images/cuisine/accueil-kuy-teav-bouchee.webp 1152w" sizes="100vw" width="1152" height="2048" fetchpriority="high" decoding="async" alt="Bouchée de kuy teav suspendue aux baguettes, nouilles de riz, crevette, herbes et citron vert sur fond vert profond" />
-        <video class="mt-media mt-film" data-mt-film muted playsinline preload="metadata" poster="/images/cuisine/accueil-kuy-teav-hero-poster-540.webp" aria-hidden="true" tabindex="-1">
-          <source src="/videos/accueil/kuy-teav-hero.mp4" type="video/mp4" />
-        </video>
+        <img class="mt-media mt-poster" src="/images/cuisine/accueil-kuy-teav-hero-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/kuy-teav-hero/" data-frames="120" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--hero" data-mt-fade-out>
           <p class="mt-eyebrow">Des saveurs vraies, un voyage gourmand.</p>
@@ -65,9 +65,8 @@ const dishes = [
 
     <section class="mt-act mt-palette" data-mt-act data-mt-scroll="340" aria-labelledby="mt-palette-title">
       <div class="mt-stage">
-        <video class="mt-media mt-film" data-mt-film muted playsinline preload="none" poster="/images/cuisine/accueil-aromates-planche-poster-540.webp" aria-hidden="true" tabindex="-1">
-          <source src="/videos/accueil/aromates-planche.mp4" type="video/mp4" />
-        </video>
+        <img class="mt-media mt-poster" src="/images/cuisine/accueil-aromates-planche-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/aromates-planche/" data-frames="90" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--top" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--top">
           <p class="mt-kicker">Des parfums uniques</p>
@@ -88,9 +87,8 @@ const dishes = [
 
     <section class="mt-act mt-mortar" data-mt-act data-mt-scroll="320" aria-labelledby="mt-mortar-title">
       <div class="mt-stage">
-        <video class="mt-media mt-film" data-mt-film muted playsinline preload="none" poster="/images/cuisine/accueil-mortier-kroeung-poster-540.webp" aria-hidden="true" tabindex="-1">
-          <source src="/videos/accueil/mortier-kroeung.mp4" type="video/mp4" />
-        </video>
+        <img class="mt-media mt-poster" src="/images/cuisine/accueil-mortier-kroeung-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/mortier-kroeung/" data-frames="120" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--bottom">
           <p class="mt-kicker">02 — Le savoir-faire</p>
@@ -107,9 +105,8 @@ const dishes = [
 
     <section class="mt-act mt-table" data-mt-act data-mt-scroll="460" aria-labelledby="mt-table-title">
       <div class="mt-stage">
-        <video class="mt-media mt-film" data-mt-film muted playsinline preload="none" poster="/images/cuisine/accueil-comptoir-recettes-poster-540.webp" aria-hidden="true" tabindex="-1">
-          <source src="/videos/accueil/comptoir-recettes.mp4" type="video/mp4" />
-        </video>
+        <img class="mt-media mt-poster" src="/images/cuisine/accueil-comptoir-recettes-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/comptoir-recettes/" data-frames="120" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--top" aria-hidden="true"></div>
         <header class="mt-copy mt-copy--top" data-mt-fade-out>
           <p class="mt-kicker">03 — À table</p>
@@ -140,9 +137,8 @@ const dishes = [
 
     <section class="mt-act mt-dessert" data-mt-act data-mt-scroll="300" aria-labelledby="mt-dessert-title">
       <div class="mt-stage">
-        <video class="mt-media mt-film" data-mt-film muted playsinline preload="none" poster="/images/cuisine/accueil-desserts-chek-ktis-poster-540.webp" aria-hidden="true" tabindex="-1">
-          <source src="/videos/accueil/desserts-chek-ktis.mp4" type="video/mp4" />
-        </video>
+        <img class="mt-media mt-poster" src="/images/cuisine/accueil-desserts-chek-ktis-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/desserts-chek-ktis/" data-frames="30" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--bottom">
           <p class="mt-kicker">04 — Les douceurs</p>
@@ -155,9 +151,8 @@ const dishes = [
 
     <section class="mt-act mt-finale" data-mt-act data-mt-scroll="300" aria-labelledby="mt-finale-title">
       <div class="mt-stage">
-        <video class="mt-media mt-film" data-mt-film muted playsinline preload="none" poster="/images/cuisine/accueil-angkor-aube-poster-540.webp" aria-hidden="true" tabindex="-1">
-          <source src="/videos/accueil/angkor-aube.mp4" type="video/mp4" />
-        </video>
+        <img class="mt-media mt-poster" src="/images/cuisine/accueil-angkor-aube-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/angkor-aube/" data-frames="120" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--bottom">
           <p class="mt-kicker">05 — À vous de jouer</p>
