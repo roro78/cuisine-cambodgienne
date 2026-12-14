@@ -53,6 +53,15 @@
 }
 .mt-hero-bite { z-index: 0; }
 .mt-poster { background: var(--mt-green); }
+/* Relais marché du hero : invisible au départ (et sans JS), le script
+   le fait apparaître en fondu plein cadre en fin de séquence kuy teav,
+   sur la même image que la première frame de l'acte suivant. */
+.mt-handoff { z-index: 1; opacity: 0; will-change: opacity, transform; }
+/* Acte marché + palette : les deux copies se relaient sur la même
+   séquence, épinglées en bas (marché) puis en haut (palette). */
+.mt-palette .mt-copy { position: absolute; left: 0; right: 0; }
+.mt-palette .mt-copy--bottom { bottom: 0; }
+.mt-palette .mt-copy--top { top: 0; }
 /* Canvas de séquence : invisible tant que la première frame n'est pas
    dessinée (le poster dessous évite tout flash), puis fondu court. */
 .mt-seq { z-index: 1; opacity: 0; transition: opacity .35s ease; }
@@ -280,6 +289,7 @@ html:not(.mt-js) .mt-progress { display: none; }
   .mt-act { height: auto !important; }
   .mt-stage { position: relative !important; height: auto; min-height: 100svh; }
   .mt-label, .mt-dish-card { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+  .mt-palette .mt-copy { position: relative; }
   .mt-js .mt-dish-cards { position: relative; top: auto; }
   .mt-js .mt-dish-card { position: relative; left: auto; width: auto; }
   .mt-scroll-hint { display: none; }

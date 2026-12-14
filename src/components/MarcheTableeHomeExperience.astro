@@ -40,6 +40,11 @@ const dishes = [
         <img class="mt-media mt-hero-bite" src="/images/cuisine/accueil-kuy-teav-bouchee-720.webp" srcset="/images/cuisine/accueil-kuy-teav-bouchee-720.webp 720w, /images/cuisine/accueil-kuy-teav-bouchee-828.webp 828w, /images/cuisine/accueil-kuy-teav-bouchee.webp 1152w" sizes="100vw" width="1152" height="2048" fetchpriority="high" decoding="async" alt="Bouchée de kuy teav suspendue aux baguettes, nouilles de riz, crevette, herbes et citron vert sur fond vert profond" />
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-kuy-teav-hero-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/kuy-teav-hero/" data-frames="240" aria-hidden="true"></canvas>
+        {/* Relais marché : en fin de hero, l'étal khmer apparaît en fondu
+            plein cadre sur le bol fumant, puis l'acte suivant commence sur
+            exactement la même image (première frame de la séquence
+            aromates) : une seule apparition continue du marché. */}
+        <img class="mt-media mt-handoff" data-mt-handoff src="/images/cuisine/accueil-marche-khmer-720.webp" srcset="/images/cuisine/accueil-marche-khmer-720.webp 720w, /images/cuisine/accueil-marche-khmer-828.webp 828w, /images/cuisine/accueil-marche-khmer.webp 1280w" sizes="100vw" width="1280" height="1920" loading="lazy" decoding="async" fetchpriority="low" alt="" aria-hidden="true" />
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--hero" data-mt-fade-out>
           <p class="mt-eyebrow">Des saveurs vraies, un voyage gourmand.</p>
@@ -47,28 +52,27 @@ const dishes = [
           <p>Des recettes parfumées, des ingrédients à découvrir et des gestes pour cuisiner le Cambodge chez soi.</p>
           <a class="mt-pill" href="/recettes/">Choisir mon plat <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="mt-scroll-hint" aria-hidden="true">Faites défiler</p>
+        <p class="mt-scroll-hint" data-mt-fade="out:0.02:0.10" aria-hidden="true">Faites défiler</p>
       </div>
     </section>
 
-    <section class="mt-act mt-market" data-mt-act data-mt-scroll="260" aria-labelledby="mt-market-title">
+    {/* Acte marché + palette fusionnés : la séquence aromates commence
+        sur l'étal khmer (même image que le relais du hero), le titre
+        « 01 — Les produits » arrive sur le marché déjà là, puis la
+        vapeur transforme l'étal en planche d'aromates et le titre
+        palette prend le relais. Le marché n'apparaît qu'une fois. */}
+    <section class="mt-act mt-palette" data-mt-act data-mt-scroll="520" aria-labelledby="mt-market-title">
       <div class="mt-stage">
-        <img class="mt-media" src="/images/cuisine/accueil-marche-khmer-720.webp" srcset="/images/cuisine/accueil-marche-khmer-720.webp 720w, /images/cuisine/accueil-marche-khmer-828.webp 828w, /images/cuisine/accueil-marche-khmer.webp 1280w" sizes="100vw" width="1280" height="1920" loading="lazy" decoding="async" alt="Étal de marché cambodgien : fruits du dragon, ramboutans, mangoustans, longanes, fruit du palmier et aromates du kroeung au premier plan" />
-        <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
-        <div class="mt-copy mt-copy--bottom">
+        <img class="mt-media mt-poster" src="/images/cuisine/accueil-aromates-planche-poster-540.webp" alt="Étal de marché cambodgien : fruits du dragon, ramboutans, mangoustans, longanes, fruit du palmier et aromates du kroeung au premier plan" loading="lazy" decoding="async" />
+        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/aromates-planche/" data-frames="179" aria-hidden="true"></canvas>
+        <div class="mt-shade mt-shade--bottom" data-mt-fade="out:0.15:0.30" aria-hidden="true"></div>
+        <div class="mt-shade mt-shade--top" data-mt-fade="in:0.24:0.40" aria-hidden="true"></div>
+        <div class="mt-copy mt-copy--bottom" data-mt-fade="out:0.15:0.27">
           <p class="mt-kicker">01 — Les produits</p>
           <h2 id="mt-market-title">TOUT PART DES <em>BONS PRODUITS.</em></h2>
           <p>Les marchés, les épices, les herbes fraîches : autant de parfums à apprivoiser.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="mt-act mt-palette" data-mt-act data-mt-scroll="340" aria-labelledby="mt-palette-title">
-      <div class="mt-stage">
-        <img class="mt-media mt-poster" src="/images/cuisine/accueil-aromates-planche-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/aromates-planche/" data-frames="179" aria-hidden="true"></canvas>
-        <div class="mt-shade mt-shade--top" aria-hidden="true"></div>
-        <div class="mt-copy mt-copy--top">
+        <div class="mt-copy mt-copy--top" data-mt-fade="in:0.30:0.44">
           <p class="mt-kicker">Des parfums uniques</p>
           <h2 id="mt-palette-title">UNE PALETTE D’INGRÉDIENTS D’EXCEPTION</h2>
           <p>Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
@@ -80,8 +84,8 @@ const dishes = [
             </li>
           ))}
         </ul>
-        <a class="mt-pill mt-cta-float" href="/ingredients/">Rencontrer les parfums <span aria-hidden="true">→</span></a>
-        <a class="mt-underlink" href="/glossaire/">Ouvrir le glossaire des saveurs <span aria-hidden="true">↗</span></a>
+        <a class="mt-pill mt-cta-float" data-mt-fade="in:0.55:0.68" href="/ingredients/">Rencontrer les parfums <span aria-hidden="true">→</span></a>
+        <a class="mt-underlink" data-mt-fade="in:0.55:0.68" href="/glossaire/">Ouvrir le glossaire des saveurs <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 

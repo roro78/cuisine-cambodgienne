@@ -34,10 +34,16 @@ if (home.includes('V17HomeExperience')) {
   assert.match(experience, /data-mt-home/);
   assert.match(experience, /<SiteHeader\s*\/>/);
   assert.match(experience, /<SiteFooter\s*\/>/);
-  assert.equal((experience.match(/<section class="mt-act /g) || []).length, 7,
-    'Marche-Tablee should render seven full-screen acts');
+  assert.equal((experience.match(/<section class="mt-act /g) || []).length, 6,
+    'Marche-Tablee should render six full-screen acts');
   assert.equal((experience.match(/data-mt-seq/g) || []).length, 6,
     'Six canvas frame sequences: hero, board, mortar, counter, desserts, Angkor');
+  // The market appears exactly once, continuously: hero crossfade
+  // handoff into the board sequence, whose first frame is the market.
+  // No separate static market act duplicating the same image.
+  assert.doesNotMatch(experience, /mt-act mt-market/);
+  assert.match(experience, /data-mt-handoff/);
+  assert.match(script, /data-mt-handoff|handoff/);
   // SEO texts, links and rubriques survive the refonte, in real HTML.
   for (const text of ['LE CAMBODGE', 'TOUT PART DES', 'UNE PALETTE', 'COUPER.', 'LE GOÛT', 'DES DESSERTS', 'CUISINEZ, PARTAGEZ']) {
     assert.ok(experience.includes(text), `Missing SEO heading: ${text}`);
