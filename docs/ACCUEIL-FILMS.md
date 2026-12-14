@@ -2,19 +2,19 @@
 
 La refonte cinématographique de l'accueil (prototype validé le 13 décembre
 2026) référence les binaires ci-dessous. Ils sont optimisés pour le web
-(H.264, faststart, sans piste audio, posters WebP) et doivent être commités
+(H.264, faststart, sans piste audio, posters WebP ; films ré-encodés le 14 décembre 2026 avec une image-clé tous les 8 frames pour un scrub au scroll fluide sur mobile) et doivent être commités
 tels quels, aux chemins indiqués, avant fusion de la PR.
 
 ## Films — `public/videos/accueil/`
 
 | Fichier | Acte | Durée | Dimensions | Poids | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
-| `kuy-teav-hero.mp4` | Hero, nouilles dans le bol | 10,0 s | 704×1248 | 1,9 Mo | `ad364d21c7c607f26f76f6ef272e364a71200357626edd3e8ebae8dfa7d15e5d` |
-| `aromates-planche.mp4` | Six aromates sur la planche (tronqué à 7,45 s, avant le texte généré) | 7,5 s | 768×1152 | 1,5 Mo | `e6e64148184e101f7075f1a10fa239f73a2ab7885dff84406e63e7ed43ed59d3` |
-| `mortier-kroeung.mp4` | COUPER / PILER / SENTIR | 10,0 s | 720×1280 | 2,4 Mo | `2a87ecb70275ae04d991292d35cf9cd73a4f16e8302c54976097b3540a8ce645` |
-| `comptoir-recettes.mp4` | Quatre plats sur le comptoir (prolongé en 720×1558, fond vert profond, pour éviter le rognage cover mobile) | 10,0 s | 720×1558 | 1,7 Mo | `9dbf1019c87a99cf944fca98b651a0ff592154869acf8a1b0e6963d71296d4ff` |
-| `desserts-chek-ktis.mp4` | Desserts (portion cinématographique dès 7,46 s de la source) | 2,6 s | 720×1280 | 0,6 Mo | `716c083e29accf90144a3318d42b798e58ddbc6b946cad185ff444d45ed20d6a` |
-| `angkor-aube.mp4` | Finale Angkor au lever du soleil | 10,0 s | 720×1280 | 3,3 Mo | `b3221e60a6534bb246d3c8113bc2c87c21433361b236547d1a41a0f0ae6a7bfc` |
+| `kuy-teav-hero.mp4` | Hero, nouilles dans le bol | 10,0 s | 704×1248 | 2,3 Mo | `2ddffe468d8ad19623629c077e7e49bee9775725e10301791c817a695eb979ce` |
+| `aromates-planche.mp4` | Six aromates sur la planche (tronqué à 7,45 s, avant le texte généré) | 7,5 s | 768×1152 | 2,0 Mo | `3c702ac4c28f7a068fa81148927f2bf71dc987e46a4cd0b4c646982233e0e904` |
+| `mortier-kroeung.mp4` | COUPER / PILER / SENTIR | 10,0 s | 720×1280 | 2,7 Mo | `8c3b7be934fe0bd300306c05f4196a659ed2eeb18a1170f815d43da8f80bde6a` |
+| `comptoir-recettes.mp4` | Quatre plats sur le comptoir (prolongé en 720×1558, fond vert profond, pour éviter le rognage cover mobile) | 10,0 s | 720×1558 | 2,1 Mo | `e4ade802a83b128e15ded386e8ec83a034ffd56e0a74074a5b7220474b147da5` |
+| `desserts-chek-ktis.mp4` | Desserts (portion cinématographique dès 7,46 s de la source) | 2,6 s | 720×1280 | 0,7 Mo | `e6436d027cade8f11e619a96903c3b3c801422ae1ae06122a3d4b962618bb343` |
+| `angkor-aube.mp4` | Finale Angkor au lever du soleil | 10,0 s | 720×1280 | 4,2 Mo | `5ba4f0c30c187f60c52dd2a34523841c24ea0e9ccc9ddb57ae33948118a73c9f` |
 
 Plats centrés dans `comptoir-recettes.mp4` (mesurés image par image, repris
 dans `data-center` du composant) : amok 0,25 s, lok lak 2,65 s,
