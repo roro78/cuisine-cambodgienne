@@ -65,6 +65,13 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /position: sticky/);
+  // No green band under the stage when mobile browser chrome retracts,
+  // and no stacked double market photo at the hero junction.
+  assert.match(css, /height: 100dvh/);
+  assert.match(css, /\.mt-js \.mt-palette \{ margin-top: -100svh;/);
+  assert.match(css, /\.mt-palette\.is-entered \.mt-stage/);
+  assert.match(script, /is-entered/);
+  assert.doesNotMatch(css, /\.mt-seq \{[^}]*transition: opacity/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');
