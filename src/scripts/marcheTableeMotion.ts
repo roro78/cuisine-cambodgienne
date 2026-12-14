@@ -15,6 +15,7 @@ interface ActState {
   dots: HTMLElement[];
   progressLabel: HTMLElement | null;
   lastTime: number;
+  pendingTime: number;
 }
 
 export function initMarcheTableeMotion(): void {
@@ -35,6 +36,7 @@ export function initMarcheTableeMotion(): void {
       dots: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-dot]')),
       progressLabel: root.querySelector<HTMLElement>('[data-mt-progress-label]'),
       lastTime: -1,
+      pendingTime: -1,
     };
   });
 
@@ -71,9 +73,16 @@ export function initMarcheTableeMotion(): void {
   const updateAct = (act: ActState, progress: number): void => {
     if (act.film && Number.isFinite(act.film.duration) && act.film.duration > 0) {
       const time = progress * Math.max(0, act.film.duration - 0.05);
-      if (Math.abs(time - act.lastTime) > 0.03) {
-        act.film.currentTime = time;
-        act.lastTime = time;
+      // Ne jamais empiler les seeks : sur mobile, enchaîner currentTime
+      // pendant un seek en cours fait sauter des frames. On mémorise la
+      // cible la plus récente et on l'applique dès que le seek finit
+      // (événement seeked ci-dessous). Seuil : une demi-frame à 24 fps.
+      if (Math.abs(time - act.lastTime) > 0.02) {
+        act.pendingTime = time;
+        if (!act.film.seeking) {
+          act.film.currentTime = time;
+          act.lastTime = time;
+        }
       }
     }
 
@@ -137,6 +146,15 @@ export function initMarcheTableeMotion(): void {
 
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', requestUpdate);
-  acts.forEach((act) => act.film?.addEventListener('loadedmetadata', requestUpdate));
+  acts.forEach((act) => {
+    act.film?.addEventListener('loadedmetadata', requestUpdate);
+    act.film?.addEventListener('seeked', () => {
+      if (!act.film) return;
+      if (act.pendingTime >= 0 && Math.abs(act.pendingTime - act.lastTime) > 0.02) {
+        act.film.currentTime = act.pendingTime;
+        act.lastTime = act.pendingTime;
+      }
+    });
+  });
   update();
 }
