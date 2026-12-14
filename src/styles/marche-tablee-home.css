@@ -52,9 +52,11 @@
   object-position: center;
 }
 .mt-hero-bite { z-index: 0; }
-.mt-hero .mt-film { z-index: 1; opacity: 0; }
-.mt-js .mt-hero .mt-film { opacity: 1; }
-.mt-film { background: var(--mt-green); }
+.mt-poster { background: var(--mt-green); }
+/* Canvas de séquence : invisible tant que la première frame n'est pas
+   dessinée (le poster dessous évite tout flash), puis fondu court. */
+.mt-seq { z-index: 1; opacity: 0; transition: opacity .35s ease; }
+.mt-seq.is-live { opacity: 1; }
 
 .mt-shade {
   position: absolute;

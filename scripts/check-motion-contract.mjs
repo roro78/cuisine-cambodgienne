@@ -36,8 +36,8 @@ if (home.includes('V17HomeExperience')) {
   assert.match(experience, /<SiteFooter\s*\/>/);
   assert.equal((experience.match(/<section class="mt-act /g) || []).length, 7,
     'Marche-Tablee should render seven full-screen acts');
-  assert.equal((experience.match(/data-mt-film/g) || []).length, 6,
-    'Six scroll-scrubbed films: hero, board, mortar, counter, desserts, Angkor');
+  assert.equal((experience.match(/data-mt-seq/g) || []).length, 6,
+    'Six canvas frame sequences: hero, board, mortar, counter, desserts, Angkor');
   // SEO texts, links and rubriques survive the refonte, in real HTML.
   for (const text of ['LE CAMBODGE', 'TOUT PART DES', 'UNE PALETTE', 'COUPER.', 'LE GOÛT', 'DES DESSERTS', 'CUISINEZ, PARTAGEZ']) {
     assert.ok(experience.includes(text), `Missing SEO heading: ${text}`);
@@ -53,12 +53,13 @@ if (home.includes('V17HomeExperience')) {
   assert.doesNotMatch(rendered, /crédit|credits-photos/i);
   // Scroll scrub in both directions, no hijack, reduced-motion respected.
   assert.match(script, /prefers-reduced-motion: reduce/);
-  assert.match(script, /currentTime/);
+  assert.match(script, /drawImage/);
+  assert.doesNotMatch(script, /currentTime/);
   assert.doesNotMatch(script, /pin:\s*true|ScrollSmoother|window\.scrollTo|preventDefault/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /position: sticky/);
-  console.log('Motion contract OK — Marche-Tablee scroll-scrubbed films and reduced-motion');
+  console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');
 }
