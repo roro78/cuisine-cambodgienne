@@ -11,11 +11,16 @@
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
+type FrameImage = ImageBitmap | HTMLImageElement;
+
 interface ActState {
   root: HTMLElement;
   canvas: HTMLCanvasElement | null;
   ctx: CanvasRenderingContext2D | null;
-  frames: (HTMLImageElement | null)[];
+  frames: (FrameImage | null)[];
+  requested: boolean[];
+  loadedCount: number;
+  direction: number;
   frameCount: number;
   frameBase: string;
   loadingStarted: boolean;
@@ -45,7 +50,10 @@ export function initMarcheTableeMotion(): void {
       root,
       canvas,
       ctx: canvas?.getContext('2d') ?? null,
-      frames: new Array<HTMLImageElement | null>(frameCount).fill(null),
+      frames: new Array<FrameImage | null>(frameCount).fill(null),
+      requested: new Array<boolean>(frameCount).fill(false),
+      loadedCount: 0,
+      direction: 1,
       frameCount,
       frameBase: canvas?.dataset.base ?? '',
       loadingStarted: false,
@@ -61,47 +69,92 @@ export function initMarcheTableeMotion(): void {
     };
   });
 
-  // Chargement progressif des frames, concurrence limitée pour ne pas
-  // saturer le réseau mobile. Ordre en peigne (une frame sur 8 d'abord,
-  // puis densification) : la séquence devient pilotable presque tout de
-  // suite, le reste se remplit en arrière-plan.
+  // Chargement progressif des frames (24 fps réels). File à priorité
+  // dynamique : à chaque départ, on choisit la frame la plus utile —
+  // acte visible d'abord, puis proximité avec la progression courante
+  // dans le sens du scroll. L'ordre en peigne initial rend la séquence
+  // pilotable presque tout de suite, la priorité remplit ensuite là où
+  // le doigt arrive, pas là où il était. Décodage ImageBitmap hors du
+  // fil principal quand le navigateur le permet.
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const maxInFlight = connection?.saveData || /2g/.test(connection?.effectiveType ?? '') ? 4 : 8;
   let inFlight = 0;
-  const queue: Array<() => void> = [];
+  interface LoadTask { act: ActState; index: number }
+  const queue: LoadTask[] = [];
+  const taskScore = (task: LoadTask, visibleActs: Set<ActState>): number => {
+    const { act, index } = task;
+    const visible = visibleActs.has(act);
+    const current = act.smoothed * (act.frameCount - 1);
+    const ahead = (index - current) * act.direction;
+    // Devant le doigt et proche : prioritaire. Derrière : ensuite.
+    const distance = ahead >= 0 ? ahead : 400 + Math.abs(ahead);
+    return (visible ? 0 : 10000) + distance;
+  };
   const pump = (): void => {
-    while (inFlight < 6 && queue.length) {
+    while (inFlight < maxInFlight && queue.length) {
+      const viewport = window.innerHeight;
+      const visibleActs = new Set(acts.filter((act) => {
+        const rect = act.root.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < viewport;
+      }));
+      let best = 0;
+      let bestScore = Number.POSITIVE_INFINITY;
+      for (let i = 0; i < queue.length; i += 1) {
+        const score = taskScore(queue[i], visibleActs);
+        if (score < bestScore) { bestScore = score; best = i; }
+      }
+      const task = queue.splice(best, 1)[0];
       inFlight += 1;
-      queue.shift()!();
+      void fetchFrame(task.act, task.index);
+    }
+  };
+  const fetchFrame = async (act: ActState, index: number): Promise<void> => {
+    const url = `${act.frameBase}f${String(index).padStart(3, '0')}.webp`;
+    try {
+      let image: FrameImage;
+      if ('createImageBitmap' in window) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(String(response.status));
+        image = await createImageBitmap(await response.blob());
+      } else {
+        image = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = url;
+        });
+        if (image.decode) await image.decode().catch(() => undefined);
+      }
+      act.frames[index] = image;
+      act.loadedCount += 1;
+      act.needsDraw = true;
+      // Acte à moitié chargé : on lance le suivant sans attendre
+      // qu'il entre dans le champ, le scroll ne doit jamais rattraper
+      // le chargement.
+      if (act.loadedCount >= act.frameCount / 2) {
+        const next = acts[acts.indexOf(act) + 1];
+        if (next) startLoading(next);
+      }
+      requestLoop();
+    } catch {
+      act.requested[index] = false;
+    } finally {
+      inFlight -= 1;
+      pump();
     }
   };
   const loadFrame = (act: ActState, index: number): void => {
-    queue.push(() => {
-      const img = new Image();
-      img.decoding = 'async';
-      const done = (): void => {
-        inFlight -= 1;
-        pump();
-      };
-      img.onload = () => {
-        // Décodage hors du chemin de dessin : pas de jank au premier draw.
-        const ready = (): void => {
-          act.frames[index] = img;
-          act.needsDraw = true;
-          requestLoop();
-          done();
-        };
-        if (img.decode) img.decode().then(ready, ready);
-        else ready();
-      };
-      img.onerror = done;
-      img.src = `${act.frameBase}f${String(index).padStart(3, '0')}.webp`;
-    });
+    if (act.requested[index]) return;
+    act.requested[index] = true;
+    queue.push({ act, index });
     pump();
   };
   const startLoading = (act: ActState): void => {
     if (act.loadingStarted || !act.canvas || act.frameCount === 0) return;
     act.loadingStarted = true;
     const order: number[] = [];
-    for (const stride of [8, 4, 2, 1]) {
+    for (const stride of [16, 8, 4, 2, 1]) {
       for (let i = 0; i < act.frameCount; i += stride) {
         if (!order.includes(i)) order.push(i);
       }
@@ -123,7 +176,7 @@ export function initMarcheTableeMotion(): void {
         preload.unobserve(entry.target);
       }
     },
-    { rootMargin: '120% 0px' },
+    { rootMargin: '220% 0px' },
   );
   acts.slice(1).forEach((act) => preload.observe(act.root));
   // Hero : poster et bouchée portent le LCP ; les frames partent au
@@ -151,7 +204,7 @@ export function initMarcheTableeMotion(): void {
     }
   };
 
-  const nearestFrame = (act: ActState, index: number): HTMLImageElement | null => {
+  const nearestFrame = (act: ActState, index: number): FrameImage | null => {
     if (act.frames[index]) return act.frames[index];
     for (let distance = 1; distance < act.frameCount; distance += 1) {
       if (act.frames[index - distance]) return act.frames[index - distance];
@@ -160,12 +213,14 @@ export function initMarcheTableeMotion(): void {
     return null;
   };
 
-  const drawCover = (act: ActState, img: HTMLImageElement, alpha: number): void => {
+  const drawCover = (act: ActState, img: FrameImage, alpha: number): void => {
     if (!act.canvas || !act.ctx) return;
     const { width, height } = act.canvas;
-    const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
-    const drawnWidth = img.naturalWidth * scale;
-    const drawnHeight = img.naturalHeight * scale;
+    const imgWidth = 'naturalWidth' in img ? img.naturalWidth : img.width;
+    const imgHeight = 'naturalHeight' in img ? img.naturalHeight : img.height;
+    const scale = Math.max(width / imgWidth, height / imgHeight);
+    const drawnWidth = imgWidth * scale;
+    const drawnHeight = imgHeight * scale;
     act.ctx.globalAlpha = alpha;
     act.ctx.drawImage(img, (width - drawnWidth) / 2, (height - drawnHeight) / 2, drawnWidth, drawnHeight);
     act.ctx.globalAlpha = 1;
@@ -248,6 +303,7 @@ export function initMarcheTableeMotion(): void {
       const travel = Math.max(1, rect.height - viewport);
       act.target = clamp01(-rect.top / travel);
       const delta = act.target - act.smoothed;
+      if (Math.abs(delta) > 0.0005) act.direction = delta > 0 ? 1 : -1;
       if (Math.abs(delta) > 0.0001) {
         act.smoothed += delta * blend;
         if (Math.abs(act.target - act.smoothed) <= 0.0001) act.smoothed = act.target;
