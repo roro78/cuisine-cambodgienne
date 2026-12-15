@@ -1032,6 +1032,58 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
             return Math.abs(stage.top)<=2 && Number(getComputedStyle(copy).opacity)>.95;
           });
           console.log('Marche-Tablee mobile single-market seam PASS');
+          for (const [width,height] of [[360,740],[393,852],[430,932]]) {
+            await homePage.setViewportSize({width,height});
+            // Public table scene: return from desserts, then resize as mobile
+            // browser chrome expands. The invitation must stay attached to the
+            // scene, and the encoded green strip must stay outside the crop.
+            for (const progress of [0.9, 1.15, 0.85]) {
+              await homePage.evaluate((progress)=>{
+                const act=document.querySelector('.mt-table');
+                scrollTo({top:scrollY+act.getBoundingClientRect().top+
+                  (act.offsetHeight-innerHeight)*progress,behavior:'instant'});
+              },progress);
+              await homePage.waitForTimeout(650);
+            }
+            await homePage.setViewportSize({width,height:height-70});
+            await homePage.waitForTimeout(300);
+            await homePage.setViewportSize({width,height});
+            await homePage.waitForTimeout(500);
+            await homePage.waitForSelector('.mt-table.is-canvas-live .mt-dish-card.is-active');
+            const tableFraming=await homePage.evaluate(()=>{
+              const act=document.querySelector('.mt-table');
+              const stage=act.querySelector('.mt-stage').getBoundingClientRect();
+              const canvas=act.querySelector('canvas');
+              const media=canvas.getBoundingClientRect();
+              const card=act.querySelector('.mt-dish-card.is-active').getBoundingClientRect();
+              const footer=act.querySelector('.mt-table-actions').getBoundingClientRect();
+              const link=act.querySelector('.mt-table-invitation a').getBoundingClientRect();
+              const header=document.querySelector('[data-site-header]').getBoundingClientRect();
+              const x=Math.floor(canvas.width/2);
+              const y=Math.min(canvas.height-1,Math.floor((stage.bottom-media.top-2)/media.height*canvas.height));
+              const pixel=[...canvas.getContext('2d').getImageData(x,y,1,1).data];
+              return {stage:stage.toJSON(),media:media.toJSON(),card:card.toJSON(),
+                footer:footer.toJSON(),link:link.toJSON(),header:header.toJSON(),pixel,
+                label:act.querySelector('[data-mt-progress-label]').textContent,
+                context:act.querySelector('.mt-table-invitation p').textContent,
+                overflow:document.documentElement.scrollWidth-innerWidth};
+            });
+            assert.equal(tableFraming.label,'04 / 04');
+            assert.ok(tableFraming.media.top<tableFraming.stage.top-10 &&
+              tableFraming.media.bottom>tableFraming.stage.bottom+10,
+              'Table crop must remove the encoded top/bottom padding: '+JSON.stringify(tableFraming));
+            assert.ok(Math.hypot(...tableFraming.pixel.slice(0,3).map((v,i)=>v-[12,43,28][i]))>15,
+              'Bottom of the photograph must not expose the encoded green band');
+            assert.ok(tableFraming.card.top>=tableFraming.header.bottom &&
+              tableFraming.card.top-tableFraming.header.bottom<72 &&
+              tableFraming.card.bottom<tableFraming.footer.top &&
+              tableFraming.link.height>=44 && tableFraming.link.bottom<=tableFraming.stage.bottom &&
+              tableFraming.context.length>10 && tableFraming.overflow<=2,
+              'Recipe and contextual invitation must fit the mobile scene: '+JSON.stringify(tableFraming));
+            console.log('Marche-Tablee mobile table framing and reverse scroll PASS '+width+'px');
+            await fs.mkdir('artifacts',{recursive:true});
+            await homePage.screenshot({path:'artifacts/v17-accueil-table-'+width+'.png'});
+          }
         } finally { await homePage.close(); }
       }
     }
