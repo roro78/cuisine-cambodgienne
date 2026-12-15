@@ -110,7 +110,7 @@ const dishes = [
           <h2 id="mt-table-title">LE GOÛT <em>DU PARTAGE.</em></h2>
           <p>Quatre recettes, quatre histoires. Au Cambodge, le plaisir de manger commence quand les plats se partagent.</p>
         </header>
-        <ol class="mt-dish-cards" aria-label="Quatre recettes de la tablée khmère">
+        <ol class="mt-dish-cards" data-mt-fade="out:0.87:0.92" aria-label="Quatre recettes de la tablée khmère">
           {dishes.map((dish, index) => (
             <li class="mt-dish-card" data-mt-dish data-center={dish.center}>
               <p class="mt-dish-number" aria-hidden="true">{String(index + 1).padStart(2, '0')} / 04</p>
@@ -123,15 +123,15 @@ const dishes = [
           ))}
         </ol>
         <div class="mt-table-actions">
-          <div class="mt-progress" aria-hidden="true">
+          <div class="mt-progress" data-mt-fade="out:0.87:0.92" aria-hidden="true">
             <span data-mt-progress-label>01 / 04</span>
             <span class="mt-progress-dots">
               {dishes.map((dish, index) => <span data-mt-dot={index}></span>)}
             </span>
           </div>
-          <div class="mt-table-invitation">
-            <p>Composez un repas à partager.</p>
-            <a class="mt-pill mt-pill--outline" href="/culture/construire-repas-cambodgien/">S’asseoir à la tablée <span aria-hidden="true">↗</span></a>
+          <div class="mt-copy mt-table-invitation" data-mt-fade="in:0.92:0.97">
+            <h2>Composez un repas <em>à partager.</em></h2>
+            <a class="mt-pill" href="/culture/construire-repas-cambodgien/">S’asseoir à la tablée <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
