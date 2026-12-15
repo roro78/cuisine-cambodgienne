@@ -53,7 +53,7 @@
    (opacité calculée dans marcheTableeMotion.ts, jamais un fondu
    temporel). Le marché n'existe qu'en une seule copie : première
    frame et poster de la séquence aromates, aucun relais. */
-.mt-js .mt-act + .mt-act { margin-top: -100svh; background: transparent; }
+.mt-js .mt-act + .mt-act { margin-top: -100svh; background: transparent; pointer-events: none; }
 .mt-js .mt-act + .mt-act .mt-stage { opacity: 0; background: var(--mt-green); }
 /* Scène entrante : aucun clic intercepté pendant le fondu. */
 .mt-js .mt-act + .mt-act .mt-stage[style*="pointer-events: none"] * { pointer-events: none !important; }

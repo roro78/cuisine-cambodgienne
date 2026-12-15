@@ -330,7 +330,7 @@ export function initMarcheTableeMotion(): void {
         const enter = clamp01((viewport * 0.3 - rect.top) / (viewport * 0.3));
         act.stage.style.opacity = String(enter);
         act.stage.style.visibility = enter <= 0.01 ? 'hidden' : 'visible';
-        act.stage.style.pointerEvents = enter > 0.92 ? '' : 'none';
+        act.stage.style.pointerEvents = enter > 0.92 ? 'auto' : 'none';
       }
       const travel = Math.max(1, rect.height - viewport);
       act.target = clamp01(-rect.top / travel);
