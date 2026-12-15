@@ -272,7 +272,7 @@ export function initMarcheTableeMotion(): void {
       const opacity = 1 - clamp01((progress - 0.08) / 0.22);
       act.fadeOut.style.opacity = String(opacity);
       act.fadeOut.style.pointerEvents = opacity > 0.5 ? '' : 'none';
-      act.fadeOut.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
+      act.fadeOut.style.visibility = opacity <= 0.01 ? 'hidden' : '';
     }
     if (act.words.length) {
       const active = Math.min(act.words.length - 1, Math.floor(progress * act.words.length));
