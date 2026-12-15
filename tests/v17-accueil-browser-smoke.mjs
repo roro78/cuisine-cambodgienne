@@ -1008,19 +1008,29 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
           assert.equal(await homePage.locator('.mt-palette').count(),1);
           assert.equal(await homePage.locator('#mt-market-title').count(),1);
           assert.equal(await homePage.locator('.mt-hero .mt-handoff').count(),0);
-          const seam=await homePage.evaluate(()=>{
-            const hero=document.querySelector('.mt-hero');
+          // Junction = scroll-driven crossfade (prototype fidelity,
+          // audit 2026-12-15): halfway into the approach the market
+          // stage is mid-fade over the hero, single market copy.
+          await homePage.evaluate(()=>{
             const palette=document.querySelector('.mt-palette');
             const start=palette.getBoundingClientRect().top+scrollY;
             window.scrollTo({top:start-innerHeight/2,behavior:'instant'});
-            const heroStage=hero.querySelector('.mt-stage').getBoundingClientRect();
-            const marketStage=palette.querySelector('.mt-stage').getBoundingClientRect();
-            return {heroBottom:heroStage.bottom,marketTop:marketStage.top,
-              opacity:Number(getComputedStyle(palette.querySelector('.mt-stage')).opacity)};
           });
-          assert.ok(Math.abs(seam.heroBottom-seam.marketTop)<=3,
-            'No gap or overlap at hero/market seam: '+JSON.stringify(seam));
-          assert.equal(seam.opacity,1,'Market must be visible while entering the viewport');
+          await homePage.waitForFunction(()=>{
+            const opacity=Number(getComputedStyle(
+              document.querySelector('.mt-palette .mt-stage')).opacity);
+            return opacity>0.1 && opacity<0.9;
+          });
+          const seam=await homePage.evaluate(()=>({
+            opacity:Number(getComputedStyle(
+              document.querySelector('.mt-palette .mt-stage')).opacity),
+            marketTitles:document.querySelectorAll('#mt-market-title').length,
+            heroTitleFont:getComputedStyle(document.querySelector('#mt-hero-title')).fontFamily,
+          }));
+          assert.ok(seam.opacity>0.1 && seam.opacity<0.9 && seam.marketTitles===1,
+            'Hero/market junction must be a scroll crossfade, one market: '+JSON.stringify(seam));
+          assert.match(seam.heroTitleFont,/Anton/i,
+            'Prototype display font must be restored: '+JSON.stringify(seam));
           await homePage.evaluate(()=>{
             const palette=document.querySelector('.mt-palette');
             window.scrollTo({top:palette.getBoundingClientRect().top+scrollY,behavior:'instant'});
