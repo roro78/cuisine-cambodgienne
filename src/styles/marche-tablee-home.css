@@ -285,6 +285,45 @@ html:not(.mt-js) .mt-gesture-words span { opacity: 1; }
 .mt-progress-dots span.is-active { background: var(--mt-saffron); border-color: var(--mt-saffron); }
 html:not(.mt-js) .mt-progress { display: none; }
 
+.mt-table-actions {
+  position: relative;
+  z-index: 3;
+  padding: 1rem clamp(1.25rem, 5vw, 4rem);
+}
+.mt-table-invitation p { margin: 0 0 .45rem; font-size: .9rem; }
+.mt-table-invitation .mt-pill { margin-top: 0; }
+.mt-table-actions .mt-progress {
+  position: static;
+  justify-content: flex-end;
+  margin-bottom: .65rem;
+}
+.mt-js .mt-table-actions {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(to top, rgba(6, 26, 17, .9), rgba(6, 26, 17, .4) 75%, transparent);
+}
+.mt-js .mt-table-invitation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+.mt-js .mt-table-invitation p { margin: 0; }
+
+@media (max-width: 760px) {
+  /* Le comptoir source inclut du vert au-dessus et sous la photo.
+     Resserrement identique du poster et du canvas, dans le sticky :
+     retirer 24 % en haut et 9 % en bas, sans modifier les médias.
+     Les limites restent fixes à la descente comme à la remontée. */
+  .mt-js .mt-table .mt-media { top: -36%; bottom: auto; height: 150%; }
+  .mt-js .mt-table .mt-dish-cards { top: clamp(6rem, 13svh, 7rem); }
+  /* La fiche remontée prend la place du texte d'introduction. */
+  .mt-js .mt-table:has(.mt-dish-card.is-active) .mt-copy--top { visibility: hidden; }
+  .mt-js .mt-table-invitation { display: block; }
+  .mt-js .mt-table-invitation p { margin-bottom: .45rem; }
+  .mt-table-invitation .mt-pill { padding: .55rem 1rem; }
+}
+
 @media (min-width: 761px) {
   .mt-copy { max-width: 52rem; }
   .mt-dish-cards { grid-template-columns: repeat(2, minmax(0, 24rem)); }

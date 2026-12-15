@@ -122,13 +122,18 @@ const dishes = [
             </li>
           ))}
         </ol>
-        <div class="mt-progress" aria-hidden="true">
-          <span data-mt-progress-label>01 / 04</span>
-          <span class="mt-progress-dots">
-            {dishes.map((dish, index) => <span data-mt-dot={index}></span>)}
-          </span>
+        <div class="mt-table-actions">
+          <div class="mt-progress" aria-hidden="true">
+            <span data-mt-progress-label>01 / 04</span>
+            <span class="mt-progress-dots">
+              {dishes.map((dish, index) => <span data-mt-dot={index}></span>)}
+            </span>
+          </div>
+          <div class="mt-table-invitation">
+            <p>Composez un repas à partager.</p>
+            <a class="mt-pill mt-pill--outline" href="/culture/construire-repas-cambodgien/">S’asseoir à la tablée <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <a class="mt-underlink mt-underlink--table" href="/culture/construire-repas-cambodgien/">S’asseoir à la tablée <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
