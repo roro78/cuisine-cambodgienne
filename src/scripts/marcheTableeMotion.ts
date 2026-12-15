@@ -25,7 +25,6 @@ interface ActState {
   frameBase: string;
   loadingStarted: boolean;
   fadeOut: HTMLElement | null;
-  handoff: HTMLElement | null;
   fades: { el: HTMLElement; direction: 'in' | 'out'; start: number; end: number }[];
   words: HTMLElement[];
   dishes: HTMLElement[];
@@ -60,7 +59,6 @@ export function initMarcheTableeMotion(): void {
       frameBase: canvas?.dataset.base ?? '',
       loadingStarted: false,
       fadeOut: root.querySelector<HTMLElement>('[data-mt-fade-out]'),
-      handoff: root.querySelector<HTMLElement>('[data-mt-handoff]'),
       fades: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-fade]')).flatMap((el) => {
         const [direction, start, end] = (el.dataset.mtFade ?? '').split(':');
         if ((direction !== 'in' && direction !== 'out') || !start || !end) return [];
@@ -256,19 +254,6 @@ export function initMarcheTableeMotion(): void {
   };
 
   const updateCopy = (act: ActState, progress: number): void => {
-    // Relais marché : l'étal khmer apparaît en fondu plein cadre sur la
-    // fin du hero (légère approche d'échelle), puis l'acte suivant
-    // commence sur exactement la même image : aucune répétition, la
-    // jonction est invisible et le marché reste présent en continu
-    // jusqu'à sa transformation en planche d'aromates.
-    if (act.handoff) {
-      // Fenêtre avancée : le relais doit être plein cadre, opaque et
-      // à l'échelle 1 bien avant la fin de l'acte, sinon le retard du
-      // lissage le laisse délavé sur le bol au moment du relais.
-      const reveal = clamp01((progress - 0.68) / 0.2);
-      act.handoff.style.opacity = String(reveal);
-      act.handoff.style.transform = `scale(${1.05 - reveal * 0.05})`;
-    }
     // Fondus synchronisés sur la même progression lissée que l'image :
     // copies marché/palette, voiles et CTA se relaient sans désalignement.
     for (const fade of act.fades) {
@@ -331,10 +316,6 @@ export function initMarcheTableeMotion(): void {
     for (const act of acts) {
       const rect = act.root.getBoundingClientRect();
       if (rect.bottom < -viewport * 0.5 || rect.top > viewport * 1.5) continue;
-      // Scène palette visible seulement une fois épinglée en haut :
-      // avant, c'est le relais marché du hero, identique, qui montre
-      // l'étal — jamais les deux empilés.
-      act.root.classList.toggle('is-entered', rect.top <= 1);
       const travel = Math.max(1, rect.height - viewport);
       act.target = clamp01(-rect.top / travel);
       const delta = act.target - act.smoothed;

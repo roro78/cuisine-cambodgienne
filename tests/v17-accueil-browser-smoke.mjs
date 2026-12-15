@@ -998,6 +998,42 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
       assert.equal(new URL(canonical).pathname,'/');
       const ogUrl=html.match(/<meta[^>]+property="og:url"[^>]+content="([^"]+)"/)?.[1];
       assert.equal(new URL(ogUrl).pathname,'/');
+      assert.doesNotMatch(html,/data-mt-handoff|class="mt-act mt-market"/);
+      // Exercise the current public homepage, not the legacy preview.
+      if(width===390 && !noJs && !reduced){
+        const homePage=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
+        try {
+          await homePage.goto(base+'/',{waitUntil:'domcontentloaded'});
+          await homePage.waitForSelector('html.mt-js',{state:'attached'});
+          assert.equal(await homePage.locator('.mt-palette').count(),1);
+          assert.equal(await homePage.locator('#mt-market-title').count(),1);
+          assert.equal(await homePage.locator('.mt-hero .mt-handoff').count(),0);
+          const seam=await homePage.evaluate(()=>{
+            const hero=document.querySelector('.mt-hero');
+            const palette=document.querySelector('.mt-palette');
+            const start=palette.getBoundingClientRect().top+scrollY;
+            window.scrollTo({top:start-innerHeight/2,behavior:'instant'});
+            const heroStage=hero.querySelector('.mt-stage').getBoundingClientRect();
+            const marketStage=palette.querySelector('.mt-stage').getBoundingClientRect();
+            return {heroBottom:heroStage.bottom,marketTop:marketStage.top,
+              opacity:Number(getComputedStyle(palette.querySelector('.mt-stage')).opacity)};
+          });
+          assert.ok(Math.abs(seam.heroBottom-seam.marketTop)<=3,
+            'No gap or overlap at hero/market seam: '+JSON.stringify(seam));
+          assert.equal(seam.opacity,1,'Market must be visible while entering the viewport');
+          await homePage.evaluate(()=>{
+            const palette=document.querySelector('.mt-palette');
+            window.scrollTo({top:palette.getBoundingClientRect().top+scrollY,behavior:'instant'});
+          });
+          await homePage.waitForFunction(()=>{
+            const palette=document.querySelector('.mt-palette');
+            const stage=palette.querySelector('.mt-stage').getBoundingClientRect();
+            const copy=palette.querySelector('.mt-copy--bottom');
+            return Math.abs(stage.top)<=2 && Number(getComputedStyle(copy).opacity)>.95;
+          });
+          console.log('Marche-Tablee mobile single-market seam PASS');
+        } finally { await homePage.close(); }
+      }
     }
     // The text-scale probe belongs after all ScrollTrigger movement and screenshot
     // checks; temporary reflow must not alter later scroll range assertions.

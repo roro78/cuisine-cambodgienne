@@ -38,12 +38,12 @@ if (home.includes('V17HomeExperience')) {
     'Marche-Tablee should render six full-screen acts');
   assert.equal((experience.match(/data-mt-seq/g) || []).length, 6,
     'Six canvas frame sequences: hero, board, mortar, counter, desserts, Angkor');
-  // The market appears exactly once, continuously: hero crossfade
-  // handoff into the board sequence, whose first frame is the market.
-  // No separate static market act duplicating the same image.
-  assert.doesNotMatch(experience, /mt-act mt-market/);
-  assert.match(experience, /data-mt-handoff/);
-  assert.match(script, /data-mt-handoff|handoff/);
+  // One market scene only: no market relay in the hero or overlapping stage.
+  assert.doesNotMatch(experience, /mt-act mt-market|data-mt-handoff|accueil-marche-khmer/);
+  assert.doesNotMatch(script, /data-mt-handoff|act\.handoff|is-entered/);
+  assert.equal((experience.match(/class="mt-act mt-palette"/g) || []).length, 1);
+  assert.equal((experience.match(/data-base="\/images\/cuisine\/accueil-frames\/aromates-planche\/"/g) || []).length, 1);
+  assert.equal((experience.match(/id="mt-market-title"/g) || []).length, 1);
   // SEO texts, links and rubriques survive the refonte, in real HTML.
   for (const text of ['LE CAMBODGE', 'TOUT PART DES', 'UNE PALETTE', 'COUPER.', 'LE GOÛT', 'DES DESSERTS', 'CUISINEZ, PARTAGEZ']) {
     assert.ok(experience.includes(text), `Missing SEO heading: ${text}`);
@@ -68,9 +68,8 @@ if (home.includes('V17HomeExperience')) {
   // No green band under the stage when mobile browser chrome retracts,
   // and no stacked double market photo at the hero junction.
   assert.match(css, /height: 100dvh/);
-  assert.match(css, /\.mt-js \.mt-palette \{ margin-top: -100svh;/);
-  assert.match(css, /\.mt-palette\.is-entered \.mt-stage/);
-  assert.match(script, /is-entered/);
+  assert.doesNotMatch(css, /\.mt-palette\s*\{[^}]*margin-top:\s*-/);
+  assert.doesNotMatch(css, /\.mt-palette[^{}]*\.mt-stage|\.mt-handoff/);
   assert.doesNotMatch(css, /\.mt-seq \{[^}]*transition: opacity/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
