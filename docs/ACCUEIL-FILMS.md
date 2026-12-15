@@ -35,10 +35,11 @@ lok lak 2,65 s, num banh chok 4,9 s, prahok 7,4 s.
 
 Posters `accueil-*-poster.webp` (fallback sans JS / mouvement réduit et
 premier affichage de chaque acte), `accueil-kuy-teav-bouchee.webp`
-(bouchée du hero, image sociale), `accueil-marche-khmer.webp` (étal de
-marché plein écran, relais en fondu en fin de hero : l'acte aromates
-commence sur exactement la même image, le marché n'apparaît qu'une
-fois, en continu, jusqu'à sa transformation en planche).
+(bouchée du hero, image sociale). Le marché apparaît uniquement dans
+l'acte `aromates-planche`, avec son titre, puis se transforme en planche.
+Le visuel historique `accueil-marche-khmer.webp` est conservé comme source,
+mais n'est plus affiché comme relais dans le hero. Le passage entre les
+deux actes suit le défilement natif sans chevauchement.
 
 Tous ces visuels sont des créations IA déclarées sur `/credits-photos/`
 (section « Illustrations créées avec l'IA »), jamais en légende sur
