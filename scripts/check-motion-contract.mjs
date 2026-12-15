@@ -83,8 +83,9 @@ if (home.includes('V17HomeExperience')) {
   assert.match(experience, /data-mt-fade="inout:0\.30:0\.44:0\.82:0\.94"/);
   // Prototype fidelity: Anton display, Cormorant italic accents,
   // Archivo body, loaded on the homepage; mortar one huge word.
-  assert.match(experience, /family=Anton/);
-  assert.match(experience, /family=Cormorant\+Garamond/);
+  assert.match(css, /@font-face \{ font-family: Anton/);
+  assert.match(css, /cormorant-600-italic\.woff2/);
+  assert.doesNotMatch(experience, /fonts\.googleapis/);
   assert.match(css, /font-family: Anton/);
   assert.match(css, /font-family: 'Cormorant Garamond'/);
   assert.match(css, /\.mt-js \.mt-gesture-words \{[^}]*17vw/);
