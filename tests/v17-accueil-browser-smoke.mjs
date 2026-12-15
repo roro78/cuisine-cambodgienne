@@ -1083,6 +1083,15 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
             console.log('Marche-Tablee mobile table framing and reverse scroll PASS '+width+'px');
             await fs.mkdir('artifacts',{recursive:true});
             await homePage.screenshot({path:'artifacts/v17-accueil-table-'+width+'.png'});
+            await homePage.evaluate(()=>{
+              const act=document.querySelector('.mt-table');
+              scrollTo({top:scrollY+act.getBoundingClientRect().top+
+                (act.offsetHeight-innerHeight)*.05,behavior:'instant'});
+            });
+            await homePage.waitForTimeout(700);
+            assert.match(await homePage.locator('.mt-table .mt-dish-card.is-active h3').innerText(),/amok trey/i);
+            assert.equal(await homePage.locator('.mt-table .mt-copy--top').evaluate(el=>getComputedStyle(el).visibility),'hidden',
+              'The raised recipe card must not overlap the scene introduction');
           }
         } finally { await homePage.close(); }
       }

@@ -317,6 +317,8 @@ html:not(.mt-js) .mt-progress { display: none; }
      Les limites restent fixes à la descente comme à la remontée. */
   .mt-js .mt-table .mt-media { top: -36%; bottom: auto; height: 150%; }
   .mt-js .mt-table .mt-dish-cards { top: clamp(6rem, 13svh, 7rem); }
+  /* La fiche remontée prend la place du texte d'introduction. */
+  .mt-js .mt-table:has(.mt-dish-card.is-active) .mt-copy--top { visibility: hidden; }
   .mt-js .mt-table-invitation { display: block; }
   .mt-js .mt-table-invitation p { margin-bottom: .45rem; }
   .mt-table-invitation .mt-pill { padding: .55rem 1rem; }
