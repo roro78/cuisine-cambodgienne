@@ -47,15 +47,8 @@
   height: 100dvh;
   min-height: 0;
 }
-/* Jonction hero -> marché sans double photo : l'acte palette remonte
-   d'un viewport et sa scène reste invisible tant qu'elle n'a pas
-   atteint le haut de l'écran. Elle remplace alors, en fondu court,
-   le relais marché du hero : même image, même cadrage, aucun
-   empilement de deux scènes décalées pendant le scroll. */
-.mt-js .mt-palette { margin-top: -100svh; background: transparent; }
-.mt-js .mt-palette .mt-stage { opacity: 0; transition: opacity .35s ease; background: var(--mt-green); }
-.mt-js .mt-palette:not(.is-entered) .mt-stage { pointer-events: none; }
-.mt-js .mt-palette.is-entered .mt-stage { opacity: 1; }
+/* Jonction hero → marché : les deux actes se suivent sans recouvrement.
+   Un seul visuel marché, avec son titre dès l’entrée dans la scène. */
 
 .mt-media {
   position: absolute;
@@ -67,10 +60,6 @@
 }
 .mt-hero-bite { z-index: 0; }
 .mt-poster { background: var(--mt-green); }
-/* Relais marché du hero : invisible au départ (et sans JS), le script
-   le fait apparaître en fondu plein cadre en fin de séquence kuy teav,
-   sur la même image que la première frame de l'acte suivant. */
-.mt-handoff { z-index: 1; opacity: 0; will-change: opacity, transform; }
 /* Acte marché + palette : les deux copies se relaient sur la même
    séquence, épinglées en bas (marché) puis en haut (palette). */
 .mt-palette .mt-copy { position: absolute; left: 0; right: 0; }
