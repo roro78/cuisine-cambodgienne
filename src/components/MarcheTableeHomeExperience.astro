@@ -6,8 +6,9 @@ import '../styles/marche-tablee-home.css';
 
 // « Du marché à la tablée » — refonte cinématographique de l'accueil,
 // prototype validé par le propriétaire le 13 décembre 2026.
-// Séquence pilotée au scroll : films plein écran bord à bord, fondus longs
-// entre actes, aucun vide ni coupe franche. Textes SEO, liens et rubriques
+// Séquence pilotée au scroll : films plein écran bord à bord, sans vide.
+// La jonction hero → marché utilise le défilement natif, sans image relais.
+// Textes SEO, liens et rubriques
 // de l'accueil V17 conservés ; libellés CTA repris de la PR #277.
 // Aucun crédit d'image sur l'accueil : les visuels IA de cette page sont
 // déclarés sur /credits-photos/ (section « Illustrations créées avec l'IA »).
@@ -40,11 +41,6 @@ const dishes = [
         <img class="mt-media mt-hero-bite" src="/images/cuisine/accueil-kuy-teav-bouchee-720.webp" srcset="/images/cuisine/accueil-kuy-teav-bouchee-720.webp 720w, /images/cuisine/accueil-kuy-teav-bouchee-828.webp 828w, /images/cuisine/accueil-kuy-teav-bouchee.webp 1152w" sizes="100vw" width="1152" height="2048" fetchpriority="high" decoding="async" alt="Bouchée de kuy teav suspendue aux baguettes, nouilles de riz, crevette, herbes et citron vert sur fond vert profond" />
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-kuy-teav-hero-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/kuy-teav-hero/" data-frames="240" aria-hidden="true"></canvas>
-        {/* Relais marché : en fin de hero, l'étal khmer apparaît en fondu
-            plein cadre sur le bol fumant, puis l'acte suivant commence sur
-            exactement la même image (première frame de la séquence
-            aromates) : une seule apparition continue du marché. */}
-        <img class="mt-media mt-handoff" data-mt-handoff src="/images/cuisine/accueil-marche-khmer-720.webp" srcset="/images/cuisine/accueil-marche-khmer-720.webp 720w, /images/cuisine/accueil-marche-khmer-828.webp 828w, /images/cuisine/accueil-marche-khmer.webp 1280w" sizes="100vw" width="1280" height="1920" loading="lazy" decoding="async" fetchpriority="low" alt="" aria-hidden="true" />
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--hero" data-mt-fade-out>
           <p class="mt-eyebrow">Des saveurs vraies, un voyage gourmand.</p>
@@ -56,11 +52,8 @@ const dishes = [
       </div>
     </section>
 
-    {/* Acte marché + palette fusionnés : la séquence aromates commence
-        sur l'étal khmer (même image que le relais du hero), le titre
-        « 01 — Les produits » arrive sur le marché déjà là, puis la
-        vapeur transforme l'étal en planche d'aromates et le titre
-        palette prend le relais. Le marché n'apparaît qu'une fois. */}
+    {/* Un seul acte marché → planche : le marché apparaît avec son titre,
+        sans relais dans le hero ni seconde scène statique. */}
     <section class="mt-act mt-palette" data-mt-act data-mt-scroll="520" aria-labelledby="mt-market-title">
       <div class="mt-stage">
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-aromates-planche-poster-540.webp" alt="Étal de marché cambodgien : fruits du dragon, ramboutans, mangoustans, longanes, fruit du palmier et aromates du kroeung au premier plan" loading="lazy" decoding="async" />
