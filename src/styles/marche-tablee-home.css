@@ -47,8 +47,13 @@
   height: 100dvh;
   min-height: 0;
 }
-/* Jonction hero → marché : les deux actes se suivent sans recouvrement.
-   Un seul visuel marché, avec son titre dès l’entrée dans la scène. */
+/* Jonctions entre actes : chaque acte suivant remonte d'un viewport
+   sur le précédent et sa scène apparaît en fondu piloté par le scroll
+   (opacité calculée dans marcheTableeMotion.ts, jamais un fondu
+   temporel). Le marché n'existe qu'en une seule copie : première
+   frame et poster de la séquence aromates, aucun relais. */
+.mt-js .mt-act + .mt-act { margin-top: -100svh; background: transparent; }
+.mt-js .mt-act + .mt-act .mt-stage { opacity: 0; background: var(--mt-green); }
 
 .mt-media {
   position: absolute;
@@ -109,6 +114,11 @@
 .mt-copy h2 { font-size: clamp(2rem, 8.5vw, 4.6rem); }
 .mt-copy h1 span, .mt-copy h2 em { color: var(--mt-saffron); font-style: italic; }
 .mt-copy p { font-size: clamp(1rem, 2.6vw, 1.2rem); line-height: 1.55; max-width: 34rem; }
+.mt-kicker--sub {
+  text-transform: none; letter-spacing: .04em;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic; font-size: 1.05rem;
+}
 .mt-eyebrow, .mt-kicker {
   text-transform: uppercase;
   letter-spacing: .22em;
@@ -200,8 +210,8 @@
   transform: rotate(14deg);
   transform-origin: bottom;
 }
-.mt-js .mt-label { opacity: 0; transition: opacity .5s ease; }
-.mt-js .mt-palette.is-labelled .mt-label { opacity: 1; }
+.mt-js .mt-label { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s ease, visibility .5s; }
+.mt-js .mt-palette.is-labelled .mt-label { opacity: 1; visibility: visible; pointer-events: auto; }
 .mt-cta-float { position: relative; z-index: 3; align-self: flex-start; margin-left: clamp(1.25rem, 5vw, 4rem); }
 
 /* COUPER / PILER / SENTIR synchronisés au film du mortier. */
