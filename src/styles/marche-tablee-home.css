@@ -288,27 +288,26 @@ html:not(.mt-js) .mt-progress { display: none; }
 .mt-table-actions {
   position: relative;
   z-index: 3;
-  padding: 1rem clamp(1.25rem, 5vw, 4rem);
+  padding: 1rem clamp(1.25rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3rem);
 }
-.mt-table-invitation p { margin: 0 0 .45rem; font-size: .9rem; }
-.mt-table-invitation .mt-pill { margin-top: 0; }
+.mt-table-invitation { padding: 0; }
+.mt-table-invitation h2 { font-size: clamp(1.7rem, 7vw, 3.4rem); }
+.mt-table-invitation .mt-pill { margin-top: .3rem; }
 .mt-table-actions .mt-progress {
   position: static;
   justify-content: flex-end;
-  margin-bottom: .65rem;
 }
 .mt-js .mt-table-actions {
   position: absolute;
   inset: auto 0 0;
-  background: linear-gradient(to top, rgba(6, 26, 17, .9), rgba(6, 26, 17, .4) 75%, transparent);
+  display: grid;
+  align-items: end;
+  background: linear-gradient(to top, rgba(6, 26, 17, .88), rgba(6, 26, 17, .3) 68%, transparent);
 }
-.mt-js .mt-table-invitation {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .5rem 1rem;
+.mt-js .mt-table-actions > * {
+  grid-area: 1 / 1;
 }
-.mt-js .mt-table-invitation p { margin: 0; }
+.mt-js .mt-table-invitation { opacity: 0; visibility: hidden; }
 
 @media (max-width: 760px) {
   /* Le comptoir source inclut du vert au-dessus et sous la photo.
@@ -319,8 +318,6 @@ html:not(.mt-js) .mt-progress { display: none; }
   .mt-js .mt-table .mt-dish-cards { top: clamp(6rem, 13svh, 7rem); }
   /* La fiche remontée prend la place du texte d'introduction. */
   .mt-js .mt-table:has(.mt-dish-card.is-active) .mt-copy--top { visibility: hidden; }
-  .mt-js .mt-table-invitation { display: block; }
-  .mt-js .mt-table-invitation p { margin-bottom: .45rem; }
   .mt-table-invitation .mt-pill { padding: .55rem 1rem; }
 }
 

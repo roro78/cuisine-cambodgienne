@@ -1034,17 +1034,32 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
           console.log('Marche-Tablee mobile single-market seam PASS');
           for (const [width,height] of [[360,740],[393,852],[430,932]]) {
             await homePage.setViewportSize({width,height});
-            // Public table scene: return from desserts, then resize as mobile
-            // browser chrome expands. The invitation must stay attached to the
-            // scene, and the encoded green strip must stay outside the crop.
-            for (const progress of [0.9, 1.15, 0.85]) {
-              await homePage.evaluate((progress)=>{
+            const scrollTableTo = (progress) => homePage.evaluate((progress)=>{
                 const act=document.querySelector('.mt-table');
                 scrollTo({top:scrollY+act.getBoundingClientRect().top+
                   (act.offsetHeight-innerHeight)*progress,behavior:'instant'});
-              },progress);
-              await homePage.waitForTimeout(650);
+            },progress);
+            const waitForTableActions = (dishVisible, invitationVisible) =>
+              homePage.waitForFunction(([dishVisible, invitationVisible])=>{
+                const table=document.querySelector('.mt-table');
+                const visible=(selector)=>{
+                  const style=getComputedStyle(table.querySelector(selector));
+                  return style.visibility==='visible' && Number(style.opacity)>.01;
+                };
+                return visible('.mt-dish-cards')===dishVisible &&
+                  visible('.mt-progress')===dishVisible &&
+                  visible('.mt-table-invitation')===invitationVisible;
+              },[dishVisible,invitationVisible]);
+            // Check the handoff in both directions. The brief midpoint between
+            // fades must show the photo alone, with neither action competing.
+            for (const [progress,dish,invitation] of [
+              [.85,true,false],[.92,false,false],[.99,false,true],
+              [1.25,false,true],[.92,false,false],[.85,true,false]
+            ]) {
+              await scrollTableTo(progress);
+              await waitForTableActions(dish,invitation);
             }
+            // Resize as mobile browser chrome expands and retracts.
             await homePage.setViewportSize({width,height:height-70});
             await homePage.waitForTimeout(300);
             await homePage.setViewportSize({width,height});
@@ -1065,7 +1080,7 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
               return {stage:stage.toJSON(),media:media.toJSON(),card:card.toJSON(),
                 footer:footer.toJSON(),link:link.toJSON(),header:header.toJSON(),pixel,
                 label:act.querySelector('[data-mt-progress-label]').textContent,
-                context:act.querySelector('.mt-table-invitation p').textContent,
+                context:act.querySelector('.mt-table-invitation h2').textContent,
                 overflow:document.documentElement.scrollWidth-innerWidth};
             });
             assert.equal(tableFraming.label,'04 / 04');
@@ -1081,13 +1096,14 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
               tableFraming.context.length>10 && tableFraming.overflow<=2,
               'Recipe and contextual invitation must fit the mobile scene: '+JSON.stringify(tableFraming));
             console.log('Marche-Tablee mobile table framing and reverse scroll PASS '+width+'px');
+            await scrollTableTo(.99);
+            await waitForTableActions(false,true);
+            const invitationLink=homePage.locator('.mt-table-invitation a');
+            assert.equal(await invitationLink.getAttribute('href'),'/culture/construire-repas-cambodgien/');
+            await invitationLink.click({trial:true});
             await fs.mkdir('artifacts',{recursive:true});
             await homePage.screenshot({path:'artifacts/v17-accueil-table-'+width+'.png'});
-            await homePage.evaluate(()=>{
-              const act=document.querySelector('.mt-table');
-              scrollTo({top:scrollY+act.getBoundingClientRect().top+
-                (act.offsetHeight-innerHeight)*.05,behavior:'instant'});
-            });
+            await scrollTableTo(.05);
             await homePage.waitForTimeout(700);
             assert.match(await homePage.locator('.mt-table .mt-dish-card.is-active h3').innerText(),/amok trey/i);
             assert.equal(await homePage.locator('.mt-table .mt-copy--top').evaluate(el=>getComputedStyle(el).visibility),'hidden',
