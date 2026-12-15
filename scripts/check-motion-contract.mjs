@@ -74,7 +74,7 @@ if (home.includes('V17HomeExperience')) {
   // exists in exactly one copy (assertions above).
   assert.match(css, /\.mt-js \.mt-act \+ \.mt-act \{ margin-top: -100svh;/);
   assert.doesNotMatch(css, /\.mt-stage \{[^}]*transition: opacity/);
-  assert.match(script, /viewport \* 0\.75 - rect\.top/);
+  assert.match(script, /viewport \* 0\.3 - rect\.top/);
   // CTA policy: invisible labels neither clickable nor focusable;
   // six kroeung aromatics, one real destination.
   assert.match(css, /\.mt-js \.mt-label \{[^}]*visibility: hidden; pointer-events: none;/);

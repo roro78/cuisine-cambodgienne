@@ -323,10 +323,11 @@ export function initMarcheTableeMotion(): void {
       const rect = act.root.getBoundingClientRect();
       if (rect.bottom < -viewport * 0.5 || rect.top > viewport * 1.5) continue;
       // Jonction entre actes : fondu piloté par le scroll pendant
-      // l'approche (dernier 3/4 de viewport), même règle aux six
+      // l'approche (dernier tiers de viewport, actes allongés d'autant
+      // pour ne pas voler la fin de l'acte précédent ni son CTA),
       // jonctions, aucune coupe franche, aucune image en double.
       if (act.stage && acts.indexOf(act) > 0) {
-        const enter = clamp01((viewport * 0.75 - rect.top) / (viewport * 0.75));
+        const enter = clamp01((viewport * 0.3 - rect.top) / (viewport * 0.3));
         act.stage.style.opacity = String(enter);
         act.stage.style.visibility = enter <= 0.01 ? 'hidden' : 'visible';
         act.stage.style.pointerEvents = enter > 0.92 ? '' : 'none';

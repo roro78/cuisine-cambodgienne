@@ -1014,7 +1014,7 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
           await homePage.evaluate(()=>{
             const palette=document.querySelector('.mt-palette');
             const start=palette.getBoundingClientRect().top+scrollY;
-            window.scrollTo({top:start-innerHeight/2,behavior:'instant'});
+            window.scrollTo({top:start-innerHeight*0.15,behavior:'instant'});
           });
           await homePage.waitForFunction(()=>{
             const opacity=Number(getComputedStyle(
