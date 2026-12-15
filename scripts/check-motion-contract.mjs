@@ -68,8 +68,27 @@ if (home.includes('V17HomeExperience')) {
   // No green band under the stage when mobile browser chrome retracts,
   // and no stacked double market photo at the hero junction.
   assert.match(css, /height: 100dvh/);
-  assert.doesNotMatch(css, /\.mt-palette\s*\{[^}]*margin-top:\s*-/);
-  assert.doesNotMatch(css, /\.mt-palette[^{}]*\.mt-stage|\.mt-handoff/);
+  // Every junction is a scroll-driven crossfade (audit 2026-12-15):
+  // following acts overlap by one viewport, stage opacity computed
+  // from scroll position, never a timed transition. The market still
+  // exists in exactly one copy (assertions above).
+  assert.match(css, /\.mt-js \.mt-act \+ \.mt-act \{ margin-top: -100svh;/);
+  assert.doesNotMatch(css, /\.mt-stage \{[^}]*transition: opacity/);
+  assert.match(script, /viewport \* 0\.3 - rect\.top/);
+  // CTA policy: invisible labels neither clickable nor focusable;
+  // six kroeung aromatics, one real destination.
+  assert.match(css, /\.mt-js \.mt-label \{[^}]*visibility: hidden; pointer-events: none;/);
+  assert.equal((experience.match(/href: '\/ingredients\/kroeung\/'/g) || []).length, 6);
+  // Palette title leaves before the act ends.
+  assert.match(experience, /data-mt-fade="inout:0\.30:0\.44:0\.82:0\.94"/);
+  // Prototype fidelity: Anton display, Cormorant italic accents,
+  // Archivo body, loaded on the homepage; mortar one huge word.
+  assert.match(css, /@font-face \{ font-family: Anton/);
+  assert.match(css, /cormorant-600-italic\.woff2/);
+  assert.doesNotMatch(experience, /fonts\.googleapis/);
+  assert.match(css, /font-family: Anton/);
+  assert.match(css, /font-family: 'Cormorant Garamond'/);
+  assert.match(css, /\.mt-js \.mt-gesture-words \{[^}]*17vw/);
   assert.doesNotMatch(css, /\.mt-seq \{[^}]*transition: opacity/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {

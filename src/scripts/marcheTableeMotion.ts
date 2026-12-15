@@ -25,7 +25,8 @@ interface ActState {
   frameBase: string;
   loadingStarted: boolean;
   fadeOut: HTMLElement | null;
-  fades: { el: HTMLElement; direction: 'in' | 'out'; start: number; end: number }[];
+  stage: HTMLElement | null;
+  fades: { el: HTMLElement; direction: 'in' | 'out' | 'inout'; start: number; end: number; outStart: number; outEnd: number }[];
   words: HTMLElement[];
   dishes: HTMLElement[];
   dots: HTMLElement[];
@@ -59,10 +60,11 @@ export function initMarcheTableeMotion(): void {
       frameBase: canvas?.dataset.base ?? '',
       loadingStarted: false,
       fadeOut: root.querySelector<HTMLElement>('[data-mt-fade-out]'),
+      stage: root.querySelector<HTMLElement>('.mt-stage'),
       fades: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-fade]')).flatMap((el) => {
-        const [direction, start, end] = (el.dataset.mtFade ?? '').split(':');
-        if ((direction !== 'in' && direction !== 'out') || !start || !end) return [];
-        return [{ el, direction, start: Number(start), end: Number(end) }];
+        const [direction, start, end, outStart, outEnd] = (el.dataset.mtFade ?? '').split(':');
+        if ((direction !== 'in' && direction !== 'out' && direction !== 'inout') || !start || !end) return [];
+        return [{ el, direction, start: Number(start), end: Number(end), outStart: Number(outStart ?? 1), outEnd: Number(outEnd ?? 1) }];
       }),
       words: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-word]')),
       dishes: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-dish]')),
@@ -258,7 +260,10 @@ export function initMarcheTableeMotion(): void {
     // copies marché/palette, voiles et CTA se relaient sans désalignement.
     for (const fade of act.fades) {
       const local = clamp01((progress - fade.start) / Math.max(0.0001, fade.end - fade.start));
-      const opacity = fade.direction === 'in' ? local : 1 - local;
+      const fadeOutLocal = clamp01((progress - fade.outStart) / Math.max(0.0001, fade.outEnd - fade.outStart));
+      const opacity = fade.direction === 'in' ? local
+        : fade.direction === 'out' ? 1 - local
+        : Math.min(local, 1 - fadeOutLocal);
       fade.el.style.opacity = String(opacity);
       fade.el.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
       fade.el.style.pointerEvents = opacity > 0.5 ? '' : 'none';
@@ -267,6 +272,7 @@ export function initMarcheTableeMotion(): void {
       const opacity = 1 - clamp01((progress - 0.08) / 0.22);
       act.fadeOut.style.opacity = String(opacity);
       act.fadeOut.style.pointerEvents = opacity > 0.5 ? '' : 'none';
+      act.fadeOut.style.visibility = opacity <= 0.01 ? 'hidden' : '';
     }
     if (act.words.length) {
       const active = Math.min(act.words.length - 1, Math.floor(progress * act.words.length));
@@ -316,6 +322,16 @@ export function initMarcheTableeMotion(): void {
     for (const act of acts) {
       const rect = act.root.getBoundingClientRect();
       if (rect.bottom < -viewport * 0.5 || rect.top > viewport * 1.5) continue;
+      // Jonction entre actes : fondu piloté par le scroll pendant
+      // l'approche (dernier tiers de viewport, actes allongés d'autant
+      // pour ne pas voler la fin de l'acte précédent ni son CTA),
+      // jonctions, aucune coupe franche, aucune image en double.
+      if (act.stage && acts.indexOf(act) > 0) {
+        const enter = clamp01((viewport * 0.3 - rect.top) / (viewport * 0.3));
+        act.stage.style.opacity = String(enter);
+        act.stage.style.visibility = enter <= 0.01 ? 'hidden' : 'visible';
+        act.stage.style.pointerEvents = enter > 0.92 ? 'auto' : 'none';
+      }
       const travel = Math.max(1, rect.height - viewport);
       act.target = clamp01(-rect.top / travel);
       const delta = act.target - act.smoothed;

@@ -1,3 +1,10 @@
+/* Polices du prototype validé, auto-hébergées (woff2, swap) :
+   Anton display, Cormorant Garamond italique, Archivo texte. */
+@font-face { font-family: Anton; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/anton-400.woff2') format('woff2'); }
+@font-face { font-family: Archivo; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/archivo-400.woff2') format('woff2'); }
+@font-face { font-family: Archivo; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/archivo-700.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap; src: url('/fonts/cormorant-600-italic.woff2') format('woff2'); }
+
 /* « Du marché à la tablée » — accueil cinématographique piloté au scroll.
    Contrat visuel : films plein écran bord à bord, nets, sans cadre ni masque
    ni flou ; fond vert profond #0c2b1c (ni noir ni beige) ; fondus longs
@@ -5,6 +12,7 @@
    chaque acte reste une scène plein écran lisible, liens accessibles. */
 
 .mt-wrap {
+  font-family: Archivo, system-ui, sans-serif;
   --mt-green: #0c2b1c;
   --mt-cream: #fff9ec;
   --mt-saffron: #e8a33d;
@@ -47,8 +55,15 @@
   height: 100dvh;
   min-height: 0;
 }
-/* Jonction hero → marché : les deux actes se suivent sans recouvrement.
-   Un seul visuel marché, avec son titre dès l’entrée dans la scène. */
+/* Jonctions entre actes : chaque acte suivant remonte d'un viewport
+   sur le précédent et sa scène apparaît en fondu piloté par le scroll
+   (opacité calculée dans marcheTableeMotion.ts, jamais un fondu
+   temporel). Le marché n'existe qu'en une seule copie : première
+   frame et poster de la séquence aromates, aucun relais. */
+.mt-js .mt-act + .mt-act { margin-top: -100svh; background: transparent; pointer-events: none; }
+.mt-js .mt-act + .mt-act .mt-stage { opacity: 0; background: var(--mt-green); }
+/* Scène entrante : aucun clic intercepté pendant le fondu. */
+.mt-js .mt-act + .mt-act .mt-stage[style*="pointer-events: none"] * { pointer-events: none !important; }
 
 .mt-media {
   position: absolute;
@@ -97,19 +112,43 @@
 .mt-copy--top { margin-bottom: auto; }
 .mt-copy h1,
 .mt-copy h2 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 700;
-  line-height: .98;
-  letter-spacing: .01em;
+  /* Prototype validé : Anton display énorme, accent Cormorant italique. */
+  font-family: Anton, 'Arial Narrow', Impact, sans-serif;
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: .005em;
   text-transform: uppercase;
   margin: .35rem 0 .8rem;
   text-wrap: balance;
+  text-shadow: 0 12px 44px rgba(0, 0, 0, .45);
 }
-.mt-copy h1 { font-size: clamp(2.6rem, 11vw, 6.5rem); }
-.mt-copy h2 { font-size: clamp(2rem, 8.5vw, 4.6rem); }
-.mt-copy h1 span, .mt-copy h2 em { color: var(--mt-saffron); font-style: italic; }
+.mt-copy h1 { font-size: clamp(2.7rem, 11.6vw, 8.6rem); }
+.mt-copy h2 { font-size: clamp(2.6rem, 10vw, 6.4rem); }
+.mt-palette .mt-copy--top h2 { font-size: clamp(2.3rem, 9.5vw, 6.4rem); }
+.mt-finale .mt-copy h2 { font-size: clamp(3.2rem, 13.5vw, 10rem); }
+.mt-copy h1 span, .mt-copy h2 em {
+  color: var(--mt-saffron);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 1.02em;
+}
 .mt-copy p { font-size: clamp(1rem, 2.6vw, 1.2rem); line-height: 1.55; max-width: 34rem; }
-.mt-eyebrow, .mt-kicker {
+.mt-kicker--sub {
+  text-transform: none; letter-spacing: .04em;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic; font-size: 1.05rem;
+}
+.mt-eyebrow {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 4.5vw, 1.7rem);
+  color: var(--mt-saffron);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .6);
+}
+.mt-kicker {
   text-transform: uppercase;
   letter-spacing: .22em;
   font-size: .78rem;
@@ -186,9 +225,10 @@
   align-items: center;
   gap: .15rem;
   color: var(--mt-cream);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  font-size: clamp(.82rem, 3.4vw, 1.05rem);
+  font-weight: 600;
+  font-size: clamp(1rem, 4vw, 1.25rem);
   text-decoration: none;
   text-shadow: 0 1px 10px rgba(0, 0, 0, .65);
   padding: .35rem .2rem;
@@ -200,14 +240,20 @@
   transform: rotate(14deg);
   transform-origin: bottom;
 }
-.mt-js .mt-label { opacity: 0; transition: opacity .5s ease; }
-.mt-js .mt-palette.is-labelled .mt-label { opacity: 1; }
+.mt-js .mt-label { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s ease, visibility .5s; }
+.mt-js .mt-palette.is-labelled .mt-label { opacity: 1; visibility: visible; pointer-events: auto; }
 .mt-cta-float { position: relative; z-index: 3; align-self: flex-start; margin-left: clamp(1.25rem, 5vw, 4rem); }
 
-/* COUPER / PILER / SENTIR synchronisés au film du mortier. */
-.mt-gesture-words span { display: inline-block; margin-right: .35em; opacity: .45; transition: opacity .4s ease; }
-.mt-gesture-words span.is-active { opacity: 1; }
-html:not(.mt-js) .mt-gesture-words span { opacity: 1; }
+/* COUPER / PILER / SENTIR : prototype, un mot géant à la fois,
+   empilés au même endroit, synchronisés au film du mortier. */
+.mt-js .mt-gesture-words { position: relative; height: .98em; font-size: clamp(4rem, 17vw, 10rem); }
+.mt-js .mt-gesture-words span {
+  position: absolute; left: 0; top: 0;
+  opacity: 0; transition: opacity .4s ease;
+  text-shadow: 0 18px 44px rgba(90, 55, 0, .28);
+}
+.mt-js .mt-gesture-words span.is-active { opacity: 1; }
+html:not(.mt-js) .mt-gesture-words span { display: block; opacity: 1; }
 
 /* Cartes verre dépoli des quatre plats, synchronisées au film comptoir. */
 .mt-dish-cards {
@@ -230,7 +276,8 @@ html:not(.mt-js) .mt-gesture-words span { opacity: 1; }
   -webkit-backdrop-filter: blur(14px);
 }
 .mt-dish-card h3 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Anton, 'Arial Narrow', Impact, sans-serif;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: .04em;
   font-size: clamp(1.5rem, 6vw, 2.2rem);
