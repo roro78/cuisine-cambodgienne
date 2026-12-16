@@ -85,22 +85,27 @@ if (home.includes('V17HomeExperience')) {
   // six kroeung aromatics, one real destination.
   assert.match(css, /\.mt-js \.mt-label \{[^}]*visibility: hidden; pointer-events: none;/);
   assert.equal((experience.match(/href: '\/ingredients\/kroeung\/'/g) || []).length, 6);
-  // Palette title leaves before the act ends.
-  assert.match(experience, /data-mt-fade="inout:0\.28:0\.40:0\.76:0\.84"/);
+  // Palette head (title, hook, CTA) arrives and stays: no second
+  // end panel repeating the same idea (Ro, 2026-12-16).
+  assert.match(experience, /mt-palette-head" data-mt-fade="in:0\.28:0\.40"/);
+  assert.doesNotMatch(experience, /mt-palette-end/);
+  assert.doesNotMatch(css, /mt-palette-end/);
   // Palette composition (captures Ro 2026-12-16, prototype sources):
   // title top on the film cream, board sharp anchored bottom, no zoom,
-  // no washing veil, curved labels, end panel top replacing the title.
+  // no washing veil, curved labels, hook + CTA under the title.
   assert.match(script, /is-labelled', progress > 0\.60 && progress < 0\.97/);
-  assert.match(experience, /mt-palette-end" data-mt-fade="in:0\.82:0\.90"/);
   assert.match(experience, /data-frame-end="0\.62"/);
   assert.doesNotMatch(experience, /data-zoom=/);
-  assert.match(css, /\.mt-palette-end \{[^}]*top: 0; bottom: auto; background: none;/);
+  assert.match(css, /\.mt-palette-head \.mt-accroche \{/);
   assert.match(experience, /UNE PALETTE <em>d’ingrédients<\/em> D’EXCEPTION/);
   assert.equal((experience.match(/<svg width=\{item\.w\}/g) || []).length, 1);
-  // Palette end panel lightened (Ro, 2026-12-16): hook + one CTA only.
-  // SEO paragraph stays in the DOM visually-hidden (labels already name
-  // the six aromatics); glossary ghost CTA removed from this section
-  // (link remains in header/footer).
+  // Palette lightened (Ro, 2026-12-16): hook replaces the market lead
+  // under the title, one CTA with it. Market lead and SEO paragraph
+  // stay in the DOM visually-hidden; glossary ghost CTA removed from
+  // this section (link remains in header/footer).
+  assert.match(experience, /class="mt-accroche">Six aromates, une planche, un mortier/);
+  assert.equal((experience.match(/Six aromates, une planche/g) || []).length, 1);
+  assert.match(experience, /class="mt-visually-hidden">Au marché, on choisit à l’œil et au nez/);
   assert.match(experience, /class="mt-visually-hidden">Citronnelle, galanga, combava, piment, poivre de Kampot/);
   assert.doesNotMatch(experience, /Ouvrir le glossaire des saveurs/);
   assert.match(css, /\.mt-visually-hidden \{[^}]*clip-path: inset\(50%\);/);

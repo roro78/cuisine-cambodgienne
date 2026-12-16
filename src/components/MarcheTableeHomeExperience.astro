@@ -98,10 +98,20 @@ const dishes = [
           <p>Les marchés, les épices, les herbes fraîches : autant de parfums à apprivoiser.</p>
         </div>
         <div class="mt-outline-word mt-outline--parfums" data-mt-fade="inout:0.34:0.48:0.66:0.76" aria-hidden="true">Parfums</div>
-        <div class="mt-copy mt-copy--top mt-palette-head" data-mt-fade="inout:0.28:0.40:0.76:0.84">
+        <div class="mt-copy mt-copy--top mt-palette-head" data-mt-fade="in:0.28:0.40">
           <p class="mt-kicker mt-kicker--sub">Des parfums uniques</p>
           <h2 id="mt-palette-title">UNE PALETTE <em>d’ingrédients</em> D’EXCEPTION</h2>
-          <p class="mt-liaison">Au marché, on choisit à l’œil et au nez. Ces six aromates quittent l’étal : ce sont eux qui feront le kroeung.</p>
+          <p class="mt-accroche">Six aromates, une planche, un mortier : c’est là que <b>tout commence.</b></p>
+          <div class="mt-actions">
+            <a class="mt-pill mt-pill--chili mt-pill--punch" href="/ingredients/">Rencontrer les parfums <span aria-hidden="true">→</span></a>
+          </div>
+          {/* Textes conservés dans le DOM mais plus affichés : la phrase
+              du marché doublonnait l'accroche ci-dessus et le paragraphe
+              SEO répète les étiquettes de la planche (décision
+              propriétaire 2026-12-16). Le lien glossaire reste dans le
+              header et le footer. */}
+          <p class="mt-visually-hidden">Au marché, on choisit à l’œil et au nez. Ces six aromates quittent l’étal : ce sont eux qui feront le kroeung.</p>
+          <p class="mt-visually-hidden">Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
         </div>
         <ul class="mt-labels" aria-label="Les six aromates du kroeung jaune">
           {aromatics.map((item) => (
@@ -110,18 +120,6 @@ const dishes = [
             </li>
           ))}
         </ul>
-        <div class="mt-palette-end" data-mt-fade="in:0.82:0.90">
-          <p class="mt-accroche">Six aromates, une planche, un mortier : c’est là que <b>tout commence.</b></p>
-          {/* Paragraphe SEO conservé dans le DOM mais plus affiché :
-              les étiquettes nomment déjà les six aromates sur la
-              planche, le répéter en texte visible alourdissait la
-              section (décision propriétaire 2026-12-16). Le lien
-              glossaire reste dans le header et le footer. */}
-          <p class="mt-visually-hidden">Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
-          <div class="mt-actions">
-            <a class="mt-pill mt-pill--chili mt-pill--punch" href="/ingredients/">Rencontrer les parfums <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
       </div>
     </section>
 
