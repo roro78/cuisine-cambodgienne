@@ -7,6 +7,68 @@ export function initNavigation() {
   const summary = menu?.querySelector<HTMLElement>('summary');
   const brandLink = header.querySelector<HTMLElement>('.brand-lockup');
   const dialog = menu?.querySelector<HTMLElement>('.mobile-menu-panel');
+  const backdrop = menu?.querySelector<HTMLElement>('.mobile-menu-backdrop');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Ouverture/fermeture animées en WAAPI, transform/opacity uniquement :
+  // le <details> natif affichait/masquait d'un coup (saccade), le fond
+  // apparaissait sans fondu et la fermeture n'était pas animée.
+  let animating = false;
+  const animatePanel = (open: boolean): Promise<void> => {
+    if (!dialog || reducedMotion.matches || typeof dialog.animate !== 'function') {
+      return Promise.resolve();
+    }
+    const easing = 'cubic-bezier(.22,1,.36,1)';
+    const duration = open ? 420 : 300;
+    dialog.style.willChange = 'transform, opacity';
+    const panelAnim = dialog.animate(
+      open
+        ? [
+            { transform: 'translate3d(0,2.5rem,0)', opacity: 0 },
+            { transform: 'translate3d(0,0,0)', opacity: 1 },
+          ]
+        : [
+            { transform: 'translate3d(0,0,0)', opacity: 1 },
+            { transform: 'translate3d(0,2rem,0)', opacity: 0 },
+          ],
+      { duration, easing, fill: 'both' }
+    );
+    const backdropAnim = backdrop?.animate(
+      open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }],
+      { duration, easing, fill: 'both' }
+    );
+    const nav = dialog.querySelector<HTMLElement>('nav');
+    const navAnim = nav?.animate(
+      open
+        ? [
+            { transform: 'translate3d(0,1.4rem,0)', opacity: 0 },
+            { transform: 'translate3d(0,0,0)', opacity: 1 },
+          ]
+        : [{ opacity: 1 }, { opacity: 0 }],
+      { duration: open ? 480 : 200, delay: open ? 60 : 0, easing, fill: 'both' }
+    );
+    return Promise.allSettled([panelAnim.finished, backdropAnim?.finished, navAnim?.finished])
+      .then(() => {
+        panelAnim.cancel();
+        backdropAnim?.cancel();
+        navAnim?.cancel();
+        dialog.style.willChange = '';
+      });
+  };
+  const openMenu = () => {
+    if (!menu || menu.open || animating || desktopQuery.matches) return;
+    animating = true;
+    menu.open = true;
+    void animatePanel(true).then(() => { animating = false; });
+  };
+  const closeMenuAnimated = (refocus = true) => {
+    if (!menu?.open || animating) return;
+    animating = true;
+    void animatePanel(false).then(() => {
+      menu.open = false;
+      animating = false;
+      if (refocus && !desktopQuery.matches) summary?.focus({ preventScroll: true });
+    });
+  };
   const closeButton = dialog?.querySelector<HTMLButtonElement>('.mobile-menu-close');
   const links = menu ? Array.from(menu.querySelectorAll<HTMLAnchorElement>('.mobile-menu-panel a[href]')) : [];
   const focusables = [closeButton, ...links].filter((item): item is HTMLButtonElement | HTMLAnchorElement => item != null);
@@ -39,7 +101,7 @@ export function initNavigation() {
     if (open) {
       // Place focus inside the modal drawer instead of trapping it on a
       // disclosure summary that sits outside role=dialog.
-      (focusables[0] ?? dialog)?.focus();
+      (focusables[0] ?? dialog)?.focus({ preventScroll: true });
     } else if (dialog?.contains(document.activeElement)) {
       // The mobile summary is display:none on desktop: never focus it there.
       (desktopQuery.matches ? brandLink : summary)?.focus();
@@ -58,8 +120,7 @@ export function initNavigation() {
     if (!menu?.open || desktopQuery.matches) return;
     if (event.key === 'Escape') {
       event.preventDefault();
-      menu.open = false;
-      summary?.focus();
+      closeMenuAnimated();
       return;
     }
 
@@ -85,11 +146,15 @@ export function initNavigation() {
     if (!menu?.open) return;
     // The darkened backdrop is a ::before pseudo-element owned by <details>.
     // It reports the details node itself as the click target in browsers.
-    if (event.target === menu || !menu.contains(event.target as Node)) menu.open = false;
+    if (event.target === backdrop || event.target === menu || !menu.contains(event.target as Node)) closeMenuAnimated();
   };
 
-  const closeMenu = () => {
-    if (menu?.open) menu.open = false;
+  const closeMenu = () => closeMenuAnimated();
+  const onSummaryClick = (event: MouseEvent) => {
+    if (desktopQuery.matches) return;
+    event.preventDefault();
+    if (menu?.open) closeMenuAnimated();
+    else openMenu();
   };
 
   updateHeader();
@@ -99,7 +164,8 @@ export function initNavigation() {
   window.addEventListener('keydown', onKeydown);
   document.addEventListener('pointerdown', onOutsidePointer);
   closeButton?.addEventListener('click', closeMenu);
-  links.forEach((link) => link.addEventListener('click', closeMenu));
+  summary?.addEventListener('click', onSummaryClick);
+  links.forEach((link) => link.addEventListener('click', () => { if (menu) menu.open = false; }));
   onViewportChange();
 
   return () => {
@@ -109,6 +175,7 @@ export function initNavigation() {
     document.removeEventListener('pointerdown', onOutsidePointer);
     menu?.removeEventListener('toggle', onToggle);
     closeButton?.removeEventListener('click', closeMenu);
+    summary?.removeEventListener('click', onSummaryClick);
     links.forEach((link) => link.removeEventListener('click', closeMenu));
     restoreBackground();
     document.documentElement.classList.remove('menu-open');

@@ -317,6 +317,9 @@ export function initMarcheTableeMotion(): void {
   let firstLoop = true;
   const loop = (timestamp: number): void => {
     rafId = 0;
+    // Menu burger ouvert : ne plus peindre le canvas derrière le panneau,
+    // sinon l'ouverture du menu partage le thread principal avec les frames.
+    if (document.documentElement.classList.contains('menu-open')) { lastTimestamp = 0; return; }
     const dt = lastTimestamp ? Math.min(100, timestamp - lastTimestamp) : 16;
     lastTimestamp = timestamp;
     const viewport = window.innerHeight;
@@ -374,6 +377,10 @@ export function initMarcheTableeMotion(): void {
   };
 
   window.addEventListener('scroll', requestLoop, { passive: true });
+  // Reprise du dessin à la fermeture du menu burger.
+  new MutationObserver(() => {
+    if (!document.documentElement.classList.contains('menu-open')) requestLoop();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('resize', () => {
     acts.forEach((act) => { act.needsDraw = true; });
     requestLoop();

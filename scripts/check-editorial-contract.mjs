@@ -207,8 +207,9 @@ if (!globalStyles.includes('color:rgba(247,242,232,.8);')) {
 if (/\.mobile-menu\[open\] \.mobile-menu-panel nav a:nth-child\(/.test(globalStyles)) {
   failures.push('Mobile menu items must no longer appear in delayed, staggered animations');
 }
-if (!globalStyles.includes('@starting-style{') || !globalStyles.includes('transform:translate3d(100%,0,0);')) {
-  failures.push('Mobile drawer must define a composited, unified entry transition');
+if (!navigation.includes('dialog.animate(') || !navigation.includes("willChange = 'transform, opacity'") ||
+    /\.mobile-menu[^{]*\{[^}]*backdrop-filter/.test(globalStyles)) {
+  failures.push('Mobile menu must animate via WAAPI transform/opacity only, without backdrop blur repaint');
 }
 if (globalStyles.includes('backdrop-filter:blur(2px);')) {
   failures.push('Mobile drawer backdrop must not incur expensive blur repaint during opening');
