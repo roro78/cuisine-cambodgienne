@@ -5841,3 +5841,23 @@ main{position:relative;z-index:1}
 }
 .mobile-menu-close span{font-size:1.6rem;line-height:1}
 .mobile-menu-heading{padding-right:3.5rem}
+
+/* Menu burger, cause racine du dépassement haut (Ro, 2026-12-16) :
+   le backdrop-filter du header en fait le bloc conteneur du panneau
+   fixed, qui naissait dans la hauteur du header puis redescendait
+   plein écran quand le flou disparaissait en transition. Donc :
+   1) le header ne transitionne plus backdrop-filter ni transform ;
+   2) menu ouvert, transition coupée et flou supprimé instantanément
+      (classes posées avant l'ouverture dans navigation.ts) ;
+   3) hauteur du panneau verrouillée en 100svh : la barre d'adresse
+      mobile ne recalcule plus le centrage pendant l'ouverture. */
+.site-nav[data-site-header]{
+  transition:background .35s ease,color .35s ease,border-color .35s ease;
+}
+html.menu-open .site-nav[data-site-header]{
+  transition:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.mobile-menu-backdrop{height:100svh}
+.mobile-menu-panel{height:100svh;max-height:100svh}

@@ -25,7 +25,7 @@ export function initNavigation() {
     backdrop?.getAnimations().forEach((a) => a.cancel());
     dialog.querySelector('nav')?.getAnimations().forEach((a) => a.cancel());
     const easing = 'cubic-bezier(.22,1,.36,1)';
-    const duration = open ? 420 : 300;
+    const duration = open ? 200 : 160;
     dialog.style.willChange = 'opacity';
     const panelAnim = dialog.animate(
       open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }],
@@ -38,7 +38,7 @@ export function initNavigation() {
     const nav = dialog.querySelector<HTMLElement>('nav');
     const navAnim = nav?.animate(
       open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }],
-      { duration: open ? 480 : 200, delay: open ? 60 : 0, easing, fill: 'both' }
+      { duration, easing, fill: 'both' }
     );
     return Promise.allSettled([panelAnim.finished, backdropAnim?.finished, navAnim?.finished])
       .then(() => {
@@ -52,6 +52,20 @@ export function initNavigation() {
     if (!menu || menu.open || animating || desktopQuery.matches) return;
     animating = true;
     const generation = ++animationGeneration;
+    // CAUSE RACINE (Ro : menu qui dépasse en haut puis redescend) :
+    // le header porte un backdrop-filter (flou) quand la page est
+    // scrollée. Un ancêtre avec backdrop-filter devient le bloc
+    // conteneur des descendants position:fixed : le panneau inset:0
+    // naissait donc dans la seule hauteur du header (~4,25rem),
+    // contenu centré débordant en haut et en bas. L'événement
+    // toggle (asynchrone) retirait ensuite le flou en transition
+    // .35s, le panneau passait plein écran et le contenu
+    // redescendait se centrer. Correctif : poser les classes
+    // menu-open AVANT menu.open, de façon synchrone, pour que le
+    // flou soit déjà supprimé (sans transition, voir CSS) à la
+    // première frame du panneau.
+    document.documentElement.classList.add('menu-open');
+    header.classList.add('is-menu-open');
     // État initial posé AVANT l'ouverture : le panneau plein écran
     // couvre le header dès la première frame, sans flash à l'état
     // final ni passage sous la barre (bug signalé par Ro).
