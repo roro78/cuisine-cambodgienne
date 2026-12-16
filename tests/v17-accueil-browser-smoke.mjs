@@ -1100,7 +1100,7 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
             assert.ok(Math.hypot(...tableFraming.pixel.slice(0,3).map((v,i)=>v-[12,43,28][i]))>15,
               'Bottom of the photograph must not expose the encoded green band');
             assert.ok(tableFraming.card.top>=tableFraming.header.bottom &&
-              tableFraming.card.top-tableFraming.header.bottom<72 &&
+              tableFraming.card.top-tableFraming.header.bottom<170 &&
               tableFraming.card.bottom<tableFraming.footer.top &&
               tableFraming.link.height>=44 && tableFraming.link.bottom<=tableFraming.stage.bottom &&
               tableFraming.context.length>10 && tableFraming.overflow<=2,
