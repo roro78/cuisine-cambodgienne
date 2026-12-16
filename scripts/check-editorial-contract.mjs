@@ -219,6 +219,16 @@ if (!navigation.includes('dialog.animate(') || !navigation.includes("willChange 
     /\.mobile-menu[^{]*\{[^}]*backdrop-filter/.test(globalStyles)) {
   failures.push('Mobile menu must fade via WAAPI opacity only (no vertical displacement), without backdrop blur repaint');
 }
+// Cause racine dépassement haut : le backdrop-filter du header en
+// fait le bloc conteneur du panneau fixed. Les classes menu-open
+// doivent être posées AVANT menu.open, flou supprimé sans transition.
+if (!(navigation.indexOf("classList.add('menu-open')") > -1 &&
+      navigation.indexOf("classList.add('menu-open')") < navigation.indexOf('menu.open = true')) ||
+    !globalStyles.includes('html.menu-open .site-nav[data-site-header]{\n  transition:none;\n  backdrop-filter:none;') ||
+    !globalStyles.includes('.mobile-menu-panel{height:100svh;max-height:100svh}') ||
+    /transition:[^;]*backdrop-filter/.test(globalStyles.slice(globalStyles.lastIndexOf('cause racine du dépassement')))) {
+  failures.push('Mobile menu: menu-open classes must precede opening, header blur removed instantly, panel height locked to 100svh');
+}
 if (globalStyles.includes('backdrop-filter:blur(2px);')) {
   failures.push('Mobile drawer backdrop must not incur expensive blur repaint during opening');
 }
