@@ -421,7 +421,7 @@ html:not(.mt-js) .mt-progress { display: none; }
    en haut à droite de la carte, mot contour géant, CTA chili,
    titre de section et progression visibles au-dessus des cartes.
    Police khmère auto-hébergée, subset des quatre noms de plats. */
-@font-face { font-family: 'Noto Serif Khmer'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/noto-serif-khmer-600.woff2') format('woff2'); unicode-range: U+1780-17FF; }
+@font-face { font-family: 'Noto Serif Khmer'; font-style: normal; font-weight: 600; font-display: optional; src: url('/fonts/noto-serif-khmer-600.woff2') format('woff2'); unicode-range: U+1780-17FF; }
 .mt-dish-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .mt-dish-khmer {
   font-family: 'Noto Serif Khmer', serif;
