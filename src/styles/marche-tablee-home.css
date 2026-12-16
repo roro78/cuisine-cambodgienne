@@ -633,3 +633,13 @@ html:not(.mt-js) .mt-progress { display: none; }
 @media (max-width: 760px) {
   .mt-palette-head h2 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
 }
+
+/* Cartes plats descendues (Ro, 2026-12-16) : elles étaient collées
+   au titre « LE GOÛT du partage. ». Mobile 27svh → 30.5svh,
+   progression juste au-dessus de la carte, hors du titre ;
+   desktop 24svh → 26svh. Cadrage comptoir inchangé. */
+.mt-js .mt-dish-cards { top: clamp(8.5rem, 26svh, 14rem); }
+@media (max-width: 760px) {
+  .mt-js .mt-table .mt-dish-cards { top: 30.5svh; }
+  .mt-table .mt-progress { top: calc(30.5svh - 2.4rem); }
+}
