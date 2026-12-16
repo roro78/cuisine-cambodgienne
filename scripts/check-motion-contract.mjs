@@ -103,9 +103,13 @@ if (home.includes('V17HomeExperience')) {
   // visible by default in CSS, late fade-out only, no scroll restoration
   // landing past the fade (capture Ro 2026-12-16, bowl without title).
   assert.match(experience, /mt-copy--hero" data-mt-fade="out:0\.16:0\.32"/);
-  // Prototype exhaustive restoration: nav pill, outline words, act
+  // Nav pill removed 2026-12-16 (Ro): duplicate of the site header
+  // (burger on mobile, rubriques links on desktop).
+  assert.ok(!experience.includes('mt-navpill'), 'Nav pill must stay removed: header already carries the rubriques');
+  assert.ok(!css.includes('mt-navpill'), 'Nav pill CSS must stay removed');
+  // Prototype exhaustive restoration: outline words, act
   // titles, hero final caption, steam, marquee, steps, progress bar.
-  for (const needle of ['mt-navpill', 'mt-progressbar', 'Cambodge</div>', 'Kuy teav</div>', 'Parfums</div>', 'Acte II', 'LE BALLET', 'TOUT RETOMBE', 'Cuisiner le kuy teav', 'mt-steam', 'direction le marché', 'mt-marquee', 'mt-hero-steps', 'tout commence', 'Le mortier les attend', 'sucre de palme prennent le relais', 'soleil se lève']) {
+  for (const needle of ['mt-progressbar', 'Cambodge</div>', 'Kuy teav</div>', 'Parfums</div>', 'Acte II', 'LE BALLET', 'TOUT RETOMBE', 'Cuisiner le kuy teav', 'mt-steam', 'direction le marché', 'mt-marquee', 'mt-hero-steps', 'tout commence', 'Le mortier les attend', 'sucre de palme prennent le relais', 'soleil se lève']) {
     assert.ok(experience.includes(needle), `Missing prototype element: ${needle}`);
   }
   assert.match(css, /\.mt-copy--hero \{ opacity: 1; visibility: visible;/);
