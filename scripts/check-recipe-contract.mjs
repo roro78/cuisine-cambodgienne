@@ -17,7 +17,8 @@ if (slugs.length < 10) failures.push(`Expected at least 10 structured recipes, f
  * The actual file must exist in Git; referencing a future URL is not enough. */
 const blocks=[...recipes.matchAll(/^    slug:\s*'([^']+)'/gm)].map((m,i,a)=>
   ({slug:m[1],source:recipes.slice(m.index,a[i+1]?.index ?? recipes.length)}));
-if(blocks.length!==13) failures.push(`V18 expects 13 recipe sheets, found ${blocks.length}`);
+if(blocks.length<13) failures.push(`The 13 V18 recipe sheets must be preserved, found ${blocks.length}`);
+if(new Set(blocks.map(({slug}) => slug)).size!==blocks.length) failures.push('Recipe slugs must be unique');
 for(const {slug,source} of blocks){
   const image=source.match(/^    image:\s*'([^']+)'/m)?.[1];
   if(!image) failures.push(`Recipe ${slug} has no photographic illustration`);
@@ -171,6 +172,7 @@ if (!v16Css.includes('@media(max-width:900px)') ||
 /* Contrat éditorial : chaque ingrédient structurant doit être nommé dans les
  * étapes, pas caché derrière « sauce », « marinade » ou « finition ». */
 const usedIngredientTokens = {
+  nataing: ['porc', 'arachides', 'ail', 'échalotes', 'pâte de piment', 'crème de coco', 'lait de coco', 'sauce de poisson', 'sucre', 'sel', 'huile'],
   'amok-trey': ['poisson','lait de coco','kroeung','œufs','sauce de poisson','sucre','combava','basilic'],
   'lok-lak': ['bœuf','sauce soja','sauce d’huître','sucre','ail','citrons verts','poivre','tomate','concombre','salade'],
   'kroeung-jaune': ['citronnelle','galanga','curcuma','combava','ail','échalotes'],
