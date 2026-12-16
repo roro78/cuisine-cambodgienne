@@ -213,9 +213,11 @@ if (!globalStyles.includes('color:rgba(247,242,232,.8);')) {
 if (/\.mobile-menu\[open\] \.mobile-menu-panel nav a:nth-child\(/.test(globalStyles)) {
   failures.push('Mobile menu items must no longer appear in delayed, staggered animations');
 }
-if (!navigation.includes('dialog.animate(') || !navigation.includes("willChange = 'transform, opacity'") ||
+if (!navigation.includes('dialog.animate(') || !navigation.includes("willChange = 'opacity'") ||
+    navigation.includes('translate3d') ||
+    !globalStyles.includes('transform:none;\n}\n.mobile-menu[open] .mobile-menu-panel{transform:none}') ||
     /\.mobile-menu[^{]*\{[^}]*backdrop-filter/.test(globalStyles)) {
-  failures.push('Mobile menu must animate via WAAPI transform/opacity only, without backdrop blur repaint');
+  failures.push('Mobile menu must fade via WAAPI opacity only (no vertical displacement), without backdrop blur repaint');
 }
 if (globalStyles.includes('backdrop-filter:blur(2px);')) {
   failures.push('Mobile drawer backdrop must not incur expensive blur repaint during opening');

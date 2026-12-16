@@ -9,9 +9,10 @@ export function initNavigation() {
   const dialog = menu?.querySelector<HTMLElement>('.mobile-menu-panel');
   const backdrop = menu?.querySelector<HTMLElement>('.mobile-menu-backdrop');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // Ouverture/fermeture animées en WAAPI, transform/opacity uniquement :
-  // le <details> natif affichait/masquait d'un coup (saccade), le fond
-  // apparaissait sans fondu et la fermeture n'était pas animée.
+  // Ouverture/fermeture en fondu pur (opacity seule, WAAPI) : aucun
+  // déplacement vertical du panneau ni du contenu (Ro voyait le menu
+  // remonter et se centrer). Le <details> natif affichait/masquait
+  // d'un coup (saccade) et la fermeture n'était pas animée.
   let animating = false;
   let animationGeneration = 0;
   const animatePanel = (open: boolean): Promise<void> => {
@@ -25,17 +26,9 @@ export function initNavigation() {
     dialog.querySelector('nav')?.getAnimations().forEach((a) => a.cancel());
     const easing = 'cubic-bezier(.22,1,.36,1)';
     const duration = open ? 420 : 300;
-    dialog.style.willChange = 'transform, opacity';
+    dialog.style.willChange = 'opacity';
     const panelAnim = dialog.animate(
-      open
-        ? [
-            { transform: 'translate3d(0,1rem,0)', opacity: 0 },
-            { transform: 'translate3d(0,0,0)', opacity: 1 },
-          ]
-        : [
-            { transform: 'translate3d(0,0,0)', opacity: 1 },
-            { transform: 'translate3d(0,1rem,0)', opacity: 0 },
-          ],
+      open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }],
       { duration, easing, fill: 'both' }
     );
     const backdropAnim = backdrop?.animate(
@@ -44,12 +37,7 @@ export function initNavigation() {
     );
     const nav = dialog.querySelector<HTMLElement>('nav');
     const navAnim = nav?.animate(
-      open
-        ? [
-            { transform: 'translate3d(0,1.4rem,0)', opacity: 0 },
-            { transform: 'translate3d(0,0,0)', opacity: 1 },
-          ]
-        : [{ opacity: 1 }, { opacity: 0 }],
+      open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }],
       { duration: open ? 480 : 200, delay: open ? 60 : 0, easing, fill: 'both' }
     );
     return Promise.allSettled([panelAnim.finished, backdropAnim?.finished, navAnim?.finished])
@@ -69,12 +57,11 @@ export function initNavigation() {
     // final ni passage sous la barre (bug signalé par Ro).
     if (dialog && !reducedMotion.matches && typeof dialog.animate === 'function') {
       dialog.style.opacity = '0';
-      dialog.style.transform = 'translate3d(0,1rem,0)';
       if (backdrop) backdrop.style.opacity = '0';
     }
     menu.open = true;
     void animatePanel(true).then(() => {
-      if (dialog) { dialog.style.opacity = ''; dialog.style.transform = ''; }
+      if (dialog) { dialog.style.opacity = ''; }
       if (backdrop) backdrop.style.opacity = '';
       if (generation === animationGeneration) animating = false;
     });
