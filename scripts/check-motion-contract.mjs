@@ -80,7 +80,7 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /\.mt-js \.mt-label \{[^}]*visibility: hidden; pointer-events: none;/);
   assert.equal((experience.match(/href: '\/ingredients\/kroeung\/'/g) || []).length, 6);
   // Palette title leaves before the act ends.
-  assert.match(experience, /data-mt-fade="inout:0\.30:0\.44:0\.82:0\.94"/);
+  assert.match(experience, /data-mt-fade="inout:0\.28:0\.40:0\.97:1"/);
   // Prototype fidelity: Anton display, Cormorant italic accents,
   // Archivo body, loaded on the homepage; mortar one huge word.
   assert.match(css, /@font-face \{ font-family: Anton/);

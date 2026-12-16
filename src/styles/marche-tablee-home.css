@@ -386,3 +386,33 @@ html:not(.mt-js) .mt-progress { display: none; }
   .mt-scroll-hint { display: none; }
   .mt * { transition: none !important; animation: none !important; }
 }
+
+/* Fidélité prototype (captures Ro 16/12) : hero lisible sur le bol
+   crème, planche recadrée sur les ingrédients, carte plat compacte. */
+.mt-hero .mt-shade--bottom { background: linear-gradient(to top, rgba(6,26,17,.88) 0%, rgba(6,26,17,.55) 42%, rgba(6,26,17,0) 72%); }
+.mt-palette .mt-poster { object-position: center 66%; }
+@media (max-width: 760px) {
+  .mt-js .mt-dish-card { width: min(18.5rem, 74vw); padding: .85rem 1rem 1rem; border-radius: 1rem; }
+  .mt-dish-card h3 { font-size: 1.35rem; }
+  .mt-dish-short { font-size: .95rem; }
+  .mt-dish-story { font-size: .92rem; line-height: 1.4; }
+  .mt-dish-cta { margin-top: .6rem; padding: .5rem 1rem; min-height: 40px; }
+}
+
+/* Prototype : palette titre vert sur crème, carte plat verre clair. */
+.mt-palette .mt-shade--top { display: none; }
+.mt-palette .mt-copy--top { padding-top: clamp(88px, 13svh, 132px); color: var(--mt-green); }
+.mt-palette .mt-copy--top h2 { color: var(--mt-green); text-shadow: 0 1px 0 rgba(255,246,227,.85), 0 0 26px rgba(255,246,227,.75); }
+.mt-palette .mt-copy--top h2 em { color: #e23b22; }
+.mt-palette .mt-copy--top p { color: #3d4a3f; text-shadow: 0 1px 0 rgba(255,246,227,.8); }
+.mt-palette .mt-kicker--sub { color: var(--mt-green); }
+.mt-hero .mt-copy { max-width: min(30rem, 74vw); }
+.mt-dish-card {
+  background: linear-gradient(160deg, rgba(255,243,220,.17), rgba(255,243,220,.07));
+  border: 1px solid rgba(255,243,220,.38);
+  border-radius: 24px;
+}
+@media (max-width: 760px) {
+  .mt-js .mt-dish-cards { top: 17.5svh; }
+  .mt-js .mt-dish-card { width: min(88vw, 400px); }
+}

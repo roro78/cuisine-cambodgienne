@@ -226,11 +226,13 @@ export function initMarcheTableeMotion(): void {
     const { width, height } = act.canvas;
     const imgWidth = 'naturalWidth' in img ? img.naturalWidth : img.width;
     const imgHeight = 'naturalHeight' in img ? img.naturalHeight : img.height;
-    const scale = Math.max(width / imgWidth, height / imgHeight);
+    const zoom = Number(act.canvas.dataset.zoom ?? 1);
+    const focusY = Number(act.canvas.dataset.focusY ?? 0.5);
+    const scale = Math.max(width / imgWidth, height / imgHeight) * zoom;
     const drawnWidth = imgWidth * scale;
     const drawnHeight = imgHeight * scale;
     act.ctx.globalAlpha = alpha;
-    act.ctx.drawImage(img, (width - drawnWidth) / 2, (height - drawnHeight) / 2, drawnWidth, drawnHeight);
+    act.ctx.drawImage(img, (width - drawnWidth) / 2, height / 2 - focusY * drawnHeight, drawnWidth, drawnHeight);
     act.ctx.globalAlpha = 1;
   };
 

@@ -16,12 +16,12 @@ import '../styles/marche-tablee-home.css';
 // public/images/cuisine/accueil-frames/ (voir docs/ACCUEIL-FILMS.md).
 
 const aromatics = [
-  { name: 'Citronnelle', href: '/ingredients/kroeung/', x: 14, y: 68 },
-  { name: 'Galanga', href: '/ingredients/kroeung/', x: 30, y: 74 },
-  { name: 'Curcuma frais', href: '/ingredients/kroeung/', x: 46, y: 68 },
-  { name: 'Combava', href: '/ingredients/kroeung/', x: 62, y: 74 },
-  { name: 'Ail', href: '/ingredients/kroeung/', x: 77, y: 68 },
-  { name: 'Échalotes', href: '/ingredients/kroeung/', x: 90, y: 74 },
+  { name: 'Citronnelle', href: '/ingredients/kroeung/', x: 14, y: 62 },
+  { name: 'Galanga', href: '/ingredients/kroeung/', x: 30, y: 68 },
+  { name: 'Curcuma frais', href: '/ingredients/kroeung/', x: 46, y: 62 },
+  { name: 'Combava', href: '/ingredients/kroeung/', x: 62, y: 68 },
+  { name: 'Ail', href: '/ingredients/kroeung/', x: 77, y: 62 },
+  { name: 'Échalotes', href: '/ingredients/kroeung/', x: 90, y: 68 },
 ];
 
 const dishes = [
@@ -44,7 +44,7 @@ const dishes = [
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-kuy-teav-hero-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/kuy-teav-hero/" data-frames="240" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
-        <div class="mt-copy mt-copy--hero" data-mt-fade-out>
+        <div class="mt-copy mt-copy--hero" data-mt-fade="out:0.40:0.58">
           <p class="mt-eyebrow">Des saveurs vraies, un voyage gourmand.</p>
           <h1 id="mt-hero-title">LE CAMBODGE<br />DANS VOTRE <span>ASSIETTE</span></h1>
           <p>Des recettes parfumées, des ingrédients à découvrir et des gestes pour cuisiner le Cambodge chez soi.</p>
@@ -59,7 +59,7 @@ const dishes = [
     <section class="mt-act mt-palette" data-mt-act data-mt-scroll="550" aria-labelledby="mt-market-title">
       <div class="mt-stage">
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-aromates-planche-poster-540.webp" alt="Étal de marché cambodgien : fruits du dragon, ramboutans, mangoustans, longanes, fruit du palmier et aromates du kroeung au premier plan" loading="lazy" decoding="async" />
-        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/aromates-planche/" data-frames="179" aria-hidden="true"></canvas>
+        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/aromates-planche/" data-frames="179" data-zoom="1.18" data-focus-y="0.66" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" data-mt-fade="out:0.15:0.30" aria-hidden="true"></div>
         <div class="mt-shade mt-shade--top" data-mt-fade="in:0.24:0.40" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--bottom" data-mt-fade="out:0.15:0.27">
@@ -67,7 +67,7 @@ const dishes = [
           <h2 id="mt-market-title">TOUT PART DES <em>BONS PRODUITS.</em></h2>
           <p>Les marchés, les épices, les herbes fraîches : autant de parfums à apprivoiser.</p>
         </div>
-        <div class="mt-copy mt-copy--top" data-mt-fade="inout:0.30:0.44:0.82:0.94">
+        <div class="mt-copy mt-copy--top" data-mt-fade="inout:0.28:0.40:0.97:1">
           <p class="mt-kicker mt-kicker--sub">Des parfums uniques</p>
           <h2 id="mt-palette-title">UNE PALETTE D’INGRÉDIENTS <em>D’EXCEPTION</em></h2>
           <p>Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
