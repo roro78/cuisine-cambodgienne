@@ -633,3 +633,32 @@ html:not(.mt-js) .mt-progress { display: none; }
 @media (max-width: 760px) {
   .mt-palette-head h2 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
 }
+
+/* Cartes plats descendues (Ro, 2026-12-16) : elles étaient collées
+   au titre « LE GOÛT du partage. ». Mobile 27svh → 30.5svh,
+   progression juste au-dessus de la carte, hors du titre ;
+   desktop 24svh → 26svh. Cadrage comptoir inchangé. */
+.mt-js .mt-dish-cards { top: clamp(8.5rem, 26svh, 14rem); }
+@media (max-width: 760px) {
+  .mt-js .mt-table .mt-dish-cards { top: 30.5svh; }
+  .mt-table .mt-progress { top: calc(30.5svh - 2.4rem); }
+}
+
+/* Boutons rouges partout (Ro, 2026-12-16) : tous les CTA de
+   l'accueil en rouge prototype #e23b22, texte blanc — primaires,
+   secondaires outline et cartes plats. Le safran reste réservé
+   aux accents : numéros, italiques, points, mot contour. */
+.mt-pill,
+.mt-pill--outline,
+.mt-pill--outline-dark,
+.mt-pill--chili,
+.mt-dish-cta {
+  background: #e23b22;
+  color: #fff;
+  border: 1.5px solid #e23b22;
+}
+.mt-pill:hover,
+.mt-pill--outline:hover,
+.mt-pill--outline-dark:hover,
+.mt-pill--chili:hover,
+.mt-dish-cta:hover { background: #c92f1a; border-color: #c92f1a; }

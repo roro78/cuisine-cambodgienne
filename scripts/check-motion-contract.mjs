@@ -152,6 +152,27 @@ if (home.includes('V17HomeExperience')) {
   // shades and table-actions background removed on every act.
   assert.match(css, /\.mt-shade--bottom,\s*\.mt-hero \.mt-shade--bottom \{ background: none; \}/);
   assert.match(css, /\.mt-js \.mt-table-actions \{ background: none; \}/);
+  // Section numbering without gap or duplicate (Ro, 2026-12-16):
+  // the palette title was the unnumbered section between 01 market
+  // and 02 mortar in both prototype and production; it is now 02
+  // and the following chapters shift to 06.
+  const chapters = [...experience.matchAll(/<p class="mt-kicker[^"]*">(0[1-6] — [^<]+)<\/p>/g)].map((m) => m[1]);
+  assert.deepEqual(chapters, [
+    '01 — Les produits',
+    '02 — Des parfums uniques',
+    '03 — Le savoir-faire',
+    '04 — À table',
+    '05 — Les douceurs',
+    '06 — À vous de jouer',
+  ]);
+  // Dish cards lowered below the table title (Ro, 2026-12-16).
+  assert.match(css, /\.mt-js \.mt-dish-cards \{ top: clamp\(8\.5rem, 26svh, 14rem\); \}/);
+  assert.match(css, /\.mt-js \.mt-table \.mt-dish-cards \{ top: 30\.5svh; \}/);
+  assert.match(css, /\.mt-table \.mt-progress \{ top: calc\(30\.5svh - 2\.4rem\); \}/);
+  // Red buttons everywhere (Ro, 2026-12-16): every homepage CTA
+  // is prototype chili #e23b22 with white text, outline variants
+  // included; saffron stays for accents only.
+  assert.match(css, /\.mt-pill,\s*\.mt-pill--outline,\s*\.mt-pill--outline-dark,\s*\.mt-pill--chili,\s*\.mt-dish-cta \{[^}]*background: #e23b22;[^}]*color: #fff;/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');
