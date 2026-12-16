@@ -540,3 +540,31 @@ html:not(.mt-js) .mt-progress { display: none; }
 .mt-marquee-track { animation-delay: 1.4s; }
 .mt-outline--cambodge, .mt-outline--kuy, .mt-outline--parfums { will-change: opacity; }
 .mt-palette, .mt-mortar, .mt-table, .mt-desserts, .mt-finale { content-visibility: auto; }
+
+/* Acte planche lisible (capture Ro 2026-12-16) : séquence au scroll —
+   titre, étiquettes seules sur la planche, puis panneau final
+   (liaison, paragraphe, CTA) sur voile crème, rien superposé ni coupé. */
+.mt-palette-end {
+  background: linear-gradient(to top, rgba(255,246,227,.96) 0%, rgba(255,246,227,.88) 62%, rgba(255,246,227,0) 100%);
+  padding-top: clamp(56px, 10svh, 96px);
+  padding-bottom: calc(clamp(28px, 5svh, 56px) + env(safe-area-inset-bottom, 0px));
+}
+.mt-palette-end p { margin: .55rem 0 0; line-height: 1.5; }
+.mt-palette-end .mt-accroche { margin-top: 0; }
+.mt-palette-end .mt-actions { align-items: center; }
+.mt-label a { text-shadow: 0 1px 3px rgba(6,26,17,.9), 0 2px 14px rgba(6,26,17,.75); }
+@media (max-width: 760px) {
+  .mt-palette-end { padding-inline: 20px; }
+  .mt-palette-end .mt-accroche { font-size: 1.5rem; max-width: 20ch; }
+  .mt-palette-end p { font-size: .98rem; }
+  .mt-palette-end .mt-pill--punch { min-height: 52px; padding: 12px 22px; font-size: 1.02rem; }
+  .mt-palette-end .mt-pill--outline-dark { min-height: 44px; padding: .55rem 1rem; font-size: .92rem; }
+  .mt-palette-end .mt-actions { gap: .55rem; }
+}
+/* Comptoir desktop : quand une carte plat est active, le texte
+   d'introduction s'efface pour ne pas chevaucher la carte. */
+@media (min-width: 761px) {
+  .mt-js .mt-table:has(.mt-dish-card.is-active) .mt-table-lead,
+  .mt-js .mt-table:has(.mt-dish-card.is-active) .mt-table-head .mt-liaison,
+  .mt-js .mt-table:has(.mt-dish-card.is-active) .mt-table-head .mt-pill { visibility: hidden; }
+}

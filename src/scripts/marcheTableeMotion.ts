@@ -281,7 +281,7 @@ export function initMarcheTableeMotion(): void {
       act.words.forEach((word, index) => word.classList.toggle('is-active', index === active));
     }
     if (act.root.classList.contains('mt-palette')) {
-      act.root.classList.toggle('is-labelled', progress > 0.62);
+      act.root.classList.toggle('is-labelled', progress > 0.48 && progress < 0.76);
     }
     if (act.dishes.length) {
       let activeIndex = 0;

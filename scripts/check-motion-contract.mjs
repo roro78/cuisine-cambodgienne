@@ -80,7 +80,11 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /\.mt-js \.mt-label \{[^}]*visibility: hidden; pointer-events: none;/);
   assert.equal((experience.match(/href: '\/ingredients\/kroeung\/'/g) || []).length, 6);
   // Palette title leaves before the act ends.
-  assert.match(experience, /data-mt-fade="inout:0\.28:0\.40:0\.74:0\.84"/);
+  assert.match(experience, /data-mt-fade="inout:0\.28:0\.40:0\.64:0\.74"/);
+  // Palette sequence (capture Ro 2026-12-16): labels leave before the
+  // end panel (liaison + SEO paragraph + CTAs) arrives, no overlap.
+  assert.match(script, /is-labelled', progress > 0\.48 && progress < 0\.76/);
+  assert.match(experience, /mt-palette-end" data-mt-fade="in:0\.80:0\.90"/);
   // Prototype fidelity: Anton display, Cormorant italic accents,
   // Archivo body, loaded on the homepage; mortar one huge word.
   assert.match(css, /@font-face \{ font-family: Anton/);
