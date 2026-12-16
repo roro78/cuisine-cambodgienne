@@ -550,3 +550,4 @@ html:not(.mt-js) .mt-progress { display: none; }
 .mt-marquee-track { animation-delay: 1.4s; }
 .mt-navpill { box-shadow: 0 8px 24px rgba(0,0,0,.22); }
 .mt-outline--cambodge, .mt-outline--kuy, .mt-outline--parfums { will-change: opacity; }
+.mt-palette, .mt-mortar, .mt-table, .mt-desserts, .mt-finale { content-visibility: auto; }
