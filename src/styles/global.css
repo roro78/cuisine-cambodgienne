@@ -5824,15 +5824,16 @@ main{position:relative;z-index:1}
 
 /* Menu burger plein écran (Ro, 2026-12-16) : panneau au-dessus du
    header dès la première frame (inset 0, z-index 90), une seule
-   croix de fermeture, plus de bouton « Fermer ». Animation
-   transform/opacity sans passage sous la barre du haut. */
+   croix de fermeture, plus de bouton « Fermer ». Fondu pur
+   (opacity seule) : aucun déplacement vertical, panneau fixe
+   dès la première frame. */
 .mobile-menu-backdrop{inset:0;z-index:89}
 .mobile-menu-panel{
   inset:0;z-index:90;width:auto;
   padding-top:calc(5.5rem + env(safe-area-inset-top,0px));
-  transform:translate3d(0,1rem,0);
+  transform:none;
 }
-.mobile-menu[open] .mobile-menu-panel{transform:translate3d(0,0,0)}
+.mobile-menu[open] .mobile-menu-panel{transform:none}
 .mobile-menu-close{
   top:calc(.85rem + env(safe-area-inset-top,0px));right:1rem;
   width:2.75rem;height:2.75rem;min-width:2.75rem;padding:0;
