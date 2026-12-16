@@ -521,7 +521,6 @@ html:not(.mt-js) .mt-progress { display: none; }
 .mt-marquee span { font-family: Anton, 'Arial Narrow', Impact, sans-serif; text-transform: uppercase; font-size: 1.3rem; letter-spacing: .03em; padding-right: .7em; white-space: nowrap; }
 .mt-marquee b { color: #e23b22; }
 @keyframes mt-scrollx { to { transform: translateX(-50%); } }
-.mt-palette-end { position: absolute; z-index: 4; left: 0; bottom: 0; width: min(680px, 100%); padding: 0 clamp(18px,5vw,64px) clamp(40px,7svh,72px); color: var(--mt-green); }
 .mt-accroche { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(1.7rem, 6.4vw, 2.6rem); line-height: 1.2; max-width: 22ch; }
 .mt-accroche b { color: #e23b22; }
 .mt-mortar-head, .mt-dessert-head, .mt-finale-head { padding-top: clamp(150px, 21svh, 190px); margin-bottom: auto; }
@@ -531,7 +530,7 @@ html:not(.mt-js) .mt-progress { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .mt-js [data-mt-fade] { opacity: 1 !important; visibility: visible !important; }
   .mt-marquee, .mt-steam, .mt-hero-steps, .mt-outline--cambodge, .mt-outline--kuy, .mt-outline--parfums { display: none; }
-  .mt-act-title, .mt-final-caption, .mt-palette-end { position: relative; top: auto; }
+  .mt-act-title, .mt-final-caption { position: relative; top: auto; }
 }
 @media (max-width: 760px) {
   .mt-table-head .mt-liaison, .mt-table-head .mt-pill, .mt-table-head .mt-table-lead { display: none; }
@@ -541,26 +540,7 @@ html:not(.mt-js) .mt-progress { display: none; }
 .mt-outline--cambodge, .mt-outline--kuy, .mt-outline--parfums { will-change: opacity; }
 .mt-palette, .mt-mortar, .mt-table, .mt-desserts, .mt-finale { content-visibility: auto; }
 
-/* Acte planche lisible (capture Ro 2026-12-16) : séquence au scroll —
-   titre, étiquettes seules sur la planche, puis panneau final
-   (liaison, paragraphe, CTA) sur voile crème, rien superposé ni coupé. */
-.mt-palette-end {
-  background: linear-gradient(to top, rgba(255,246,227,.96) 0%, rgba(255,246,227,.88) 62%, rgba(255,246,227,0) 100%);
-  padding-top: clamp(56px, 10svh, 96px);
-  padding-bottom: calc(clamp(28px, 5svh, 56px) + env(safe-area-inset-bottom, 0px));
-}
-.mt-palette-end p { margin: .55rem 0 0; line-height: 1.5; }
-.mt-palette-end .mt-accroche { margin-top: 0; }
-.mt-palette-end .mt-actions { align-items: center; }
 .mt-label a { text-shadow: 0 1px 3px rgba(6,26,17,.9), 0 2px 14px rgba(6,26,17,.75); }
-@media (max-width: 760px) {
-  .mt-palette-end { padding-inline: 20px; }
-  .mt-palette-end .mt-accroche { font-size: 1.5rem; max-width: 20ch; }
-  .mt-palette-end p { font-size: .98rem; }
-  .mt-palette-end .mt-pill--punch { min-height: 52px; padding: 12px 22px; font-size: 1.02rem; }
-  .mt-palette-end .mt-pill--outline-dark { min-height: 44px; padding: .55rem 1rem; font-size: .92rem; }
-  .mt-palette-end .mt-actions { gap: .55rem; }
-}
 /* Comptoir desktop : quand une carte plat est active, le texte
    d'introduction s'efface pour ne pas chevaucher la carte. */
 @media (min-width: 761px) {
@@ -571,8 +551,9 @@ html:not(.mt-js) .mt-progress { display: none; }
 
 /* Fidélité prototype acte planche/palette (captures Ro 2026-12-16) :
    titre en haut sur le crème du film, lead italique, planche nette
-   ancrée en bas sans zoom ni voile délavé, étiquettes courbes,
-   panneau final en haut à la place du titre, jamais sur la planche. */
+   ancrée en bas sans zoom ni voile délavé, étiquettes courbes.
+   Accroche et bouton sous le titre (décision Ro 2026-12-16),
+   aucun second panneau final. */
 .mt-palette .mt-poster { object-position: center; }
 .mt-palette .mt-kicker--sub {
   display: flex; align-items: center; gap: .7rem;
@@ -594,16 +575,12 @@ html:not(.mt-js) .mt-progress { display: none; }
 .mt-palette .mt-label svg path { fill: none; stroke: rgba(12,43,28,.78); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .mt-palette .mt-label--first .mt-label-name { transform: translateX(14px); }
 .mt-palette .mt-label--last .mt-label-name { transform: translateX(-14px); }
-.mt-palette-end {
-  top: 0; bottom: auto; background: none;
-  padding: clamp(88px, 13svh, 132px) clamp(18px, 5vw, 64px) 0;
-  text-shadow: 0 1px 0 rgba(255,246,227,.85), 0 0 26px rgba(255,246,227,.75);
-}
-.mt-palette-end .mt-accroche { color: var(--mt-green); }
-.mt-palette-end p { color: #4c5a4a; max-width: 34rem; }
+.mt-palette-head .mt-accroche { margin-top: 18px; color: var(--mt-green); text-shadow: 0 1px 0 rgba(255,246,227,.85), 0 0 26px rgba(255,246,227,.75); }
+.mt-palette-head .mt-actions { margin-top: 20px; align-items: center; }
 @media (max-width: 760px) {
-  .mt-palette-end { padding: clamp(88px, 13svh, 132px) 20px 0; }
   .mt-palette-head { padding-inline: 20px; }
+  .mt-palette-head .mt-accroche { font-size: 1.5rem; max-width: 20ch; }
+  .mt-palette-head .mt-pill--punch { min-height: 52px; padding: 12px 22px; font-size: 1.02rem; }
 }
 /* Autres actes, voiles du prototype : desserts et finale ont un
    dégradé haut + bas, le sujet reste net au centre. */
