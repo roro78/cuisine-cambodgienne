@@ -33,9 +33,25 @@ const dishes = [
 ---
 {/* Polices du prototype validé, auto-hébergées : Anton, Cormorant
     Garamond italique, Archivo (public/fonts/, @font-face dans le CSS). */}
+<script is:inline>
+  // Arrivée toujours en haut du hero, titre visible : sans cela le
+  // navigateur restaure l'ancienne position de scroll (onglet rouvert)
+  // et le titre, déjà fondu à cette progression, semble absent.
+  document.documentElement.classList.add('mt-js');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) window.scrollTo(0, 0);
+</script>
 <a class="mt-skip" href="#mt-main">Aller au contenu</a>
 <div class="mt-wrap" data-mt-home>
+  <div class="mt-progressbar" aria-hidden="true"><i data-mt-progressbar></i></div>
   <SiteHeader />
+  <nav class="mt-navpill" aria-label="Rubriques">
+    <a href="/recettes/">Recettes</a>
+    <a href="/glossaire/">Glossaire</a>
+    <a href="/apprendre/">Ateliers</a>
+    <a href="/culture/">Carnets</a>
+    <a href="/a-propos/">À propos</a>
+  </nav>
   <main class="mt" id="mt-main">
 
     <section class="mt-act mt-hero" data-mt-act data-mt-scroll="350" aria-labelledby="mt-hero-title">
@@ -44,13 +60,32 @@ const dishes = [
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-kuy-teav-hero-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/kuy-teav-hero/" data-frames="240" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
-        <div class="mt-copy mt-copy--hero" data-mt-fade="out:0.40:0.58">
+        <div class="mt-outline-word mt-outline--cambodge" data-mt-fade="out:0.02:0.14" aria-hidden="true">Cambodge</div>
+        <div class="mt-outline-word mt-outline--kuy" data-mt-fade="inout:0.24:0.36:0.78:0.90" aria-hidden="true">Kuy teav</div>
+        <div class="mt-copy mt-copy--hero" data-mt-fade="out:0.16:0.32">
           <p class="mt-eyebrow">Des saveurs vraies, un voyage gourmand.</p>
-          <h1 id="mt-hero-title">LE CAMBODGE<br />DANS VOTRE <span>ASSIETTE</span></h1>
+          <h1 id="mt-hero-title"><span class="mt-h1-l1">LE CAMBODGE</span><span class="mt-h1-l2">DANS VOTRE</span><span>ASSIETTE</span></h1>
           <p>Des recettes parfumées, des ingrédients à découvrir et des gestes pour cuisiner le Cambodge chez soi.</p>
-          <a class="mt-pill" href="/recettes/">Choisir mon plat <span aria-hidden="true">↗</span></a>
+          <div class="mt-actions">
+            <a class="mt-pill" href="/recettes/">Choisir mon plat <span aria-hidden="true">→</span></a>
+            <a class="mt-pill mt-pill--outline" href="/ingredients/">Rencontrer les parfums</a>
+          </div>
         </div>
+        <div class="mt-act-title" data-mt-fade="inout:0.30:0.42:0.54:0.64" aria-hidden="true">
+          <p class="mt-kicker">Acte II</p>
+          <p class="mt-act-title-big">LE BALLET <em>des ingrédients</em></p>
+        </div>
+        <div class="mt-final-caption" data-mt-fade="in:0.62:0.76">
+          <p class="mt-kicker">— Kuy teav</p>
+          <p class="mt-act-title-big">TOUT RETOMBE <em>dans le bol.</em></p>
+          <p class="mt-final-sub">Nouilles de riz, bouillon parfumé, herbes fraîches.</p>
+          <a class="mt-pill mt-pill--chili" href="/recettes/kuy-teav/">Cuisiner le kuy teav <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="mt-steam" data-mt-fade="in:0.88:0.98" aria-hidden="true"></div>
+        <p class="mt-steam-liaison" data-mt-fade="inout:0.90:0.96:0.99:1" aria-hidden="true">La vapeur se lève… direction le marché.</p>
+        <div class="mt-hero-steps" data-mt-fade="out:0.90:0.98" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
         <p class="mt-scroll-hint" data-mt-fade="out:0.02:0.10" aria-hidden="true">Faites défiler</p>
+        <div class="mt-marquee" data-mt-fade="out:0.02:0.12" aria-hidden="true"><div class="mt-marquee-track">{['Citronnelle','Galanga','Combava','Piment','Poivre de Kampot','Kroeung','Citronnelle','Galanga','Combava','Piment','Poivre de Kampot','Kroeung'].map((w) => <span>{w} <b>✦</b></span>)}</div></div>
       </div>
     </section>
 
@@ -67,10 +102,11 @@ const dishes = [
           <h2 id="mt-market-title">TOUT PART DES <em>BONS PRODUITS.</em></h2>
           <p>Les marchés, les épices, les herbes fraîches : autant de parfums à apprivoiser.</p>
         </div>
-        <div class="mt-copy mt-copy--top" data-mt-fade="inout:0.28:0.40:0.97:1">
+        <div class="mt-outline-word mt-outline--parfums" data-mt-fade="inout:0.34:0.48:0.80:0.92" aria-hidden="true">Parfums</div>
+        <div class="mt-copy mt-copy--top" data-mt-fade="inout:0.28:0.40:0.74:0.84">
           <p class="mt-kicker mt-kicker--sub">Des parfums uniques</p>
-          <h2 id="mt-palette-title">UNE PALETTE D’INGRÉDIENTS <em>D’EXCEPTION</em></h2>
-          <p>Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
+          <h2 id="mt-palette-title">UNE PALETTE <em>D’INGRÉDIENTS</em> D’EXCEPTION</h2>
+          <p class="mt-liaison">Au marché, on choisit à l’œil et au nez. Ces six aromates quittent l’étal : ce sont eux qui feront le kroeung.</p>
         </div>
         <ul class="mt-labels" aria-label="Les six aromates du kroeung jaune">
           {aromatics.map((item) => (
@@ -79,8 +115,14 @@ const dishes = [
             </li>
           ))}
         </ul>
-        <a class="mt-pill mt-cta-float" data-mt-fade="in:0.55:0.68" href="/ingredients/">Rencontrer les parfums <span aria-hidden="true">↗</span></a>
-        <a class="mt-underlink" data-mt-fade="in:0.55:0.68" href="/glossaire/">Ouvrir le glossaire des saveurs <span aria-hidden="true">↗</span></a>
+        <div class="mt-palette-end" data-mt-fade="in:0.78:0.90">
+          <p class="mt-accroche">Six aromates, une planche, un mortier : c’est là que <b>tout commence.</b></p>
+          <p>Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
+          <div class="mt-actions">
+            <a class="mt-pill mt-pill--chili mt-pill--punch" href="/ingredients/">Rencontrer les parfums <span aria-hidden="true">→</span></a>
+            <a class="mt-pill mt-pill--outline-dark" href="/glossaire/">Ouvrir le glossaire des saveurs</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -89,15 +131,18 @@ const dishes = [
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-mortier-kroeung-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/mortier-kroeung/" data-frames="240" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
-        <div class="mt-copy mt-copy--bottom">
+        <div class="mt-copy mt-copy--top mt-mortar-head">
           <p class="mt-kicker">02 — Le savoir-faire</p>
           <h2 id="mt-mortar-title" class="mt-gesture-words">
             <span data-mt-word="0">COUPER.</span>
-            <span data-mt-word="1"><em>PILER.</em></span>
-            <span data-mt-word="2">SENTIR.</span>
+            <span data-mt-word="1" class="mt-word-chili">PILER.</span>
+            <span data-mt-word="2" class="mt-word-cream">SENTIR.</span>
           </h2>
+          <p class="mt-liaison" data-mt-fade="inout:0.10:0.22:0.42:0.55">Les six aromates quittent la planche. Le mortier les attend.</p>
+        </div>
+        <div class="mt-copy mt-copy--bottom" data-mt-fade="in:0.70:0.85">
           <p>Au mortier, les aromates s’écrasent, se mêlent et libèrent leurs parfums. Découvrez le geste qui donne vie au kroeung.</p>
-          <a class="mt-pill" href={completeCookingWorkshopCutoverReady ? '/apprendre/pratique/kroeung-jaune/' : '/apprendre/piler-aromates-au-mortier/'}>Piler le kroeung <span aria-hidden="true">↗</span></a>
+          <a class="mt-pill mt-pill--chili" href={completeCookingWorkshopCutoverReady ? '/apprendre/pratique/kroeung-jaune/' : '/apprendre/piler-aromates-au-mortier/'}>Piler le kroeung <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -112,6 +157,8 @@ const dishes = [
           <p class="mt-kicker">03 — À table</p>
           <h2 id="mt-table-title">LE GOÛT <em>du partage.</em></h2>
           <p>Quatre recettes, quatre histoires. Au Cambodge, le plaisir de manger commence quand les plats se partagent.</p>
+          <p class="mt-liaison mt-liaison--saffron">De la pâte dorée aux plats fumants, il n’y a qu’un geste : partager.</p>
+          <a class="mt-pill" href="/culture/construire-repas-cambodgien/">S’asseoir à la tablée <span aria-hidden="true">→</span></a>
         </header>
         <div class="mt-progress" data-mt-fade="out:0.87:0.92" aria-hidden="true">
             <span data-mt-progress-label>01 / 04</span>
@@ -145,11 +192,17 @@ const dishes = [
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-desserts-chek-ktis-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/desserts-chek-ktis/" data-frames="61" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
-        <div class="mt-copy mt-copy--bottom">
+        <div class="mt-copy mt-copy--top mt-dessert-head">
           <p class="mt-kicker">04 — Les douceurs</p>
-          <h2 id="mt-dessert-title">DES DESSERTS TOUT EN <em>FINESSE.</em></h2>
+          <h2 id="mt-dessert-title">DES DESSERTS <em>TOUT EN FINESSE.</em></h2>
           <p>Num Plae Ai, Num Kom, Chek Ktis… Riz gluant, coco et douceurs à partager pour prolonger le voyage.</p>
-          <a class="mt-pill" href="/recettes/chek-ktis/">Garder une place pour le dessert <span aria-hidden="true">↗</span></a>
+          <p class="mt-liaison mt-liaison--saffron">Après le salé, la coco et le sucre de palme prennent le relais.</p>
+        </div>
+        <div class="mt-copy mt-copy--bottom" data-mt-fade="in:0.68:0.85">
+          <div class="mt-actions">
+            <a class="mt-pill mt-pill--chili mt-pill--punch" href="/recettes/chek-ktis/">Garder une place pour le dessert <span aria-hidden="true">→</span></a>
+            <a class="mt-pill mt-pill--outline" href="/recettes/">Toutes les recettes</a>
+          </div>
         </div>
       </div>
     </section>
@@ -159,13 +212,16 @@ const dishes = [
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-angkor-aube-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/angkor-aube/" data-frames="240" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
-        <div class="mt-copy mt-copy--bottom">
+        <div class="mt-copy mt-copy--top mt-finale-head" data-mt-fade="in:0.30:0.50">
           <p class="mt-kicker">05 — À vous de jouer</p>
           <h2 id="mt-finale-title">CUISINEZ, PARTAGEZ, <em>VOYAGEZ.</em></h2>
+          <p class="mt-liaison">Le voyage se termine là où le soleil se lève — et recommence dans votre cuisine.</p>
+        </div>
+        <div class="mt-copy mt-copy--bottom" data-mt-fade="in:0.66:0.85">
           <p>Des recettes, des ateliers et des découvertes pour faire entrer les saveurs du Cambodge dans votre quotidien.</p>
           <div class="mt-actions">
-            <a class="mt-pill" href="/apprendre/">Apprendre en cuisinant <span aria-hidden="true">↗</span></a>
-            <a class="mt-pill mt-pill--outline" href="/recettes/">Tout goûter <span aria-hidden="true">↗</span></a>
+            <a class="mt-pill" href="/apprendre/">Apprendre en cuisinant <span aria-hidden="true">→</span></a>
+            <a class="mt-pill mt-pill--outline" href="/recettes/">Tout goûter</a>
           </div>
         </div>
       </div>
