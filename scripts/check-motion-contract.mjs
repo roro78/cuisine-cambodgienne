@@ -96,14 +96,19 @@ if (home.includes('V17HomeExperience')) {
   assert.match(script, /is-labelled', progress > 0\.60 && progress < 0\.97/);
   assert.match(experience, /data-frame-end="0\.62"/);
   assert.doesNotMatch(experience, /data-zoom=/);
-  assert.match(css, /\.mt-palette-head \.mt-accroche \{/);
+  assert.doesNotMatch(css, /\.mt-accroche/);
+  assert.match(css, /\.mt-palette-head \{ text-align: center; \}/);
+  assert.match(css, /\.mt-palette-head h2 em \{ display: inline; \}/);
+  assert.match(css, /\.mt-palette-head \.mt-actions \{ justify-content: center;/);
   assert.match(experience, /UNE PALETTE <em>d’ingrédients<\/em> D’EXCEPTION/);
   assert.equal((experience.match(/<svg width=\{item\.w\}/g) || []).length, 1);
-  // Palette lightened (Ro, 2026-12-16): hook replaces the market lead
-  // under the title, one CTA with it. Market lead and SEO paragraph
-  // stay in the DOM visually-hidden; glossary ghost CTA removed from
-  // this section (link remains in header/footer).
-  assert.match(experience, /class="mt-accroche">Six aromates, une planche, un mortier/);
+  // Palette lightened (Ro, 2026-12-16): hook removed from display
+  // (it overlapped the labels), title recomposed centered like the
+  // hero caption, one CTA centered under it. Hook, market lead and
+  // SEO paragraph stay in the DOM visually-hidden; glossary ghost
+  // CTA removed from this section (link remains in header/footer).
+  assert.match(experience, /class="mt-visually-hidden">Six aromates, une planche, un mortier/);
+  assert.doesNotMatch(experience, /mt-accroche/);
   assert.equal((experience.match(/Six aromates, une planche/g) || []).length, 1);
   assert.match(experience, /class="mt-visually-hidden">Au marché, on choisit à l’œil et au nez/);
   assert.match(experience, /class="mt-visually-hidden">Citronnelle, galanga, combava, piment, poivre de Kampot/);
