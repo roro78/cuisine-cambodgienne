@@ -80,11 +80,17 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /\.mt-js \.mt-label \{[^}]*visibility: hidden; pointer-events: none;/);
   assert.equal((experience.match(/href: '\/ingredients\/kroeung\/'/g) || []).length, 6);
   // Palette title leaves before the act ends.
-  assert.match(experience, /data-mt-fade="inout:0\.28:0\.40:0\.64:0\.74"/);
-  // Palette sequence (capture Ro 2026-12-16): labels leave before the
-  // end panel (liaison + SEO paragraph + CTAs) arrives, no overlap.
-  assert.match(script, /is-labelled', progress > 0\.48 && progress < 0\.76/);
-  assert.match(experience, /mt-palette-end" data-mt-fade="in:0\.80:0\.90"/);
+  assert.match(experience, /data-mt-fade="inout:0\.28:0\.40:0\.76:0\.84"/);
+  // Palette composition (captures Ro 2026-12-16, prototype sources):
+  // title top on the film cream, board sharp anchored bottom, no zoom,
+  // no washing veil, curved labels, end panel top replacing the title.
+  assert.match(script, /is-labelled', progress > 0\.60 && progress < 0\.97/);
+  assert.match(experience, /mt-palette-end" data-mt-fade="in:0\.82:0\.90"/);
+  assert.match(experience, /data-frame-end="0\.62"/);
+  assert.doesNotMatch(experience, /data-zoom=/);
+  assert.match(css, /\.mt-palette-end \{[^}]*top: 0; bottom: auto; background: none;/);
+  assert.match(experience, /UNE PALETTE <em>d’ingrédients<\/em> D’EXCEPTION/);
+  assert.equal((experience.match(/<svg width=\{item\.w\}/g) || []).length, 1);
   // Prototype fidelity: Anton display, Cormorant italic accents,
   // Archivo body, loaded on the homepage; mortar one huge word.
   assert.match(css, /@font-face \{ font-family: Anton/);

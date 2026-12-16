@@ -568,3 +568,52 @@ html:not(.mt-js) .mt-progress { display: none; }
   .mt-js .mt-table:has(.mt-dish-card.is-active) .mt-table-head .mt-liaison,
   .mt-js .mt-table:has(.mt-dish-card.is-active) .mt-table-head .mt-pill { visibility: hidden; }
 }
+
+/* Fidélité prototype acte planche/palette (captures Ro 2026-12-16) :
+   titre en haut sur le crème du film, lead italique, planche nette
+   ancrée en bas sans zoom ni voile délavé, étiquettes courbes,
+   panneau final en haut à la place du titre, jamais sur la planche. */
+.mt-palette .mt-poster { object-position: center; }
+.mt-palette .mt-kicker--sub {
+  display: flex; align-items: center; gap: .7rem;
+  font-family: Archivo, system-ui, sans-serif; font-style: normal;
+  font-weight: 700; font-size: .78rem; letter-spacing: .22em;
+  text-transform: uppercase; color: #e23b22;
+}
+.mt-palette .mt-kicker--sub::before { content: ""; width: 2.2rem; height: 2px; background: #e23b22; }
+.mt-palette-head h2 { max-width: 13ch; }
+.mt-palette-head h2 em { display: block; }
+.mt-palette-head .mt-liaison { margin-top: 20px; color: #3d4a3f; max-width: 26rem; }
+.mt-palette .mt-label a {
+  color: var(--mt-green); font-weight: 700;
+  font-size: clamp(1.08rem, 4.5vw, 1.5rem); line-height: 1;
+  padding: 6px 8px 2px; min-height: 44px; justify-content: flex-end;
+  text-shadow: 0 1px 0 rgba(255,246,227,.95), 0 0 14px rgba(255,246,227,.9);
+}
+.mt-palette .mt-label svg { display: block; overflow: visible; }
+.mt-palette .mt-label svg path { fill: none; stroke: rgba(12,43,28,.78); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.mt-palette .mt-label--first .mt-label-name { transform: translateX(14px); }
+.mt-palette .mt-label--last .mt-label-name { transform: translateX(-14px); }
+.mt-palette-end {
+  top: 0; bottom: auto; background: none;
+  padding: clamp(88px, 13svh, 132px) clamp(18px, 5vw, 64px) 0;
+  text-shadow: 0 1px 0 rgba(255,246,227,.85), 0 0 26px rgba(255,246,227,.75);
+}
+.mt-palette-end .mt-accroche { color: var(--mt-green); }
+.mt-palette-end p { color: #4c5a4a; max-width: 34rem; }
+@media (max-width: 760px) {
+  .mt-palette-end { padding: clamp(88px, 13svh, 132px) 20px 0; }
+  .mt-palette-head { padding-inline: 20px; }
+}
+/* Autres actes, voiles du prototype : desserts et finale ont un
+   dégradé haut + bas, le sujet reste net au centre. */
+.mt-shade--dessert {
+  background:
+    linear-gradient(to bottom, rgba(26,12,2,.86), rgba(26,12,2,.28) 34%, rgba(26,12,2,0) 48%),
+    linear-gradient(to top, rgba(26,12,2,.7), rgba(26,12,2,0) 34%);
+}
+.mt-shade--finale {
+  background:
+    linear-gradient(to bottom, rgba(10,16,44,.4), rgba(10,16,44,0) 34%),
+    linear-gradient(to top, rgba(24,10,2,.7), rgba(24,10,2,0) 38%);
+}

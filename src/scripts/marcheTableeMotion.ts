@@ -239,7 +239,10 @@ export function initMarcheTableeMotion(): void {
   const drawAct = (act: ActState): void => {
     if (!act.canvas || !act.ctx || act.frameCount === 0) return;
     sizeCanvas(act);
-    const frameFloat = act.smoothed * (act.frameCount - 1);
+    // Prototype palette : le film se termine vers 62 % de l'acte, puis la
+    // planche nette reste ancrée en bas pendant étiquettes et panneau final.
+    const frameEnd = Number(act.canvas.dataset.frameEnd ?? 1);
+    const frameFloat = Math.min(1, act.smoothed / frameEnd) * (act.frameCount - 1);
     if (!act.needsDraw && Math.abs(frameFloat - act.lastDrawn) < 0.01) return;
     const lower = Math.floor(frameFloat);
     const upper = Math.min(act.frameCount - 1, lower + 1);
@@ -281,7 +284,7 @@ export function initMarcheTableeMotion(): void {
       act.words.forEach((word, index) => word.classList.toggle('is-active', index === active));
     }
     if (act.root.classList.contains('mt-palette')) {
-      act.root.classList.toggle('is-labelled', progress > 0.48 && progress < 0.76);
+      act.root.classList.toggle('is-labelled', progress > 0.60 && progress < 0.97);
     }
     if (act.dishes.length) {
       let activeIndex = 0;
