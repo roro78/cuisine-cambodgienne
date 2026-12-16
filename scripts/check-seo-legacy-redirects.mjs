@@ -12,7 +12,8 @@ const expected = [
   'RewriteRule ^le-riz-symbole-de-vie-au-cambodge/?$ https://www.cuisine-du-cambodge.com/culture/le-riz-symbole-de-vie-au-cambodge/ [R=301,L,NE]',
   'RewriteRule ^recettes/recettes_khmeres_poulet_curry[.]php$ https://www.cuisine-du-cambodge.com/recettes/curry-poulet-khmer/ [R=301,L,NE]',
   'RewriteRule ^nom-krob-totim-dessert-cambodgien-tapioca/?$ https://www.cuisine-du-cambodge.com/recettes/nom-krob-totim/ [R=301,L,NE]',
-  'RewriteRule ^recette-cambodgienne-samla-mchou-yuan/?$ https://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon/ [R=301,L,NE]'
+  'RewriteRule ^recette-cambodgienne-samla-mchou-yuan/?$ https://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon/ [R=301,L,NE]',
+  'RewriteRule ^recette/nataing/?$ https://www.cuisine-du-cambodge.com/recettes/nataing/ [R=301,L,NE]'
 ];
 assert.ok(lines.includes('RewriteEngine On'), 'Apache mod_rewrite must be enabled');
 assert.ok(!lines.some((line) => line.startsWith('RedirectMatch ') || line.startsWith('Redirect 301 ')),
@@ -39,8 +40,8 @@ for (const token of canonical) {
   assert.ok(idx > last, `Canonical redirection missing or out of order: ${token}`);
   last = idx;
 }
-assert.equal(lines.filter((line) => line.startsWith('RewriteRule ')).length, 7,
-  'Exactly five historical and two canonical redirect rules expected');
+assert.equal(lines.filter((line) => line.startsWith('RewriteRule ')).length, expected.length + 2,
+  'Unexpected number of historical and canonical rules');
 
 const culture = read('src/data/culture.ts');
 assert.ok(culture.includes("slug: 'le-riz-symbole-de-vie-au-cambodge'"), 'Cultural target missing');
@@ -56,6 +57,7 @@ for (const slug of ['curry-poulet-khmer', 'nom-krob-totim', 'samla-mchou-yuon'])
 }
 assert.ok(sitemapSource.includes('restoredRecipes.map'), 'Sitemap missing restored recipes');
 assert.ok(index.includes('restoredRecipes.map'), 'Catalog missing historical recipe links');
+assert.ok(read('src/data/recipes.ts').includes("slug: 'nataing'"), 'Nataing missing from the shared recipe model');
 
 if (existsSync('dist/')) {
   assert.ok(existsSync('dist/.htaccess'), 'Compiled Apache redirect file missing');
@@ -68,10 +70,12 @@ if (existsSync('dist/')) {
     'dist/recettes/curry-poulet-khmer/index.html',
     'dist/recettes/nom-krob-totim/index.html',
     'dist/recettes/samla-mchou-yuon/index.html',
+    'dist/recettes/nataing/index.html',
     'dist/culture/le-riz-symbole-de-vie-au-cambodge/index.html'
   ]) assert.ok(existsSync(file), `Missing destination after build: ${file}`);
   const sitemap = read('dist/sitemap.xml');
+  assert.ok(sitemap.includes('/recettes/nataing/'), 'Sitemap missing Nataing');
   for (const slug of ['curry-poulet-khmer', 'nom-krob-totim', 'samla-mchou-yuon'])
     assert.ok(sitemap.includes(`/recettes/${slug}/`), `Sitemap missing: ${slug}`);
 }
-console.log('PASS: five one-hop historical redirects, canonical host and protocol, 3 recipes and build outputs');
+console.log('PASS: historical redirects, canonical host and protocol, restored recipes and build outputs');
