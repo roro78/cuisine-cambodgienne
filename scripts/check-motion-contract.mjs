@@ -169,6 +169,10 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /\.mt-js \.mt-dish-cards \{ top: clamp\(8\.5rem, 26svh, 14rem\); \}/);
   assert.match(css, /\.mt-js \.mt-table \.mt-dish-cards \{ top: 30\.5svh; \}/);
   assert.match(css, /\.mt-table \.mt-progress \{ top: calc\(30\.5svh - 2\.4rem\); \}/);
+  // Red buttons everywhere (Ro, 2026-12-16): every homepage CTA
+  // is prototype chili #e23b22 with white text, outline variants
+  // included; saffron stays for accents only.
+  assert.match(css, /\.mt-pill,\s*\.mt-pill--outline,\s*\.mt-pill--outline-dark,\s*\.mt-pill--chili,\s*\.mt-dish-cta \{[^}]*background: #e23b22;[^}]*color: #fff;/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');

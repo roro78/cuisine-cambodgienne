@@ -29,12 +29,12 @@ export function initNavigation() {
     const panelAnim = dialog.animate(
       open
         ? [
-            { transform: 'translate3d(0,2.5rem,0)', opacity: 0 },
+            { transform: 'translate3d(0,1rem,0)', opacity: 0 },
             { transform: 'translate3d(0,0,0)', opacity: 1 },
           ]
         : [
             { transform: 'translate3d(0,0,0)', opacity: 1 },
-            { transform: 'translate3d(0,2rem,0)', opacity: 0 },
+            { transform: 'translate3d(0,1rem,0)', opacity: 0 },
           ],
       { duration, easing, fill: 'both' }
     );
@@ -64,8 +64,20 @@ export function initNavigation() {
     if (!menu || menu.open || animating || desktopQuery.matches) return;
     animating = true;
     const generation = ++animationGeneration;
+    // État initial posé AVANT l'ouverture : le panneau plein écran
+    // couvre le header dès la première frame, sans flash à l'état
+    // final ni passage sous la barre (bug signalé par Ro).
+    if (dialog && !reducedMotion.matches && typeof dialog.animate === 'function') {
+      dialog.style.opacity = '0';
+      dialog.style.transform = 'translate3d(0,1rem,0)';
+      if (backdrop) backdrop.style.opacity = '0';
+    }
     menu.open = true;
-    void animatePanel(true).then(() => { if (generation === animationGeneration) animating = false; });
+    void animatePanel(true).then(() => {
+      if (dialog) { dialog.style.opacity = ''; dialog.style.transform = ''; }
+      if (backdrop) backdrop.style.opacity = '';
+      if (generation === animationGeneration) animating = false;
+    });
   };
   const closeMenuAnimated = (refocus = true) => {
     if (!menu?.open) return;

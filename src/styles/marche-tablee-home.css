@@ -643,3 +643,22 @@ html:not(.mt-js) .mt-progress { display: none; }
   .mt-js .mt-table .mt-dish-cards { top: 30.5svh; }
   .mt-table .mt-progress { top: calc(30.5svh - 2.4rem); }
 }
+
+/* Boutons rouges partout (Ro, 2026-12-16) : tous les CTA de
+   l'accueil en rouge prototype #e23b22, texte blanc — primaires,
+   secondaires outline et cartes plats. Le safran reste réservé
+   aux accents : numéros, italiques, points, mot contour. */
+.mt-pill,
+.mt-pill--outline,
+.mt-pill--outline-dark,
+.mt-pill--chili,
+.mt-dish-cta {
+  background: #e23b22;
+  color: #fff;
+  border: 1.5px solid #e23b22;
+}
+.mt-pill:hover,
+.mt-pill--outline:hover,
+.mt-pill--outline-dark:hover,
+.mt-pill--chili:hover,
+.mt-dish-cta:hover { background: #c92f1a; border-color: #c92f1a; }

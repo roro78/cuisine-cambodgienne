@@ -192,6 +192,12 @@ if (!header.includes('class="mobile-menu-close" type="button" aria-label="Fermer
     !navigation.includes("closeButton?.removeEventListener('click', closeMenu)")) {
   failures.push('Modal mobile drawer must have an accessible in-dialog close button in the focus cycle');
 }
+if (!header.includes('aria-label="Fermer le menu"><span aria-hidden="true">×</span></button>') ||
+    header.includes('>Fermer <span') ||
+    !globalStyles.includes('.mobile-menu-panel{\n  inset:0;z-index:90;') ||
+    !navigation.includes("dialog.style.opacity = '0'")) {
+  failures.push('Mobile menu must be fullscreen above the header from the first frame, with a single cross close button');
+}
 if (!globalStyles.includes('.mobile-menu summary:focus-visible{outline:3px solid #49351f') ||
     !globalStyles.includes('.site-nav[data-site-header].is-overlay-top .mobile-menu summary:focus-visible') ||
     !globalStyles.includes('.mobile-menu-close:focus-visible')) {
