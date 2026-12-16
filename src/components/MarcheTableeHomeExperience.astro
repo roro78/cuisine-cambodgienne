@@ -112,10 +112,14 @@ const dishes = [
         </ul>
         <div class="mt-palette-end" data-mt-fade="in:0.82:0.90">
           <p class="mt-accroche">Six aromates, une planche, un mortier : c’est là que <b>tout commence.</b></p>
-          <p>Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
+          {/* Paragraphe SEO conservé dans le DOM mais plus affiché :
+              les étiquettes nomment déjà les six aromates sur la
+              planche, le répéter en texte visible alourdissait la
+              section (décision propriétaire 2026-12-16). Le lien
+              glossaire reste dans le header et le footer. */}
+          <p class="mt-visually-hidden">Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
           <div class="mt-actions">
             <a class="mt-pill mt-pill--chili mt-pill--punch" href="/ingredients/">Rencontrer les parfums <span aria-hidden="true">→</span></a>
-            <a class="mt-pill mt-pill--outline-dark" href="/glossaire/">Ouvrir le glossaire des saveurs</a>
           </div>
         </div>
       </div>
