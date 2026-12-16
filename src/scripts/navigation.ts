@@ -13,10 +13,16 @@ export function initNavigation() {
   // le <details> natif affichait/masquait d'un coup (saccade), le fond
   // apparaissait sans fondu et la fermeture n'était pas animée.
   let animating = false;
+  let animationGeneration = 0;
   const animatePanel = (open: boolean): Promise<void> => {
     if (!dialog || reducedMotion.matches || typeof dialog.animate !== 'function') {
       return Promise.resolve();
     }
+    // Interruption possible (Échap pendant l'ouverture) : annuler
+    // l'animation en cours au lieu de bloquer la fermeture.
+    dialog.getAnimations().forEach((a) => a.cancel());
+    backdrop?.getAnimations().forEach((a) => a.cancel());
+    dialog.querySelector('nav')?.getAnimations().forEach((a) => a.cancel());
     const easing = 'cubic-bezier(.22,1,.36,1)';
     const duration = open ? 420 : 300;
     dialog.style.willChange = 'transform, opacity';
@@ -57,13 +63,16 @@ export function initNavigation() {
   const openMenu = () => {
     if (!menu || menu.open || animating || desktopQuery.matches) return;
     animating = true;
+    const generation = ++animationGeneration;
     menu.open = true;
-    void animatePanel(true).then(() => { animating = false; });
+    void animatePanel(true).then(() => { if (generation === animationGeneration) animating = false; });
   };
   const closeMenuAnimated = (refocus = true) => {
-    if (!menu?.open || animating) return;
+    if (!menu?.open) return;
     animating = true;
+    const generation = ++animationGeneration;
     void animatePanel(false).then(() => {
+      if (generation !== animationGeneration) return;
       menu.open = false;
       animating = false;
       if (refocus && !desktopQuery.matches) summary?.focus({ preventScroll: true });
