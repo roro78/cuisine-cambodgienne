@@ -9,6 +9,7 @@ interface Props {
   imageAlt?: string;
   noindex?: boolean;
   preloadFonts?: string[];
+  preloadImage?: string;
 }
 
 const {
@@ -17,7 +18,8 @@ const {
   image,
   imageAlt = 'Cuisine cambodgienne',
   noindex = false,
-  preloadFonts = []
+  preloadFonts = [],
+  preloadImage
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
@@ -69,6 +71,7 @@ const webpageSchema = {
 <meta name="twitter:description" content={description} />
 {imageURL && <meta name="twitter:image" content={imageURL} />}
 
+{preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high" />}
 {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <link rel="canonical" href={canonicalURL} />
 <title>{title}</title>

@@ -314,6 +314,7 @@ export function initMarcheTableeMotion(): void {
   // de rafraîchissement de l'écran.
   let rafId = 0;
   let lastTimestamp = 0;
+  let firstLoop = true;
   const loop = (timestamp: number): void => {
     rafId = 0;
     const dt = lastTimestamp ? Math.min(100, timestamp - lastTimestamp) : 16;
@@ -336,6 +337,9 @@ export function initMarcheTableeMotion(): void {
       }
       const travel = Math.max(1, rect.height - viewport);
       act.target = clamp01(-rect.top / travel);
+      // Première passe : progression calée d'emblée sur la position
+      // réelle, aucun lerp depuis 0 qui montrerait un état faux.
+      if (firstLoop) act.smoothed = act.target;
       const delta = act.target - act.smoothed;
       if (Math.abs(delta) > 0.0005) act.direction = delta > 0 ? 1 : -1;
       if (Math.abs(delta) > 0.0001) {
@@ -347,10 +351,25 @@ export function initMarcheTableeMotion(): void {
       updateCopy(act, act.smoothed);
       if (act.needsDraw) stillMoving = true;
     }
+    firstLoop = false;
     if (stillMoving) requestLoop();
     else lastTimestamp = 0;
   };
+  const progressBar = wrap.querySelector<HTMLElement>('[data-mt-progressbar]');
+  const heroSteps = Array.from(wrap.querySelectorAll<HTMLElement>('.mt-hero-steps i'));
+  const updateChrome = (): void => {
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+    }
+    if (heroSteps.length && acts[0]) {
+      const p = acts[0].smoothed;
+      const active = p < 0.16 ? 0 : p < 0.42 ? 1 : p < 0.62 ? 2 : 3;
+      heroSteps.forEach((dot, i) => dot.classList.toggle('is-on', i === active));
+    }
+  };
   const requestLoop = (): void => {
+    updateChrome();
     if (!rafId) rafId = window.requestAnimationFrame(loop);
   };
 

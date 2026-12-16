@@ -80,7 +80,7 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /\.mt-js \.mt-label \{[^}]*visibility: hidden; pointer-events: none;/);
   assert.equal((experience.match(/href: '\/ingredients\/kroeung\/'/g) || []).length, 6);
   // Palette title leaves before the act ends.
-  assert.match(experience, /data-mt-fade="inout:0\.28:0\.40:0\.97:1"/);
+  assert.match(experience, /data-mt-fade="inout:0\.28:0\.40:0\.74:0\.84"/);
   // Prototype fidelity: Anton display, Cormorant italic accents,
   // Archivo body, loaded on the homepage; mortar one huge word.
   assert.match(css, /@font-face \{ font-family: Anton/);
@@ -99,6 +99,18 @@ if (home.includes('V17HomeExperience')) {
   assert.match(experience, /class="mt-outline-word"[^>]*>Partage</);
   assert.match(css, /noto-serif-khmer-600\.woff2/);
   assert.match(css, /\.mt-dish-cta \{ background: #e23b22/);
+  // Hero title visible at arrival, progression 0, without JS or scroll:
+  // visible by default in CSS, late fade-out only, no scroll restoration
+  // landing past the fade (capture Ro 2026-12-16, bowl without title).
+  assert.match(experience, /mt-copy--hero" data-mt-fade="out:0\.16:0\.32"/);
+  // Prototype exhaustive restoration: nav pill, outline words, act
+  // titles, hero final caption, steam, marquee, steps, progress bar.
+  for (const needle of ['mt-navpill', 'mt-progressbar', 'Cambodge</div>', 'Kuy teav</div>', 'Parfums</div>', 'Acte II', 'LE BALLET', 'TOUT RETOMBE', 'Cuisiner le kuy teav', 'mt-steam', 'direction le marché', 'mt-marquee', 'mt-hero-steps', 'tout commence', 'Le mortier les attend', 'sucre de palme prennent le relais', 'soleil se lève']) {
+    assert.ok(experience.includes(needle), `Missing prototype element: ${needle}`);
+  }
+  assert.match(css, /\.mt-copy--hero \{ opacity: 1; visibility: visible;/);
+  assert.match(experience, /history\.scrollRestoration = 'manual'/);
+  assert.match(script, /if \(firstLoop\) act\.smoothed = act\.target;/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');
