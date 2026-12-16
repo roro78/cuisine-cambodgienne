@@ -935,6 +935,8 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
       await menu.locator('summary').click();
       assert.equal(await menu.evaluate(el=>el.open),true);
       await page.keyboard.press('Escape');
+      // Fermeture animée (WAAPI) : attendre la fin avant de vérifier.
+      await page.waitForFunction(()=>!document.querySelector('[data-mobile-menu]').open,null,{timeout:3000});
       assert.equal(await menu.evaluate(el=>el.open),false);
     }
     if(noJs){
