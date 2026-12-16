@@ -617,3 +617,20 @@ html:not(.mt-js) .mt-progress { display: none; }
     linear-gradient(to bottom, rgba(10,16,44,.4), rgba(10,16,44,0) 34%),
     linear-gradient(to top, rgba(24,10,2,.7), rgba(24,10,2,0) 38%);
 }
+/* Sans dégradé de bas de section (Ro, 2026-12-16) : aucun voile vert
+   (ni brun) en bas des actes — hero, marché/palette, mortier,
+   comptoir, desserts, finale. Restent les dégradés du haut, utiles
+   aux titres, et les fondus de jonction entre actes (opacité des
+   scènes). Lisibilité des textes du bas : ombres portées, pas de voile. */
+.mt-shade--bottom,
+.mt-hero .mt-shade--bottom { background: none; }
+.mt-js .mt-table-actions { background: none; }
+.mt-shade--dessert {
+  background: linear-gradient(to bottom, rgba(26,12,2,.86), rgba(26,12,2,.28) 34%, rgba(26,12,2,0) 48%);
+}
+.mt-shade--finale {
+  background: linear-gradient(to bottom, rgba(10,16,44,.4), rgba(10,16,44,0) 34%);
+}
+.mt-copy--bottom, .mt-table-invitation, .mt-scroll-hint, .mt-progress {
+  text-shadow: 0 1px 3px rgba(6,26,17,.85), 0 2px 18px rgba(6,26,17,.65);
+}

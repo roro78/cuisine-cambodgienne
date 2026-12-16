@@ -125,6 +125,10 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /\.mt-copy--hero \{ opacity: 1; visibility: visible;/);
   assert.match(experience, /history\.scrollRestoration = 'manual'/);
   assert.match(script, /if \(firstLoop\) act\.smoothed = act\.target;/);
+  // No bottom-of-section gradient veil (Ro, 2026-12-16): bottom
+  // shades and table-actions background removed on every act.
+  assert.match(css, /\.mt-shade--bottom,\s*\.mt-hero \.mt-shade--bottom \{ background: none; \}/);
+  assert.match(css, /\.mt-js \.mt-table-actions \{ background: none; \}/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');
