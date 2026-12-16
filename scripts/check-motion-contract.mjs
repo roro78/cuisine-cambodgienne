@@ -48,9 +48,15 @@ if (home.includes('V17HomeExperience')) {
   for (const text of ['LE CAMBODGE', 'TOUT PART DES', 'UNE PALETTE', 'COUPER.', 'LE GOÛT', 'DES DESSERTS', 'CUISINEZ, PARTAGEZ']) {
     assert.ok(experience.includes(text), `Missing SEO heading: ${text}`);
   }
-  for (const href of ['/recettes/', '/ingredients/', '/glossaire/', '/apprendre/', '/recettes/chek-ktis/', '/culture/construire-repas-cambodgien/']) {
+  for (const href of ['/recettes/', '/ingredients/', '/apprendre/', '/recettes/chek-ktis/', '/culture/construire-repas-cambodgien/']) {
     assert.ok(experience.includes(`href="${href}"`), `Missing link: ${href}`);
   }
+  // Glossary link lives in header/footer (ghost CTA removed from the
+  // palette section, Ro 2026-12-16).
+  const header = fs.readFileSync('src/components/SiteHeader.astro', 'utf8');
+  const footer = fs.readFileSync('src/components/SiteFooter.astro', 'utf8');
+  assert.ok(header.includes('href="/glossaire/"'), 'Missing glossary link in header');
+  assert.ok(footer.includes('href="/glossaire/"'), 'Missing glossary link in footer');
   for (const slug of ['amok-trey', 'lok-lak', 'num-banh-chok', 'prahok-ktis']) {
     assert.ok(experience.includes(`slug: '${slug}'`), `Missing dish: ${slug}`);
   }
@@ -91,6 +97,13 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /\.mt-palette-end \{[^}]*top: 0; bottom: auto; background: none;/);
   assert.match(experience, /UNE PALETTE <em>d’ingrédients<\/em> D’EXCEPTION/);
   assert.equal((experience.match(/<svg width=\{item\.w\}/g) || []).length, 1);
+  // Palette end panel lightened (Ro, 2026-12-16): hook + one CTA only.
+  // SEO paragraph stays in the DOM visually-hidden (labels already name
+  // the six aromatics); glossary ghost CTA removed from this section
+  // (link remains in header/footer).
+  assert.match(experience, /class="mt-visually-hidden">Citronnelle, galanga, combava, piment, poivre de Kampot/);
+  assert.doesNotMatch(experience, /Ouvrir le glossaire des saveurs/);
+  assert.match(css, /\.mt-visually-hidden \{[^}]*clip-path: inset\(50%\);/);
   // Prototype fidelity: Anton display, Cormorant italic accents,
   // Archivo body, loaded on the homepage; mortar one huge word.
   assert.match(css, /@font-face \{ font-family: Anton/);

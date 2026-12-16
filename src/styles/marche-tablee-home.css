@@ -634,3 +634,11 @@ html:not(.mt-js) .mt-progress { display: none; }
 .mt-copy--bottom, .mt-table-invitation, .mt-scroll-hint, .mt-progress {
   text-shadow: 0 1px 3px rgba(6,26,17,.85), 0 2px 18px rgba(6,26,17,.65);
 }
+/* Allègement acte palette (Ro, 2026-12-16) : le paragraphe SEO reste
+   dans le DOM (lecteurs d'écran, indexation) sans s'afficher sur la
+   planche ; panneau final = accroche + un seul CTA. */
+.mt-visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  padding: 0; overflow: hidden; clip: rect(0 0 0 0);
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
