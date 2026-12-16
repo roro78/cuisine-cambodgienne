@@ -90,6 +90,15 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /font-family: 'Cormorant Garamond'/);
   assert.match(css, /\.mt-js \.mt-gesture-words \{[^}]*17vw/);
   assert.doesNotMatch(css, /\.mt-seq \{[^}]*transition: opacity/);
+  // Prototype counter: Khmer dish names top-right of each card,
+  // outline word, chili CTA (capture Ro 2026-12-16).
+  for (const khmer of ['អាម៉ុកត្រី', 'ឡុកឡាក់', 'នំបញ្ចុក', 'ប្រហុកខ្ទិះ']) {
+    assert.ok(experience.includes(khmer), `Missing Khmer dish name: ${khmer}`);
+  }
+  assert.match(experience, /class="mt-dish-khmer" lang="km"/);
+  assert.match(experience, /class="mt-outline-word"[^>]*>Partage</);
+  assert.match(css, /noto-serif-khmer-600\.woff2/);
+  assert.match(css, /\.mt-dish-cta \{ background: #e23b22/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');
