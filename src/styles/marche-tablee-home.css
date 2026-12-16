@@ -477,21 +477,11 @@ html:not(.mt-js) .mt-progress { display: none; }
 }
 
 /* Restauration prototype exhaustive (sources index.html, captures Ro
-   16/12) : barre de progression, pilule rubriques, mots contour,
+   16/12) : barre de progression, mots contour,
    titres d'actes animés, caption finale hero, vapeur, marquee,
    points verticaux, liaisons, CTA chili/punch. */
 .mt-progressbar { position: fixed; inset: 0 auto auto 0; height: 4px; width: 100%; z-index: 95; background: rgba(255,243,220,.14); }
 .mt-progressbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffb52e, #e23b22); }
-.mt-navpill {
-  position: fixed; z-index: 70; top: calc(84px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
-  display: flex; align-items: center; justify-content: space-between; gap: 2px;
-  width: min(720px, calc(100vw - 14px)); padding: 5px; border-radius: 999px;
-  background: rgba(9,32,21,.88); border: 1px solid rgba(255,243,220,.22);
-  box-shadow: 0 18px 40px rgba(0,0,0,.28);
-}
-.mt-navpill a { color: #fff3dc; text-decoration: none; font-weight: 700; font-size: .74rem; padding: 11px 7px; border-radius: 999px; white-space: nowrap; min-height: 40px; display: inline-flex; align-items: center; }
-.mt-navpill a:hover, .mt-navpill a:active { background: #fff3dc; color: var(--mt-green); }
-@media (min-width: 641px) { .mt-navpill a { font-size: .8rem; padding: 11px 12px; } }
 .mt-js [data-mt-fade^="in"] { opacity: 0; visibility: hidden; }
 .mt-pill--chili { background: #e23b22; color: #fff; }
 .mt-pill--punch { min-height: 60px; padding: 16px 30px; font-size: clamp(1.02rem, 4.2vw, 1.3rem); box-shadow: 0 24px 50px rgba(226,59,34,.35); }
@@ -548,6 +538,5 @@ html:not(.mt-js) .mt-progress { display: none; }
 }
 /* Perf Lighthouse mobile : peinture initiale allégée, design inchangé. */
 .mt-marquee-track { animation-delay: 1.4s; }
-.mt-navpill { box-shadow: 0 8px 24px rgba(0,0,0,.22); }
 .mt-outline--cambodge, .mt-outline--kuy, .mt-outline--parfums { will-change: opacity; }
 .mt-palette, .mt-mortar, .mt-table, .mt-desserts, .mt-finale { content-visibility: auto; }
