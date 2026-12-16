@@ -637,11 +637,16 @@ html:not(.mt-js) .mt-progress { display: none; }
 /* Cartes plats descendues (Ro, 2026-12-16) : elles étaient collées
    au titre « LE GOÛT du partage. ». Mobile 27svh → 30.5svh,
    progression juste au-dessus de la carte, hors du titre ;
-   desktop 24svh → 26svh. Cadrage comptoir inchangé. */
-.mt-js .mt-dish-cards { top: clamp(8.5rem, 26svh, 14rem); }
+   desktop 24svh → 26svh. Cadrage comptoir inchangé.
+   Deuxième descente (Ro, 2026-12-17) : 30.5svh ne suffisait pas,
+   le compteur touchait encore la fin de « du partage. » — carte ET
+   compteur descendus d'un cran franc ensemble : mobile 37.5svh,
+   compteur solidaire juste au-dessus ; desktop 32svh. */
+.mt-js .mt-dish-cards { top: clamp(8.5rem, 32svh, 17rem); }
+.mt-table .mt-progress { top: calc(clamp(8.5rem, 32svh, 17rem) - 2.4rem); }
 @media (max-width: 760px) {
-  .mt-js .mt-table .mt-dish-cards { top: 30.5svh; }
-  .mt-table .mt-progress { top: calc(30.5svh - 2.4rem); }
+  .mt-js .mt-table .mt-dish-cards { top: 37.5svh; }
+  .mt-table .mt-progress { top: calc(37.5svh - 2.4rem); }
 }
 
 /* Boutons rouges partout (Ro, 2026-12-16) : tous les CTA de
