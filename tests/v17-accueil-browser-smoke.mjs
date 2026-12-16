@@ -1116,8 +1116,18 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
             await scrollTableTo(.05);
             await homePage.waitForTimeout(700);
             assert.match(await homePage.locator('.mt-table .mt-dish-card.is-active h3').innerText(),/amok trey/i);
-            assert.equal(await homePage.locator('.mt-table .mt-copy--top').evaluate(el=>getComputedStyle(el).visibility),'hidden',
-              'The raised recipe card must not overlap the scene introduction');
+            // Prototype: section title stays visible above the card,
+            // Khmer dish name top-right, no overlap between them.
+            assert.equal(await homePage.locator('.mt-table .mt-copy--top').evaluate(el=>getComputedStyle(el).visibility),'visible',
+              'Prototype table title must stay visible above the dish card');
+            assert.match(await homePage.locator('.mt-table .mt-dish-card.is-active .mt-dish-khmer').innerText(),/អាម៉ុកត្រី/,
+              'Khmer dish name must render on the active card');
+            const titleCardGap=await homePage.locator('.mt-table').evaluate(act=>{
+              const title=act.querySelector('.mt-copy--top').getBoundingClientRect();
+              const card=act.querySelector('.mt-dish-card.is-active').getBoundingClientRect();
+              return card.top-title.bottom;
+            });
+            assert.ok(titleCardGap>=-4,'Dish card must not overlap the section title: '+titleCardGap);
           }
         } finally { await homePage.close(); }
       }
