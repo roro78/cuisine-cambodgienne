@@ -15,13 +15,15 @@ import '../styles/marche-tablee-home.css';
 // Séquences de frames WebP sur canvas (le seek vidéo saccade sur mobile) :
 // public/images/cuisine/accueil-frames/ (voir docs/ACCUEIL-FILMS.md).
 
+// Étiquettes du prototype : noms minuscules italiques, flèches courbes
+// fines dessinées en SVG, positions relevées sur les sources validées.
 const aromatics = [
-  { name: 'Citronnelle', href: '/ingredients/kroeung/', x: 14, y: 62 },
-  { name: 'Galanga', href: '/ingredients/kroeung/', x: 30, y: 68 },
-  { name: 'Curcuma frais', href: '/ingredients/kroeung/', x: 46, y: 62 },
-  { name: 'Combava', href: '/ingredients/kroeung/', x: 62, y: 68 },
-  { name: 'Ail', href: '/ingredients/kroeung/', x: 77, y: 62 },
-  { name: 'Échalotes', href: '/ingredients/kroeung/', x: 90, y: 68 },
+  { name: 'citronnelle', href: '/ingredients/kroeung/', x: 14, y: 74, w: 34, h: 52, d: 'M28 2 C 21 20, 14 32, 8 45 M8 45 l-1 -8 M8 45 l8 -2', cls: 'mt-label--first' },
+  { name: 'galanga', href: '/ingredients/kroeung/', x: 25, y: 71, w: 30, h: 80, d: 'M6 2 C 18 26, 21 48, 18 73 M18 73 l-8 -3 M18 73 l1 -9', cls: '' },
+  { name: 'curcuma', href: '/ingredients/kroeung/', x: 38, y: 73, w: 32, h: 52, d: 'M24 2 C 17 20, 12 32, 9 45 M9 45 l-1 -8 M9 45 l8 -2', cls: '' },
+  { name: 'combava', href: '/ingredients/kroeung/', x: 54, y: 71, w: 30, h: 80, d: 'M24 2 C 12 26, 9 48, 12 73 M12 73 l8 -3 M12 73 l-1 -9', cls: '' },
+  { name: 'ail', href: '/ingredients/kroeung/', x: 68, y: 70, w: 28, h: 52, d: 'M6 2 C 11 20, 15 32, 17 45 M17 45 l-7.5 -3 M17 45 l2.5 -8', cls: '' },
+  { name: 'échalote', href: '/ingredients/kroeung/', x: 83, y: 71, w: 32, h: 80, d: 'M7 2 C 18 26, 22 48, 20 73 M20 73 l-8 -2.5 M20 73 l.5 -9', cls: 'mt-label--last' },
 ];
 
 const dishes = [
@@ -87,7 +89,7 @@ const dishes = [
     <section class="mt-act mt-palette" data-mt-act data-mt-scroll="640" aria-labelledby="mt-market-title">
       <div class="mt-stage">
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-aromates-planche-poster-540.webp" alt="Étal de marché cambodgien : fruits du dragon, ramboutans, mangoustans, longanes, fruit du palmier et aromates du kroeung au premier plan" loading="lazy" decoding="async" />
-        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/aromates-planche/" data-frames="179" data-zoom="1.18" data-focus-y="0.66" aria-hidden="true"></canvas>
+        <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/aromates-planche/" data-frames="179" data-frame-end="0.62" aria-hidden="true"></canvas>
         <div class="mt-shade mt-shade--bottom" data-mt-fade="out:0.15:0.30" aria-hidden="true"></div>
         <div class="mt-shade mt-shade--top" data-mt-fade="in:0.24:0.40" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--bottom" data-mt-fade="out:0.15:0.27">
@@ -96,19 +98,19 @@ const dishes = [
           <p>Les marchés, les épices, les herbes fraîches : autant de parfums à apprivoiser.</p>
         </div>
         <div class="mt-outline-word mt-outline--parfums" data-mt-fade="inout:0.34:0.48:0.66:0.76" aria-hidden="true">Parfums</div>
-        <div class="mt-copy mt-copy--top" data-mt-fade="inout:0.28:0.40:0.64:0.74">
+        <div class="mt-copy mt-copy--top mt-palette-head" data-mt-fade="inout:0.28:0.40:0.76:0.84">
           <p class="mt-kicker mt-kicker--sub">Des parfums uniques</p>
-          <h2 id="mt-palette-title">UNE PALETTE <em>D’INGRÉDIENTS</em> D’EXCEPTION</h2>
+          <h2 id="mt-palette-title">UNE PALETTE <em>d’ingrédients</em> D’EXCEPTION</h2>
           <p class="mt-liaison">Au marché, on choisit à l’œil et au nez. Ces six aromates quittent l’étal : ce sont eux qui feront le kroeung.</p>
         </div>
         <ul class="mt-labels" aria-label="Les six aromates du kroeung jaune">
           {aromatics.map((item) => (
-            <li class="mt-label" style={`--x:${item.x}%;--y:${item.y}%`}>
-              <a href={item.href}><span class="mt-label-line" aria-hidden="true"></span>{item.name}</a>
+            <li class={`mt-label ${item.cls}`} style={`--x:${item.x}%;--y:${item.y}%`}>
+              <a href={item.href}><span class="mt-label-name">{item.name}</span><svg width={item.w} height={item.h} viewBox={`0 0 ${item.w} ${item.h}`} aria-hidden="true"><path d={item.d} /></svg></a>
             </li>
           ))}
         </ul>
-        <div class="mt-palette-end" data-mt-fade="in:0.80:0.90">
+        <div class="mt-palette-end" data-mt-fade="in:0.82:0.90">
           <p class="mt-accroche">Six aromates, une planche, un mortier : c’est là que <b>tout commence.</b></p>
           <p>Citronnelle, galanga, combava, piment, poivre de Kampot… Chaque ingrédient a sa place dans cet équilibre de saveurs.</p>
           <div class="mt-actions">
@@ -184,7 +186,7 @@ const dishes = [
       <div class="mt-stage">
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-desserts-chek-ktis-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/desserts-chek-ktis/" data-frames="61" aria-hidden="true"></canvas>
-        <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
+        <div class="mt-shade mt-shade--dessert" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--top mt-dessert-head" data-mt-fade="out:0.52:0.68">
           <p class="mt-kicker">04 — Les douceurs</p>
           <h2 id="mt-dessert-title">DES DESSERTS <em>TOUT EN FINESSE.</em></h2>
@@ -204,7 +206,7 @@ const dishes = [
       <div class="mt-stage">
         <img class="mt-media mt-poster" src="/images/cuisine/accueil-angkor-aube-poster-540.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <canvas class="mt-media mt-seq" data-mt-seq data-base="/images/cuisine/accueil-frames/angkor-aube/" data-frames="240" aria-hidden="true"></canvas>
-        <div class="mt-shade mt-shade--bottom" aria-hidden="true"></div>
+        <div class="mt-shade mt-shade--finale" aria-hidden="true"></div>
         <div class="mt-copy mt-copy--top mt-finale-head" data-mt-fade="in:0.30:0.50">
           <p class="mt-kicker">05 — À vous de jouer</p>
           <h2 id="mt-finale-title">CUISINEZ, PARTAGEZ, <em>VOYAGEZ.</em></h2>
