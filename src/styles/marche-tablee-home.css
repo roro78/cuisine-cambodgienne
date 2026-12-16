@@ -544,5 +544,5 @@ html:not(.mt-js) .mt-progress { display: none; }
   .mt-act-title, .mt-final-caption, .mt-palette-end { position: relative; top: auto; }
 }
 @media (max-width: 760px) {
-  .mt-table-head .mt-liaison, .mt-table-head .mt-pill { display: none; }
+  .mt-table-head .mt-liaison, .mt-table-head .mt-pill, .mt-table-head .mt-table-lead { display: none; }
 }
