@@ -1129,10 +1129,16 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
             await scrollTableTo(.93);
             await waitForTableActions(false,true);
             // Wait until the motion loop has applied the junction state
-            // for this scroll position (panel exit factor 0.8 at 0.93),
-            // otherwise the hit test races the previous position's styles.
+            // for this scroll position (panel exit factor 0.8 at 0.93)
+            // and the invitation's own smoothed fade has converged past
+            // its pointer-events threshold, otherwise the hit test races
+            // the previous position's styles.
             await homePage.waitForFunction(()=>
               Number(getComputedStyle(document.querySelector('.mt-table-actions')).opacity)>0.5);
+            await homePage.waitForFunction(()=>{
+              const style=getComputedStyle(document.querySelector('.mt-table-invitation'));
+              return Number(style.opacity)>0.5 && style.pointerEvents!=='none';
+            });
             const invitationHit=await homePage.evaluate(()=>{
               const link=document.querySelector('.mt-table-invitation a');
               const rect=link.getBoundingClientRect();
