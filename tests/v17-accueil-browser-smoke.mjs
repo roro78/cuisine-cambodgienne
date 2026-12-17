@@ -1114,7 +1114,28 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
             await waitForTableActions(false,true);
             const invitationLink=homePage.locator('.mt-table-invitation a');
             assert.equal(await invitationLink.getAttribute('href'),'/culture/construire-repas-cambodgien/');
-            await invitationLink.click({trial:true});
+            // Ro 2026-12-17: the counter end panel exits as the dessert
+            // act enters (data-mt-exit-next), so a locator trial click is
+            // no longer meaningful here — Playwright scrolls the link
+            // into view, which moves into the junction where the panel
+            // is already gone by design. Hit-test the link in place at
+            // the end of the table act instead, then assert the panel
+            // really is out (opacity 0, no pointer events) mid-junction.
+            const invitationHit=await homePage.evaluate(()=>{
+              const link=document.querySelector('.mt-table-invitation a');
+              const rect=link.getBoundingClientRect();
+              const hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+              return hit===link || link.contains(hit);
+            });
+            assert.ok(invitationHit,'Invitation link must receive the hit at the end of the table act');
+            await scrollTableTo(1.25);
+            await homePage.waitForFunction(()=>{
+              const actions=document.querySelector('.mt-table-actions');
+              const style=getComputedStyle(actions);
+              return Number(style.opacity)<=0.01 && style.pointerEvents==='none';
+            });
+            await scrollTableTo(.99);
+            await waitForTableActions(false,true);
             await fs.mkdir('artifacts',{recursive:true});
             await homePage.screenshot({path:'artifacts/v17-accueil-table-'+width+'.png'});
             await scrollTableTo(.05);
