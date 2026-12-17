@@ -1128,6 +1128,11 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
             // panel really is out (opacity 0, no pointer events) at 1.25.
             await scrollTableTo(.93);
             await waitForTableActions(false,true);
+            // Wait until the motion loop has applied the junction state
+            // for this scroll position (panel exit factor 0.8 at 0.93),
+            // otherwise the hit test races the previous position's styles.
+            await homePage.waitForFunction(()=>
+              Number(getComputedStyle(document.querySelector('.mt-table-actions')).opacity)>0.5);
             const invitationHit=await homePage.evaluate(()=>{
               const link=document.querySelector('.mt-table-invitation a');
               const rect=link.getBoundingClientRect();
