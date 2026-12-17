@@ -21,6 +21,7 @@ import '../../styles/v17-recipe-generated.css';
 import '../../styles/v17-generated-recipes.css';
 import '../../styles/v18-recipe-crosslinks.css';
 import '../../styles/v19-premium-pages.css';
+import '../../styles/recipe-charte.css';
 
 export function getStaticPaths() {
   return recipes.map((recipe: Recipe) => ({
@@ -113,6 +114,7 @@ const recipeSchema = {
 
   <main class="recipe-v15 recipe-v16" data-generated-artwork={(recipe.image?.includes('-genere.webp') || (recipe.image?.includes('/v18-') || recipe.image?.includes('/v19-'))) ? 'true' : undefined}>
     <section class="recipe-v15-hero">
+      <span class="recipe-outline-word" aria-hidden="true">{recipe.title.split(' ')[0]}</span>
       <div class="recipe-v15-hero-copy" data-reveal="up">
         <p class="eyebrow">Recette cambodgienne · {recipe.category}</p>
         <h1>{recipe.title}</h1>
