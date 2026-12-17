@@ -54,9 +54,22 @@ if (!culture.includes('Carnets du Cambodge') || !culture.includes('Des marchés 
   failures.push('Culture page must keep the Carnets editorial identity');
 }
 
-if (!about.includes('Une recette claire, avec de la place pour les variantes.') || !about.includes('Ce qui nous tient à cœur')) {
-  failures.push('About page must keep the V16 editorial method and boundaries');
-}
+const aboutRequired = [
+  'À propos de Cuisine du Cambodge',
+  'Cuisine du Cambodge est un site en français entièrement consacré à la cuisine cambodgienne.',
+  'Il a été créé parce que cette cuisine est très peu présente sur le web francophone, alors qu’elle a ses plats, ses ingrédients et ses techniques bien à elle.',
+  'Le site propose des recettes cambodgiennes détaillées, un glossaire des ingrédients, des ateliers pour apprendre les gestes, et des carnets sur la culture culinaire du pays.',
+  'Les recettes sont adaptées aux produits que l’on trouve en France. Quand un ingrédient est difficile à trouver, un remplacement est proposé et expliqué.',
+  'Par où commencer ?',
+  'Voir les crédits photo →'
+];
+aboutRequired.forEach((text) => {
+  if (!about.includes(text)) failures.push('About page missing validated text: ' + text);
+});
+const aboutRemoved = ['Le point de départ', 'Les trois piliers du projet', 'Notre façon de faire', 'Ce qui nous tient à cœur', 'Le Cambodge se transmet aussi à table.'];
+aboutRemoved.forEach((text) => {
+  if (about.includes(text)) failures.push('About page must not reintroduce removed editorial block: ' + text);
+});
 
 
 if (culture.includes('cultureArticles[3]') || !culture.includes("article.slug === featuredSlug") ||
@@ -120,7 +133,7 @@ if (!recipes.includes('recipe-v15 recipe-v16') || !recipes.includes('La recette,
   failures.push('Recipe detail must keep the V16 culinary editorial layer');
 }
 
-if (about.includes('Et si le goût ou la texture seront différents') || !about.includes('nous proposons un remplacement et expliquons ce qu’il change')) {
+if (about.includes('Et si le goût ou la texture seront différents') || !about.includes('un remplacement est proposé et expliqué')) {
   failures.push('About ingredient substitutions must use natural, accurate French');
 }
 if (recipes.includes('Prenez votre temps, goûtez et ajustez.') ||
