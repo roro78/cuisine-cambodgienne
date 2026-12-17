@@ -166,9 +166,10 @@ if (home.includes('V17HomeExperience')) {
     '06 — À vous de jouer',
   ]);
   // Dish cards lowered below the table title (Ro, 2026-12-16).
-  assert.match(css, /\.mt-js \.mt-dish-cards \{ top: clamp\(8\.5rem, 26svh, 14rem\); \}/);
-  assert.match(css, /\.mt-js \.mt-table \.mt-dish-cards \{ top: 30\.5svh; \}/);
-  assert.match(css, /\.mt-table \.mt-progress \{ top: calc\(30\.5svh - 2\.4rem\); \}/);
+  assert.match(css, /\.mt-js \.mt-dish-cards \{ top: clamp\(8\.5rem, 32svh, 17rem\); \}/);
+  assert.match(css, /\.mt-table \.mt-progress \{ top: calc\(clamp\(8\.5rem, 32svh, 17rem\) - 2\.4rem\); \}/);
+  assert.match(css, /\.mt-js \.mt-table \.mt-dish-cards \{ top: 37\.5svh; \}/);
+  assert.match(css, /\.mt-table \.mt-progress \{ top: calc\(37\.5svh - 2\.4rem\); \}/);
   // Red buttons everywhere (Ro, 2026-12-16): every homepage CTA
   // is prototype chili #e23b22 with white text, outline variants
   // included; saffron stays for accents only.
