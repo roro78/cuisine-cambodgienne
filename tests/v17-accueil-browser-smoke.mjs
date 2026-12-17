@@ -1129,9 +1129,12 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
               const link=document.querySelector('.mt-table-invitation a');
               const rect=link.getBoundingClientRect();
               const hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
-              return hit===link || link.contains(hit);
+              if(hit===link || link.contains(hit)) return 'LINK';
+              return 'rect='+JSON.stringify({x:rect.x,y:rect.y,w:rect.width,h:rect.height})+
+                ' hit='+(hit?hit.tagName+'.'+hit.className:'null')+
+                ' actionsOpacity='+getComputedStyle(document.querySelector('.mt-table-actions')).opacity;
             });
-            assert.ok(invitationHit,'Invitation link must receive the hit at the end of the table act');
+            assert.equal(invitationHit,'LINK','Invitation link must receive the hit at the end of the table act');
             await scrollTableTo(1.25);
             await homePage.waitForFunction(()=>{
               const actions=document.querySelector('.mt-table-actions');
