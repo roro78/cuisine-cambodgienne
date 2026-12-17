@@ -5863,7 +5863,8 @@ html.menu-open .site-nav[data-site-header]{
 .mobile-menu-panel{height:100svh;max-height:100svh}
 /* ============ CHARTE 2026 — en-tête vert profond global + pied de page compact ============
    Prototype page recette validé par Ro (2026-12-17). Barre vert profond #0c2b1c sur toutes
-   les pages, logo actuel conservé inchangé, navigation et menu burger : mécanismes inchangés,
+   les pages, logo recoloré aux couleurs de la charte (dessin inchangé, validé par Ro),
+   navigation et menu burger : mécanismes inchangés,
    seules les couleurs changent. Pied de page : même contenu et mêmes liens, version compacte,
    titre en Anton seule police. */
 
@@ -5880,14 +5881,12 @@ html.menu-open .site-nav[data-site-header]{
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
 }
-/* Logo actuel : halo crème léger pour rester lisible sur le vert (fichier inchangé). */
+/* Logo recoloré charte (validé par Ro le 2026-12-17) : version transparente
+   lettrage crème pensée pour l'en-tête vert — aucun halo nécessaire. */
 .site-nav[data-site-header] .brand-logo,
 .site-nav[data-site-header].is-overlay-top .brand-logo,
 .site-nav[data-site-header].is-menu-open .brand-logo{
-  filter:
-    drop-shadow(0 0 1px rgba(255,248,235,.9))
-    drop-shadow(0 1px 5px rgba(255,248,235,.35))
-    drop-shadow(0 2px 8px rgba(0,0,0,.25));
+  filter:none;
 }
 /* Rubriques : pastilles crème/safran façon prototype */
 .site-nav[data-site-header] .nav-links{
