@@ -203,6 +203,18 @@ if (home.includes('V17HomeExperience')) {
   assert.equal((experience.match(/Choisir mon plat/g) || []).length, 1);
   assert.match(experience, /href="\/ingredients\/">Découvrir les ingrédients/);
   assert.match(css, /\.mt-final-caption \.mt-final-sub \{ font-size: clamp\(1\.35rem, 5\.2vw, 1\.75rem\);/);
+  // Kuy teav final panel big title restored (Ro, 2026-12-17):
+  // production had lost the prototype's big two-part title when
+  // the animation caption was removed. Structure: eyebrow
+  // "— Kuy teav", ghost word, then "LA SOUPE" in Anton dark
+  // green + "des matins khmers." in Cormorant italic chili
+  // (Ro's new wording), then the italic lead and the chili
+  // button. "TOUT RETOMBE" stays banned (asserted above).
+  const heroFinal = experience.slice(experience.indexOf('mt-final-caption'), experience.indexOf('mt-steam'));
+  assert.match(heroFinal, /<p class="mt-kicker">— Kuy teav<\/p>\s*<p class="mt-final-title">LA SOUPE <em>des matins khmers\.<\/em><\/p>\s*<p class="mt-final-sub">Nouilles de riz, bouillon parfumé, herbes fraîches\.<\/p>/);
+  assert.match(heroFinal, /href="\/recettes\/kuy-teav\/">Cuisiner le kuy teav/);
+  assert.match(css, /\.mt-final-title \{[^}]*font-family: Anton/);
+  assert.match(css, /\.mt-final-title em \{[^}]*'Cormorant Garamond'[^}]*color: #e23b22;/);
   assert.doesNotMatch(dessertAct, /mt-copy--bottom|data-mt-fade="in:/);
   assert.match(css, /\.mt-dessert-head \.mt-actions \{ margin-top: 1\.4rem; \}/);
   // Counter end panel removed (Ro, 2026-12-17): the "Composez un
@@ -222,6 +234,14 @@ if (home.includes('V17HomeExperience')) {
   // fade out together at the very end of the act (0.88-0.94).
   assert.match(experience, /mt-dish-cards" data-mt-fade="out:0\.88:0\.94"/);
   assert.match(experience, /mt-progress" data-mt-fade="out:0\.88:0\.94"/);
+  // Single finale button (Ro, 2026-12-17): the "Tout goûter"
+  // outline button is removed; the finale keeps only
+  // "Apprendre en cuisinant →" linking to /apprendre/. The
+  // removed button must not return to the homepage.
+  const finaleAct = experience.slice(experience.indexOf('mt-act mt-finale'));
+  assert.equal((finaleAct.match(/class="mt-pill/g) || []).length, 1);
+  assert.match(finaleAct, /href="\/apprendre\/">Apprendre en cuisinant/);
+  assert.ok(!experience.includes('Tout goûter'), 'Removed finale button must not return: Tout goûter');
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');
