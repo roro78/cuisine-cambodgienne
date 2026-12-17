@@ -1115,12 +1115,16 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
             const invitationLink=homePage.locator('.mt-table-invitation a');
             assert.equal(await invitationLink.getAttribute('href'),'/culture/construire-repas-cambodgien/');
             // Ro 2026-12-17: the counter end panel exits as the dessert
-            // act enters (data-mt-exit-next), so a locator trial click is
-            // no longer meaningful here — Playwright scrolls the link
-            // into view, which moves into the junction where the panel
-            // is already gone by design. Hit-test the link in place at
-            // the end of the table act instead, then assert the panel
-            // really is out (opacity 0, no pointer events) mid-junction.
+            // act enters (data-mt-exit-next). The junction itself starts
+            // at table progress ~0.923 (dessert stage enter zone), so by
+            // 0.99 the panel is already gone by design and a locator
+            // trial click is no longer meaningful — Playwright scrolls
+            // the link into view, which moves deeper into the junction.
+            // Hit-test the link in place at 0.93 instead (panel present
+            // and clickable, junction barely started), then assert the
+            // panel really is out (opacity 0, no pointer events) at 1.25.
+            await scrollTableTo(.93);
+            await waitForTableActions(false,true);
             const invitationHit=await homePage.evaluate(()=>{
               const link=document.querySelector('.mt-table-invitation a');
               const rect=link.getBoundingClientRect();
@@ -1134,8 +1138,6 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
               const style=getComputedStyle(actions);
               return Number(style.opacity)<=0.01 && style.pointerEvents==='none';
             });
-            await scrollTableTo(.99);
-            await waitForTableActions(false,true);
             await fs.mkdir('artifacts',{recursive:true});
             await homePage.screenshot({path:'artifacts/v17-accueil-table-'+width+'.png'});
             await scrollTableTo(.05);
