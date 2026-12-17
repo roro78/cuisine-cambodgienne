@@ -1062,11 +1062,14 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
                   visible('.mt-progress')===dishVisible &&
                   visible('.mt-table-invitation')===invitationVisible;
               },[dishVisible,invitationVisible]);
-            // Check the handoff in both directions. The brief midpoint between
-            // fades must show the photo alone, with neither action competing.
+            // Check the handoff in both directions: cards first, then the
+            // invitation alone, in both scroll directions.
             for (const [progress,dish,invitation] of [
-              [.85,true,false],[.92,false,false],[.99,false,true],
-              [1.25,false,true],[.92,false,false],[.85,true,false]
+              // Ro 2026-12-17: cards out and invitation in earlier
+              // (0.84-0.89 / 0.88-0.93) so the end panel gets its full
+              // moment before the dessert junction starts (~0.923).
+              [.85,true,false],[.92,false,true],[.99,false,true],
+              [1.25,false,true],[.92,false,true],[.85,true,false]
             ]) {
               await scrollTableTo(progress);
               await waitForTableActions(dish,invitation);

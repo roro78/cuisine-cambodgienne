@@ -189,6 +189,11 @@ if (home.includes('V17HomeExperience')) {
   assert.match(experience, /class="mt-table-actions" data-mt-exit-next/);
   assert.match(script, /querySelectorAll<HTMLElement>\('\[data-mt-exit-next\]'\)/);
   assert.match(script, /enter \/ 0\.45/);
+  // The end panel gets its full moment before the junction starts
+  // (~0.923 of the table act): cards out 0.84-0.89, invitation in
+  // 0.88-0.93, fully opaque and clickable before the exit begins.
+  assert.match(experience, /mt-dish-cards" data-mt-fade="out:0\.84:0\.89"/);
+  assert.match(experience, /mt-table-invitation" data-mt-fade="in:0\.88:0\.93"/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');
