@@ -156,13 +156,13 @@ const dishes = [
           <p class="mt-liaison mt-liaison--saffron">De la pâte dorée aux plats fumants, il n’y a qu’un geste : partager.</p>
           <a class="mt-pill" href="/culture/construire-repas-cambodgien/">S’asseoir à la tablée <span aria-hidden="true">→</span></a>
         </header>
-        <div class="mt-progress" data-mt-fade="out:0.84:0.89" aria-hidden="true">
+        <div class="mt-progress" data-mt-fade="out:0.88:0.94" aria-hidden="true">
             <span data-mt-progress-label>01 / 04</span>
             <span class="mt-progress-dots">
               {dishes.map((dish, index) => <span data-mt-dot={index}></span>)}
             </span>
           </div>
-        <ol class="mt-dish-cards" data-mt-fade="out:0.84:0.89" aria-label="Quatre recettes de la tablée khmère">
+        <ol class="mt-dish-cards" data-mt-fade="out:0.88:0.94" aria-label="Quatre recettes de la tablée khmère">
           {dishes.map((dish, index) => (
             <li class="mt-dish-card" data-mt-dish data-center={dish.center}>
               <div class="mt-dish-top"><p class="mt-dish-number" aria-hidden="true">{String(index + 1).padStart(2, '0')} / 04</p><span class="mt-dish-khmer" lang="km">{dish.khmer}</span></div>
@@ -174,12 +174,6 @@ const dishes = [
             </li>
           ))}
         </ol>
-        <div class="mt-table-actions" data-mt-exit-next>
-          <div class="mt-copy mt-table-invitation" data-mt-fade="in:0.88:0.93">
-            <h2>Composez un repas <em>à partager.</em></h2>
-            <a class="mt-pill" href="/culture/construire-repas-cambodgien/">S’asseoir à la tablée <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
       </div>
     </section>
 

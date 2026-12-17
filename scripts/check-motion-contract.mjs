@@ -149,9 +149,8 @@ if (home.includes('V17HomeExperience')) {
   assert.match(experience, /history\.scrollRestoration = 'manual'/);
   assert.match(script, /if \(firstLoop\) act\.smoothed = act\.target;/);
   // No bottom-of-section gradient veil (Ro, 2026-12-16): bottom
-  // shades and table-actions background removed on every act.
+  // shades removed on every act.
   assert.match(css, /\.mt-shade--bottom,\s*\.mt-hero \.mt-shade--bottom \{ background: none; \}/);
-  assert.match(css, /\.mt-js \.mt-table-actions \{ background: none; \}/);
   // Section numbering without gap or duplicate (Ro, 2026-12-16):
   // the palette title was the unnumbered section between 01 market
   // and 02 mortar in both prototype and production; it is now 02
@@ -206,17 +205,23 @@ if (home.includes('V17HomeExperience')) {
   assert.match(css, /\.mt-final-caption \.mt-final-sub \{ font-size: clamp\(1\.35rem, 5\.2vw, 1\.75rem\);/);
   assert.doesNotMatch(dessertAct, /mt-copy--bottom|data-mt-fade="in:/);
   assert.match(css, /\.mt-dessert-head \.mt-actions \{ margin-top: 1\.4rem; \}/);
-  // Junction counter -> desserts (Ro, 2026-12-17): the counter end
-  // panel exits as the next act enters (gone by 45% of the entry),
-  // never two sections' buttons stacked during the transition.
-  assert.match(experience, /class="mt-table-actions" data-mt-exit-next/);
-  assert.match(script, /querySelectorAll<HTMLElement>\('\[data-mt-exit-next\]'\)/);
-  assert.match(script, /enter \/ 0\.45/);
-  // The end panel gets its full moment before the junction starts
-  // (~0.923 of the table act): cards out 0.84-0.89, invitation in
-  // 0.88-0.93, fully opaque and clickable before the exit begins.
-  assert.match(experience, /mt-dish-cards" data-mt-fade="out:0\.84:0\.89"/);
-  assert.match(experience, /mt-table-invitation" data-mt-fade="in:0\.88:0\.93"/);
+  // Counter end panel removed (Ro, 2026-12-17): the "Composez un
+  // repas à partager." panel and its "S'asseoir à la tablée ↗"
+  // button, shown after the fourth dish card, must not return to
+  // the homepage. The table act now ends on the fourth card and the
+  // junction to the desserts runs directly through the stage
+  // crossfade; the data-mt-exit-next mechanism went with the panel.
+  for (const gone of ['Composez un repas', 'mt-table-actions', 'mt-table-invitation', 'data-mt-exit-next']) {
+    assert.ok(!experience.includes(gone), `Removed counter end panel must not return: ${gone}`);
+  }
+  assert.ok(!experience.includes('S’asseoir à la tablée ↗'), 'Removed end-panel button must not return');
+  assert.ok(!css.includes('mt-table-actions') && !css.includes('mt-table-invitation'),
+    'Counter end panel CSS must stay removed');
+  assert.ok(!script.includes('exitNext'), 'exit-next motion mechanism must stay removed');
+  // With no end panel, the cards and progress stay up later and
+  // fade out together at the very end of the act (0.88-0.94).
+  assert.match(experience, /mt-dish-cards" data-mt-fade="out:0\.88:0\.94"/);
+  assert.match(experience, /mt-progress" data-mt-fade="out:0\.88:0\.94"/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');

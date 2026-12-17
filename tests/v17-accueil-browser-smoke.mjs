@@ -1051,28 +1051,26 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
                 scrollTo({top:scrollY+act.getBoundingClientRect().top+
                   (act.offsetHeight-innerHeight)*progress,behavior:'instant'});
             },progress);
-            const waitForTableActions = (dishVisible, invitationVisible) =>
-              homePage.waitForFunction(([dishVisible, invitationVisible])=>{
+            const waitForTableCards = (dishVisible) =>
+              homePage.waitForFunction((dishVisible)=>{
                 const table=document.querySelector('.mt-table');
                 const visible=(selector)=>{
                   const style=getComputedStyle(table.querySelector(selector));
                   return style.visibility==='visible' && Number(style.opacity)>.01;
                 };
                 return visible('.mt-dish-cards')===dishVisible &&
-                  visible('.mt-progress')===dishVisible &&
-                  visible('.mt-table-invitation')===invitationVisible;
-              },[dishVisible,invitationVisible]);
-            // Check the handoff in both directions: cards first, then the
-            // invitation alone, in both scroll directions.
-            for (const [progress,dish,invitation] of [
-              // Ro 2026-12-17: cards out and invitation in earlier
-              // (0.84-0.89 / 0.88-0.93) so the end panel gets its full
-              // moment before the dessert junction starts (~0.923).
-              [.85,true,false],[.92,false,true],[.99,false,true],
-              [1.25,false,true],[.92,false,true],[.85,true,false]
+                  visible('.mt-progress')===dishVisible;
+              },dishVisible);
+            // Ro 2026-12-17: the counter end panel ("Composez un
+            // repas" invitation) is removed — the act ends on the
+            // fourth card, which fades out at the very end of the act
+            // (0.88-0.94), then the dessert junction runs directly.
+            // Check the cards in both scroll directions.
+            for (const [progress,dish] of [
+              [.85,true],[.99,false],[1.25,false],[.99,false],[.85,true]
             ]) {
               await scrollTableTo(progress);
-              await waitForTableActions(dish,invitation);
+              await waitForTableCards(dish);
             }
             // Resize as mobile browser chrome expands and retracts.
             await homePage.setViewportSize({width,height:height-70});
@@ -1086,19 +1084,20 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
               const canvas=act.querySelector('canvas');
               const media=canvas.getBoundingClientRect();
               const card=act.querySelector('.mt-dish-card.is-active').getBoundingClientRect();
-              const footer=act.querySelector('.mt-table-actions').getBoundingClientRect();
-              const link=act.querySelector('.mt-table-invitation a').getBoundingClientRect();
               const header=document.querySelector('[data-site-header]').getBoundingClientRect();
               const x=Math.floor(canvas.width/2);
               const y=Math.min(canvas.height-1,Math.floor((stage.bottom-media.top-2)/media.height*canvas.height));
               const pixel=[...canvas.getContext('2d').getImageData(x,y,1,1).data];
               return {stage:stage.toJSON(),media:media.toJSON(),card:card.toJSON(),
-                footer:footer.toJSON(),link:link.toJSON(),header:header.toJSON(),pixel,
+                header:header.toJSON(),pixel,
                 label:act.querySelector('[data-mt-progress-label]').textContent,
-                context:act.querySelector('.mt-table-invitation h2').textContent,
+                endPanel:act.querySelector('.mt-table-actions')!==null ||
+                  act.textContent.includes('Composez un repas'),
                 overflow:document.documentElement.scrollWidth-innerWidth};
             });
             assert.equal(tableFraming.label,'04 / 04');
+            assert.equal(tableFraming.endPanel,false,
+              'Counter end panel must stay removed (Ro, 2026-12-17)');
             assert.ok(tableFraming.media.top<tableFraming.stage.top-10 &&
               tableFraming.media.bottom>tableFraming.stage.bottom+10,
               'Table crop must remove the encoded top/bottom padding: '+JSON.stringify(tableFraming));
@@ -1108,53 +1107,12 @@ async function run(width,height,{noJs=false,reduced=false,screenshot=false}={}){
             // l'ecart titre->carte grandit en consequence (ancien plafond 220).
             assert.ok(tableFraming.card.top>=tableFraming.header.bottom &&
               tableFraming.card.top-tableFraming.header.bottom<320 &&
-              tableFraming.card.bottom<tableFraming.footer.top &&
-              tableFraming.link.height>=44 && tableFraming.link.bottom<=tableFraming.stage.bottom &&
-              tableFraming.context.length>10 && tableFraming.overflow<=2,
-              'Recipe and contextual invitation must fit the mobile scene: '+JSON.stringify(tableFraming));
+              tableFraming.card.bottom<=tableFraming.stage.bottom &&
+              tableFraming.overflow<=2,
+              'Recipe card must fit the mobile scene: '+JSON.stringify(tableFraming));
             console.log('Marche-Tablee mobile table framing and reverse scroll PASS '+width+'px');
             await scrollTableTo(.99);
-            await waitForTableActions(false,true);
-            const invitationLink=homePage.locator('.mt-table-invitation a');
-            assert.equal(await invitationLink.getAttribute('href'),'/culture/construire-repas-cambodgien/');
-            // Ro 2026-12-17: the counter end panel exits as the dessert
-            // act enters (data-mt-exit-next). The junction itself starts
-            // at table progress ~0.923 (dessert stage enter zone), so by
-            // 0.99 the panel is already gone by design and a locator
-            // trial click is no longer meaningful — Playwright scrolls
-            // the link into view, which moves deeper into the junction.
-            // Hit-test the link in place at 0.93 instead (panel present
-            // and clickable, junction barely started), then assert the
-            // panel really is out (opacity 0, no pointer events) at 1.25.
-            await scrollTableTo(.93);
-            await waitForTableActions(false,true);
-            // Wait until the motion loop has applied the junction state
-            // for this scroll position (panel exit factor 0.8 at 0.93)
-            // and the invitation's own smoothed fade has converged past
-            // its pointer-events threshold, otherwise the hit test races
-            // the previous position's styles.
-            await homePage.waitForFunction(()=>
-              Number(getComputedStyle(document.querySelector('.mt-table-actions')).opacity)>0.5);
-            await homePage.waitForFunction(()=>{
-              const style=getComputedStyle(document.querySelector('.mt-table-invitation'));
-              return Number(style.opacity)>0.5 && style.pointerEvents!=='none';
-            });
-            const invitationHit=await homePage.evaluate(()=>{
-              const link=document.querySelector('.mt-table-invitation a');
-              const rect=link.getBoundingClientRect();
-              const hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
-              if(hit===link || link.contains(hit)) return 'LINK';
-              return 'rect='+JSON.stringify({x:rect.x,y:rect.y,w:rect.width,h:rect.height})+
-                ' hit='+(hit?hit.tagName+'.'+hit.className:'null')+
-                ' actionsOpacity='+getComputedStyle(document.querySelector('.mt-table-actions')).opacity;
-            });
-            assert.equal(invitationHit,'LINK','Invitation link must receive the hit at the end of the table act');
-            await scrollTableTo(1.25);
-            await homePage.waitForFunction(()=>{
-              const actions=document.querySelector('.mt-table-actions');
-              const style=getComputedStyle(actions);
-              return Number(style.opacity)<=0.01 && style.pointerEvents==='none';
-            });
+            await waitForTableCards(false);
             await fs.mkdir('artifacts',{recursive:true});
             await homePage.screenshot({path:'artifacts/v17-accueil-table-'+width+'.png'});
             await scrollTableTo(.05);

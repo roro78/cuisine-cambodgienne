@@ -25,7 +25,6 @@ interface ActState {
   frameBase: string;
   loadingStarted: boolean;
   fadeOut: HTMLElement | null;
-  exitNext: HTMLElement[];
   stage: HTMLElement | null;
   fades: { el: HTMLElement; direction: 'in' | 'out' | 'inout'; start: number; end: number; outStart: number; outEnd: number }[];
   words: HTMLElement[];
@@ -61,7 +60,6 @@ export function initMarcheTableeMotion(): void {
       frameBase: canvas?.dataset.base ?? '',
       loadingStarted: false,
       fadeOut: root.querySelector<HTMLElement>('[data-mt-fade-out]'),
-      exitNext: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-exit-next]')),
       stage: root.querySelector<HTMLElement>('.mt-stage'),
       fades: Array.from(root.querySelectorAll<HTMLElement>('[data-mt-fade]')).flatMap((el) => {
         const [direction, start, end, outStart, outEnd] = (el.dataset.mtFade ?? '').split(':');
@@ -342,21 +340,10 @@ export function initMarcheTableeMotion(): void {
         act.stage.style.opacity = String(enter);
         act.stage.style.visibility = enter <= 0.01 ? 'hidden' : 'visible';
         act.stage.style.pointerEvents = enter > 0.92 ? 'auto' : 'none';
-        // Panneau final de l'acte précédent marqué data-mt-exit-next :
-        // il sort complètement dès le début de la jonction (fondu
-        // achevé à 45 % de l'entrée), avant que le titre de l'acte
-        // suivant soit lisible — jamais deux panneaux/boutons de deux
-        // sections superposés pendant la transition (Ro, 2026-12-17,
-        // jonction comptoir → desserts).
-        const prev = acts[acts.indexOf(act) - 1];
-        if (prev?.exitNext.length) {
-          const exit = 1 - clamp01(enter / 0.45);
-          for (const el of prev.exitNext) {
-            el.style.opacity = String(exit);
-            el.style.visibility = exit <= 0.01 ? 'hidden' : '';
-            el.style.pointerEvents = exit > 0.5 ? '' : 'none';
-          }
-        }
+        // Aucun panneau de fin d'acte à faire sortir ici : le panneau
+        // final du comptoir a été supprimé par Ro (2026-12-17), l'acte
+        // se termine sur la quatrième carte et la jonction vers
+        // l'acte suivant se fait directement par ce fondu de scène.
       }
       const travel = Math.max(1, rect.height - viewport);
       act.target = clamp01(-rect.top / travel);
