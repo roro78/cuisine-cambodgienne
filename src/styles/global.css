@@ -5861,3 +5861,188 @@ html.menu-open .site-nav[data-site-header]{
 }
 .mobile-menu-backdrop{height:100svh}
 .mobile-menu-panel{height:100svh;max-height:100svh}
+/* ============ CHARTE 2026 — en-tête vert profond global + pied de page compact ============
+   Prototype page recette validé par Ro (2026-12-17). Barre vert profond #0c2b1c sur toutes
+   les pages, logo actuel conservé exactement tel quel (décision Ro 2026-12-17),
+   navigation et menu burger : mécanismes inchangés,
+   seules les couleurs changent. Pied de page : même contenu et mêmes liens, version compacte,
+   titre en Anton seule police. */
+
+/* --- En-tête : barre vert profond dans tous les états --- */
+.site-nav[data-site-header],
+.site-nav[data-site-header]:not(.is-overlay-top):not(.is-menu-open),
+.site-nav[data-site-header].is-overlay-top,
+.site-nav[data-site-header].is-scrolled,
+.site-nav[data-site-header].is-menu-open{
+  background:#0c2b1c;
+  color:#fff3dc;
+  border-bottom:1px solid rgba(255,243,220,.16);
+  box-shadow:0 14px 34px rgba(7,32,15,.28);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+/* Logo actuel conservé exactement tel quel (décision Ro 2026-12-17) :
+   halo crème léger, déjà utilisé par l'état overlay, pour le détacher du vert. */
+.site-nav[data-site-header] .brand-logo,
+.site-nav[data-site-header].is-overlay-top .brand-logo,
+.site-nav[data-site-header].is-menu-open .brand-logo{
+  filter:
+    drop-shadow(0 0 1px rgba(255,248,235,.9))
+    drop-shadow(0 1px 5px rgba(255,248,235,.35))
+    drop-shadow(0 2px 8px rgba(0,0,0,.25));
+}
+/* Rubriques : pastilles crème/safran façon prototype */
+.site-nav[data-site-header] .nav-links{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  font-size:.92rem;
+}
+.site-nav[data-site-header] .nav-links a{
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:700;
+  line-height:1;
+  transition:background .25s,color .25s;
+}
+.site-nav[data-site-header] .nav-links a:after{display:none}
+.site-nav[data-site-header] .nav-links a:hover{background:rgba(255,243,220,.14)}
+.site-nav[data-site-header] .nav-links a[aria-current="page"]{
+  background:#fff3dc;
+  color:#0c2b1c;
+}
+/* Bouton Menu (mobile) : contour crème sur vert */
+.mobile-menu summary{color:#fff3dc}
+.mobile-menu summary:focus-visible{outline-color:#ffb52e}
+.mobile-menu-panel{
+  background:
+    radial-gradient(circle at 100% 100%,rgba(255,181,46,.13),transparent 18rem),
+    linear-gradient(180deg,#0c2b1c 0%,#07200f 100%);
+}
+.mobile-menu-kicker{color:#ffb52e}
+.mobile-menu-panel nav a:hover{color:#ffb52e}
+@media(max-width:720px){
+  .site-nav[data-site-header] .nav-links{display:none}
+}
+
+/* --- Pied de page compact (même contenu, mêmes liens) --- */
+.site-footer-premium{
+  background:
+    radial-gradient(circle at 15% 18%,rgba(255,181,46,.10),transparent 24rem),
+    #0c2b1c;
+  color:#fff3dc;
+  padding:20px var(--page-pad) 14px;
+  gap:0;
+}
+.footer-country{
+  margin:0 0 .4rem;
+  color:rgba(255,243,220,.85);
+  font-size:.86rem;
+  letter-spacing:0;
+  text-transform:none;
+}
+.site-footer-premium .footer-intro .eyebrow{
+  color:#ffb52e;
+  font-size:.62rem;
+  letter-spacing:.18em;
+  margin-bottom:.4rem;
+}
+.footer-intro h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  font-size:clamp(1.3rem,2.6vw,1.85rem);
+  line-height:1.02;
+  letter-spacing:.005em;
+  max-width:26ch;
+  color:#fff3dc;
+  margin:0 0 .45rem;
+}
+.footer-intro > p:last-child{
+  color:rgba(255,243,220,.82);
+  font-size:.9rem;
+  line-height:1.45;
+  max-width:38rem;
+  margin:0;
+}
+.footer-primary{
+  margin-top:16px;
+  gap:clamp(14px,2.4vw,24px);
+}
+.footer-primary a{
+  padding:9px 0 0;
+  border-top:2px solid rgba(255,243,220,.3);
+}
+.footer-primary a:hover{
+  padding-left:0;
+  color:#fff3dc;
+  background:transparent;
+  border-top-color:#ffb52e;
+}
+.footer-primary a > span{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  color:#ffb52e;
+  font-size:.78rem;
+}
+.footer-primary a > strong{
+  font-size:1.02rem;
+}
+.footer-primary a > em{
+  color:rgba(255,243,220,.72);
+  font-size:.82rem;
+  line-height:1.35;
+  margin-top:3px;
+}
+.footer-meta{
+  margin-top:16px;
+  padding-top:10px;
+  border-top:1px solid rgba(255,243,220,.18);
+  gap:8px 16px;
+}
+.footer-meta > strong{font-size:.92rem}
+.footer-meta nav a{font-weight:700;font-size:.88rem}
+.footer-meta nav a:hover{color:#ffb52e}
+.footer-meta > span{
+  color:rgba(255,243,220,.6);
+  font-size:.8rem;
+}
+@media(max-width:720px){
+  .site-footer-premium{padding:12px 1rem 10px}
+  .footer-country{font-size:.8rem}
+  .footer-intro h2{font-size:1.04rem;line-height:1.04;max-width:none}
+  .footer-intro > p:last-child{font-size:.76rem;line-height:1.35}
+  .footer-primary{margin-top:11px;gap:11px}
+  .footer-primary a{padding-top:6px}
+  .footer-primary a > span{font-size:.68rem}
+  .footer-primary a > strong{font-size:.88rem}
+  .footer-primary a > em{font-size:.7rem;line-height:1.25}
+  .footer-meta{margin-top:11px;padding-top:7px}
+  .footer-meta > strong{font-size:.82rem}
+  .footer-meta nav a{font-size:.78rem}
+  .footer-meta > span{font-size:.74rem}
+}
+
+/* Pied de page compact : mise en page empilée du prototype validé
+   (intro, rubriques en 3 colonnes denses, rangée meta resserrée). */
+.site-footer-premium{display:block}
+.footer-intro{position:static}
+.footer-primary{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:0;
+}
+.footer-primary a{
+  display:block;
+  border-bottom:0;
+}
+.footer-primary a > span{grid-row:auto}
+.footer-meta{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.footer-meta > span{text-align:left}
+@media(max-width:720px){
+  .footer-primary{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-meta{display:flex}
+}
