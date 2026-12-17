@@ -174,23 +174,33 @@ if (home.includes('V17HomeExperience')) {
   // is prototype chili #e23b22 with white text, outline variants
   // included; saffron stays for accents only.
   assert.match(css, /\.mt-pill,\s*\.mt-pill--outline,\s*\.mt-pill--outline-dark,\s*\.mt-pill--chili,\s*\.mt-dish-cta \{[^}]*background: #e23b22;[^}]*color: #fff;/);
-  // Dessert buttons in the first panel (Ro, 2026-12-17): the two
-  // dessert CTAs live inside the title block, under the liaison, and
-  // leave with it; the second panel (chek ktis close-up) carries no
-  // button at all — no late bottom copy in the dessert act.
+  // Single dessert button in the first panel (Ro, 2026-12-17):
+  // one CTA only, "Garder une place pour le dessert", inside the
+  // title block under the liaison, leaving with it, linking
+  // directly to the chek ktis recipe. The second "La recette du
+  // chek ktis" button was removed at Ro's request; the second
+  // panel (chek ktis close-up) carries no button at all.
   const dessertAct = experience.slice(experience.indexOf('mt-act mt-dessert'), experience.indexOf('mt-act mt-finale'));
-  assert.match(dessertAct, /mt-dessert-head" data-mt-fade="out:0\.52:0\.68">[\s\S]*Garder une place pour le dessert[\s\S]*La recette du chek ktis/);
+  assert.match(dessertAct, /mt-dessert-head" data-mt-fade="out:0\.52:0\.68">[\s\S]*Garder une place pour le dessert/);
   assert.equal((dessertAct.match(/Garder une place pour le dessert/g) || []).length, 1);
-  assert.match(dessertAct, /href="\/recettes\/chek-ktis\/">La recette du chek ktis/);
+  assert.equal((dessertAct.match(/class="mt-pill/g) || []).length, 1);
+  assert.match(dessertAct, /href="\/recettes\/chek-ktis\/">Garder une place pour le dessert/);
+  assert.ok(!experience.includes('La recette du chek ktis'), 'Removed second dessert button must not return');
   // Removed at Ro's request (2026-12-17): the hero's duplicate
-  // "Rencontrer les parfums" CTA, the "Acte II" kicker above the
-  // ballet title, the "TOUT RETOMBE" animation caption and the
-  // generic "Toutes les recettes" dessert button (no dessert
-  // category exists; the chek ktis recipe is linked directly).
-  // None of these may return to the homepage experience.
-  for (const gone of ['Rencontrer les parfums', 'TOUT RETOMBE', 'Acte II', 'Toutes les recettes']) {
+  // "Rencontrer les parfums" CTA, the "TOUT RETOMBE" animation
+  // caption and the generic "Toutes les recettes" dessert button
+  // (no dessert category exists; the chek ktis recipe is linked
+  // directly). None of these may return to the homepage experience.
+  for (const gone of ['Rencontrer les parfums', 'TOUT RETOMBE', 'Toutes les recettes']) {
     assert.ok(!experience.includes(gone), `Removed homepage copy must not return: ${gone}`);
   }
+  // Ballet kicker corrected by Ro (2026-12-17): the hero ballet is
+  // the first act, so the kicker above "LE BALLET des ingrédients"
+  // reads "Acte I" (rendered "ACTE I"), not "Acte II". The numbered
+  // chapters 01-06 above stay untouched: the hero is the opening
+  // act, the suite then runs market 01 to finale 06 without gap.
+  assert.match(experience, /mt-act-title"[^>]*>\s*<p class="mt-kicker">Acte I<\/p>\s*<p class="mt-act-title-big">LE BALLET/);
+  assert.ok(!experience.includes('Acte II'), 'Ballet kicker must stay "Acte I", never "Acte II"');
   assert.equal((experience.match(/Choisir mon plat/g) || []).length, 1);
   assert.match(experience, /href="\/ingredients\/">Découvrir les ingrédients/);
   assert.match(css, /\.mt-final-caption \.mt-final-sub \{ font-size: clamp\(1\.35rem, 5\.2vw, 1\.75rem\);/);
