@@ -667,3 +667,12 @@ html:not(.mt-js) .mt-progress { display: none; }
 .mt-pill--outline-dark:hover,
 .mt-pill--chili:hover,
 .mt-dish-cta:hover { background: #c92f1a; border-color: #c92f1a; }
+
+/* Boutons desserts dans le premier volet (Ro, 2026-12-17) : les
+   deux CTA vivent sous la liaison du bloc titre et sortent avec
+   lui ; le second volet (gros plan chek ktis) ne porte plus aucun
+   bouton, le film respire seul. */
+.mt-dessert-head .mt-actions { margin-top: 1.4rem; }
+@media (max-width: 760px) {
+  .mt-dessert-head .mt-actions { margin-top: 1.1rem; gap: .6rem; }
+}

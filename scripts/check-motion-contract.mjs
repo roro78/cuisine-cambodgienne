@@ -174,6 +174,21 @@ if (home.includes('V17HomeExperience')) {
   // is prototype chili #e23b22 with white text, outline variants
   // included; saffron stays for accents only.
   assert.match(css, /\.mt-pill,\s*\.mt-pill--outline,\s*\.mt-pill--outline-dark,\s*\.mt-pill--chili,\s*\.mt-dish-cta \{[^}]*background: #e23b22;[^}]*color: #fff;/);
+  // Dessert buttons in the first panel (Ro, 2026-12-17): the two
+  // dessert CTAs live inside the title block, under the liaison, and
+  // leave with it; the second panel (chek ktis close-up) carries no
+  // button at all — no late bottom copy in the dessert act.
+  const dessertAct = experience.slice(experience.indexOf('mt-act mt-dessert'), experience.indexOf('mt-act mt-finale'));
+  assert.match(dessertAct, /mt-dessert-head" data-mt-fade="out:0\.52:0\.68">[\s\S]*Garder une place pour le dessert[\s\S]*Toutes les recettes/);
+  assert.equal((dessertAct.match(/Garder une place pour le dessert/g) || []).length, 1);
+  assert.doesNotMatch(dessertAct, /mt-copy--bottom|data-mt-fade="in:/);
+  assert.match(css, /\.mt-dessert-head \.mt-actions \{ margin-top: 1\.4rem; \}/);
+  // Junction counter -> desserts (Ro, 2026-12-17): the counter end
+  // panel exits as the next act enters (gone by 45% of the entry),
+  // never two sections' buttons stacked during the transition.
+  assert.match(experience, /class="mt-table-actions" data-mt-exit-next/);
+  assert.match(script, /querySelectorAll<HTMLElement>\('\[data-mt-exit-next\]'\)/);
+  assert.match(script, /enter \/ 0\.45/);
   console.log('Motion contract OK — Marche-Tablee canvas frame sequences and reduced-motion');
 } else {
   await import('./check-motion-v16-contract.mjs');
