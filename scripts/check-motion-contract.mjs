@@ -142,7 +142,7 @@ if (home.includes('V17HomeExperience')) {
   assert.ok(!css.includes('mt-navpill'), 'Nav pill CSS must stay removed');
   // Prototype exhaustive restoration: outline words, act
   // titles, hero final caption, steam, marquee, steps, progress bar.
-  for (const needle of ['mt-progressbar', 'Cambodge</div>', 'Kuy teav</div>', 'Parfums</div>', 'Acte II', 'LE BALLET', 'TOUT RETOMBE', 'Cuisiner le kuy teav', 'mt-steam', 'direction le marché', 'mt-marquee', 'mt-hero-steps', 'tout commence', 'Le mortier les attend', 'sucre de palme prennent le relais', 'soleil se lève']) {
+  for (const needle of ['mt-progressbar', 'Cambodge</div>', 'Kuy teav</div>', 'Parfums</div>', 'LE BALLET', 'Cuisiner le kuy teav', 'mt-steam', 'direction le marché', 'mt-marquee', 'mt-hero-steps', 'tout commence', 'Le mortier les attend', 'sucre de palme prennent le relais', 'soleil se lève']) {
     assert.ok(experience.includes(needle), `Missing prototype element: ${needle}`);
   }
   assert.match(css, /\.mt-copy--hero \{ opacity: 1; visibility: visible;/);
@@ -179,8 +179,21 @@ if (home.includes('V17HomeExperience')) {
   // leave with it; the second panel (chek ktis close-up) carries no
   // button at all — no late bottom copy in the dessert act.
   const dessertAct = experience.slice(experience.indexOf('mt-act mt-dessert'), experience.indexOf('mt-act mt-finale'));
-  assert.match(dessertAct, /mt-dessert-head" data-mt-fade="out:0\.52:0\.68">[\s\S]*Garder une place pour le dessert[\s\S]*Toutes les recettes/);
+  assert.match(dessertAct, /mt-dessert-head" data-mt-fade="out:0\.52:0\.68">[\s\S]*Garder une place pour le dessert[\s\S]*La recette du chek ktis/);
   assert.equal((dessertAct.match(/Garder une place pour le dessert/g) || []).length, 1);
+  assert.match(dessertAct, /href="\/recettes\/chek-ktis\/">La recette du chek ktis/);
+  // Removed at Ro's request (2026-12-17): the hero's duplicate
+  // "Rencontrer les parfums" CTA, the "Acte II" kicker above the
+  // ballet title, the "TOUT RETOMBE" animation caption and the
+  // generic "Toutes les recettes" dessert button (no dessert
+  // category exists; the chek ktis recipe is linked directly).
+  // None of these may return to the homepage experience.
+  for (const gone of ['Rencontrer les parfums', 'TOUT RETOMBE', 'Acte II', 'Toutes les recettes']) {
+    assert.ok(!experience.includes(gone), `Removed homepage copy must not return: ${gone}`);
+  }
+  assert.equal((experience.match(/Choisir mon plat/g) || []).length, 1);
+  assert.match(experience, /href="\/ingredients\/">Découvrir les ingrédients/);
+  assert.match(css, /\.mt-final-caption \.mt-final-sub \{ font-size: clamp\(1\.35rem, 5\.2vw, 1\.75rem\);/);
   assert.doesNotMatch(dessertAct, /mt-copy--bottom|data-mt-fade="in:/);
   assert.match(css, /\.mt-dessert-head \.mt-actions \{ margin-top: 1\.4rem; \}/);
   // Junction counter -> desserts (Ro, 2026-12-17): the counter end

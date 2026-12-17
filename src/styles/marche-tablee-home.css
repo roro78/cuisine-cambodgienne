@@ -504,6 +504,10 @@ html:not(.mt-js) .mt-progress { display: none; }
 .mt-final-caption { pointer-events: auto; }
 .mt-final-caption .mt-kicker { color: #9a6a00; }
 .mt-final-sub { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(1.2rem, 4.6vw, 1.55rem); color: #5a4632; margin: 10px 0 18px; }
+/* Final kuy teav caption without the animation title line (Ro,
+   2026-12-17): the sub line carries the panel, slightly larger and
+   airier so the composition stays balanced above the bowl. */
+.mt-final-caption .mt-final-sub { font-size: clamp(1.35rem, 5.2vw, 1.75rem); margin: 14px 0 22px; }
 .mt-steam {
   position: absolute; inset: -12% -6%; z-index: 6; pointer-events: none;
   background:
