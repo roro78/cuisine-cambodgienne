@@ -142,6 +142,82 @@ export const glossaryEntries: GlossaryEntry[] = [
     family: 'Produit',
     culinaryUse: 'Servir chaud pour absorber les sauces, jus et condiments sans masquer les aromates.',
     cue: 'Les grains doivent rester distincts, souples et légèrement parfumés.'
+  },
+  {
+    slug: 'cha',
+    term: 'Cha (ឆា)',
+    short: 'Sauter au wok à feu très vif, en remuant sans arrêt. C’est le geste de tous les plats « cha », parfumés au kroeung, au gingembre ou au poivre.',
+    family: 'Cuisson & plat',
+    culinaryUse: 'On le retrouve dans le cha kroeung : le poulet saute à feu vif avec la pâte d’aromates et les haricots encore croquants.',
+    cue: 'Feu très vif et cuisson courte : les morceaux doivent colorer sans rendre leur jus.'
+  },
+  {
+    slug: 'chean',
+    term: 'Chean (ចៀន)',
+    short: 'Frire dans l’huile chaude, à la poêle ou en bain d’huile, jusqu’à obtenir une surface dorée et croustillante.',
+    family: 'Cuisson & plat',
+    culinaryUse: 'C’est la cuisson des nems cambodgiens, les cha yaw, roulés dans la galette de riz puis frits jusqu’à être bien dorés.',
+    cue: 'L’huile doit frémir autour de l’aliment sans fumer ; trop froide, elle le gorge de gras.'
+  },
+  {
+    slug: 'ang',
+    term: 'Ang (អាំង)',
+    short: 'Griller au-dessus des braises ou d’une flamme vive, pour une surface dorée et un léger parfum fumé.',
+    family: 'Cuisson & plat',
+    culinaryUse: 'Le porc du bai sach chrouk est ang : grillé jusqu’à caraméliser, puis servi sur le riz avec des pickles.',
+    cue: 'On cherche des marques de grillade nettes et des bords légèrement caramélisés, sans dessécher la viande.'
+  },
+  {
+    slug: 'chom-hoy',
+    term: 'Chom hoy (ចំហុយ)',
+    short: 'Cuire à la vapeur, en douceur, dans un panier ou une feuille de bananier, sans contact direct avec l’eau bouillante.',
+    href: '/recettes/amok-trey/',
+    family: 'Cuisson & plat',
+    culinaryUse: 'L’amok trey cuit chom hoy : la préparation au kroeung et au lait de coco prend doucement à la vapeur dans sa feuille de bananier.',
+    cue: 'Une vapeur régulière et un couvercle entrouvert le moins possible donnent une cuisson homogène.'
+  },
+  {
+    slug: 'rom-ngoah',
+    term: 'Rom ngoah (រង្ងាស់)',
+    short: 'Mijoter longuement à feu doux, dans un bouillon ou une sauce, pour attendrir les chairs et marier les saveurs.',
+    href: '/recettes/samlor-kako/',
+    family: 'Cuisson & plat',
+    culinaryUse: 'Le samlor kako mijote ainsi : poisson, légumes, riz grillé et kroeung cuisent ensemble jusqu’à une soupe épaisse et parfumée.',
+    cue: 'Un léger frémissement suffit : une grosse ébullition trouble le bouillon et durcit les chairs.'
+  },
+  {
+    slug: 'dot',
+    term: 'Dot (ដុត)',
+    short: 'Rôtir à chaleur sèche, au four ou près des braises, jusqu’à obtenir une peau dorée et croustillante.',
+    family: 'Cuisson & plat',
+    culinaryUse: 'On l’emploie pour le poulet rôti des jours de fête, mariné aux aromates puis rôti entier jusqu’à être bien doré.',
+    cue: 'La peau doit être bien sèche avant la cuisson : c’est ce qui la rend croustillante au rôtissage.'
+  },
+  {
+    slug: 'dam-bay',
+    term: 'Dam bay (ដាំបាយ)',
+    short: 'Cuire le riz. Dam signifie cuire, bay le riz cuit : dam bay, c’est le premier geste de presque tous les repas khmers.',
+    family: 'Cuisson & plat',
+    culinaryUse: 'Un riz jasmin bien cuit accompagne soupes, grillades et plats en sauce : il absorbe les jus sans jamais les masquer.',
+    cue: 'Des grains distincts, souples et parfumés : ni pâteux, ni croquants au cœur.'
+  },
+  {
+    slug: 'dam-teuk',
+    term: 'Dam teuk (ដាំទឹក)',
+    short: 'Faire bouillir l’eau (teuk, l’eau). C’est le point de départ des bouillons, des soupes et des nouilles.',
+    href: '/recettes/kuy-teav/',
+    family: 'Cuisson & plat',
+    culinaryUse: 'Le bouillon du kuy teav commence ainsi, avant d’y pocher les viandes, les herbes et les nouilles de riz.',
+    cue: 'Une ébullition franche pour pocher, puis un feu doux pour garder le bouillon clair.'
+  },
+  {
+    slug: 'samlor',
+    term: 'Samlor (សម្លរ)',
+    short: 'La soupe. C’est le mot qui ouvre le nom de la plupart des soupes khmères, du samlor kako au samlor machu.',
+    href: '/recettes/samlor-kako/',
+    family: 'Cuisson & plat',
+    culinaryUse: 'Un samlor se sert presque toujours avec du riz : on alterne cuillerées de soupe et de riz pour équilibrer sel, acidité et parfums.',
+    cue: 'Une bonne soupe khmère cherche l’équilibre : salée, acidulée et parfumée à la fois.'
   }
 ];
 
