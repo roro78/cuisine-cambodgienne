@@ -1,7 +1,7 @@
 /* V21 — ateliers: teaching interface, not a recipe layout.
    Only scoped to /apprendre/[slug].astro; preserves V17 homepage and recipes. */
 .workshop-detail .workshop-detail-hero.workshop-experience-hero{min-height:clamp(36rem,78svh,52rem)}
-.workshop-detail .workshop-detail-hero.workshop-experience-hero h1{font-size:clamp(3.5rem,6.1vw,7.05rem)}
+.workshop-detail .workshop-detail-hero.workshop-experience-hero h1{font-size:clamp(3.2rem,5.8vw,6.2rem)}
 .workshop-experience-visual{min-height:25rem}
 .workshop-learning-lab{gap:clamp(2rem,5vw,6rem);padding-top:clamp(3.2rem,5vw,5rem);padding-bottom:clamp(3.2rem,5vw,5rem)}
 .workshop-lab-introduction h2{font-size:clamp(2.7rem,4.2vw,4.5rem);max-width:14ch}
@@ -13,31 +13,31 @@
 .workshop-lab-experiments p{font-size:clamp(.95rem,1.16vw,1.06rem)}
 .workshop-tutorial{
   scroll-margin-top:5.5rem;padding:clamp(3.6rem,6vw,6rem) var(--page-pad) clamp(4rem,7vw,7rem);
-  background:#f3ebde;color:#2d2b23;
+  background:#fdf6e3;color:#17251c;
 }
 .workshop-tutorial-heading{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,.55fr);
   gap:2rem;align-items:end;margin-bottom:2rem;
 }
-.workshop-tutorial-heading .v16-page-kicker{color:#985633}
+.workshop-tutorial-heading .v16-page-kicker{color:#c22e18}
 .workshop-tutorial-heading h2{
-  margin:.45rem 0 0;font:400 clamp(3rem,5.3vw,5.8rem)/.96 var(--serif);
-  letter-spacing:-.055em;
+  margin:.45rem 0 0;font:400 clamp(2.8rem,5vw,5.2rem)/.98 Anton,'Arial Narrow',Impact,sans-serif;
+  text-transform:uppercase;letter-spacing:.005em;color:#0c2b1c;
 }
-.workshop-tutorial-heading>p{margin:0;max-width:29rem;line-height:1.65;color:#675949}
+.workshop-tutorial-heading>p{margin:0;max-width:29rem;line-height:1.65;color:rgba(23,37,28,.75)}
 .workshop-tutorial .workshop-progress{
   position:sticky;top:4.25rem;z-index:23;
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   overflow:visible;margin-bottom:clamp(1.5rem,3vw,2.5rem);
-  border:1px solid #d2c4ad;background:rgba(248,240,228,.97);
+  border:1px solid rgba(12,43,28,.2);background:rgba(253,246,227,.97);
 }
 .workshop-tutorial .workshop-progress a{
   min-width:0;padding:1.05rem .8rem;gap:.7rem;min-height:4.25rem;
   transition:background .2s,color .2s;outline-offset:-3px;
 }
-.workshop-tutorial .workshop-progress a:hover{background:#ead9bf}
-.workshop-tutorial .workshop-progress a[aria-current="step"]{background:#303f33;color:#fff9ed}
-.workshop-tutorial .workshop-progress a[aria-current="step"]:hover{background:#303f33}
+.workshop-tutorial .workshop-progress a:hover{background:#fdf0d5}
+.workshop-tutorial .workshop-progress a[aria-current="step"]{background:#0c2b1c;color:#fff3dc}
+.workshop-tutorial .workshop-progress a[aria-current="step"]:hover{background:#0c2b1c}
 .workshop-tutorial .workshop-progress span{font-size:.8rem;font-weight:700}
 .workshop-tutorial .workshop-progress em{font-size:.72rem;line-height:1.3}
 .workshop-tutorial-steps{min-height:0}
@@ -47,14 +47,14 @@
   padding:clamp(1.4rem,2vw,2rem) 0;
   border-top:0;scroll-margin-top:9rem;
 }
-.workshop-tutorial-step+.workshop-tutorial-step{border-top:1px solid #d7c9b4;margin-top:3rem;padding-top:3rem}
+.workshop-tutorial-step+.workshop-tutorial-step{border-top:1px solid rgba(12,43,28,.14);margin-top:3rem;padding-top:3rem}
 .workshop-tutorial[data-enhanced="true"] .workshop-tutorial-step[hidden]{display:none!important}
 .workshop-tutorial-media{min-width:0;position:relative}
 .workshop-tutorial-photo{margin:0}
 .workshop-tutorial-photo>img,.workshop-tutorial-photo .workshop-step-compare img{
   display:block;width:100%;max-height:34rem;aspect-ratio:4/3;object-fit:cover;
-  border-radius:.3rem;background:#e0d0b7;
-  box-shadow:0 15px 30px rgba(51,39,27,.13);
+  border-radius:1rem;background:#e9dfc8;
+  box-shadow:0 15px 30px rgba(7,32,15,.14);
 }
 .workshop-tutorial-photo .workshop-step-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .workshop-tutorial-photo .workshop-step-compare img{aspect-ratio:3/4}
@@ -64,45 +64,46 @@
   background:#fff8e9;padding:.45rem .7rem;font-size:.66rem;font-weight:700;
 }
 .workshop-tutorial-photo figcaption{
-  padding:.7rem 0;color:#745e49;font-size:.72rem;line-height:1.5;
+  padding:.7rem 0;color:rgba(23,37,28,.66);font-size:.72rem;line-height:1.5;
 }
 .workshop-tutorial-visual-note{
   display:grid;grid-template-columns:1fr;gap:.35rem;
-  background:#fff9ed;border-left:3px solid #d3a450;margin:.7rem 0 0;
-  padding:1.1rem 1.35rem;line-height:1.55;color:#493e32;
+  background:#fff;border-left:3px solid #ffb52e;margin:.7rem 0 0;
+  padding:1.1rem 1.35rem;line-height:1.55;color:#17251c;
 }
 .workshop-tutorial-visual-note span{
   font-size:.59rem;letter-spacing:.12em;text-transform:uppercase;
-  color:#9a5838;font-weight:700;
+  color:#c22e18;font-weight:700;
 }
 .workshop-tutorial-instructions{min-width:0}
 .workshop-tutorial-step-number{
   display:flex;align-items:center;gap:.7rem;margin:0 0 1rem;
-  color:#a15d3c;font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;
+  color:#c22e18;font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;
 }
-.workshop-tutorial-step-number span{color:#7d6f5b}
+.workshop-tutorial-step-number span{color:rgba(23,37,28,.55)}
 .workshop-tutorial-instructions h3{
-  max-width:13ch;margin:0 0 1.4rem;
-  font:400 clamp(2.7rem,4.1vw,4.65rem)/.95 var(--serif);letter-spacing:-.052em;
+  max-width:16ch;margin:0 0 1.4rem;
+  font:400 clamp(2.1rem,3.6vw,3.6rem)/1 Anton,'Arial Narrow',Impact,sans-serif;letter-spacing:.005em;
+  text-transform:uppercase;color:#0c2b1c;
   text-wrap:balance;
 }
 .workshop-tutorial-instructions h3:focus{outline:none}
 .workshop-tutorial-do,.workshop-tutorial-question{
-  margin-top:1rem;padding:1.3rem 1.5rem;border:1px solid #d5c8b4;
-  background:#faf6ed;
+  margin-top:1rem;padding:1.3rem 1.5rem;border:1px solid rgba(12,43,28,.16);
+  background:#fff;
 }
-.workshop-tutorial-do{border-left:4px solid #d6a749}
-.workshop-tutorial-question{background:#e8e7dc;border-color:#d0d2c2}
+.workshop-tutorial-do{border-left:4px solid #ffb52e}
+.workshop-tutorial-question{background:rgba(12,43,28,.06);border-color:rgba(12,43,28,.12)}
 .workshop-tutorial-do>span,.workshop-tutorial-question>span{
-  display:block;color:#8e583b;font-size:.62rem;
+  display:block;color:#c22e18;font-size:.62rem;
   font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.7rem;
 }
 .workshop-tutorial-do p,.workshop-tutorial-question p{
   margin:0;font-size:clamp(1.03rem,1.35vw,1.16rem);line-height:1.55;
 }
-.workshop-tutorial-question p{font:400 clamp(1.32rem,2vw,1.85rem)/1.25 var(--serif)}
+.workshop-tutorial-question p{font:italic 500 clamp(1.35rem,2vw,1.9rem)/1.3 'Cormorant Garamond',Georgia,serif;color:#0c2b1c}
 .workshop-tutorial-answer{
-  margin-top:1.25rem;border:1px solid #baae9a;background:#f6f0e5;
+  margin-top:1.25rem;border:1px solid rgba(12,43,28,.2);background:#fff;
 }
 .workshop-tutorial-answer summary{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
@@ -113,45 +114,46 @@
 .workshop-tutorial-answer summary span{font:400 1.4rem/1 var(--serif)}
 .workshop-tutorial-answer[open] summary span{transform:rotate(45deg)}
 .workshop-tutorial-answer>div{padding:0 1.4rem 1.3rem}
-.workshop-tutorial-answer p{margin:0;padding:.55rem 0;border-top:1px solid #e0d4c4;line-height:1.55;color:#574a3a}
-.workshop-tutorial-answer strong{color:#33362c;font-weight:700}
+.workshop-tutorial-answer p{margin:0;padding:.55rem 0;border-top:1px solid rgba(12,43,28,.12);line-height:1.55;color:rgba(23,37,28,.82)}
+.workshop-tutorial-answer strong{color:#0c2b1c;font-weight:700}
 .workshop-tutorial-controls{display:none}
 .workshop-tutorial[data-enhanced="true"] .workshop-tutorial-controls{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  margin-top:clamp(1.5rem,3vw,3rem);padding:1.3rem 0 0;border-top:1px solid #d5c9b5;
+  margin-top:clamp(1.5rem,3vw,3rem);padding:1.3rem 0 0;border-top:1px solid rgba(12,43,28,.16);
 }
 .workshop-tutorial-controls button{
   min-width:9rem;min-height:3rem;padding:.75rem 1.15rem;
-  border:1px solid #464839;background:transparent;color:#31362c;
+  border:1px solid #0c2b1c;border-radius:999px;background:transparent;color:#0c2b1c;
   cursor:pointer;font-size:.75rem;font-weight:700;letter-spacing:.03em;
 }
-.workshop-tutorial-controls button[data-tutorial-next]{background:#e8b548;color:#2d2a21;border-color:#e8b548}
+.workshop-tutorial-controls button[data-tutorial-next]{background:#e23b22;color:#fff;border-color:transparent}
 .workshop-tutorial-controls button:disabled{opacity:.35;cursor:not-allowed}
-.workshop-tutorial-controls button:not(:disabled):hover{background:#d9ccb8}
-.workshop-tutorial-controls button[data-tutorial-next]:hover{background:#f1c460}
+.workshop-tutorial-controls button:not(:disabled):hover{background:#fdf0d5}
+.workshop-tutorial-controls button[data-tutorial-next]:hover{background:#c22e18}
 .workshop-tutorial-controls button:focus-visible,.workshop-tutorial-answer summary:focus-visible{
-  outline:3px solid #9c593c;outline-offset:3px;
+  outline:3px solid #0c2b1c;outline-offset:3px;
 }
 .workshop-tutorial-controls [data-tutorial-counter]{
-  text-align:center;font-size:.74rem;color:#6a5c47;
+  text-align:center;font-size:.74rem;color:rgba(23,37,28,.66);
 }
 .workshop-tutorial-recap{
   display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);
   padding:clamp(3.75rem,7vw,7rem) var(--page-pad);
-  background:#e6e5d9;color:#2f372c;
+  background:#0c2b1c;color:#fff3dc;
 }
-.workshop-tutorial-recap h2{max-width:14ch;font:400 clamp(2.7rem,4.6vw,5rem)/.95 var(--serif);letter-spacing:-.05em;margin:1rem 0}
-.workshop-tutorial-recap>div>p:last-child{max-width:33rem;line-height:1.65;color:#536050}
-.workshop-tutorial-recap-list{align-self:center;border-top:1px solid #b8c1b1}
+.workshop-tutorial-recap .v16-page-kicker{color:#ffb52e}
+.workshop-tutorial-recap h2{max-width:16ch;font:400 clamp(2.6rem,4.4vw,4.6rem)/.98 Anton,'Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;color:#fff3dc;margin:1rem 0}
+.workshop-tutorial-recap>div>p:last-child{max-width:33rem;line-height:1.65;color:rgba(255,243,220,.85)}
+.workshop-tutorial-recap-list{align-self:center;border-top:1px solid rgba(255,243,220,.25)}
 .workshop-tutorial-recap-list>p{font-size:.67rem;text-transform:uppercase;letter-spacing:.11em;font-weight:700}
 .workshop-tutorial-recap-list ul{list-style:none;margin:0;padding:0}
-.workshop-tutorial-recap-list li{position:relative;border-top:1px solid #b8c1b1;padding:1.1rem 0 1.1rem 1.5rem;line-height:1.45}
-.workshop-tutorial-recap-list li:before{content:"✓";position:absolute;left:0;color:#356349}
+.workshop-tutorial-recap-list li{position:relative;border-top:1px solid rgba(255,243,220,.25);padding:1.1rem 0 1.1rem 1.5rem;line-height:1.45}
+.workshop-tutorial-recap-list li:before{content:"✓";position:absolute;left:0;color:#ffb52e}
 /* Shared teaching illustration shell, six deliberately different visual models. */
-.workshop-infographic{margin:0;min-height:28rem;padding:clamp(1.2rem,2.5vw,2rem);background:#fffaf0;border:1px solid #d9cbb5}
-.workshop-infographic-heading h3{font:400 clamp(1.7rem,2.7vw,2.5rem)/1 var(--serif);margin:.5rem 0 1rem;letter-spacing:-.035em}
-.workshop-infographic-heading>p:last-child{margin:0 0 1.5rem;color:#6b5c48;font-size:.9rem;line-height:1.55}
-.workshop-infographic>figcaption{margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid #dfd3bf;font-size:.66rem;line-height:1.5;color:#897b67}
+.workshop-infographic{margin:0;min-height:28rem;padding:clamp(1.2rem,2.5vw,2rem);background:#fff;border:1px solid rgba(12,43,28,.18);border-radius:1rem}
+.workshop-infographic-heading h3{font:800 clamp(1.6rem,2.6vw,2.3rem)/1.05 'Archivo',system-ui,sans-serif;margin:.5rem 0 1rem;letter-spacing:-.02em;color:#0c2b1c}
+.workshop-infographic-heading>p:last-child{margin:0 0 1.5rem;color:rgba(23,37,28,.7);font-size:.9rem;line-height:1.55}
+.workshop-infographic>figcaption{margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid rgba(12,43,28,.12);font-size:.66rem;line-height:1.5;color:rgba(23,37,28,.6)}
 .workshop-diagram-compare{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 .workshop-diagram-compare>div{min-width:0}
 .workshop-diagram-compare img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
@@ -257,4 +259,35 @@
 }
 @media(prefers-reduced-motion:reduce){
   .workshop-tutorial .workshop-progress a{transition:none}
+}
+
+/* Charte 2026-12-18 — sections de bas de page atelier geste (styles de base
+   dans v16-editorial.css, partagés : reprises ici, scopées .workshop-detail,
+   présentation uniquement). */
+.workshop-detail .workshop-takeaway{background:#0c2b1c;color:#fff3dc}
+.workshop-detail .workshop-takeaway .v16-page-kicker{color:#ffb52e}
+.workshop-detail .workshop-takeaway blockquote{
+  font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
+  color:#fff3dc;
+}
+.workshop-detail .workshop-practice header h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;font-weight:400;
+  text-transform:uppercase;letter-spacing:.005em;color:#0c2b1c;
+}
+.workshop-detail .workshop-practice .v16-page-kicker{color:#c22e18}
+.workshop-detail .workshop-practice-grid a{
+  background:#fff;border:1px solid rgba(12,43,28,.16);border-radius:16px;
+}
+.workshop-detail .workshop-practice-grid a span{color:#c22e18}
+.workshop-detail .workshop-practice-grid a strong{color:#0c2b1c}
+.workshop-detail .workshop-practice-grid a em{color:#b02a15}
+.workshop-detail .workshop-next .v16-page-kicker{color:#c22e18}
+.workshop-detail .workshop-next a strong{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;font-weight:400;
+  text-transform:uppercase;letter-spacing:.005em;color:#0c2b1c;
+}
+/* Le titre du hero geste est repris par une règle v16 plus spécifique :
+   on verrouille Anton avec un sélecteur renforcé (chargé après v16/v20). */
+.workshop-detail .workshop-detail-hero.workshop-experience-hero h1{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
 }

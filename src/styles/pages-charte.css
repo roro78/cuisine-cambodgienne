@@ -766,3 +766,117 @@ main.pages-charte .v16-about-next a span{color:var(--csaffron);font-size:1.3rem}
   main.pages-charte .v16-about-next a:hover{transform:none}
   .pages-charte .pc-btn:active{transform:none}
 }
+
+/* ============ ATELIERS — liste (Temps 2, 2026-12-18) ============
+   Même charte, scopée à la page liste des ateliers. Le hero partagé est déjà
+   couvert par les règles « hero éditorial » ci-dessus. Corps : titres Anton
+   verts, cartes blanches à liseré, liens chili, numéros safran. Aucune
+   structure, aucun lien, aucun contenu modifiés. */
+main.v16-workshops.pages-charte .v19-section-intro h2,
+main.v16-workshops.pages-charte .v16-workshop-intro h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:.005em;
+  color:var(--cgreen);
+}
+/* La bande « gestes en images » est une section sombre d'origine (v19) :
+   on l'aligne sur le vert charte et on y garde des titres crème — les
+   règles claires ci-dessus ne s'y appliquent pas. */
+main.v16-workshops.pages-charte .v19-workshop-steps{
+  background:var(--cgreen);
+  color:var(--ccream);
+}
+main.v16-workshops.pages-charte .v19-workshop-steps .v19-section-intro .v16-page-kicker{
+  color:var(--csaffron);
+}
+main.v16-workshops.pages-charte .v19-workshop-steps .v19-section-intro h2{
+  color:var(--ccream);
+}
+main.v16-workshops.pages-charte .v19-workshop-steps-grid article{
+  background:rgba(255,243,220,.05);
+  border:1px solid rgba(255,243,220,.22);
+  border-radius:18px;
+  padding:18px;
+}
+main.v16-workshops.pages-charte .v19-workshop-steps-grid article figure{
+  border-radius:12px;
+  overflow:hidden;
+}
+main.v16-workshops.pages-charte .v19-workshop-steps-grid article span{
+  color:var(--csaffron);
+  font-weight:800;
+  letter-spacing:.14em;
+}
+main.v16-workshops.pages-charte .v19-workshop-steps-grid article h3{
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:800;
+  color:var(--ccream);
+}
+main.v16-workshops.pages-charte .v19-workshop-steps-grid article p{
+  color:rgba(255,243,220,.82);
+}
+main.v16-workshops.pages-charte .v16-workshop{
+  background:#fff;
+  border:1px solid var(--cline);
+  border-radius:20px;
+  padding:clamp(20px,3vw,34px);
+}
+main.v16-workshops.pages-charte .v16-workshop-number{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  color:#c07f10;
+}
+main.v16-workshops.pages-charte .v16-workshop-topline p{
+  color:var(--cchili);
+  font-weight:800;
+}
+main.v16-workshops.pages-charte .v16-workshop-topline span{
+  color:var(--cink-soft);
+}
+main.v16-workshops.pages-charte .v16-workshop-main h2{
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:800;
+  letter-spacing:-.01em;
+  color:var(--cgreen);
+}
+main.v16-workshops.pages-charte .v16-workshop-objective{
+  color:var(--cink-soft);
+}
+main.v16-workshops.pages-charte .v16-workshop-main>a{
+  color:var(--cchili-dark);
+  font-weight:800;
+  text-decoration-color:var(--csaffron);
+  text-decoration-thickness:2px;
+  text-underline-offset:4px;
+}
+main.v16-workshops.pages-charte .v16-workshop blockquote{
+  border-left:3px solid var(--csaffron);
+  color:var(--cink-soft);
+}
+main.v16-workshops.pages-charte .v16-workshop blockquote span{
+  color:var(--cchili);
+  font-weight:800;
+}
+main.v16-workshops.pages-charte .v19-workshop-shot img{
+  border-radius:14px;
+}
+main.v16-workshops.pages-charte .v16-workshop-rules article{
+  background:#fff;
+  border:1px solid var(--cline);
+  border-radius:18px;
+  padding:22px;
+}
+main.v16-workshops.pages-charte .v16-workshop-rules article span{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  color:#c07f10;
+}
+main.v16-workshops.pages-charte .v16-workshop-rules article h2{
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:800;
+  font-size:1.3rem;
+  color:var(--cgreen);
+}
+main.v16-workshops.pages-charte .v16-workshop-rules article p{
+  color:var(--cink-soft);
+}

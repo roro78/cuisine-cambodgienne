@@ -19,6 +19,7 @@ const workshopPhotos: Record<string,string> = {
 import '../../styles/v16-editorial.css';
 import '../../styles/v19-premium-pages.css';
 import '../../styles/editorial-shared-hero.css';
+import '../../styles/pages-charte.css';
 
 // Do not promote incomplete courses. Once all six recipe-led workshops are release_ready,
 // the old six-card index is replaced rather than displayed twice.
@@ -37,7 +38,7 @@ const schema = {
   description="Six ateliers pratiques pour apprendre la cuisine cambodgienne par les gestes, les sensations, le feu, les herbes, le bouillon et la table."
 >
   <SiteHeader />
-  <main class="v16-editorial v16-workshops">
+  <main class="v16-editorial v16-workshops pages-charte">
     <EditorialSectionHero
       kicker="Les ateliers"
       title="Les gestes qui donnent du goût."
@@ -45,7 +46,9 @@ const schema = {
       image="/images/cuisine/v17-mortar-hands-1600.jpg"
       imageWidth={1600}
       imageHeight={1067}
-    />
+    >
+      <span class="pc-outline" aria-hidden="true">Gestes</span>
+    </EditorialSectionHero>
 
     <section class="v19-workshop-steps" aria-labelledby="v19-workshop-steps-title">
       <div class="v19-section-intro"><p class="v16-page-kicker">Les gestes en images</p><h2 id="v19-workshop-steps-title">Apprendre un geste, étape par étape.</h2></div>
