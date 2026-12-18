@@ -583,6 +583,17 @@ main.culture-article.pages-charte .detail-hero-shell .culture-visual figcaption{
     padding-inline:1rem;
   }
 }
+/* Carnets « vedette » (carnet-feature-detail) : ce gabarit pose width:100%
+   sur le shell, ce qui neutralise les marges négatives du plein cadre —
+   le hero gardait la largeur de la colonne et laissait une bande crème à
+   droite (32 px sur mobile, 111 px sur desktop). On rend la largeur au
+   flux (auto) et on aligne marges et padding sur la gouttière réelle du
+   gabarit vedette (--carnet-gutter), pas sur --page-pad. */
+main.culture-article.pages-charte.carnet-feature-detail .detail-hero-shell{
+  width:auto;
+  margin-inline:calc(var(--carnet-gutter) * -1);
+  padding-inline:var(--carnet-gutter);
+}
 main.culture-article.pages-charte .pc-outline{z-index:0}
 main.culture-article.pages-charte .culture-copy{
   max-width:46rem;
