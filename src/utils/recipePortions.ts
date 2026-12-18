@@ -24,7 +24,7 @@ export const portionBindings:Record<string,RecipePortionBindings>={
   }
 };
 export function scaledQuantity(amount:number,base:number,servings:number,scalable=true):number {
-  if(!Number.isFinite(amount)||amount<0||!Number.isFinite(base)||base<=0
+  if(amount<0||!Number.isFinite(amount)||base<=0||!Number.isFinite(base)
     ||!Number.isInteger(servings)||servings<1||servings>12)throw Error('PORTION_INPUT');
   return scalable?amount*servings/base:amount;
 }
