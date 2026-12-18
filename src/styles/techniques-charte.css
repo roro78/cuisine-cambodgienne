@@ -1,0 +1,311 @@
+/* Charte accueil appliquée à la rubrique Techniques (fiches + nouvel index),
+   lot D du programme de portage 2026-12-18. Même méthode que
+   recipe-charte.css et pages-charte.css : reprise visuelle sur les classes
+   existantes, aucun changement de structure, de texte, de lien ni de
+   donnée — uniquement la présentation. Vert profond #0c2b1c, Anton,
+   Cormorant Garamond italique, Archivo, boutons rouges #e23b22, accents
+   safran. Toutes les règles sont scopées par la classe « techniques-charte »
+   posée sur le <main> des deux modèles : la section techniques de l'index
+   Recettes, qui partage recipe-techniques.css, n'est pas affectée.
+   Sélecteurs renforcés pour gagner sur recipe-techniques.css, les couches
+   v16/v19 et global.css quel que soit l'ordre des chunks. */
+
+.techniques-charte{
+  --cgreen:#0c2b1c;
+  --cgreen-deep:#07200f;
+  --ccream:#fff3dc;
+  --cpaper:#fdf6e3;
+  --csaffron:#ffb52e;
+  --cchili:#e23b22;
+  --cchili-dark:#c22e18;
+  --cink:#17251c;
+  --cink-soft:rgba(23,37,28,.78);
+  --cline:rgba(12,43,28,.16);
+}
+main.techniques-charte{
+  background:var(--cpaper);
+  color:var(--cink);
+  font-family:'Archivo',system-ui,sans-serif;
+}
+main.techniques-charte :focus-visible{
+  outline:3px solid var(--csaffron);
+  outline-offset:3px;
+}
+
+/* ============ Hero éditorial partagé (fiches et index) ============ */
+main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero]{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  column-gap:clamp(24px,4vw,56px);
+  align-items:stretch;
+  min-height:0;
+  padding:clamp(8rem,13vh,10.5rem) var(--page-pad) 0;
+  background:var(--cgreen);
+  color:var(--ccream);
+  border-bottom:0;
+}
+main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero]>:not(.v19-hero-photo){
+  grid-column:1;
+}
+main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero] .v16-page-kicker{
+  color:var(--csaffron);
+  font-weight:800;
+  font-size:.72rem;
+  letter-spacing:.22em;
+}
+main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero] h1{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:.005em;
+  font-size:clamp(2.2rem,4.6vw,4rem);
+  max-width:20ch;
+  margin:.9rem 0 0;
+  color:var(--ccream);
+}
+main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero]>p:last-of-type{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(1.15rem,2vw,1.45rem);
+  line-height:1.4;
+  color:var(--ccream);
+  max-width:38rem;
+  margin:1.3rem 0 0;
+}
+main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero] .v19-hero-photo{
+  grid-column:2;
+  grid-row:1/span 8;
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:100%;
+  min-height:22rem;
+  margin:0;
+  clip-path:none;
+  border-radius:22px 22px 0 0;
+  overflow:hidden;
+  z-index:1;
+}
+@media(max-width:900px){
+  main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero]{
+    display:grid;
+    grid-template-columns:1fr;
+    padding:7.5rem var(--page-pad) 0;
+    min-height:0;
+  }
+  main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero]>:not(.v19-hero-photo){
+    grid-column:1;
+    margin-left:0;
+    margin-right:0;
+  }
+  main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero] h1{
+    font-size:clamp(2.1rem,9.5vw,3.4rem);
+    max-width:18ch;
+  }
+  main.v16-editorial.techniques-charte .v16-page-hero[data-editorial-hero] .v19-hero-photo{
+    grid-column:1;
+    grid-row:99;
+    width:calc(100% + 2 * var(--page-pad));
+    height:clamp(19rem,64vw,30rem);
+    min-height:0;
+    margin:1.75rem calc(var(--page-pad) * -1) 0;
+    border-radius:0;
+  }
+}
+
+/* Onglets du hero, posés sur le vert */
+main.techniques-charte .recipe-technique-quicklinks a{
+  border:1px solid rgba(255,243,220,.55);
+  background:transparent;
+  color:var(--ccream);
+  font-weight:700;
+}
+main.techniques-charte .recipe-technique-quicklinks a:hover,
+main.techniques-charte .recipe-technique-quicklinks a:focus-visible{
+  background:var(--csaffron);
+  border-color:var(--csaffron);
+  color:var(--cgreen);
+}
+
+/* ============ FICHE — corps ============ */
+main.techniques-charte .recipe-technique-content .eyebrow{
+  color:var(--cchili-dark);
+  font-weight:800;
+}
+main.techniques-charte .recipe-technique-content h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1.05;
+  letter-spacing:0;
+  font-size:clamp(1.7rem,3vw,2.5rem);
+  color:var(--cgreen);
+}
+main.techniques-charte .recipe-technique-content h3{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1.1;
+  font-size:clamp(1.15rem,1.8vw,1.4rem);
+  color:var(--cgreen);
+}
+main.techniques-charte .recipe-technique-content p{
+  color:var(--cink-soft);
+}
+main.techniques-charte .recipe-technique-facts{
+  border-bottom:1px solid var(--cline);
+}
+main.techniques-charte .recipe-technique-facts strong{
+  color:var(--cchili-dark);
+}
+main.techniques-charte .recipe-technique-facts p{
+  color:var(--cink);
+}
+
+/* Panneau quantités vert, comme le panneau ingrédients des recettes */
+main.techniques-charte .recipe-technique-supplies{
+  background:var(--cgreen);
+  border:0;
+  border-radius:18px;
+  color:var(--ccream);
+}
+main.techniques-charte .recipe-technique-supplies .eyebrow{
+  color:var(--csaffron);
+}
+main.techniques-charte .recipe-technique-supplies h2{
+  color:var(--ccream);
+}
+main.techniques-charte .recipe-technique-supplies li{
+  color:var(--ccream);
+}
+main.techniques-charte .recipe-technique-supplies li::marker{
+  color:var(--csaffron);
+}
+
+main.techniques-charte .recipe-technique-method li{
+  border-top:1px solid var(--cline);
+}
+main.techniques-charte .recipe-technique-number{
+  border:2px solid var(--cchili);
+  color:var(--cchili);
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-size:1rem;
+}
+main.techniques-charte .recipe-technique-alternatives,
+main.techniques-charte .recipe-technique-faq,
+main.techniques-charte .recipe-technique-related{
+  border-top:1px solid var(--cline);
+}
+main.techniques-charte .recipe-technique-alternatives article,
+main.techniques-charte .recipe-technique-related a{
+  background:#fffdf9;
+  border:1px solid var(--cline);
+  border-radius:18px;
+}
+main.techniques-charte .recipe-technique-related a:hover,
+main.techniques-charte .recipe-technique-related a:focus-visible{
+  border-color:var(--cchili);
+}
+main.techniques-charte .recipe-technique-related span{
+  color:var(--cchili-dark);
+  font-weight:800;
+}
+main.techniques-charte .recipe-technique-related strong{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1.1;
+  font-size:1.35rem;
+  color:var(--cgreen);
+}
+main.techniques-charte .recipe-technique-related em{
+  color:var(--cchili-dark);
+  font-weight:700;
+}
+main.techniques-charte .recipe-technique-faq details{
+  border-bottom:1px solid var(--cline);
+}
+main.techniques-charte .recipe-technique-faq summary{
+  color:var(--cgreen);
+}
+main.techniques-charte .recipe-technique-back a{
+  color:var(--cchili-dark);
+  font-weight:700;
+}
+
+/* ============ INDEX — cartes des guides ============ */
+main.techniques-charte .technique-index-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(1.25rem,3vw,2.5rem);
+  max-width:76rem;
+  margin:0 auto;
+  padding:clamp(3rem,7vh,5rem) var(--page-pad) clamp(4rem,9vh,6rem);
+}
+main.techniques-charte .technique-index-card{
+  display:flex;
+  flex-direction:column;
+  background:#fffdf9;
+  border:1px solid var(--cline);
+  border-radius:22px;
+  overflow:hidden;
+  text-decoration:none;
+  transition:transform .25s ease,border-color .25s ease;
+}
+main.techniques-charte .technique-index-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--cchili);
+}
+main.techniques-charte .technique-index-card figure{
+  margin:0;
+  aspect-ratio:16/10;
+  overflow:hidden;
+}
+main.techniques-charte .technique-index-card figure img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+main.techniques-charte .technique-index-card .technique-index-copy{
+  display:flex;
+  flex-direction:column;
+  gap:.7rem;
+  padding:1.6rem;
+}
+main.techniques-charte .technique-index-card .technique-index-meta{
+  color:var(--cchili-dark);
+  font-weight:800;
+  font-size:.72rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+main.techniques-charte .technique-index-card h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1.05;
+  font-size:clamp(1.5rem,2.6vw,2.1rem);
+  color:var(--cgreen);
+  margin:0;
+}
+main.techniques-charte .technique-index-card p{
+  color:var(--cink-soft);
+  margin:0;
+  line-height:1.6;
+}
+main.techniques-charte .technique-index-card .technique-index-cta{
+  color:var(--cchili-dark);
+  font-weight:800;
+  margin-top:auto;
+}
+@media(max-width:800px){
+  main.techniques-charte .technique-index-grid{
+    grid-template-columns:1fr;
+  }
+}
