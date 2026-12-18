@@ -7,6 +7,7 @@ import { glossaryEntries } from '../../data/glossary';
 import '../../styles/v16-editorial.css';
 import '../../styles/v19-premium-pages.css';
 import '../../styles/editorial-shared-hero.css';
+import '../../styles/pages-charte.css';
 
 const families = ['Tous','Base aromatique','Herbe & racine','Condiment','Cuisson & plat','Produit'];
 
@@ -30,7 +31,7 @@ const glossarySchema = {
   description="Kroeung, prahok, combava, galanga, tamarin : des explications simples pour reconnaître, choisir et utiliser les mots et ingrédients de la cuisine cambodgienne."
 >
   <SiteHeader />
-  <main class="v16-editorial v16-glossary-page">
+  <main class="v16-editorial v16-glossary-page pages-charte">
     <EditorialSectionHero
       kicker="Le glossaire"
       title="Les mots derrière les saveurs."
@@ -43,6 +44,7 @@ const glossarySchema = {
         <span>Rechercher dans le glossaire</span>
         <input type="search" placeholder="Ex. combava, prahok, galanga…" autocomplete="off" data-glossary-search />
       </label>
+      <span class="pc-outline" aria-hidden="true">Mots</span>
     </EditorialSectionHero>
 
     <section class="v16-glossary-tools" aria-label="Filtrer le glossaire">

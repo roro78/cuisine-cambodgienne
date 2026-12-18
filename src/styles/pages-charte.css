@@ -1,0 +1,768 @@
+/* Charte accueil appliquée aux modèles Glossaire, Carnets (liste + article) et
+   À propos (prototype « prototype-pages-charte » validé par Ro, 2026-12-18).
+   Même méthode que recipe-charte.css : reprise visuelle sur les classes
+   existantes, aucun changement de structure, de texte, de lien ni de donnée —
+   uniquement la présentation (à l'exception des deux boutons du hero
+   d'À propos, validés dans le prototype). Vert profond #0c2b1c, Anton,
+   Cormorant Garamond italique, Archivo, boutons rouges #e23b22, accents safran.
+   Toutes les règles sont scopées par la classe « pages-charte » posée sur le
+   <main> des quatre modèles : aucun autre modèle (ingrédients, techniques,
+   ateliers, recettes, expériences) n'est affecté. Les sélecteurs sont
+   volontairement renforcés (main + classes + attribut) pour gagner sur les
+   anciennes couches v16/v19 et global.css quel que soit l'ordre des chunks. */
+
+.pages-charte{
+  --cgreen:#0c2b1c;
+  --cgreen-deep:#07200f;
+  --ccream:#fff3dc;
+  --cpaper:#fdf6e3;
+  --csaffron:#ffb52e;
+  --cchili:#e23b22;
+  --cchili-dark:#c22e18;
+  --cink:#17251c;
+  --cink-soft:rgba(23,37,28,.78);
+  --cline:rgba(12,43,28,.16);
+}
+main.pages-charte{
+  background:var(--cpaper);
+  color:var(--cink);
+  font-family:'Archivo',system-ui,sans-serif;
+}
+main.pages-charte :focus-visible{
+  outline:3px solid var(--csaffron);
+  outline-offset:3px;
+}
+
+/* ============ Éléments partagés ============ */
+main.pages-charte .v16-page-kicker{
+  color:var(--cchili);
+  font-weight:800;
+  font-size:.72rem;
+  letter-spacing:.22em;
+}
+main.pages-charte .v16-mini-label{
+  color:var(--cchili-dark);
+  font-weight:800;
+  font-size:.7rem;
+  letter-spacing:.18em;
+}
+.pages-charte .pc-outline{
+  position:absolute;
+  top:.5rem;
+  right:-.06em;
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  text-transform:uppercase;
+  line-height:.85;
+  font-size:clamp(6rem,17vw,15rem);
+  color:transparent;
+  -webkit-text-stroke:2px rgba(255,243,220,.13);
+  pointer-events:none;
+  user-select:none;
+  white-space:nowrap;
+  z-index:0;
+}
+.pages-charte .pc-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+.pages-charte .pc-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:54px;
+  padding:14px 26px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:1rem;
+  text-decoration:none;
+  border:2px solid transparent;
+  transition:background .25s,color .25s,transform .25s;
+}
+.pages-charte .pc-btn:active{transform:scale(.97)}
+.pages-charte .pc-btn--chili{background:var(--cchili);color:#fff}
+.pages-charte .pc-btn--chili:hover{background:var(--csaffron);color:var(--cgreen)}
+.pages-charte .pc-btn--ghost{border-color:rgba(255,243,220,.55);color:var(--ccream);background:transparent}
+.pages-charte .pc-btn--ghost:hover{background:var(--ccream);color:var(--cgreen)}
+
+/* ============ HERO éditorial partagé (Glossaire, Carnets liste, À propos) ============ */
+main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero]{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  column-gap:clamp(24px,4vw,56px);
+  align-items:stretch;
+  min-height:0;
+  padding:clamp(8rem,13vh,10.5rem) var(--page-pad) 0;
+  background:var(--cgreen);
+  color:var(--ccream);
+  border-bottom:0;
+}
+main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero]>:not(.v19-hero-photo){
+  grid-column:1;
+}
+main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero] .v16-page-kicker{
+  color:var(--csaffron);
+}
+main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero] h1{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:.98;
+  letter-spacing:.005em;
+  font-size:clamp(2.6rem,6.5vw,5.2rem);
+  max-width:15ch;
+  margin:.9rem 0 0;
+  color:var(--ccream);
+}
+main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero]>p:last-of-type{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(1.4rem,3vw,1.9rem);
+  line-height:1.3;
+  color:var(--ccream);
+  max-width:36rem;
+  margin:1.3rem 0 0;
+}
+/* La photo n'est plus un panneau diagonal découpé : colonne droite du hero,
+   coins hauts arrondis, base alignée sur le bas du hero (prototype). */
+main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero] .v19-hero-photo{
+  grid-column:2;
+  grid-row:1/span 8;
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:100%;
+  min-height:22rem;
+  margin:0;
+  clip-path:none;
+  border-radius:22px 22px 0 0;
+  overflow:hidden;
+  z-index:1;
+}
+main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero]>.pc-outline{
+  position:absolute;
+  z-index:0;
+}
+/* Recherche du glossaire, posée sur le vert du hero */
+main.v16-editorial.pages-charte .v16-glossary-search{
+  margin-top:1.75rem;
+  margin-bottom:clamp(2rem,4vh,3rem);
+  max-width:37rem;
+}
+main.v16-editorial.pages-charte .v16-glossary-search>span{
+  color:var(--csaffron);
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.18em;
+}
+main.v16-editorial.pages-charte .v16-glossary-search input{
+  background:#fffdf9;
+  border:2px solid rgba(255,243,220,.55);
+  border-radius:14px;
+  color:var(--cink);
+}
+main.v16-editorial.pages-charte .v16-glossary-search input:focus{
+  border-color:var(--csaffron);
+  box-shadow:0 0 0 3px rgba(255,181,46,.25);
+}
+main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero] .pc-actions{
+  margin-bottom:clamp(2rem,4vh,3rem);
+}
+@media(max-width:900px){
+  main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero]{
+    display:grid;
+    grid-template-columns:1fr;
+    padding:7.5rem var(--page-pad) 0;
+    min-height:0;
+  }
+  main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero]>:not(.v19-hero-photo){
+    grid-column:1;
+    margin-left:0;
+    margin-right:0;
+  }
+  main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero] h1{
+    font-size:clamp(2.6rem,11vw,4.2rem);
+    max-width:16ch;
+  }
+  main.v16-editorial.pages-charte .v16-page-hero[data-editorial-hero] .v19-hero-photo{
+    grid-column:1;
+    grid-row:99;
+    width:calc(100% + 2 * var(--page-pad));
+    height:clamp(19rem,64vw,30rem);
+    min-height:0;
+    margin:1.75rem calc(var(--page-pad) * -1) 0;
+    border-radius:0;
+  }
+}
+
+/* ============ GLOSSAIRE ============ */
+main.pages-charte .v16-glossary-tools{
+  background:rgba(253,246,227,.95);
+  border-bottom:1px solid var(--cline);
+}
+main.pages-charte .v16-glossary-tools button{
+  min-height:44px;
+  padding:10px 18px;
+  border:1.5px solid rgba(12,43,28,.4);
+  border-radius:999px;
+  background:transparent;
+  color:var(--cgreen);
+  font-family:'Archivo',system-ui,sans-serif;
+  font-size:.92rem;
+  font-weight:700;
+  letter-spacing:0;
+  transition:background .25s,color .25s,border-color .25s;
+}
+main.pages-charte .v16-glossary-tools button:hover{border-color:var(--cgreen)}
+main.pages-charte .v16-glossary-tools button.is-active{
+  background:var(--cgreen);
+  border-color:var(--cgreen);
+  color:var(--ccream);
+}
+main.pages-charte .v16-glossary-tools>p{
+  color:var(--cink-soft);
+  font-size:.85rem;
+}
+main.pages-charte .v16-glossary-directory{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2.6vw,26px);
+  padding:clamp(30px,4vw,44px) var(--page-pad) clamp(56px,7vw,84px);
+}
+main.pages-charte .v16-glossary-card{
+  display:grid;
+  grid-template-columns:2.4rem minmax(0,1fr);
+  gap:1rem;
+  margin:0;
+  padding:24px 26px;
+  background:#fff;
+  border:1px solid var(--cline);
+  border-radius:20px;
+}
+main.pages-charte .v16-glossary-letter{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-size:1.1rem;
+  line-height:1.2;
+  color:rgba(12,43,28,.4);
+  padding-top:2px;
+}
+main.pages-charte .v16-glossary-card-main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px 12px;
+  align-items:start;
+  max-width:none;
+}
+main.pages-charte .v16-glossary-card-main>h2{
+  grid-column:1;
+  grid-row:1;
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:800;
+  font-size:1.45rem;
+  line-height:1.15;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--cgreen);
+  margin:0;
+}
+main.pages-charte .v16-glossary-card-main>.v16-mini-label{
+  grid-column:2;
+  grid-row:1;
+  background:rgba(226,59,34,.08);
+  color:var(--cchili-dark);
+  padding:5px 11px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+main.pages-charte .v16-glossary-definition{
+  grid-column:1/-1;
+  grid-row:2;
+  align-self:auto;
+  margin:0;
+  font-size:1rem;
+  line-height:1.55;
+  color:var(--cink-soft);
+}
+main.pages-charte .v16-glossary-card dl{
+  grid-column:1/-1;
+  grid-row:3;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  margin:4px 0 0;
+}
+main.pages-charte .v16-glossary-card dl div{
+  padding:0;
+  background:transparent;
+  border-radius:0;
+}
+main.pages-charte .v16-glossary-card dt{
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--cgreen);
+  margin-bottom:3px;
+}
+main.pages-charte .v16-glossary-card dd{
+  margin:0;
+  font-size:.95rem;
+  line-height:1.55;
+  color:var(--cink-soft);
+}
+main.pages-charte .v16-glossary-card-main>a{
+  grid-column:1/-1;
+  grid-row:4;
+  justify-self:start;
+  margin-top:8px;
+  padding-bottom:2px;
+  border-bottom:2px solid var(--csaffron);
+  color:var(--cchili-dark);
+  font-size:.95rem;
+  font-weight:800;
+  letter-spacing:0;
+  text-transform:none;
+  text-decoration:none;
+}
+main.pages-charte .v16-glossary-card-main>a:hover{color:var(--cchili)}
+@media(max-width:900px){
+  main.pages-charte .v16-glossary-directory{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  main.pages-charte .v16-glossary-card{grid-template-columns:1fr;padding:20px}
+  main.pages-charte .v16-glossary-letter{display:none}
+}
+
+/* ============ CARNETS — liste ============ */
+main.pages-charte .v16-day-notes h2,
+main.pages-charte .v16-journal-manifesto h2,
+main.pages-charte .carnets-explorer h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:.005em;
+  color:var(--cgreen);
+  font-size:clamp(2rem,5vw,3.2rem);
+}
+main.pages-charte .v16-day-note{
+  background:#fff;
+  border:1px solid var(--cline);
+  border-radius:20px;
+  padding:22px;
+}
+main.pages-charte .v16-day-note .v19-note-image{border-radius:14px}
+main.pages-charte .v16-day-note>span{
+  font-family:'Archivo',system-ui,sans-serif;
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--cchili-dark);
+}
+main.pages-charte .v16-day-note h3{
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(1.35rem,2.2vw,1.7rem);
+  line-height:1.15;
+  letter-spacing:0;
+  color:var(--cgreen);
+}
+main.pages-charte .v16-day-note p{color:var(--cink-soft)}
+main.pages-charte .v16-day-note strong,
+main.pages-charte .v16-journal-card strong{
+  font-size:.95rem;
+  font-weight:800;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--cchili-dark);
+  border-bottom:2px solid var(--csaffron);
+  padding-bottom:2px;
+}
+/* Carte « À la une » : le titre était noir sur vert (illisible) — Anton crème. */
+main.pages-charte .v16-journal-lead-card{
+  background:var(--cgreen);
+  color:var(--ccream);
+  border-radius:20px;
+}
+main.pages-charte .v16-journal-lead-card .v16-mini-label{color:var(--csaffron)}
+main.pages-charte .v16-journal-lead-card h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:.005em;
+  color:var(--ccream);
+  font-size:clamp(2.2rem,4.6vw,3.8rem);
+  margin:.6rem 0 1rem;
+}
+main.pages-charte .v16-journal-lead-card p{color:rgba(255,243,220,.85)}
+main.pages-charte .v16-journal-lead-card strong{
+  display:inline-flex;
+  align-items:center;
+  min-height:48px;
+  margin-top:1.4rem;
+  padding:12px 22px;
+  border-radius:999px;
+  background:var(--cchili);
+  color:#fff;
+  font-size:.95rem;
+  font-weight:800;
+  letter-spacing:0;
+  text-transform:none;
+}
+main.pages-charte .carnets-filters button{
+  border:1.5px solid rgba(12,43,28,.4);
+  background:transparent;
+  color:var(--cgreen);
+  font-weight:700;
+}
+main.pages-charte .carnets-filters button:hover{border-color:var(--cgreen)}
+main.pages-charte .carnets-filters button[aria-pressed="true"]{
+  background:var(--cgreen);
+  border-color:var(--cgreen);
+  color:var(--ccream);
+}
+main.pages-charte .carnets-filters button:focus-visible{
+  outline:3px solid var(--csaffron);
+  outline-offset:3px;
+}
+main.pages-charte .carnets-filter-status{color:var(--cink-soft)}
+main.pages-charte .v16-journal-card{
+  background:#fff;
+  border:1px solid var(--cline);
+  border-radius:20px;
+}
+main.pages-charte .v16-journal-card h2{
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(1.4rem,2.6vw,2rem);
+  line-height:1.12;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--cgreen);
+}
+main.pages-charte .v16-journal-card p:not(.v16-mini-label){color:var(--cink-soft)}
+main.pages-charte .v16-journal-card strong{justify-self:start}
+main.pages-charte .v16-journal-path{
+  background:var(--cgreen);
+  color:var(--ccream);
+}
+main.pages-charte .v16-journal-path .v16-page-kicker{color:var(--csaffron)}
+main.pages-charte .v16-journal-path h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:.005em;
+  color:var(--ccream);
+  font-size:clamp(2rem,5vw,3.2rem);
+}
+main.pages-charte .v16-journal-path>header>p:last-child{color:rgba(255,243,220,.85)}
+main.pages-charte .v16-journal-path-grid a{
+  border:1px solid rgba(255,243,220,.22);
+  border-radius:18px;
+}
+main.pages-charte .v16-journal-path-grid a:hover{background:rgba(255,243,220,.07)}
+main.pages-charte .v16-journal-path-grid a:focus-visible{
+  outline:3px solid var(--csaffron);
+  outline-offset:3px;
+}
+main.pages-charte .v16-journal-path-grid span{color:var(--csaffron)}
+main.pages-charte .v16-journal-path-grid h3{
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(1.3rem,2.2vw,1.7rem);
+  line-height:1.15;
+  letter-spacing:0;
+  color:var(--ccream);
+}
+main.pages-charte .v16-journal-path-grid p{color:rgba(255,243,220,.82)}
+main.pages-charte .v16-journal-path-grid strong{color:var(--csaffron)}
+main.pages-charte .v16-journal-manifesto{
+  background:var(--ccream);
+  border-block:1px solid var(--cline);
+}
+main.pages-charte .v16-journal-manifesto>div p{
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:500;
+  font-size:1.08rem;
+  line-height:1.5;
+  color:var(--cink-soft);
+  border-top:1px solid var(--cline);
+}
+
+/* ============ CARNETS — article ============ */
+main.culture-article.pages-charte{
+  padding-top:0;
+  overflow-x:clip;
+}
+main.culture-article.pages-charte .detail-hero-shell{
+  position:relative;
+  overflow:hidden;
+  max-width:none;
+  margin:0 calc(var(--page-pad) * -1) clamp(2.5rem,6vh,4rem);
+  padding:clamp(8rem,13vh,10.5rem) var(--page-pad) clamp(3rem,6vh,4.5rem);
+  background:var(--cgreen);
+  color:var(--ccream);
+}
+main.culture-article.pages-charte .culture-article-hero{
+  position:relative;
+  z-index:1;
+  background:transparent;
+  margin:0;
+  padding:0;
+}
+main.culture-article.pages-charte .culture-article-hero .eyebrow{
+  color:var(--csaffron);
+  font-weight:800;
+  font-size:.72rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+}
+main.culture-article.pages-charte .detail-hero-shell .culinary-icon{color:var(--csaffron)}
+main.culture-article.pages-charte .culture-article-hero h1{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:.005em;
+  font-size:clamp(2.6rem,6vw,4.8rem);
+  max-width:16ch;
+  margin:.9rem 0 0;
+  color:var(--ccream);
+}
+main.culture-article.pages-charte .culture-article-hero>p:last-child{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(1.3rem,2.6vw,1.7rem);
+  line-height:1.35;
+  color:rgba(255,243,220,.92);
+  max-width:36rem;
+  margin-top:1.3rem;
+}
+main.culture-article.pages-charte .culture-visual{
+  position:relative;
+  z-index:1;
+  border-radius:20px;
+  box-shadow:0 24px 58px rgba(7,32,15,.28);
+}
+/* Barre sombre vide de l'audit : dans le shell, global.css pose le figcaption
+   en left:-9999px (intention : le masquer) mais .culture-visual lui donne
+   aussi right:1rem et un fond rgba(0,0,0,.58) — avec left ET right, la boîte
+   s'étire sur ~10 000 px et sa partie visible traverse le bas de l'image,
+   vide (le texte est hors écran). On applique un masquage visuel propre
+   (patron « visually hidden ») : plus de barre, texte toujours dans le DOM. */
+main.culture-article.pages-charte .detail-hero-shell .culture-visual figcaption{
+  left:0;
+  right:auto;
+  top:0;
+  bottom:auto;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+  background:transparent;
+}
+@media(max-width:720px){
+  /* À ≤720 px, global.css réduit le padding latéral de .culture-detail à
+     1rem alors que --page-pad vaut 1,25rem : aligner le plein cadre du hero
+     sur le padding réel du main, comme .page-intro-split. */
+  main.culture-article.pages-charte .detail-hero-shell{
+    margin-inline:-1rem;
+    padding-inline:1rem;
+  }
+}
+main.culture-article.pages-charte .pc-outline{z-index:0}
+main.culture-article.pages-charte .culture-copy{
+  max-width:46rem;
+  margin-inline:auto;
+  padding:2vh 0 4vh;
+}
+main.culture-article.pages-charte .culture-copy>section{
+  display:block;
+  margin:0;
+  padding:clamp(30px,4vw,44px) 0 0;
+  background:transparent;
+  border-top:1px solid var(--cline);
+}
+main.culture-article.pages-charte .culture-copy>section:first-child{
+  border-top:0;
+  padding-top:0;
+}
+main.culture-article.pages-charte .culture-copy h2{
+  position:static;
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1.05;
+  letter-spacing:.005em;
+  font-size:clamp(1.8rem,4.4vw,2.7rem);
+  color:var(--cgreen);
+  margin:0 0 .5rem;
+}
+main.culture-article.pages-charte .culture-copy section p{
+  grid-column:auto;
+  max-width:46rem;
+  font-size:1.08rem;
+  line-height:1.7;
+  color:var(--cink-soft);
+  margin-top:14px;
+}
+main.culture-article.pages-charte .rice-photo-report img,
+main.culture-article.pages-charte .rice-festival-photo img{
+  border-radius:20px;
+}
+main.culture-article.pages-charte .rice-photo-report figcaption,
+main.culture-article.pages-charte .rice-festival-photo figcaption{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:1.05rem;
+  color:var(--cink-soft);
+}
+main.culture-article.pages-charte .rice-photo-report figcaption a,
+main.culture-article.pages-charte .rice-festival-photo figcaption a{color:var(--cchili-dark)}
+main.culture-article.pages-charte .culture-next-stories{
+  max-width:46rem;
+  margin-inline:auto;
+  border-top:1px solid var(--cline);
+}
+main.culture-article.pages-charte .culture-next-stories h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.005em;
+  font-size:1.5rem;
+  color:var(--cgreen);
+}
+main.culture-article.pages-charte .culture-next-stories a{
+  background:#fff;
+  border:1px solid var(--cline);
+  border-radius:14px;
+  color:var(--cgreen);
+  font-weight:700;
+  text-decoration:none;
+}
+main.culture-article.pages-charte .culture-next-stories a:hover{border-color:var(--cgreen)}
+main.culture-article.pages-charte>a.text-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:54px;
+  margin-top:clamp(2rem,5vh,3.5rem);
+  padding:14px 26px;
+  border-radius:999px;
+  background:var(--cchili);
+  color:#fff;
+  font-weight:800;
+  font-size:1rem;
+  text-decoration:none;
+  border-bottom:0;
+  transition:background .25s;
+}
+main.culture-article.pages-charte>a.text-link:hover{background:var(--cgreen)}
+
+/* ============ À PROPOS ============ */
+main.pages-charte .v16-about-opening>p{
+  max-width:46rem;
+  font-size:1.12rem;
+  line-height:1.7;
+  color:var(--cink-soft);
+}
+main.pages-charte .v16-about-opening>p:first-child{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(1.5rem,3.4vw,2rem);
+  line-height:1.35;
+  color:var(--cgreen);
+}
+main.pages-charte .v19-about-interlude figcaption{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+}
+main.pages-charte .v16-about-transparency{
+  background:var(--ccream);
+  border-block:1px solid var(--cline);
+}
+main.pages-charte .v16-about-transparency h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:.005em;
+  color:var(--cgreen);
+  font-size:clamp(2rem,4.6vw,3.2rem);
+}
+main.pages-charte .v16-about-transparency>div:last-child p{
+  color:var(--cink-soft);
+  line-height:1.7;
+}
+main.pages-charte .v16-about-transparency a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin:.25rem 1.5rem .25rem 0;
+  padding:0 0 2px;
+  border-bottom:2px solid var(--csaffron);
+  color:var(--cchili-dark);
+  font-size:.95rem;
+  font-weight:800;
+  letter-spacing:0;
+  text-transform:none;
+  text-decoration:none;
+}
+main.pages-charte .v16-about-transparency a:hover{color:var(--cchili)}
+main.pages-charte .v16-about-next h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:.005em;
+  color:var(--cgreen);
+  font-size:clamp(2rem,5vw,3.2rem);
+}
+main.pages-charte .v16-about-next nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(14px,2.4vw,24px);
+  border-top:0;
+}
+main.pages-charte .v16-about-next a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:72px;
+  padding:20px 22px;
+  border:0;
+  border-radius:18px;
+  background:var(--cgreen);
+  color:var(--ccream);
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:800;
+  font-size:1.15rem;
+  text-decoration:none;
+  transition:transform .3s;
+}
+main.pages-charte .v16-about-next a+a{padding-left:22px}
+main.pages-charte .v16-about-next a:hover{transform:translateY(-3px)}
+main.pages-charte .v16-about-next a span{color:var(--csaffron);font-size:1.3rem}
+@media(max-width:640px){
+  main.pages-charte .v16-about-next nav{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  main.pages-charte .v16-about-next a:hover{transform:none}
+  .pages-charte .pc-btn:active{transform:none}
+}
