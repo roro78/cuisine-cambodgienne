@@ -1,4 +1,5 @@
 import { kampongSpeuPalmSugar } from './culture-kampong-speu';
+import { fruitsSaisons } from './culture-fruits-saisons';
 
 export interface CultureFeatureLink {
   label: string;
@@ -608,4 +609,5 @@ export const cultureArticles: CultureArticle[] = [
     ]
   },
   kampongSpeuPalmSugar,
+  fruitsSaisons,
 ];
