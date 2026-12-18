@@ -12,6 +12,7 @@ import '../../styles/v16-editorial.css';
 import '../../styles/v17-generated-recipes.css';
 import '../../styles/v19-premium-pages.css';
 import '../../styles/editorial-shared-hero.css';
+import '../../styles/recettes-index-charte.css';
 
 const minutes = (value: string) => Number(value.match(/\d+/)?.[0] ?? 0);
 const collectionSchema = {
@@ -49,7 +50,7 @@ const toneMap: Record<string,string> = {
 >
   <SiteHeader />
 
-  <main class="recipes-v15 recipes-v16 v16-editorial">
+  <main class="recipes-v15 recipes-v16 v16-editorial recettes-index-charte">
     <EditorialSectionHero
       kicker="Cuisiner le Cambodge"
       title="Les saveurs du Cambodge, chez vous."
