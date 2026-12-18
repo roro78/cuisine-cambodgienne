@@ -30,3 +30,6 @@ RewriteRule ^(.*)$ https://www.cuisine-du-cambodge.com/$1 [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^www[.]cuisine-du-cambodge[.]com$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^(.*)$ https://www.cuisine-du-cambodge.com/$1 [R=301,L,NE]
+
+# Page 404 personnalisée du site (sinon OVH sert sa page Apache générique)
+ErrorDocument 404 /404.html
