@@ -11,6 +11,7 @@ import '../../styles/v16-editorial.css';
 import '../../styles/v19-premium-pages.css';
 import '../../styles/editorial-shared-hero.css';
 import '../../styles/recipe-techniques.css';
+import '../../styles/techniques-charte.css';
 
 export function getStaticPaths() {
   return recipeTechniqueGuides.map((guide) => ({
@@ -56,7 +57,7 @@ const breadcrumbSchema = {
 ---
 <BaseLayout title={`${guide.title} | Cuisine du Cambodge`} description={guide.description} image={guide.image} imageAlt={guide.imageAlt}>
   <SiteHeader />
-  <main class="v16-editorial v16-glossary-page recipe-technique-page">
+  <main class="v16-editorial v16-glossary-page recipe-technique-page techniques-charte">
     <EditorialSectionHero
       kicker="Le carnet des gestes"
       title={guide.title}

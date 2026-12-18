@@ -8,7 +8,7 @@ import { getWorkshopPresentation } from '../data/workshopPresentation';
 import { releasedCookingWorkshopGuides, completeCookingWorkshopCutoverReady } from '../data/cookingWorkshopGuides';
 import { recipeTechniqueGuides } from '../data/recipeTechniques';
 
-const staticPaths = ['/', '/recettes/', '/ingredients/', '/culture/', '/apprendre/', '/a-propos/', '/glossaire/', '/credits-photos/'];
+const staticPaths = ['/', '/recettes/', '/ingredients/', '/culture/', '/apprendre/', '/a-propos/', '/glossaire/', '/credits-photos/', '/techniques/'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://www.cuisine-du-cambodge.com');

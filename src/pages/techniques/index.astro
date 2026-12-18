@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import EditorialSectionHero from '../../components/EditorialSectionHero.astro';
+import { recipeTechniqueGuides } from '../../data/recipeTechniques';
+import '../../styles/v16-editorial.css';
+import '../../styles/v19-premium-pages.css';
+import '../../styles/editorial-shared-hero.css';
+import '../../styles/recipe-techniques.css';
+import '../../styles/techniques-charte.css';
+
+const heroGuide = recipeTechniqueGuides[0];
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Techniques de cuisine cambodgienne',
+  description: 'Les préparations de base expliquées pas à pas : bouillon léger maison et pickles carotte-concombre, avec proportions et méthode.',
+  url: 'https://www.cuisine-du-cambodge.com/techniques/',
+  inLanguage: 'fr-FR',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: recipeTechniqueGuides.map((guide, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: guide.title,
+      url: `https://www.cuisine-du-cambodge.com/techniques/${guide.slug}/`
+    }))
+  }
+};
+---
+<BaseLayout
+  title="Techniques de cuisine cambodgienne, pas à pas | Cuisine du Cambodge"
+  description="Bouillon léger maison, pickles carotte-concombre : les préparations de base des recettes cambodgiennes, expliquées pas à pas avec les proportions et la méthode."
+>
+  <SiteHeader />
+  <main class="v16-editorial techniques-charte techniques-index">
+    <EditorialSectionHero
+      kicker="Le carnet des gestes"
+      title="Les techniques, pas à pas"
+      description="Quand une recette parle de bouillon ou de pickles, les proportions et la méthode comptent. Retrouvez les bases avant de vous lancer."
+      image={heroGuide.image}
+      imageWidth={heroGuide.imageWidth}
+      imageHeight={heroGuide.imageHeight}
+      imageAlt={heroGuide.imageAlt}
+    />
+
+    <section class="technique-index-grid" aria-label="Guides techniques">
+      {recipeTechniqueGuides.map((guide) => (
+        <a class="technique-index-card" href={`/techniques/${guide.slug}/`} data-reveal="up">
+          <figure>
+            <img src={guide.image} alt={guide.imageAlt} width={guide.imageWidth} height={guide.imageHeight} loading="lazy" decoding="async" />
+          </figure>
+          <div class="technique-index-copy">
+            <span class="technique-index-meta">{guide.preparation}</span>
+            <h2>{guide.slug === 'bouillon-leger-maison' ? 'Préparer un bouillon léger' : 'Faire des pickles carotte-concombre'}</h2>
+            <p>{guide.description}</p>
+            <span class="technique-index-cta">Suivre la méthode →</span>
+          </div>
+        </a>
+      ))}
+    </section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
+  <SiteFooter />
+</BaseLayout>
