@@ -187,7 +187,10 @@ const usedIngredientTokens = {
   'cha-kroeung': ['poulet','kroeung','haricots','oignon','huile','sauce de poisson','sucre','eau','combava','riz jasmin'],
   'num-plae-ai': ['farine de riz gluant','eau','sel','sucre de palme','noix de coco','pandan'],
   'nems-cambodgiens': ['vermicelles de soja','porc haché','taro','carotte','ail','échalotes','crevettes séchées','poivre de kampot','sauce de poisson','sucre','sel','galettes de riz','citron vert','cacahuètes','piment','huile','salade','menthe','basilic thaï'],
-  'num-krok': ['farine de riz','lait de coco','eau','sucre','sel','ciboule','huile']
+  'num-krok': ['farine de riz','lait de coco','eau','sucre','sel','ciboule','huile'],
+  'curry-poulet-khmer': ['poulet','tamarin','lait de coco','citronnelle','galanga','gingembre','curcuma','coriandre','combava','échalotes','ail','piment','sel','riz jasmin'],
+  'nom-krob-totim': ['châtaignes d’eau','fécule de tapioca','lait de coco','sucre','colorant','glace pilée','sel'],
+  'samla-mchou-yuon': ['poisson','ananas','tomate','tamarin','ail','sauce de poisson','sucre','sel','herbes']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';
