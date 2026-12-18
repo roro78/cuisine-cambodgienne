@@ -1,0 +1,126 @@
+/* Charte accueil appliquée aux pages simples Crédits photos et 404,
+   lot E du programme de portage 2026-12-18. Même méthode que
+   recipe-charte.css et pages-charte.css : reprise visuelle sur les classes
+   existantes, contenus inchangés mot pour mot (déclarations de crédits
+   comprises), aucun lien ni texte modifié. Vert profond #0c2b1c, Anton,
+   Cormorant Garamond italique, Archivo, accents rouges #e23b22 et safran.
+   Toutes les règles sont scopées par la classe « charte-simple » posée sur
+   le <main> des deux pages : aucun autre modèle n'est affecté. */
+
+.charte-simple{
+  --cgreen:#0c2b1c;
+  --cgreen-deep:#07200f;
+  --ccream:#fff3dc;
+  --cpaper:#fdf6e3;
+  --csaffron:#ffb52e;
+  --cchili:#e23b22;
+  --cchili-dark:#c22e18;
+  --cink:#17251c;
+  --cink-soft:rgba(23,37,28,.78);
+  --cline:rgba(12,43,28,.16);
+}
+main.charte-simple{
+  background:var(--cpaper);
+  color:var(--cink);
+  font-family:'Archivo',system-ui,sans-serif;
+}
+main.charte-simple :focus-visible{
+  outline:3px solid var(--csaffron);
+  outline-offset:3px;
+}
+main.charte-simple .eyebrow{
+  color:var(--cchili-dark);
+  font-weight:800;
+  letter-spacing:.18em;
+}
+main.charte-simple h1{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:0;
+  line-height:.98;
+  color:var(--cgreen);
+}
+
+/* ============ Crédits photos ============ */
+main.credits-page.charte-simple .page-intro{
+  background:var(--cgreen);
+  border-radius:22px;
+  padding:clamp(2rem,5vw,3.5rem);
+  margin-bottom:clamp(2rem,5vh,3.5rem);
+  max-width:none;
+}
+main.credits-page.charte-simple .page-intro .eyebrow{
+  color:var(--csaffron);
+}
+main.credits-page.charte-simple .page-intro h1{
+  color:var(--ccream);
+  font-size:clamp(2.6rem,6vw,4.5rem);
+  max-width:16ch;
+  margin:.8rem 0 1.2rem;
+}
+main.credits-page.charte-simple .page-intro>p:last-child{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(1.2rem,2vw,1.45rem);
+  line-height:1.4;
+  color:var(--ccream);
+}
+main.credits-page.charte-simple .credits-ai{
+  background:#fffdf9;
+  border:1px solid var(--cline);
+  border-radius:22px;
+  padding:clamp(1.5rem,4vw,2.5rem);
+  margin-bottom:clamp(2rem,5vh,3.5rem);
+}
+main.credits-page.charte-simple .credits-ai h2,
+main.credits-page.charte-simple .credits-list h2{
+  font-family:Anton,'Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1.05;
+  letter-spacing:0;
+  color:var(--cgreen);
+}
+main.credits-page.charte-simple .credits-ai h2{
+  font-size:clamp(1.6rem,3vw,2.2rem);
+  margin:0 0 1rem;
+}
+main.credits-page.charte-simple .credits-ai p{
+  color:var(--cink-soft);
+  line-height:1.65;
+}
+main.credits-page.charte-simple .credits-list{
+  gap:1rem;
+  background:transparent;
+}
+main.credits-page.charte-simple .credits-list article{
+  background:#fffdf9;
+  border:1px solid var(--cline);
+  border-radius:18px;
+}
+main.credits-page.charte-simple .credits-list h2{
+  font-size:clamp(1.15rem,1.8vw,1.4rem);
+}
+main.credits-page.charte-simple .credits-list p{
+  color:var(--cink-soft);
+}
+main.credits-page.charte-simple .credits-list a{
+  color:var(--cchili-dark);
+  font-weight:700;
+  font-size:.82rem;
+}
+
+/* ============ 404 ============ */
+main.not-found-page.charte-simple h1{
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  max-width:13ch;
+}
+main.not-found-page.charte-simple>p:not(.eyebrow){
+  color:var(--cink-soft);
+}
+main.not-found-page.charte-simple .text-link{
+  color:var(--cchili-dark);
+  font-weight:700;
+}
