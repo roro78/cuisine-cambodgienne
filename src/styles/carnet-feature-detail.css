@@ -3,8 +3,8 @@
   --carnet-ink: #262d1d;
   --carnet-green: #303d29;
   --carnet-line: #b8aa90;
-  --carnet-wide: 78rem;
   --carnet-reading: 74ch;
+  --carnet-wide: 78rem;
   --carnet-gutter: clamp(1rem, 3.7vw, 3.8rem);
   background: var(--carnet-paper);
   color: var(--carnet-ink);
