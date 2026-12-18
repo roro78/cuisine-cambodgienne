@@ -1565,17 +1565,25 @@ async function checkGeneratedRecipe(slug,filename,altLabel,width,height){
       const copy=el.querySelector('.recipe-v15-hero-copy')?.getBoundingClientRect();
       return {
         background:getComputedStyle(el).backgroundImage,
+        backgroundColor:getComputedStyle(el).backgroundColor,
         copy:copy?.toJSON(),media:media?.toJSON()
       };
     });
     if(width>=901){
-      assert.match(composition.background,/linear-gradient\(90deg/i,
-        'Desktop recipe must keep a straight, readable text background');
+      // Charte 2026 (prototype validé, PR #310 + correctif cascade) : le hero
+      // recette repose sur le vert profond uni #0c2b1c, sans dégradé crème —
+      // l ancien dégradé v19 rendait le titre crème invisible (défaut
+      // production constaté le 2026-12-18).
+      assert.equal(composition.background,'none',
+        'Desktop recipe must keep the flat charte background (no gradient)');
+      assert.equal(composition.backgroundColor,'rgb(12, 43, 28)',
+        'Desktop recipe must keep the deep-green charte background #0c2b1c');
       assert.ok(composition.copy&&composition.media&&
         composition.media.left>=composition.copy.right+4,
         'Desktop recipe photograph must not enter the reading column: '+JSON.stringify(composition));
     }else{
-      assert.equal(composition.background,'none','Mobile recipe keeps one cream background');
+      assert.equal(composition.background,'none','Mobile recipe keeps one flat background');
+      assert.equal(composition.backgroundColor,'rgb(12, 43, 28)','Mobile recipe keeps the deep-green charte background #0c2b1c');
       assert.ok(composition.media.top>=composition.copy.bottom-6,
         'Mobile recipe photograph must flow below its text: '+JSON.stringify(composition));
     }
