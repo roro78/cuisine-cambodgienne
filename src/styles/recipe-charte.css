@@ -30,7 +30,16 @@
 }
 
 /* ============ HERO ============ */
-.recipe-v15.recipe-v16 .recipe-v15-hero{
+/* Correctif 2026-12-18 : les anciennes couches v17/v19 posent un fond crème sur
+   .recipe-v16[data-generated-artwork="true"] .recipe-v15-hero (spécificité 0,3,0,
+   à égalité avec la règle ci-dessous) et leurs fichiers compilés passent APRÈS
+   recipe-charte.css dans la cascade — elles gagnaient donc le fond du hero
+   (dégradé crème desktop, #f3e7d5 en mobile) pendant que color:crème de la
+   présente règle, sans concurrent, rendait les textes invisibles. La variante
+   [data-generated-artwork="true"] ci-dessous monte la règle à 0,4,0 : elle gagne
+   à toutes les largeurs, quel que soit l'ordre des fichiers. */
+.recipe-v15.recipe-v16 .recipe-v15-hero,
+.recipe-v15.recipe-v16[data-generated-artwork="true"] .recipe-v15-hero{
   position:relative;
   display:grid;
   grid-template-columns:1.02fr .98fr;
@@ -57,7 +66,8 @@
   white-space:nowrap;
   z-index:0;
 }
-.recipe-v15 .recipe-v15-hero-copy{
+.recipe-v15.recipe-v16 .recipe-v15-hero-copy,
+.recipe-v15.recipe-v16[data-generated-artwork="true"] .recipe-v15-hero-copy{
   position:relative;
   z-index:2;
   align-self:start;
@@ -65,7 +75,7 @@
   padding:0 0 clamp(30px,4vw,52px);
 }
 .recipe-v15 .recipe-v15-hero-copy .eyebrow{color:var(--csaffron)}
-.recipe-v15 .recipe-v15-hero-copy h1{
+.recipe-v15.recipe-v16 .recipe-v15-hero-copy h1{
   font-family:Anton,'Arial Narrow',Impact,sans-serif;
   font-weight:400;
   text-transform:uppercase;
@@ -76,13 +86,13 @@
   margin:1rem 0 0;
   max-width:none;
 }
-.recipe-v15 .khmer-name{
+.recipe-v15.recipe-v16 .khmer-name{
   font-family:'Noto Serif Khmer',serif;
   font-size:clamp(1.3rem,3vw,1.7rem);
   color:var(--csaffron);
   margin:.8rem 0 0;
 }
-.recipe-v15 .recipe-intro{
+.recipe-v15.recipe-v16 .recipe-intro{
   font-family:'Cormorant Garamond',Georgia,serif;
   font-style:italic;
   font-weight:600;
@@ -91,7 +101,8 @@
   margin-top:1.25rem;
   color:var(--ccream);
 }
-.recipe-v15 .recipe-context{
+.recipe-v15.recipe-v16 .recipe-context,
+.recipe-v15.recipe-v16[data-generated-artwork="true"] .recipe-context{
   margin-top:1rem;
   font-size:1.02rem;
   line-height:1.6;
@@ -106,13 +117,13 @@
   border-top:1px solid rgba(255,243,220,.22);
   border-bottom:1px solid rgba(255,243,220,.22);
 }
-.recipe-v15 .recipe-v15-facts div{
+.recipe-v15.recipe-v16 .recipe-v15-facts div{
   padding:.9rem .9rem .9rem 0;
   border:0;
   border-radius:0;
   background:transparent;
 }
-.recipe-v15 .recipe-v15-facts div + div{
+.recipe-v15.recipe-v16 .recipe-v15-facts div + div{
   padding-left:.9rem;
   border-left:1px solid rgba(255,243,220,.16);
 }
@@ -776,12 +787,18 @@
   .recipe-v15 .recipe-servings-card{position:relative;top:auto}
 }
 @media(max-width:900px){
-  .recipe-v15.recipe-v16 .recipe-v15-hero{
+  /* La variante [data-generated-artwork="true"] (0,4,0) doit être reprise ici :
+     sans elle, la grille desktop 2 colonnes de la règle hero renforcée gagnait
+     aussi en mobile pour les recettes à image générée (copie comprimée,
+     photo en colonne de droite). */
+  .recipe-v15.recipe-v16 .recipe-v15-hero,
+  .recipe-v15.recipe-v16[data-generated-artwork="true"] .recipe-v15-hero{
     grid-template-columns:1fr;
     padding:6.8rem var(--page-pad) 0;
     gap:0;
   }
-  .recipe-v15 .recipe-v15-hero-copy{padding-bottom:.4rem;max-width:46rem}
+  .recipe-v15.recipe-v16 .recipe-v15-hero-copy,
+  .recipe-v15.recipe-v16[data-generated-artwork="true"] .recipe-v15-hero-copy{padding-bottom:.4rem;max-width:46rem}
   .recipe-v15.recipe-v16 .recipe-v15-cover{
     position:relative;
     inset:auto;
@@ -793,11 +810,15 @@
     border-radius:0;
     clip-path:none;
   }
-  .recipe-v15 .recipe-v15-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .recipe-v15 .recipe-v15-facts div:nth-child(even){padding-left:.9rem;border-left:1px solid rgba(255,243,220,.16)}
-  .recipe-v15 .recipe-v15-facts div:nth-child(n+3){border-top:1px solid rgba(255,243,220,.16)}
-  .recipe-v15 .recipe-v15-facts div + div{border-left:0;padding-left:0}
-  .recipe-v15 .recipe-v15-facts div:nth-child(even){border-left:1px solid rgba(255,243,220,.16);padding-left:.9rem}
+  /* Correctif 2026-12-18 : ces règles doivent reprendre le sélecteur composé
+     .recipe-v15.recipe-v16 de la règle desktop (0,3,0). Avec le sélecteur simple
+     .recipe-v15 (0,2,0), la grille 4 colonnes desktop gagnait même sous 900 px :
+     libellés superposés et valeur « Intermédiaire » tronquée en mobile. */
+  .recipe-v15.recipe-v16 .recipe-v15-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .recipe-v15.recipe-v16 .recipe-v15-facts div:nth-child(even){padding-left:.9rem;border-left:1px solid rgba(255,243,220,.16)}
+  .recipe-v15.recipe-v16 .recipe-v15-facts div:nth-child(n+3){border-top:1px solid rgba(255,243,220,.16)}
+  .recipe-v15.recipe-v16 .recipe-v15-facts div + div{border-left:0;padding-left:0}
+  .recipe-v15.recipe-v16 .recipe-v15-facts div:nth-child(even){border-left:1px solid rgba(255,243,220,.16);padding-left:.9rem}
 }
 @media(max-width:820px){
   .recipe-v15 .recipe-v15-kitchen-intro{grid-template-columns:1fr}
