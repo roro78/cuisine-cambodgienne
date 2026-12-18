@@ -10,6 +10,7 @@ import { recipes } from '../../data/recipes';
 import { cultureArticles } from '../../data/culture';
 import { imageSrcSet } from '../../utils/images';
 import CulinaryIcon from '../../components/CulinaryIcon.astro';
+import '../../styles/ingredients-charte.css';
 
 export function getStaticPaths() {
   return ingredientGuides.map((ingredient: IngredientGuide) => ({
@@ -111,7 +112,7 @@ const breadcrumbSchema = {
 ---
 <BaseLayout title={`${ingredient.title} : goût, usages et conseils | Cuisine du Cambodge`} description={ingredient.seoDescription} image={ingredient.image} imageAlt={ingredient.imageAlt}>
   <SiteHeader />
-  <main class="guide-page editorial-detail ingredient-detail">
+  <main class="guide-page editorial-detail ingredient-detail ingredients-charte">
     <section class="detail-hero-shell detail-hero-shell--ingredient">
       <header class="guide-hero" data-reveal="up">
         <p class="eyebrow">Ingrédient khmer</p>
