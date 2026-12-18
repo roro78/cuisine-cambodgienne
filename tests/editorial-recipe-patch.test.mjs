@@ -57,7 +57,25 @@ test('patch only the selected real recipe, preserve every other Astro field',asy
 });
 test('historic restored recipes support full text ingredients',async()=>{
  const path='src/data/restoredRecipes.ts';
- const source=await readFile(new URL('../'+path,import.meta.url),'utf8');
+ const baseSource=await readFile(new URL('../'+path,import.meta.url),'utf8');
+ // The three historical fiches moved into the shared recipes model on
+ // 2026-12-18. Exercise the restored-model patch mechanism on a synthetic
+ // record so the Studio path stays covered without a live fiche.
+ const fixtureLiteral=`{
+  slug:'fiche-historique-test',title:'Fiche historique de test',
+  kicker:'Recette historique retrouvée',description:'Description de test.',
+  intro:'Introduction de test.',servings:'4 personnes',
+  prepTime:'30 min',cookTime:'20 min',
+  ingredients:['100 g de farine de riz','1 pincée de sel'],
+  steps:[{title:'Mélanger',text:'Mélangez tout.'}],
+  tips:['Astuce de test.'],
+  sources:[{label:'Source de test',url:'https://example.com/'}]
+ }`;
+ const source=baseSource.replace(
+  'export const restoredRecipes: RestoredRecipe[] = [];',
+  'export const restoredRecipes: RestoredRecipe[] = ['+fixtureLiteral+'];'
+ );
+ assert.notEqual(source,baseSource);
  const {restoredRecipes}=await loadRecords(path,source);
  const current=restoredRecipes[0];
  const req=requestFor('restoredRecipes',current.slug,current,{

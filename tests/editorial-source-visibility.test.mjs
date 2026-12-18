@@ -7,7 +7,7 @@ const read = (path) => readFileSync(path, 'utf8');
 // mais ne sont pas présentées sous forme de bibliographie dans les pages publiques.
 const publicFiles = [
   'src/pages/culture/[slug].astro',
-  'src/components/RestoredRecipe.astro',
+  'src/pages/recettes/[slug].astro',
   'src/pages/apprendre/pratique/[slug].astro',
   'src/data/workshopPresentation.ts',
   'src/pages/a-propos.astro',

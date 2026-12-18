@@ -46,18 +46,17 @@ assert.equal(lines.filter((line) => line.startsWith('RewriteRule ')).length, exp
 const culture = read('src/data/culture.ts');
 assert.ok(culture.includes("slug: 'le-riz-symbole-de-vie-au-cambodge'"), 'Cultural target missing');
 assert.ok(existsSync('src/pages/recettes/index.astro'), 'Recipe index missing');
-const restored = read('src/data/restoredRecipes.ts');
+const sharedRecipes = read('src/data/recipes.ts');
 const sitemapSource = read('src/pages/sitemap.xml.ts');
 const index = read('src/pages/recettes/index.astro');
-const template = read('src/components/RestoredRecipe.astro');
-assert.ok(template.includes('recipeJsonLd') && template.includes('schema.org'), 'Recipe schema missing');
+const template = read('src/pages/recettes/[slug].astro');
+assert.ok(template.includes('recipeSchema') && template.includes('schema.org'), 'Recipe schema missing');
 for (const slug of ['curry-poulet-khmer', 'nom-krob-totim', 'samla-mchou-yuon']) {
-  assert.ok(restored.includes(`slug: '${slug}'`), `Recipe data missing: ${slug}`);
-  assert.ok(existsSync(`src/pages/recettes/${slug}.astro`), `Recipe page missing: ${slug}`);
+  assert.ok(sharedRecipes.includes(`slug: '${slug}'`), `Historical recipe missing from the shared model: ${slug}`);
 }
-assert.ok(sitemapSource.includes('restoredRecipes.map'), 'Sitemap missing restored recipes');
-assert.ok(index.includes('restoredRecipes.map'), 'Catalog missing historical recipe links');
-assert.ok(read('src/data/recipes.ts').includes("slug: 'nataing'"), 'Nataing missing from the shared recipe model');
+assert.ok(sitemapSource.includes('recipes.map'), 'Sitemap missing shared recipes');
+assert.ok(index.includes('recipes.map'), 'Catalog missing shared recipe cards');
+assert.ok(sharedRecipes.includes("slug: 'nataing'"), 'Nataing missing from the shared recipe model');
 
 if (existsSync('dist/')) {
   assert.ok(existsSync('dist/.htaccess'), 'Compiled Apache redirect file missing');
@@ -78,4 +77,4 @@ if (existsSync('dist/')) {
   for (const slug of ['curry-poulet-khmer', 'nom-krob-totim', 'samla-mchou-yuon'])
     assert.ok(sitemap.includes(`/recettes/${slug}/`), `Sitemap missing: ${slug}`);
 }
-console.log('PASS: historical redirects, canonical host and protocol, restored recipes and build outputs');
+console.log('PASS: historical redirects, canonical host and protocol, integrated historical recipes and build outputs');
