@@ -6,13 +6,14 @@ import EditorialSectionHero from '../components/EditorialSectionHero.astro';
 import '../styles/v16-editorial.css';
 import '../styles/v19-premium-pages.css';
 import '../styles/editorial-shared-hero.css';
+import '../styles/pages-charte.css';
 ---
 <BaseLayout
   title="À propos | Cuisine du Cambodge"
   description="Cuisine du Cambodge est un site en français entièrement consacré à la cuisine cambodgienne : recettes détaillées, glossaire des ingrédients, ateliers et carnets."
 >
   <SiteHeader />
-  <main class="v16-editorial v16-about">
+  <main class="v16-editorial v16-about pages-charte">
     <EditorialSectionHero
       kicker="À propos"
       title="À propos de Cuisine du Cambodge"
@@ -20,7 +21,13 @@ import '../styles/editorial-shared-hero.css';
       image="/images/cuisine/v17-fruit-market-1920.jpg"
       imageWidth={1920}
       imageHeight={1280}
-    />
+    >
+      <nav class="pc-actions" aria-label="Découvrir le site">
+        <a class="pc-btn pc-btn--chili" href="/recettes/">Voir les recettes</a>
+        <a class="pc-btn pc-btn--ghost" href="/apprendre/">Découvrir les ateliers</a>
+      </nav>
+      <span class="pc-outline" aria-hidden="true">Site</span>
+    </EditorialSectionHero>
 
     <section class="v16-about-opening">
       <p>Il a été créé parce que cette cuisine est très peu présente sur le web francophone, alors qu’elle a ses plats, ses ingrédients et ses techniques bien à elle.</p>

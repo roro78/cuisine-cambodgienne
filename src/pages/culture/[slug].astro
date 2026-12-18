@@ -7,6 +7,7 @@ import type { CultureArticle } from '../../data/culture';
 import { imageSrcSet } from '../../utils/images';
 import CultureFeature from '../../components/CultureFeature.astro';
 import CulinaryIcon from '../../components/CulinaryIcon.astro';
+import '../../styles/pages-charte.css';
 
 export function getStaticPaths() {
   return cultureArticles.map((article: CultureArticle) => ({
@@ -49,9 +50,10 @@ const breadcrumbSchema = {
 ---
 <BaseLayout title={`${article.title} | Culture culinaire cambodgienne`} description={article.seoDescription} image={article.image} imageAlt={article.imageAlt}>
   <SiteHeader />
-  <main class:list={["culture-article editorial-detail culture-detail", { "carnet-feature-detail": article.feature }]}>
+  <main class:list={["culture-article editorial-detail culture-detail pages-charte", { "carnet-feature-detail": article.feature }]}>
     {article.feature ? <CultureFeature article={article} /> : (<>
     <section class="detail-hero-shell detail-hero-shell--culture">
+      <span class="pc-outline" aria-hidden="true">Carnet</span>
       <header class="culture-article-hero" data-reveal="up">
         <p class="eyebrow"><CulinaryIcon name="story" size={17} /> {article.eyebrow} · {article.readingTime}</p>
         <h1>{article.title}</h1>
