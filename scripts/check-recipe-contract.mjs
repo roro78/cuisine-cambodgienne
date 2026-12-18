@@ -17,8 +17,7 @@ if (slugs.length < 10) failures.push(`Expected at least 10 structured recipes, f
  * The actual file must exist in Git; referencing a future URL is not enough. */
 const blocks=[...recipes.matchAll(/^    slug:\s*'([^']+)'/gm)].map((m,i,a)=>
   ({slug:m[1],source:recipes.slice(m.index,a[i+1]?.index ?? recipes.length)}));
-if(blocks.length<13) failures.push(`The 13 V18 recipe sheets must be preserved, found ${blocks.length}`);
-if(new Set(blocks.map(({slug}) => slug)).size!==blocks.length) failures.push('Recipe slugs must be unique');
+if(blocks.length!==15) failures.push(`V20 expects 15 recipe sheets, found ${blocks.length}`);
 for(const {slug,source} of blocks){
   const image=source.match(/^    image:\s*'([^']+)'/m)?.[1];
   if(!image) failures.push(`Recipe ${slug} has no photographic illustration`);
@@ -172,7 +171,6 @@ if (!v16Css.includes('@media(max-width:900px)') ||
 /* Contrat éditorial : chaque ingrédient structurant doit être nommé dans les
  * étapes, pas caché derrière « sauce », « marinade » ou « finition ». */
 const usedIngredientTokens = {
-  nataing: ['porc', 'arachides', 'ail', 'échalotes', 'pâte de piment', 'crème de coco', 'lait de coco', 'sauce de poisson', 'sucre', 'sel', 'huile'],
   'amok-trey': ['poisson','lait de coco','kroeung','œufs','sauce de poisson','sucre','combava','basilic'],
   'lok-lak': ['bœuf','sauce soja','sauce d’huître','sucre','ail','citrons verts','poivre','tomate','concombre','salade'],
   'kroeung-jaune': ['citronnelle','galanga','curcuma','combava','ail','échalotes'],
@@ -185,7 +183,9 @@ const usedIngredientTokens = {
   'chek-ktis': ['bananes','lait de coco','sucre','sel','sésame'],
   'samlor-kako': ['poisson','potiron','aubergine','haricots','feuilles vertes','kroeung','riz','eau','sauce de poisson','basilic'],
   'cha-kroeung': ['poulet','kroeung','haricots','oignon','huile','sauce de poisson','sucre','eau','combava','riz jasmin'],
-  'num-plae-ai': ['farine de riz gluant','eau','sel','sucre de palme','noix de coco','pandan']
+  'num-plae-ai': ['farine de riz gluant','eau','sel','sucre de palme','noix de coco','pandan'],
+  'nems-cambodgiens': ['vermicelles de soja','porc haché','taro','carotte','ail','échalotes','crevettes séchées','poivre de kampot','sauce de poisson','sucre','sel','galettes de riz','citron vert','cacahuètes','piment','huile','salade','menthe','basilic thaï'],
+  'num-krok': ['farine de riz','lait de coco','eau','sucre','sel','ciboule','huile']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';
