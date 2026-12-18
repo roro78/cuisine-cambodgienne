@@ -218,6 +218,131 @@ export const glossaryEntries: GlossaryEntry[] = [
     family: 'Cuisson & plat',
     culinaryUse: 'Un samlor se sert presque toujours avec du riz : on alterne cuillerées de soupe et de riz pour équilibrer sel, acidité et parfums.',
     cue: 'Une bonne soupe khmère cherche l’équilibre : salée, acidulée et parfumée à la fois.'
+  },
+  {
+    slug: 'mangue',
+    term: 'Mangue (ស្វាយ)',
+    short: 'Fruit charnu et parfumé, sucré et fondant à pleine maturité, vert et acidulé quand on le croque jeune. Sa pleine saison court de mars à mai.',
+    href: '/culture/calendrier-des-fruits-du-cambodge/',
+    family: 'Produit',
+    culinaryUse: 'Mûre, elle se mange telle quelle ou en dessert ; verte, elle se râpe en salade relevée de sauce de poisson, d’herbes et de piment.',
+    cue: 'Une mangue mûre cède légèrement sous le doigt et sent fort le fruit près de la queue.'
+  },
+  {
+    slug: 'durian',
+    term: 'Durian (ទុរេន)',
+    short: 'Le « roi des fruits » : une grosse coque épineuse, une chair crémeuse au parfum puissant. Sa saison est courte, de mai à juillet, dès les premières pluies.',
+    href: '/culture/calendrier-des-fruits-du-cambodge/',
+    family: 'Produit',
+    culinaryUse: 'Il se déguste frais, quartier par quartier, dès l’ouverture ; on le retrouve aussi en glaces et en desserts au lait de coco.',
+    cue: 'Un durian mûr sent fort, sa coque commence à s’entrouvrir et le son est creux quand on le tapote.'
+  },
+  {
+    slug: 'mangoustan',
+    term: 'Mangoustan (មង្ឃុត)',
+    short: 'La « reine des fruits » : une écorce violette épaisse qui cache des quartiers blancs, juteux, doux et acidulés. Pleine saison de mai à juillet.',
+    href: '/culture/calendrier-des-fruits-du-cambodge/',
+    family: 'Produit',
+    culinaryUse: 'Il se mange frais, simplement ouvert à la main ; on le sert souvent après le durian, dont il tempère la richesse.',
+    cue: 'Choisissez-le à l’écorce souple sous la pression du doigt et au pédoncule encore vert.'
+  },
+  {
+    slug: 'ramboutan',
+    term: 'Ramboutan (សាវម៉ាវ)',
+    short: 'Petite boule hérissée de filaments rouges ou verts, chair translucide, douce et juteuse autour d’un noyau. Récolte de juin à septembre.',
+    href: '/culture/calendrier-des-fruits-du-cambodge/',
+    family: 'Produit',
+    culinaryUse: 'Il se croque frais, écalé du bout des doigts, en en-cas de marché ou au dessert.',
+    cue: 'Plus la peau est rouge et les filaments souples, plus le fruit est frais ; ils brunissent en séchant.'
+  },
+  {
+    slug: 'longane',
+    term: 'Longane (មៀន)',
+    short: 'Petit fruit rond à la coque fine et cassante, chair translucide au parfum délicat, proche du litchi en plus discret. Celle de Pailin est réputée. Saison de juillet à octobre.',
+    href: '/culture/calendrier-des-fruits-du-cambodge/',
+    family: 'Produit',
+    culinaryUse: 'Fraîche, elle se mange en grappe au marché ; elle se sèche aussi pour les infusions et les desserts sucrés.',
+    cue: 'La coque doit être intacte et la chair, une fois écalée, claire et ferme.'
+  },
+  {
+    slug: 'santol',
+    term: 'Santol (កំពីងរាជ)',
+    short: 'Fruit rond à la peau épaisse, chair cotonneuse blanche autour des graines, douce ou franchement acidulée selon la maturité. Saison de juin à août.',
+    href: '/culture/calendrier-des-fruits-du-cambodge/',
+    family: 'Produit',
+    culinaryUse: 'On suce la chair autour des graines, nature ou avec une pointe de sel et de piment ; à peine mûr, il acidule salades et soupes.',
+    cue: 'Choisissez-le lourd, à la peau jaune sans taches brunes.'
+  },
+  {
+    slug: 'jacquier',
+    term: 'Jacquier (ខ្នុរ)',
+    short: 'Le fruit du jacquier est l’un des plus gros fruits d’arbre : sous l’écorce rugueuse, des bulbes jaunes charnus, sucrés et parfumés. Présent presque toute l’année, meilleur de mars à août.',
+    href: '/culture/calendrier-des-fruits-du-cambodge/',
+    family: 'Produit',
+    culinaryUse: 'Les bulbes mûrs se mangent frais ou en dessert ; le fruit jeune, encore fade, se cuisine en plats mijotés.',
+    cue: 'Un jacquier mûr embaume à travers l’écorce et sonne creux sous la paume.'
+  },
+  {
+    slug: 'fruit-du-dragon',
+    term: 'Fruit du dragon (ស្រកានាគ)',
+    short: 'Fruit de cactus à la peau rose vif — sraka neak, « écailles de dragon » — et à la chair blanche ou rouge semée de petites graines noires, douce et rafraîchissante. Récoltes surtout de mai à octobre.',
+    href: '/culture/calendrier-des-fruits-du-cambodge/',
+    family: 'Produit',
+    culinaryUse: 'Il se mange à la cuillère, bien frais, ou en morceaux dans les salades de fruits et les jus.',
+    cue: 'La peau doit être bien rose et souple, sans parties flétries.'
+  },
+  {
+    slug: 'corossol',
+    term: 'Corossol (ទៀបបារាំង)',
+    short: 'Gros fruit vert à la peau souple hérissée de pointes molles, chair blanche fibreuse, crémeuse, douce et acidulée. On le trouve surtout en saison des pluies, d’avril à novembre.',
+    href: '/culture/calendrier-des-fruits-du-cambodge/',
+    family: 'Produit',
+    culinaryUse: 'Il se mange à la cuillère ou mixé en jus et en tuk krolok, le jus de fruits mixés des étals cambodgiens.',
+    cue: 'Il est mûr quand la peau cède sous une légère pression et que les pointes s’écartent.'
+  },
+  {
+    slug: 'noix-de-coco',
+    term: 'Noix de coco (ដូង)',
+    short: 'Le fruit du cocotier, présent toute l’année : jeune, on boit son eau et on racle sa chair tendre ; mûre, sa chair blanche et ferme donne le lait de coco.',
+    href: '/recettes/chek-ktis/',
+    family: 'Produit',
+    culinaryUse: 'Son lait parfume currys, amok et desserts ; râpée fraîche, elle garnit les douceurs au riz gluant.',
+    cue: 'Secouez le fruit : on doit entendre l’eau bouger à l’intérieur.'
+  },
+  {
+    slug: 'banane',
+    term: 'Banane (ចេក)',
+    short: 'Présente toute l’année, en de nombreuses variétés : la petite chek pong moan, « banane œuf de poule », est la préférée des étals. Douce et parfumée, elle n’est jamais loin d’un dessert.',
+    href: '/recettes/chek-ktis/',
+    family: 'Produit',
+    culinaryUse: 'Elle se mange crue, frite, grillée dans sa feuille, ou pochée au lait de coco comme dans le chek ktis.',
+    cue: 'Pour un dessert au lait de coco, choisissez des bananes mûres mais encore fermes.'
+  },
+  {
+    slug: 'ananas',
+    term: 'Ananas (ម្នាស់)',
+    short: 'Fruit à la chair jaune, juteuse, sucrée et acidulée, disponible toute l’année. Au Cambodge, on le croque aussi en quartiers avec sel et piment.',
+    href: '/recettes/samla-mchou-yuon/',
+    family: 'Produit',
+    culinaryUse: 'Il acidule les soupes aigres comme le samla m’chou yuon et le samlor machu, et se mange frais en dessert.',
+    cue: 'Un ananas mûr sent le fruit à la base et ses feuilles centrales se détachent sans forcer.'
+  },
+  {
+    slug: 'papaye',
+    term: 'Papaye (ល្ហុង)',
+    short: 'Fruit allongé à la chair orange fondante et douce une fois mûr ; verte et croquante, elle se prépare en salade. Présente toute l’année.',
+    family: 'Produit',
+    culinaryUse: 'Mûre, elle se mange fraîche au petit déjeuner ou en dessert ; verte, râpée en salade relevée.',
+    cue: 'Mûre, sa peau jaune-orangée cède légèrement sous le doigt.'
+  },
+  {
+    slug: 'fruit-du-palmier-a-sucre',
+    term: 'Fruit du palmier à sucre (ត្នោត)',
+    short: 'Le fruit du thnot, le palmier à sucre emblème des rizières : jeune, il donne des poches translucides et gélifiées, fraîches comme une gelée ; mûr, sa pulpe jaune parfume les gâteaux de riz. Le fruit frais se trouve surtout de décembre à mars.',
+    href: '/culture/sucre-de-palme-kampong-speu/',
+    family: 'Produit',
+    culinaryUse: 'Les poches jeunes se mangent bien fraîches, nature ou en dessert ; la pulpe mûre colore et parfume le num akor, gâteau de riz au palmier.',
+    cue: 'Les poches doivent être translucides et souples ; une fois le fruit ouvert, elles se gardent peu de temps.'
   }
 ];
 
