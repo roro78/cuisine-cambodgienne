@@ -38,6 +38,7 @@ Lire aussi **`docs/REFERENTIEL-GENERATION-IA-EDITORIALE-VISUELLE.md`** avant de 
 - Toute réponse IA est un **brouillon** ; ni une date du calendrier ni un statut de génération ne valent autorisation de publication.
 - Le calendrier privé `?calendar=1` projette les **dernières versions de création manuelle** pour organiser le mois et les tâches sans date ; une date cible ne déclenche aucun traitement en tâche de fond ni aucune publication.
 - Les pages et ateliers nouvellement approuvés doivent rejoindre les mêmes données Astro, gabarits, contrôles et médias que les anciennes ; ne jamais inventer une filière parallèle d'édition/publication.
+- Éligibilité sociale n8n : après l'ajout d'un contenu au catalogue, lancer `node scripts/qualify-social-content.mjs --write` (voir `docs/SOCIAL-ELIGIBILITE-AUTOMATIQUE.md`) et inclure `social-feed.json` + les `social-assets/` nouveaux/modifiés dans le périmètre du lot de livraison. Seules les images IA déclarées dans `automation/n8n/social-image-provenance.json` sont qualifiées automatiquement ; une photo sous licence tierce reste une qualification manuelle.
 
 ## Autres garde-fous
 
