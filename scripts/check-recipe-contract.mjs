@@ -185,7 +185,9 @@ const usedIngredientTokens = {
   'chek-ktis': ['bananes','lait de coco','sucre','sel','sésame'],
   'samlor-kako': ['poisson','potiron','aubergine','haricots','feuilles vertes','kroeung','riz','eau','sauce de poisson','basilic'],
   'cha-kroeung': ['poulet','kroeung','haricots','oignon','huile','sauce de poisson','sucre','eau','combava','riz jasmin'],
-  'num-plae-ai': ['farine de riz gluant','eau','sel','sucre de palme','noix de coco','pandan']
+  'num-plae-ai': ['farine de riz gluant','eau','sel','sucre de palme','noix de coco','pandan'],
+  'nems-cambodgiens': ['vermicelles de soja','porc haché','taro','carotte','ail','échalotes','crevettes séchées','poivre de kampot','sauce de poisson','sucre','sel','galettes de riz','citron vert','cacahuètes','piment','huile','salade','menthe','basilic thaï'],
+  'num-krok': ['farine de riz','lait de coco','eau','sucre','sel','ciboule','huile']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';
