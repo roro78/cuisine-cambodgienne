@@ -3,12 +3,13 @@ import { recipes } from '../data/recipes';
 import { restoredRecipes } from '../data/restoredRecipes';
 import { ingredientGuides } from '../data/ingredients';
 import { cultureArticles } from '../data/culture';
+import { actualites } from '../data/actualites';
 import { workshops } from '../data/workshops';
 import { getWorkshopPresentation } from '../data/workshopPresentation';
 import { releasedCookingWorkshopGuides, completeCookingWorkshopCutoverReady } from '../data/cookingWorkshopGuides';
 import { recipeTechniqueGuides } from '../data/recipeTechniques';
 
-const staticPaths = ['/', '/recettes/', '/ingredients/', '/culture/', '/apprendre/', '/a-propos/', '/glossaire/', '/credits-photos/', '/techniques/'];
+const staticPaths = ['/', '/recettes/', '/ingredients/', '/culture/', '/actualites/', '/apprendre/', '/a-propos/', '/glossaire/', '/credits-photos/', '/techniques/'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://www.cuisine-du-cambodge.com');
@@ -18,6 +19,7 @@ export const GET: APIRoute = ({ site }) => {
     ...restoredRecipes.map((recipe) => `/recettes/${recipe.slug}/`),
     ...ingredientGuides.map((ingredient) => `/ingredients/${ingredient.slug}/`),
     ...cultureArticles.map((article) => `/culture/${article.slug}/`),
+    ...actualites.map((article) => `/actualites/${article.slug}/`),
     ...(!completeCookingWorkshopCutoverReady ? workshops.map((workshop) => `/apprendre/${workshop.slug}/`) : []),
     ...releasedCookingWorkshopGuides.map((guide) => `/apprendre/pratique/${getWorkshopPresentation(guide).publicSlug}/`),
     ...recipeTechniqueGuides.map((guide) => `/techniques/${guide.slug}/`)

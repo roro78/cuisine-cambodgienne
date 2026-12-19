@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { actualitesSorted } from '../../data/actualites';
+import { imageSrcSet } from '../../utils/images';
+import '../../styles/actualites.css';
+
+const siteURL = 'https://www.cuisine-du-cambodge.com';
+const [latest, ...rest] = actualitesSorted;
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${siteURL}/actualites/#blog`,
+  url: `${siteURL}/actualites/`,
+  name: 'Actualités de la cuisine cambodgienne',
+  description: 'Les saisons, les fêtes et les produits du Cambodge, au fil des semaines : récoltes, marchés et rendez-vous de la cuisine khmère.',
+  inLanguage: 'fr-FR',
+  publisher: { '@type': 'Organization', name: 'Cuisine du Cambodge', url: `${siteURL}/` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: actualitesSorted.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: article.title,
+      url: `${siteURL}/actualites/${article.slug}/`
+    }))
+  },
+  blogPost: actualitesSorted.map((article) => ({
+    '@type': 'BlogPosting',
+    headline: article.title,
+    url: `${siteURL}/actualites/${article.slug}/`,
+    datePublished: article.date,
+    image: new URL(article.image, siteURL).href
+  }))
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteURL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Actualités', item: `${siteURL}/actualites/` }
+  ]
+};
+---
+<BaseLayout
+  title="Actualités du Cambodge : saisons, fêtes et produits de saison"
+  description="Les saisons, les fêtes et les produits du Cambodge, au fil des semaines : récolte du sucre de palme, marchés du matin, Nouvel An khmer et produits de saison."
+  image={latest.image}
+  imageAlt={latest.imageAlt}
+>
+  <SiteHeader />
+  <main class="actualites">
+    <section class="actu-hero">
+      <span class="actu-outline" aria-hidden="true">Actualités</span>
+      <div class="actu-wrap actu-hero-solo" data-reveal="up">
+        <p class="actu-eyebrow">Actualités</p>
+        <h1>Les actualités</h1>
+        <p class="actu-hero-intro">Les saisons, les fêtes et les produits du Cambodge, au fil des semaines.</p>
+      </div>
+    </section>
+
+    <section class="actu-section" aria-label="La dernière actualité">
+      <div class="actu-wrap">
+        <article class="actu-feature" data-reveal="up">
+          <figure>
+            <img
+              src={latest.image}
+              srcset={imageSrcSet(latest.image, latest.imageWidths)}
+              sizes="(max-width: 900px) 100vw, 42vw"
+              alt={latest.imageAlt}
+              width={latest.imageWidth}
+              height={latest.imageHeight}
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+          <div class="af-body">
+            <p class="actu-date"><time datetime={latest.date}>{latest.dateLabel}</time> · {latest.readingTime}</p>
+            <h2>{latest.title}</h2>
+            <p class="af-text">{latest.excerpt}</p>
+            <p class="af-link"><a class="actu-text-link" href={`/actualites/${latest.slug}/`}>Lire l’actualité →</a></p>
+          </div>
+        </article>
+
+        {rest.length > 0 && (
+          <div class="actu-also-grid">
+            {rest.map((article) => (
+              <a class="actu-also-card" href={`/actualites/${article.slug}/`}>
+                <figure>
+                  <img
+                    src={article.image}
+                    srcset={imageSrcSet(article.image, article.imageWidths)}
+                    sizes="(max-width: 820px) 100vw, 45vw"
+                    alt={article.imageAlt}
+                    width={article.imageWidth}
+                    height={article.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <div class="ac-body">
+                  <span class="ac-type"><time datetime={article.date}>{article.dateLabel}</time></span>
+                  <h3>{article.title}</h3>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="actu-section actu-section--cream" aria-labelledby="actu-rubrique-title">
+      <div class="actu-wrap">
+        <p class="actu-eyebrow">La rubrique</p>
+        <h2 id="actu-rubrique-title">Au fil des saisons</h2>
+        <p class="actu-lead">
+          Ici, on suit le calendrier de la cuisine cambodgienne : la récolte du sucre de palme en saison sèche,
+          les mangues au printemps, le Nouvel An khmer en avril, les fêtes et les produits quand ils arrivent sur les marchés.
+          Des formats courts, datés, qui renvoient toujours vers une recette, un ingrédient ou un récit du site.
+          Pour les histoires au long cours, ce sont les <a href="/culture/">Carnets</a> ; pour passer en cuisine,
+          les <a href="/recettes/">recettes</a> et le <a href="/glossaire/">glossaire</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <SiteFooter />
+</BaseLayout>
