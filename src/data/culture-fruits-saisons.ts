@@ -206,7 +206,7 @@ export const fruitsSaisons: CultureArticle = {
         label: 'En cuisine',
         media: [
           {
-            image: '/images/carnets/kampong-speu/chek-ktis-1440.webp',
+            image: '/images/carnets/kampong-speu/chek-ktis-v23-1440.webp',
             alt: 'Morceaux de banane dans du lait de coco, servis dans un bol blanc.',
             width: 1440,
             height: 1080,
