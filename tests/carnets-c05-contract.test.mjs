@@ -19,7 +19,7 @@ assert.equal([...c05.matchAll(/^          '/gm)].length,18,'Kep must contain 18 
 assert.doesNotMatch(c05,/url: tourismGuide/,'Broken old tourism URL must be removed from Kep');
 assert.match(c05,/seafdec\.or\.th/,'Fisheries evidence must be retained internally');
 assert.match(c05,/fao\.org\/cambodia\/news/,'2026 fisheries protection must be internally verifiable');
-assert.match(c05,/imageAlt: 'Étals et visiteurs sous les auvents colorés du marché de Kep, au Cambodge'/);
+assert.match(c05,/imageAlt: 'Le marché de Kep et ses visiteurs sous les auvents colorés, au Cambodge'/);
 assert.ok(c05.includes("image: '/images/cuisine/kep-crab-market-1280.webp'"),'Kep market hero must be local CC0 WebP');
 assert.ok(c05.includes("imageWidths: [480, 800, 1200, 1280]"),'Kep hero must have responsive versions');
 for(const width of [480,800,1200,1280]) assert.ok(existsSync('public/images/cuisine/kep-crab-market-'+width+'.webp'),'Local Kep media variant missing: '+width);
