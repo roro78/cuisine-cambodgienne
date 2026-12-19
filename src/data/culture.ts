@@ -398,7 +398,7 @@ export const cultureArticles: CultureArticle[] = [
     slug: 'kep-marche-crabe-poivre',
     title: 'Kep, au marché des crabes, entre mer et poivre',
     eyebrow: 'Terroirs et marchés',
-    intro: 'À Kep, le marché aux crabes relie deux paysages du sud du Cambodge : la côte où vivent les pêcheurs et les terres voisines où pousse le poivre de Kampot. Le même lieu concentre les arrivages, la vente de produits de la mer et les cuisines qui leur donnent une autre vie. C\'est ce voisinage entre l\'eau, les étals et les assiettes qui a rendu Kep reconnaissable bien au-delà de sa taille.  Le crabe y occupe une place particulière. Mais pour raconter ce marché sans le réduire à une carte postale gourmande, il faut aussi parler des personnes qui en dépendent et de la nécessité de préserver les ressources dont elles vivent.',
+    intro: 'À Kep, le marché aux crabes relie deux paysages du sud du Cambodge : la côte où vivent les pêcheurs et les terres voisines où pousse le poivre de Kampot. Le même lieu concentre les arrivages, la vente de produits de la mer et les cuisines qui leur donnent une autre vie. C\'est ce voisinage entre l\'eau, les marchés et les assiettes qui a rendu Kep reconnaissable bien au-delà de sa taille.  Le crabe y occupe une place particulière. Mais pour raconter ce marché sans le réduire à une carte postale gourmande, il faut aussi parler des personnes qui en dépendent et de la nécessité de préserver les ressources dont elles vivent.',
     seoDescription: 'À Kep, au sud du Cambodge, découvrez le marché aux crabes, la pêche côtière, l’association au poivre de Kampot et les enjeux de préservation de la mer.',
     readingTime: '5 min',
     sections: [
@@ -411,7 +411,7 @@ export const cultureArticles: CultureArticle[] = [
         ]
       },
       {
-        title: 'De la pêche à l\'étal',
+        title: 'De la pêche au marché',
         paragraphs: [
           'Les crabes nageurs bleus font partie des ressources marines recherchées le long des côtes cambodgiennes. Ils constituent une source de revenu importante pour certaines communautés de pêcheurs. Leur présence dans les marchés de Kep rappelle qu\'un produit réputé dépend d\'abord du travail effectué en mer.',
           'À proximité du marché, des paniers et des casiers servent à conserver ou à présenter une partie des prises. Des vendeuses et des vendeurs participent au tri, à la vente et parfois à l\'organisation de la préparation. Leur rôle ne doit pas être effacé derrière le mot « spécialité » : le commerce côtier repose sur des compétences concrètes et sur des échanges avec les pêcheurs.',
@@ -446,13 +446,13 @@ export const cultureArticles: CultureArticle[] = [
         title: 'Ce que le marché raconte de la cuisine cambodgienne',
         paragraphs: [
           'À Kep, le marché ne vend pas uniquement du crabe. D\'autres poissons et produits de la mer y ont leur place, aux côtés de condiments et de préparations qui répondent à des usages variés. Regarder cet ensemble évite de résumer la cuisine côtière à une seule recette devenue célèbre.',
-          'Le poivre rappelle les fermes de Kampot ; les paniers de produits marins évoquent le travail des pêcheurs ; les étals mettent en contact vendeurs, cuisiniers, habitants et voyageurs. Mais ce lieu n\'est pas un décor figé. Il dépend des saisons, des ressources et des choix collectifs sur la manière de continuer à pêcher.',
+          'Le poivre rappelle les fermes de Kampot ; les paniers de produits marins évoquent le travail des pêcheurs ; les marchés mettent en contact vendeurs, cuisiniers, habitants et voyageurs. Mais ce lieu n\'est pas un décor figé. Il dépend des saisons, des ressources et des choix collectifs sur la manière de continuer à pêcher.',
           'Si le marché aux crabes de Kep mérite un Carnet, c\'est précisément parce qu\'il ne raconte pas seulement une saveur. Il donne à voir comment une spécialité relie la mer, les terres, des métiers et des questions d\'avenir.'
         ]
       }
     ],
     image: '/images/cuisine/kep-crab-market-1280.webp',
-    imageAlt: 'Étals et visiteurs sous les auvents colorés du marché de Kep, au Cambodge',
+    imageAlt: 'Le marché de Kep et ses visiteurs sous les auvents colorés, au Cambodge',
     imageWidth: 1280,
     imageHeight: 960,
     imageWidths: [480, 800, 1200, 1280],
