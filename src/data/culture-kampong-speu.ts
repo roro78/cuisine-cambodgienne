@@ -255,12 +255,8 @@ export const kampongSpeuPalmSugar: CultureArticle = {
             ],
             "caption": "Chek Ktis",
             "detail": "Bananes au lait de coco.",
-            "credit": "Photo Marie, retouche de Liandrei",
-            "source": "https://commons.wikimedia.org/wiki/File:Chek_ktis.jpg",
-            "license": {
-              "label": "CC BY-SA 2.0",
-              "href": "https://creativecommons.org/licenses/by-sa/2.0/"
-            },
+            "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge",
+            "generated": true,
             "placement": "dessert",
             "sizes": "(max-width: 540px) 80vw, 440px",
             "recipe": {

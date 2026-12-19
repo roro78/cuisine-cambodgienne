@@ -150,9 +150,8 @@ export const fruitsSaisons: CultureArticle = {
             widths: [720, 1440],
             caption: 'Chek Ktis',
             detail: 'Bananes au lait de coco, en toute saison.',
-            credit: 'Photo Marie, retouche de Liandrei',
-            source: 'https://commons.wikimedia.org/wiki/File:Chek_ktis.jpg',
-            license: { label: 'CC BY-SA 2.0', href: 'https://creativecommons.org/licenses/by-sa/2.0/' },
+            credit: 'Illustration créée avec l’IA pour Cuisine du Cambodge',
+            generated: true,
             placement: 'dessert',
             sizes: '(max-width: 540px) 80vw, 440px',
             recipe: { label: 'Chek Ktis', href: '/recettes/chek-ktis/' }
