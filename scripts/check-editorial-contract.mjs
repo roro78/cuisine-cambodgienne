@@ -168,7 +168,7 @@ if (culture.includes("title:'Au petit matin, les gargotes sont déjà ouvertes'"
 }
 if (!culture.includes('<strong>{moment.cta}</strong>')) failures.push('Editorial cards must accurately label linked cultural destination');
 
-if (!navigation.includes("const desktopQuery = window.matchMedia('(min-width: 721px)')") ||
+if (!navigation.includes("const desktopQuery = window.matchMedia('(min-width: 901px)')") ||
     !navigation.includes("desktopQuery.addEventListener('change', onViewportChange)") ||
     !navigation.includes("desktopQuery.removeEventListener('change', onViewportChange)")) {
   failures.push('Open mobile drawer must close and unlock scrolling when viewport becomes desktop');

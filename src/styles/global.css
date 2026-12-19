@@ -121,7 +121,7 @@ body{margin:0;font-family:var(--sans);background:var(--porcelain);overflow-x:hid
 .mobile-menu nav{position:absolute;right:0;top:2rem;min-width:13rem;display:flex;flex-direction:column;background:rgba(17,17,17,.96);color:#fff;padding:1rem;box-shadow:0 1rem 3rem rgba(0,0,0,.18)}
 .mobile-menu nav a{padding:.75rem .4rem;border-bottom:1px solid rgba(255,255,255,.14);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
 .mobile-menu nav a:last-child{border-bottom:0}
-@media(max-width:720px){
+@media(max-width:900px){
   .site-nav{flex-direction:row;align-items:center}
   .site-nav .nav-links{display:none}
   .mobile-menu{display:block;margin-left:auto}
@@ -1101,10 +1101,10 @@ html.menu-open .site-nav[data-site-header]{backdrop-filter:none;-webkit-backdrop
   border:1px solid rgba(232,163,61,.1);
 }
 
-@media(min-width:721px){
+@media(min-width:901px){
   .mobile-menu-panel{display:none}
 }
-@media(max-width:720px){
+@media(max-width:900px){
   .site-nav[data-site-header]{
     flex-direction:row;
     align-items:center;
@@ -1612,11 +1612,13 @@ main{position:relative;z-index:1}
 .site-nav[data-site-header] .nav-links{
   font-size:.68rem;
 }
-@media(max-width:720px){
+@media(max-width:900px){
   .site-nav[data-site-header]{
     min-height:4.25rem;
     padding-top:.5rem;
     padding-bottom:.5rem;
+    padding-left:1rem;
+    padding-right:1rem;
   }
   .site-nav[data-site-header] .brand-lockup{
     max-width:calc(100vw - 6.5rem);
@@ -1626,6 +1628,7 @@ main{position:relative;z-index:1}
     height:auto;
     max-width:100%;
   }
+  .mobile-menu-panel{padding-left:1.25rem;padding-right:1.25rem}
 }
 @media(max-width:380px){
   .brand-logo{width:min(44vw,9.5rem)}
@@ -5921,8 +5924,25 @@ html.menu-open .site-nav[data-site-header]{
 }
 .mobile-menu-kicker{color:#ffb52e}
 .mobile-menu-panel nav a:hover{color:#ffb52e}
-@media(max-width:720px){
+/* Seuil burger relevé de 720 à 900 px (2026-12-19, PR #337) : avec la 6e
+   rubrique « Actualités », la barre inline ne tient plus à 768 px — mesurée
+   à 795 px en police système large (DejaVu, environnement CI) pour un
+   viewport de 768 px. Le burger couvre donc jusqu'à 900 px ; de 901 à
+   1099 px, barre inline compacte (bloc suivant) ; au-delà de 1099 px, la
+   barre validée reste strictement inchangée. */
+@media(max-width:900px){
   .site-nav[data-site-header] .nav-links{display:none}
+}
+/* Bande 901-1099 px : barre inline compacte. La barre pleine (logo 13rem,
+   pastilles .92rem, padding 10px 14px) ne tient qu'à partir d'environ
+   1050 px en Archivo auto-hébergée et 1100 px en police système large
+   (mesures du 2026-12-19) ; logo réduit, pastilles resserrées et écart
+   d'en-tête réduit la font tenir dès 901 px dans les deux cas. */
+@media(min-width:901px) and (max-width:1099px){
+  .site-nav[data-site-header]{gap:1rem}
+  .site-nav[data-site-header] .brand-logo{width:10.5rem}
+  .site-nav[data-site-header] .nav-links{gap:2px;font-size:.84rem}
+  .site-nav[data-site-header] .nav-links a{padding:8px 9px}
 }
 
 /* --- Pied de page compact (même contenu, mêmes liens) --- */
