@@ -93,7 +93,7 @@ const audioTexts = [guide.audio.intro,...guide.phases.map((phase)=>phase.audioSc
   <SiteHeader />
   <main class="full-cooking-atelier">
     <nav class="fca-breadcrumb" aria-label="Fil d’Ariane">
-      <a href="/apprendre/">← Ateliers</a><span aria-hidden="true">/</span><span>{guide.title}</span>
+      <a href="/apprendre/">← Ateliers</a><span aria-hidden="true">/</span><span class="fca-breadcrumb-current" title={guide.title} aria-current="page">{guide.title}</span>
     </nav>
     <header class="fca-hero">
       <div class="fca-hero-copy">
@@ -254,7 +254,10 @@ const audioTexts = [guide.audio.intro,...guide.phases.map((phase)=>phase.audioSc
   .full-cooking-atelier h2{font-size:clamp(1.9rem,3.5vw,3rem);margin:.6rem 0 1.4rem}
   .full-cooking-atelier h3{font-size:clamp(1.25rem,2.2vw,1.9rem)}
   .fca-eyebrow{text-transform:uppercase;letter-spacing:.14em;color:#c22e18;font-size:12px;font-weight:800;margin:0}
-  .fca-breadcrumb{display:flex;gap:12px;margin:0 0 35px;font-size:13px;flex-wrap:wrap;color:rgba(23,37,28,.66)}
+  .fca-breadcrumb{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;margin:0 0 35px;font-size:13px;color:rgba(23,37,28,.66)}
+  .fca-breadcrumb a{flex:none;white-space:nowrap}
+  .fca-breadcrumb>span[aria-hidden="true"]{flex:none}
+  .fca-breadcrumb-current{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .fca-hero{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(23px,4vw,66px);align-items:center;margin:0 calc(-1*clamp(18px,4vw,65px)) 65px;padding:clamp(30px,4vw,52px) clamp(18px,4vw,65px);background:#0c2b1c;color:#fff3dc}
   .fca-hero .fca-eyebrow{color:#ffb52e}
   .fca-intro{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.4;color:#fff3dc}
