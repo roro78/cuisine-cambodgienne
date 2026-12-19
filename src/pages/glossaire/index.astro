@@ -52,6 +52,7 @@ const glossarySchema = {
         {families.map((family,index)=>(
           <button type="button" class:list={[index === 0 && 'is-active']} aria-pressed={index === 0 ? 'true' : 'false'} data-glossary-family={family === 'Tous' ? 'all' : family}>{family}</button>
         ))}
+        <button type="button" aria-pressed="false" data-glossary-family="fruits">Fruits</button>
       </div>
       <p aria-live="polite" data-glossary-status>{glossaryEntries.length} termes</p>
     </section>
@@ -63,6 +64,7 @@ const glossarySchema = {
           id={entry.slug}
           data-glossary-card
           data-family={entry.family ?? 'Autre'}
+          data-fruit={entry.fruit ? 'true' : undefined}
           data-search={(entry.term + ' ' + entry.short + ' ' + (entry.culinaryUse ?? '')).toLocaleLowerCase('fr')}
           data-reveal="up"
         >
@@ -97,7 +99,7 @@ const glossarySchema = {
       cards.forEach((card) => {
         const cardFamily = card.dataset.family ?? '';
         const haystack = normalize(card.dataset.search ?? '');
-        const matchesFamily = family === 'all' || cardFamily === family;
+        const matchesFamily = family === 'all' || cardFamily === family || (family === 'fruits' && card.dataset.fruit === 'true');
         const matchesQuery = !query || haystack.includes(query);
         const show = matchesFamily && matchesQuery;
         card.hidden = !show;
