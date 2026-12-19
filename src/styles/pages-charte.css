@@ -228,6 +228,22 @@ main.pages-charte .v16-glossary-tools>p{
   color:var(--cink-soft);
   font-size:.85rem;
 }
+/* Mobile : la règle héritée v16 (max-width:620px) force les filtres en une
+   seule rangée défilante (flex-wrap:nowrap + overflow:auto) — la moitié des
+   boutons sort de l'écran sans aucun indice visuel. On rétablit le passage
+   à la ligne : tous les filtres visibles et touchables, sans défilement
+   horizontal. */
+@media(max-width:620px){
+  main.pages-charte .v16-glossary-tools{
+    overflow:visible;
+    flex-wrap:wrap;
+  }
+  main.pages-charte .v16-glossary-tools>div{
+    flex:1 1 auto;
+    min-width:0;
+    flex-wrap:wrap;
+  }
+}
 main.pages-charte .v16-glossary-directory{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
