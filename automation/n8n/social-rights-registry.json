@@ -141,6 +141,78 @@
       "adaptation": "Recadrage social 1080 × 1080",
       "credit": "Photo Mx. Granger, Wikimedia Commons · CC0 1.0. Marché de Kep, janvier 2020. Recadrage social carré. Original : https://commons.wikimedia.org/wiki/File:Kep_Crab_Market.jpg · Licence : https://creativecommons.org/publicdomain/zero/1.0/",
       "originalSha256": "5f4c9833fd9697b8262fd48e8c650bca629c73dd98f124b86d07c8f3f2852d25"
+    },
+    "recette:nems-cambodgiens": {
+      "path": "/images/cuisine/v20-nems-cambodgiens-1440.webp",
+      "assetVersion": "v20261218",
+      "sha256": "ff5ac4670177a5b29e88fcb3eef93b2ddfb1b74905da67083a5559429d7948d3",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v20-nems-cambodgiens-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "3ad0045b6e49b820b0141ee5ff5d25a927883c053bc2d4399de49c70401f92d8"
+    },
+    "recette:num-krok": {
+      "path": "/images/cuisine/v20-num-krok-1440.webp",
+      "assetVersion": "v20261218",
+      "sha256": "d3e5f51efe162bef815315631eb53f9636b97c7e07b480420ac6b43c3bf4f87b",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v20-num-krok-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "50418024696a96444db54d29e3624f2d305b267d1c2a69c84ea9bd709d04ebcb"
+    },
+    "recette:curry-poulet-khmer": {
+      "path": "/images/cuisine/v21-curry-poulet-khmer-1440.webp",
+      "assetVersion": "v20261218",
+      "sha256": "7c777cc8ce96a5cd764406c3668652ef6a190a1587612dbb67ff9278ce88b20f",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v21-curry-poulet-khmer-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "bc9d79012ec79b0b850a8bb9f101880918c8007492f5bc1edb408f59814867b7"
+    },
+    "recette:nom-krob-totim": {
+      "path": "/images/cuisine/v21-nom-krob-totim-1440.webp",
+      "assetVersion": "v20261218",
+      "sha256": "3a9942095c70dbd6d755d6c7a2c0071d6f5b69727449b2a3d3f86f154e548226",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v21-nom-krob-totim-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "e3e56a9f240488441a839dd9f0d563d63cb8e2c789e6b700df0850f27c934896"
+    },
+    "recette:samla-mchou-yuon": {
+      "path": "/images/cuisine/v21-samla-mchou-yuon-1440.webp",
+      "assetVersion": "v20261218",
+      "sha256": "ba7094c6158765d3414dafe31478a5b59bb15aa5381335004cf18f5da1e55352",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v21-samla-mchou-yuon-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "89ce2b86237a928000a9cf61acb2e32df6f365366b6e8c1d0d32c360d5c363e8"
+    },
+    "atelier:atelier-pratique-amok-trey": {
+      "path": "/images/cuisine/v19-amok-trey-1440.webp",
+      "assetVersion": "v20261218",
+      "sha256": "f7da60e24a2fd36ed3ec987fb5738904c5421c660e274fdd47e2e479ecbf09b4",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-amok-trey-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "eef9c3d054fef15dd545c09b10ab54fe5f9059e4bc7313d20ee5ead31d3372df"
     }
   }
 }

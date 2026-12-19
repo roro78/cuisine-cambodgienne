@@ -18,6 +18,7 @@
     "test:reception": "node --test tests/dinner-reception.test.mjs",
     "test:built-experiences": "node scripts/check-experiences-build.mjs",
     "test:browser-experiences": "node tests/experiences-browser-smoke.mjs",
+    "qualify:social": "node scripts/qualify-social-content.mjs",
     "prebuild": "node scripts/v17-responsive-images.mjs && node scripts/build-social-assets.mjs",
     "predev": "node scripts/v17-responsive-images.mjs && node scripts/build-social-assets.mjs",
     "package:amok-v4": "node scripts/package-amok-v4-release.mjs",
