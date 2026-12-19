@@ -61,28 +61,60 @@ export const fruitsSaisons: CultureArticle = {
     { label: 'Cambodia Tropical Fruit Guide — cambodiakingdom.com', url: 'https://cambodiakingdom.com/food/tropical-fruit' },
     { label: 'Récolte de la mangue au Cambodge — FAO, repris par The Foods Map', url: 'https://thefoodsmap.com/en/camboya/' }
   ],
-  image: '/images/carnets/fruits-saisons/etal-fruits-1920.webp',
-  imageAlt: 'Fruits sur un marché cambodgien : pomelos, mandarines, bananes en sachets et mangues vertes.',
+  image: '/images/carnets/fruits-saisons/assortiment-fruits-1920.webp',
+  imageAlt: 'Un mangoustan ouvert, des ramboutans, des morceaux de jacquier et de durian sur un plateau tressé.',
   imageWidth: 1920,
-  imageHeight: 1440,
+  imageHeight: 1434,
   imageWidths: [960, 1920],
   feature: {
     summary: 'Au Cambodge, les fruits changent avec les saisons : les mangues au printemps, les durians et les mangoustans dès les premières pluies, les longanes à la fin de l’été. Ce carnet suit l’année des fruits mois par mois, des vergers de Kampot aux hommes qui grimpent dans les palmiers, et montre comment ces saisons se retrouvent dans les desserts khmers.',
     cover: {
-      image: '/images/carnets/fruits-saisons/etal-fruits-1920.webp',
-      alt: 'Fruits sur un marché cambodgien : pomelos, mandarines, bananes en sachets et mangues vertes.',
+      image: '/images/carnets/fruits-saisons/assortiment-fruits-1920.webp',
+      alt: 'Un mangoustan ouvert, des ramboutans, des morceaux de jacquier et de durian sur un plateau tressé.',
       width: 1920,
-      height: 1440,
+      height: 1434,
       widths: [960, 1920],
-      caption: 'Des fruits de saison sèche sur un marché',
-      detail: 'Pomelos, mandarines, bananes et mangues · Cambodge, 2008',
-      credit: 'Photo McKay Savage',
-      source: 'https://commons.wikimedia.org/wiki/File:Cambodia_08_-_038_-_fruit_at_the_market_(3198828515).jpg',
-      license: { label: 'CC BY 2.0', href: 'https://creativecommons.org/licenses/by/2.0/' }
+      caption: 'Mangoustan, ramboutan, jacquier et durian',
+      detail: 'Les fruits gourmands de la saison des pluies, prêts à goûter.',
+      credit: 'Photo Chris Gardiner',
+      source: 'https://commons.wikimedia.org/wiki/File:Tropical_North_Queensland_fruit.jpg',
+      license: { label: 'CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/' }
     },
     sections: [
       { id: 'deux-saisons', label: 'Deux saisons' },
-      { id: 'saison-seche', label: 'Saison sèche' },
+      {
+        id: 'saison-seche',
+        label: 'Saison sèche',
+        media: [
+          {
+            image: '/images/carnets/fruits-saisons/recolte-mangues-route-1440.webp',
+            alt: 'Un homme pousse un vélo chargé de deux grands paniers de mangues vertes sur une route de campagne.',
+            width: 1440,
+            height: 960,
+            widths: [720, 960, 1440],
+            caption: 'La récolte des mangues part au marché',
+            detail: 'Les mangues se cueillent encore fermes, puis voyagent en paniers.',
+            credit: 'Photo Mahinur11',
+            source: 'https://commons.wikimedia.org/wiki/File:Mango_road.jpg',
+            license: { label: 'CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+            placement: 'harvest',
+            sizes: '(max-width: 820px) 85vw, 485px'
+          },
+          {
+            image: '/images/carnets/fruits-saisons/grimpeur-palmier-960.webp',
+            alt: 'Illustration : un grimpeur, vu de dos, monte à l’échelle de bambou d’un palmier à sucre et atteint une grappe de fruits ronds et sombres.',
+            width: 960,
+            height: 1280,
+            widths: [720, 960],
+            caption: 'Le grimpeur du palmier à sucre',
+            detail: 'En saison sèche, on grimpe chaque jour dans les palmiers.',
+            credit: 'Illustration créée avec l’IA pour Cuisine du Cambodge',
+            generated: true,
+            placement: 'harvest',
+            sizes: '(max-width: 820px) 85vw, 485px'
+          }
+        ]
+      },
       {
         id: 'calendrier',
         label: 'Le calendrier',
@@ -119,12 +151,43 @@ export const fruitsSaisons: CultureArticle = {
             license: { label: 'CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/' },
             placement: 'harvest',
             sizes: '(max-width: 820px) 85vw, 485px'
+          },
+          {
+            image: '/images/carnets/fruits-saisons/vendeuse-durians-kep-1280.webp',
+            alt: 'Une vendeuse assise près de grands paniers tressés et de durians, sur un marché à Kep.',
+            width: 1280,
+            height: 960,
+            widths: [720, 1280],
+            caption: 'Une vendeuse de durians à Kep',
+            detail: 'En pleine saison, les durians se vendent par paniers entiers.',
+            credit: 'Photo Adam Jones',
+            source: 'https://commons.wikimedia.org/wiki/File:Market_Woman_in_Kep_Cambodia.JPG',
+            license: { label: 'CC BY 3.0', href: 'https://creativecommons.org/licenses/by/3.0/' },
+            placement: 'harvest',
+            sizes: '(max-width: 820px) 85vw, 485px'
           }
         ]
       },
       {
         id: 'regions',
         label: 'Les régions',
+        media: [
+          {
+            image: '/images/carnets/fruits-saisons/verger-durians-960.webp',
+            alt: 'Un producteur debout dans un durianier chargé de jeunes fruits.',
+            width: 960,
+            height: 1376,
+            widths: [720, 960],
+            caption: 'Dans un verger de durians',
+            detail: 'Les vergers de durians sont souvent familiaux.',
+            credit: 'Photo សុភ័ក្តិ',
+            assetNote: 'WebP redimensionné, recadrage léger.',
+            source: 'https://commons.wikimedia.org/wiki/File:Khmer_man_standing_behind_durian_tree.jpg',
+            license: { label: 'CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+            placement: 'harvest',
+            sizes: '(max-width: 820px) 85vw, 485px'
+          }
+        ],
         districts: {
           title: 'Les régions des fruits',
           provinces: [
