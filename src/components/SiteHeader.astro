@@ -32,6 +32,7 @@ const current = (prefix: string) => path.startsWith(prefix);
     <a href="/glossaire/" aria-current={current('/glossaire/') ? 'page' : undefined}>Glossaire</a>
     <a href="/apprendre/" aria-current={current('/apprendre/') ? 'page' : undefined}>Ateliers</a>
     <a href="/culture/" aria-current={current('/culture/') ? 'page' : undefined}>Carnets</a>
+    <a href="/actualites/" aria-current={current('/actualites/') ? 'page' : undefined}>Actualités</a>
     <a href="/a-propos/" aria-current={current('/a-propos/') ? 'page' : undefined}>À propos</a>
   </nav>
 
@@ -69,8 +70,13 @@ const current = (prefix: string) => path.startsWith(prefix);
           <strong>Carnets</strong>
           <small>Culture et transmission</small>
         </a>
-        <a href="/a-propos/" aria-current={current('/a-propos/') ? 'page' : undefined}>
+        <a href="/actualites/" aria-current={current('/actualites/') ? 'page' : undefined}>
           <span class="mobile-menu-index">05</span>
+          <strong>Actualités</strong>
+          <small>Saisons, fêtes et produits</small>
+        </a>
+        <a href="/a-propos/" aria-current={current('/a-propos/') ? 'page' : undefined}>
+          <span class="mobile-menu-index">06</span>
           <strong>À propos</strong>
           <small>Le projet</small>
         </a>

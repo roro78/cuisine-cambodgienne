@@ -94,7 +94,7 @@ export function initNavigation() {
   const closeButton = dialog?.querySelector<HTMLButtonElement>('.mobile-menu-close');
   const links = menu ? Array.from(menu.querySelectorAll<HTMLAnchorElement>('.mobile-menu-panel a[href]')) : [];
   const focusables = [closeButton, ...links].filter((item): item is HTMLButtonElement | HTMLAnchorElement => item != null);
-  const desktopQuery = window.matchMedia('(min-width: 721px)');
+  const desktopQuery = window.matchMedia('(min-width: 901px)');
 
   // A fixed, scroll-locking drawer must also isolate the underlying page for
   // keyboard and screen-reader users. Restore any pre-existing inert state.
