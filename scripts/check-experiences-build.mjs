@@ -4,7 +4,8 @@ import { workshopCutoverApproved, legacyWorkshopRedirects } from './workshop-cut
 
 /**
  * Checks the actual Astro build output, not merely source templates.
- * Staging only: this does not deploy the prelaunch experience.
+ * Since 2026-12-20 it also guards the withdrawal of the Expériences
+ * section (routes absent), alongside the workshop and recipe checks.
  */
 const root = path.join(process.cwd(), 'dist');
 const fails = [];
@@ -19,17 +20,12 @@ function requirePage(route, label) {
   if (!/<title>[^<]+<\/title>/i.test(content)) fails.push(label + ': missing document title');
   return content;
 }
-const routeChecks = [
-  ['/experiences/', 'Experience landing', ['Grand Dîner Khmer']],
-  ['/experiences/grand-diner-khmer/', 'Grand Dîner Khmer', ['data-dinner-preview', 'data-dinner-timeline', 'data-kitchen-guide', 'data-dinner-pack', 'carnet-de-reception/']],
-  ['/experiences/grand-diner-khmer/carnet-de-reception/', 'Reception notebook', ['data-reception-notebook', 'data-reception-print-guests', 'data-reception-print-time', 'data-reception-print-menu', 'carnet-degustation', 'data-reception-print']]
-];
-for (const [route, label, markers] of routeChecks) {
-  const html = requirePage(route, label);
-  if (!html) continue;
-  if (!/<meta\s+name=["']robots["']\s+content=["']noindex,follow["']/i.test(html)) fails.push(label + ': prelaunch route must remain noindex');
-  if (/<form[\s>]/i.test(html)) fails.push(label + ': unexpected data-collection form');
-  for (const marker of markers) if (!html.includes(marker)) fails.push(label + ': missing ' + marker);
+// Removal (2026-12-20): the Expériences / Grand Dîner Khmer section was
+// withdrawn (concept never launched). Its routes must stay absent from the
+// build output; the workshop and public-recipe checks below are unchanged.
+for (const route of ['/experiences/', '/experiences/grand-diner-khmer/', '/experiences/grand-diner-khmer/carnet-de-reception/']) {
+  const file = path.join(root, ...route.split('/').filter(Boolean), 'index.html');
+  if (fs.existsSync(file)) fails.push('Withdrawn experience route must be absent from build: ' + route);
 }
 const workshopSlugs = [
   'piler-aromates-au-mortier',
@@ -72,5 +68,5 @@ if (fails.length) {
   console.error('Built experiences smoke FAILED:\n' + fails.map((fail) => '- ' + fail).join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('Built experiences smoke: PASS (3 prelaunch pages, 6 '+(released?'released':'legacy')+' workshops, 2 safe public recipes, sitemap)');
+  console.log('Built experiences smoke: PASS (experiences routes absent, 6 '+(released?'released':'legacy')+' workshops, 2 safe public recipes, sitemap)');
 }
