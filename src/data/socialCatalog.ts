@@ -1,3 +1,4 @@
+import { actualites } from './actualites';
 import { getWorkshopPresentation } from './workshopPresentation';
 import { createHash } from 'node:crypto';
 import { recipes } from './recipes';
@@ -20,6 +21,7 @@ export interface SocialSource {
   originalImageUrl: string | null;
   imageUrl: string | null;
   imageRole: 'article' | 'illustration' | 'none';
+  publishedOn?: string;
   fingerprint: string;
 }
 
@@ -94,6 +96,14 @@ export function getSocialCatalog(): SocialSource[] {
         : ingredient.image,
       ingredient.slug === 'kroeung' ? 'illustration' : 'article'
     )),
+    // Keep the existing social family for PostgreSQL and n8n, with a distinct ID.
+    ...actualites.map(article => ({
+      ...create('culture', 'actualite-' + article.slug, article.title,
+        '/actualites/' + article.slug + '/', article.intro,
+        [article.excerpt, article.lede], article.image,
+        article.imageIsIllustration ? 'illustration' : 'article'),
+      publishedOn: article.date
+    })),
     ...cultureArticles.map(article => create(
       'culture', article.slug, article.title, `/culture/${article.slug}/`,
       // A complete opening sentence: sourced prose, never a chopped-off claim.

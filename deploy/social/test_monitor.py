@@ -19,6 +19,15 @@ class MonitorTest(TestCase):
             "triggers":[], "publicationService":False, "executions":[],
         }
 
+    def test_missing_draft_after_grace_period(self):
+        self.probe["queue"]["daily"] = {"day":"2026-11-25","present":False}
+        key = "brouillon-2026-11-25"
+        for minute, expected in [(19, False), (20, True)]:
+            now = self.now.replace(hour=6, minute=minute)
+            self.assertEqual(key in diagnose(self.probe, now, self.armed), expected)
+        self.probe["queue"]["daily"]["present"] = True
+        self.assertNotIn(key, diagnose(self.probe, self.now, self.armed))
+
     def test_legacy_publication_checks_real_trigger_at_the_expected_slot(self):
         incidents = diagnose(self.probe, self.now, self.armed)
         self.assertEqual(set(incidents), {"manque-02","manque-03"})

@@ -82,8 +82,12 @@ async function databaseQueue(workflow) {
       WHERE publishing_started_at >= NOW() - INTERVAL '7 days'
       AND (status IN ('publishing','manual_review') OR ig_state='manual_review' OR fb_state='manual_review')
       ORDER BY id LIMIT 100`);
+    const {rows:[daily]} = await client.query(`SELECT
+      (now() AT TIME ZONE 'Europe/Paris')::date::text AS day,
+      EXISTS (SELECT 1 FROM cuisine_social.posts
+        WHERE scheduled_date=(now() AT TIME ZONE 'Europe/Paris')::date) AS present`);
     await client.query('COMMIT');
-    return {ok:true,rows};
+    return {ok:true,rows,daily};
   } finally { await client.end().catch(()=>{}); }
 }
 

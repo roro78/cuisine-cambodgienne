@@ -264,3 +264,32 @@ test('Kep revision checks a complete historical JPEG SHA-256',()=>{
   const script=readFileSync(new URL('../scripts/prepare-social-kep-revision.cjs',import.meta.url),'utf8');
   assert.ok(script.includes('a0564c5ddd41938c2b070ce2a2a2f2026e8781cbcbf8093ef6c10d1b8546370f'));
 });
+
+test('fresh news takes priority once, with reserved slots and fallback preserved',()=>{
+  const news={...samples[2],id:'culture:actualite-saison-du-sucre-de-palme',
+    publishedOn:new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'}).format(new Date()),
+    originalImageUrl:site+'/images/carnets/kampong-speu/recolte-illustree-960.webp',
+    imageUrl:site+'/social-assets/culture-actualite-saison-du-sucre-de-palme.jpg',
+    url:site+'/actualites/saison-du-sucre-de-palme/'};
+  const items=[...samples,news];
+  assert.equal(take(items)[0].json.sourceId,news.id);
+  assert.notEqual(take(items,[{source_id:news.id}])[0].json.sourceId,news.id);
+  assert.equal(take(items,[{slot_reserved:true}]).length,0);
+});
+test('stock update preserves live-only rights and other nodes, rejects conflicts',async()=>{
+  const {prepareStock}=await import('../scripts/prepare-social-stock.mjs');
+  const live=structuredClone(draft);
+  live.id='G7jJCMw6bLQE7dD4';
+  const selector=w=>get(w,'Choisir un contenu original').parameters;
+  const code=selector(live).jsCode;
+  selector(live).jsCode=code.replace('const rights = {','const rights = {"recette:nataing":{"extra":true},')
+    .replace('"recette:nems-cambodgiens": {','"recette:live-only": {');
+  const next=prepareStock(live);
+  assert.match(selector(next).jsCode,/recette:nataing/);
+  assert.match(selector(next).jsCode,/recette:nems-cambodgiens/);
+  assert.deepEqual(prepareStock(next),next);
+  selector(next).jsCode=selector(live).jsCode;
+  assert.deepEqual(next,live);
+  selector(live).jsCode=code.replace('v19-amok-trey','different');
+  assert.throws(()=>prepareStock(live),/rights conflict/);
+});
