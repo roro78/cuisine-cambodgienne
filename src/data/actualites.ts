@@ -141,6 +141,75 @@ export const actualites: Actualite[] = [
         imageWidths: [480, 960]
       }
     ]
+  },
+  {
+    slug: 'riz-cambodgien-couronne',
+    title: 'Le riz cambodgien laisse sa couronne, mais garde ses sept titres',
+    outlineWord: 'Riz',
+    date: '2026-10-10',
+    dateLabel: '10 octobre 2026',
+    intro: 'Sept fois meilleur riz du monde, puis une année sans podium. Le riz parfumé du Cambodge reste une fierté du pays, même quand le trophée part ailleurs.',
+    excerpt: 'En octobre 2026, le titre de meilleur riz du monde est parti au Myanmar. Le Cambodge, sept fois vainqueur, n’était pas sur le podium cette année.',
+    seoTitle: 'Le riz cambodgien, sept fois meilleur riz du monde | Cuisine du Cambodge',
+    seoDescription: 'En octobre 2026, le titre de meilleur riz du monde est parti au Myanmar. Le Cambodge, sept fois vainqueur avec son Phka Rumduol, garde un palmarès unique.',
+    readingTime: '2 min',
+    keywords: ['riz cambodgien', 'meilleur riz du monde', 'Phka Rumduol', 'Malys Angkor', 'World Rice Conference'],
+    image: 'https://upload.wikimedia.org/wikipedia/commons/8/83/Cambodia_rice.jpg',
+    imageAlt: 'Épis de riz en croissance photographiés au Cambodge, au premier plan',
+    imageWidth: 960,
+    imageHeight: 1280,
+    imageWidths: [],
+    imageCaption: 'Les épis de riz, avant la récolte.',
+    imageIsIllustration: false,
+    lede: 'Le 9 octobre 2026, à Manille, le concours du meilleur riz du monde a donné son prix au Myanmar. Le Vietnam a pris la deuxième place, les Philippines la troisième. Le Cambodge, qui tenait le titre, n’était pas sur le podium cette année.',
+    sections: [
+      {
+        title: 'Le trophée change de pays',
+        paragraphs: [
+          'Ce n’est pas une honte. Ce concours se joue chaque année, avec des riz venus de nombreux pays. Une année on gagne, une année on perd. Ce qui compte, c’est la suite.'
+        ]
+      },
+      {
+        title: 'Sept titres, ça ne s’efface pas',
+        paragraphs: [
+          'Le riz parfumé cambodgien, le Phka Rumduol, vendu sous le nom Malys Angkor, a gagné ce concours sept fois : en 2012, 2013, 2014, 2018, 2022, 2024 et 2025. La dernière fois, c’était à Phnom Penh même, en novembre 2025, à égalité avec le riz vietnamien ST25.',
+          'Peu de pays peuvent montrer un tel palmarès. Il dit la qualité du grain, son parfum, et le travail des familles qui le cultivent.'
+        ]
+      },
+      {
+        title: 'Le riz des plats de tous les jours',
+        paragraphs: [
+          'Ce riz parfumé, c’est celui qui accompagne les plats du site : l’amok trey, le lok lak, les currys. Cuit nature, il reste discret et laisse les autres saveurs parler. C’est pour cela qu’on l’aime à table.',
+          'Le prochain concours aura lieu en 2027. Le Cambodge peut reprendre sa couronne. En attendant, dans l’assiette, rien n’a changé : le riz cambodgien reste l’un des meilleurs du monde.'
+        ]
+      }
+    ],
+    actions: [
+      { label: 'Voir la recette de l’amok trey', href: '/recettes/amok-trey/' },
+      { label: 'Lire le carnet sur le riz', href: '/culture/le-riz-symbole-de-vie-au-cambodge/' }
+    ],
+    related: [
+      {
+        type: 'Recette',
+        title: 'Amok Trey',
+        href: '/recettes/amok-trey/',
+        image: '/images/cuisine/v19-amok-trey-1440.webp',
+        imageAlt: 'Amok Trey au poisson et lait de coco dans une feuille de bananier, avec du riz',
+        imageWidth: 1440,
+        imageHeight: 960,
+        imageWidths: [480, 800, 1200, 1440]
+      },
+      {
+        type: 'Carnet',
+        title: 'Le riz, au cœur de la vie cambodgienne',
+        href: '/culture/le-riz-symbole-de-vie-au-cambodge/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Cambodia%27s_rice_fields.jpg/1280px-Cambodia%27s_rice_fields.jpg',
+        imageAlt: 'Rizières verdoyantes près de Siem Reap, au Cambodge, avec des palmiers à l’horizon',
+        imageWidth: 1280,
+        imageHeight: 720,
+        imageWidths: []
+      }
+    ]
   }
 ];
 
