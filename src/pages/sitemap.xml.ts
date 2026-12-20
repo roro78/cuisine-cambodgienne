@@ -25,11 +25,14 @@ export const GET: APIRoute = ({ site }) => {
     ...recipeTechniqueGuides.map((guide) => `/techniques/${guide.slug}/`)
   ];
 
+  const lastmodByPath = new Map(actualites.map((article) => [`/actualites/${article.slug}/`, article.date]));
+
   const urls = paths
     .map((path) => {
       const depth = path.split('/').filter(Boolean).length;
       const priority = path === '/' ? '1.0' : depth === 1 ? '0.9' : '0.8';
-      return `  <url><loc>${new URL(path, base).href}</loc><priority>${priority}</priority></url>`;
+      const lastmod = lastmodByPath.get(path);
+      return `  <url><loc>${new URL(path, base).href}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<priority>${priority}</priority></url>`;
     })
     .join('\n');
 
