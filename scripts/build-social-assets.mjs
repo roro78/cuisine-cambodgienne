@@ -19,7 +19,7 @@ const output = await build({
 });
 const encoded = Buffer.from(output.outputFiles[0].text).toString('base64');
 const { getSocialCatalog } = await import(`data:text/javascript;base64,${encoded}`);
-const items = getSocialCatalog();
+const items = getSocialCatalog(true);
 const destination = path.resolve('public/social-assets');
 await mkdir(destination, { recursive: true });
 let built = 0;

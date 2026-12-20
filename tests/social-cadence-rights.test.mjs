@@ -25,8 +25,8 @@ const samples = [
   sample('technique','pickles-carotte-concombre','v19-bai-sach-chrouk-1440.webp'),
 ];
 
-const take = (items, history=[]) => call(draft,'Choisir un contenu original',{
-  $:()=>({first:()=>({json:{product:'cuisine-du-cambodge',schemaVersion:1,items}})}),
+const take = (items, history=[], news=[]) => call(draft,'Choisir un contenu original',{
+  $:()=>({first:()=>({json:{product:'cuisine-du-cambodge',schemaVersion:1,items,news}})}),
   $input:{all:()=>history.map(json=>({json}))},
 });
 
@@ -271,10 +271,10 @@ test('fresh news takes priority once, with reserved slots and fallback preserved
     originalImageUrl:site+'/images/carnets/kampong-speu/recolte-illustree-960.webp',
     imageUrl:site+'/social-assets/culture-actualite-saison-du-sucre-de-palme.jpg',
     url:site+'/actualites/saison-du-sucre-de-palme/'};
-  const items=[...samples,news];
-  assert.equal(take(items)[0].json.sourceId,news.id);
-  assert.notEqual(take(items,[{source_id:news.id}])[0].json.sourceId,news.id);
-  assert.equal(take(items,[{slot_reserved:true}]).length,0);
+  const items=samples;
+  assert.equal(take(items,[],[news])[0].json.sourceId,news.id);
+  assert.notEqual(take(items,[{source_id:news.id}],[news])[0].json.sourceId,news.id);
+  assert.equal(take(items,[{slot_reserved:true}],[news]).length,0);
 });
 test('stock update preserves live-only rights and other nodes, rejects conflicts',async()=>{
   const {prepareStock}=await import('../scripts/prepare-social-stock.mjs');

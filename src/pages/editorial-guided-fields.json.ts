@@ -1,4 +1,3 @@
-import { actualites } from '../data/actualites';
 import {portionContract} from '../utils/recipePortions';
 import type { APIRoute } from 'astro';
 import { recipes } from '../data/recipes';
@@ -27,17 +26,6 @@ export function getGuidedEditorialFields(): GuidedItem[] {
   const out: GuidedItem[] = [];
   // Public copy only; never expose documentation sources, private reviews,
   // social approval state, audioScript, audio paths or internal media manifests.
-  // Expose only fields shared with the existing cultural draft form.
-  for (const article of actualites) out.push({
-    id: 'culture:actualite-' + article.slug, model: 'culture',
-    fingerprint: editorialRecordFingerprint('culture', article),
-    editable: true,
-    fields: {
-      intro: article.intro, seoDescription: article.seoDescription,
-      readingTime: article.readingTime,
-      sections: article.sections.map(({title, paragraphs}) => ({title, paragraphs: [...paragraphs]}))
-    }
-  });
   for (const article of cultureArticles) out.push({
     id: 'culture:' + article.slug, model: 'culture',
     fingerprint: editorialRecordFingerprint('culture', article),

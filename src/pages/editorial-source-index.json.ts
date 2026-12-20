@@ -1,4 +1,3 @@
-import { actualites } from '../data/actualites';
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
 import { recipes } from '../data/recipes';
@@ -34,7 +33,6 @@ export function getEditorialSourceIndex(): Item[] {
   records.length = 0;
   recipes.forEach(record => add('recette', record.slug, 'recipes', record));
   restoredRecipes.forEach(record => add('recette', record.slug, 'restoredRecipes', record));
-  actualites.forEach(record => add('culture', 'actualite-' + record.slug, 'culture', record));
   cultureArticles.forEach(record => add('culture', record.slug, 'culture', record));
   ingredientGuides.forEach(record => add('ingredient', record.slug, 'ingredients', record));
   if (completeCookingWorkshopCutoverReady) {

@@ -137,7 +137,7 @@ export async function loadLocalSocialMedia(){
   const {getSocialCatalog}=await import('data:text/javascript;base64,'+
     Buffer.from(bundled.outputFiles[0].text).toString('base64'));
   const workflow=JSON.parse(await readFile(join(root,'automation/n8n/01-drafts-email-approval.json'),'utf8'));
-  return selectQualifiedMedia({product:'cuisine-du-cambodge',schemaVersion:1,items:getSocialCatalog()},workflow);
+  return selectQualifiedMedia({product:'cuisine-du-cambodge',schemaVersion:1,items:getSocialCatalog(true)},workflow);
 }
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){

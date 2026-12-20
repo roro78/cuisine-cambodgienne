@@ -20,6 +20,16 @@ export function updateSelector(code) {
     else rights[id]=entry;
   }
   let result=code.slice(0,a)+JSON.stringify(rights,null,2)+code.slice(b);
+  const loop='for (const source of feed.items) {';
+  const expanded=`const news = (feed.news ?? []).filter(item =>
+    item?.kind === 'culture' && /^culture:actualite-[a-z0-9-]+$/.test(item.id) &&
+    item.url === origin + '/actualites/' + item.id.slice('culture:actualite-'.length) + '/' &&
+    /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(item.publishedOn) && item.publishedOn <= today);
+for (const source of [...feed.items, ...news]) {`;
+  if (!result.includes(expanded)) {
+    assert.equal(result.split(loop).length,2,'unknown source loop');
+    result=result.replace(loop,()=>expanded);
+  }
   if (!result.includes(priority)) {
     assert.equal(result.split(previous).length,2,'unknown cadence');
     result=result.replace(previous,priority);

@@ -2,8 +2,6 @@ import type { CultureArticle } from './culture';
 
 export const fruitsSaisons: CultureArticle = {
   slug: 'calendrier-des-fruits-du-cambodge',
-  socialImage: '/images/carnets/fruits-saisons/grimpeur-palmier-960.webp',
-  socialImageRole: 'illustration',
   title: 'Le calendrier des fruits du Cambodge',
   eyebrow: 'Terroirs et marchés',
   intro: 'Au Cambodge, les fruits changent avec les saisons. Les mangues arrivent au printemps, les durians et les mangoustans dès les premières pluies, les longanes à la fin de l’été. D’autres fruits, comme la banane et la noix de coco, se trouvent toute l’année. Voici le calendrier des fruits cambodgiens, mois par mois, avec les régions où ils poussent et les gens qui les récoltent.',
