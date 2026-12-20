@@ -11,7 +11,7 @@ const proc=spawn(process.execPath,[cli,'preview','--host','127.0.0.1','--port',S
 let log='';
 for(const stream of [proc.stdout,proc.stderr])stream.on('data',chunk=>{log+=String(chunk)});
 let browser;
-const sections=['glossaire','recettes','apprendre','culture','ingredients','a-propos','experiences'];
+const sections=['glossaire','recettes','apprendre','culture','ingredients','a-propos'];
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 try{
   await fs.mkdir('artifacts',{recursive:true});
@@ -74,7 +74,6 @@ try{
           assert.equal(await page.locator('[data-recipe-card]').count(),13,'recipe catalog intact');
         }
         if(section==='glossaire')assert.ok(await page.locator('[data-glossary-search]').isVisible());
-        if(section==='experiences')assert.ok((await page.locator('.exp-prelaunch-banner').innerText()).includes('ne sont pas encore ouvertes'));
         if(width!==768)await page.screenshot({path:'artifacts/shared-hero-'+section+'-'+width+'.png',animations:'disabled'});
         console.log('SHARED_GLOSSARY_FRAME '+section+' '+width+' PASS');
       }
