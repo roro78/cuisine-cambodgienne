@@ -47,6 +47,13 @@ def diagnose(data, now, armed):
     if not data["queue"]["ok"]:
         incidents["supabase"] = "La lecture PostgreSQL Cuisine a échoué."
     else:
+        daily = data["queue"].get("daily", {})
+        local = now.astimezone(PARIS)
+        if (daily.get("day") == local.date().isoformat() and daily.get("present") is False
+                and (local.hour, local.minute) >= (7, 20)):
+            incidents["brouillon-" + daily["day"]] = (
+                f"Aucun brouillon prévu le {local:%d/%m} à 7 h 20 ou après. "
+                "Vérifier le workflow 01, les droits et les JPEG avant toute relance.")
         for row in data["queue"]["rows"]:
             age = now - timestamp(row["updated_at"])
             post = row["id"]

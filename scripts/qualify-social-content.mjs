@@ -52,7 +52,7 @@ const bundled = await build({
 });
 const encoded = Buffer.from(bundled.outputFiles[0].text).toString('base64');
 const { getSocialCatalog } = await import(`data:text/javascript;base64,${encoded}`);
-const items = getSocialCatalog();
+const items = getSocialCatalog(true);
 
 const registryPath = path.join(root, 'automation/n8n/social-rights-registry.json');
 const registry = JSON.parse(await readFile(registryPath, 'utf8'));

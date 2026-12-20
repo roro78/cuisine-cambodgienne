@@ -213,6 +213,30 @@
       "adaptation": "Recadrage social 1080 × 1080",
       "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
       "originalSha256": "eef9c3d054fef15dd545c09b10ab54fe5f9059e4bc7313d20ee5ead31d3372df"
+    },
+    "culture:actualite-saison-du-sucre-de-palme": {
+      "path": "/images/carnets/kampong-speu/recolte-illustree-960.webp",
+      "assetVersion": "v20261220",
+      "sha256": "7f83817de2e48dd48b74486eaf106d9a869510eb4846c6e3898c1eb3192ce414",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/carnets/kampong-speu/recolte-illustree-960.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "ab2b582016d17b89c39a484153ad2f960d5d3a032bcca5e4b9d1f76116fa71c0"
+    },
+    "culture:calendrier-des-fruits-du-cambodge": {
+      "path": "/images/carnets/fruits-saisons/grimpeur-palmier-960.webp",
+      "assetVersion": "v20261220",
+      "sha256": "6c0bf7a24e6aad8b4c14de4e84dc2381f5c280ce7d6ee45fd342e5551fa1e0d6",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/carnets/fruits-saisons/grimpeur-palmier-960.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "d920d87ee5ec31fa382863ad78ad509e6cf9a8b575ae768f185f2834c9975e2b"
     }
   }
 }

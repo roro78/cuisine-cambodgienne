@@ -6,7 +6,9 @@ export const GET: APIRoute = () => new Response(JSON.stringify({
   schemaVersion: 1,
   product: 'cuisine-du-cambodge',
   siteUrl: 'https://www.cuisine-du-cambodge.com',
-  items: getSocialCatalog()
+  // The legacy Studio and dashboard only accept their original URL families.
+  items: getSocialCatalog(),
+  news: getSocialCatalog(true).filter(item => item.publishedOn !== undefined)
 }), {
   headers: {
     'Content-Type': 'application/json; charset=utf-8',

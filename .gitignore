@@ -17,3 +17,4 @@ public/social-assets/*
 
 # Private generated benchmark outputs, never commit
 /artifacts/benchmark/
+!public/social-assets/*-v20261220.jpg

@@ -1,3 +1,4 @@
+import { actualites } from './actualites';
 import { getWorkshopPresentation } from './workshopPresentation';
 import { createHash } from 'node:crypto';
 import { recipes } from './recipes';
@@ -20,6 +21,7 @@ export interface SocialSource {
   originalImageUrl: string | null;
   imageUrl: string | null;
   imageRole: 'article' | 'illustration' | 'none';
+  publishedOn?: string;
   fingerprint: string;
 }
 
@@ -60,7 +62,7 @@ const create = (
 };
 
 /** Build-time, editorially grounded catalog. No model-generated facts enter this feed. */
-export function getSocialCatalog(): SocialSource[] {
+export function getSocialCatalog(includeNews = false): SocialSource[] {
   const items: SocialSource[] = [
     ...recipes.map(recipe => create(
       'recette', recipe.slug, recipe.title, `/recettes/${recipe.slug}/`, recipe.intro,
@@ -94,12 +96,25 @@ export function getSocialCatalog(): SocialSource[] {
         : ingredient.image,
       ingredient.slug === 'kroeung' ? 'illustration' : 'article'
     )),
+    // Keep the existing social family for PostgreSQL and n8n, with a distinct ID.
+    ...(includeNews ? actualites : []).map(article => ({
+      ...create('culture', 'actualite-' + article.slug, article.title,
+        '/actualites/' + article.slug + '/', article.intro,
+        [article.excerpt, article.lede], article.image,
+        article.imageIsIllustration ? 'illustration' : 'article'),
+      publishedOn: article.date
+    })),
     ...cultureArticles.map(article => create(
       'culture', article.slug, article.title, `/culture/${article.slug}/`,
       // A complete opening sentence: sourced prose, never a chopped-off claim.
       article.intro.split(/(?<=[.!?])\s+/)[0],
       [article.sections[0]?.paragraphs[0]?.split(/(?<=[.!?])\s+/)[0]],
-      article.socialImage ?? article.image, article.socialImage ? (article.socialImageRole ?? 'illustration') : 'article', article.sources.map(source => source.url)
+      article.slug === 'calendrier-des-fruits-du-cambodge'
+        ? '/images/carnets/fruits-saisons/grimpeur-palmier-960.webp'
+        : article.socialImage ?? article.image,
+      article.slug === 'calendrier-des-fruits-du-cambodge' ? 'illustration'
+        : article.socialImage ? (article.socialImageRole ?? 'illustration') : 'article',
+      article.sources.map(source => source.url)
     )),
     ...(completeCookingWorkshopCutoverReady
       ? releasedCookingWorkshopGuides.map(guide => create(
