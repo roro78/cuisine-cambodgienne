@@ -206,7 +206,7 @@ export const cultureArticles: CultureArticle[] = [
       {
         title: 'Deux variétés locales',
         paragraphs: [
-          'À Kampot, on cultive deux variétés locales de poivrier : Kamchay et Belle. On les multiplie par boutures, c\'est-à-dire en replantant des morceaux de tige. Le goût peut changer un peu d\'un champ à l\'autre : la terre, l\'eau et le travail du producteur comptent autant que la variété.'
+          'À Kampot, on cultive deux variétés locales de poivrier : Kamchay et Lampong, qu\'on appelle aussi Belantoeung. On les multiplie par boutures, c\'est-à-dire en replantant des morceaux de tige. Le goût peut changer un peu d\'un champ à l\'autre : la terre, l\'eau et le travail du producteur comptent autant que la variété.'
         ]
       },
       {
