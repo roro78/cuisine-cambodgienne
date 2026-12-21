@@ -185,64 +185,52 @@ export const cultureArticles: CultureArticle[] = [
     slug: 'poivre-de-kampot',
     title: 'Le poivre de Kampot, de la plantation à la table',
     eyebrow: 'Terroirs et marchés',
-    intro: 'Un grain de poivre paraît minuscule dans une assiette. Pourtant, dans le sud du Cambodge, celui de Kampot raconte tout un territoire : des terres cultivées, des lianes qu\'il faut accompagner au fil des saisons et un travail attentif jusqu\'au tri des grains. Derrière le nom « poivre de Kampot », il n\'y a pas seulement une réputation gastronomique. Il y a une origine protégée, des savoir-faire et des producteurs dont le travail donne sa valeur au produit.  Pour le comprendre, il faut donc quitter un instant le moulin à poivre et regarder ce qui se passe avant que les grains n\'arrivent en cuisine.',
+    intro: 'Un grain de poivre, c\'est petit. Mais celui de Kampot, dans le sud du Cambodge, a une grande réputation. On le met dans le lok lak, sur le crabe, sur les viandes grillées. Quelques grains moulus au dernier moment suffisent à parfumer tout un plat. Pourquoi ce poivre-là plutôt qu\'un autre ? Parce qu\'il vient d\'un endroit précis, et qu\'il est produit selon des règles strictes. Voici ce qu\'il y a derrière le nom.',
     seoDescription: 'Au sud du Cambodge, découvrez le terroir du poivre de Kampot : les plantations, le travail des producteurs, la récolte et une origine géographique protégée.',
     readingTime: '5 min',
     sections: [
       {
-        title: 'Un nom qui désigne un territoire',
+        title: 'Un nom qui vient d\'un endroit précis',
         paragraphs: [
-          'Kampot et Kep se trouvent dans le sud du Cambodge, non loin du golfe de Thaïlande. C\'est dans une aire géographique délimitée de ces deux provinces que peut être produit le poivre portant le nom protégé de Kampot. Ce nom n\'est pas une simple manière de dire « poivre cultivé au Cambodge ».',
-          'La proximité de la côte contribue aux conditions climatiques de cette région. Les caractéristiques des terres et la gestion de l\'eau entrent également en jeu. Mais le terroir ne fait pas tout : cultiver une plante au bon endroit ne suffit pas, à lui seul, pour obtenir un poivre de Kampot reconnu. Les producteurs doivent aussi respecter des règles de culture et de préparation précises.',
-          'Cette distinction compte pour la personne qui achète le produit. Deux poivres peuvent être cultivés dans le même pays sans porter le même nom d\'origine ni répondre aux mêmes exigences.'
+          'Kampot et Kep sont deux provinces du sud du Cambodge, près de la mer. Le poivre de Kampot ne peut venir que de là. Il est protégé par une IGP : une protection qui garantit son origine, comme pour certains fromages ou vins en France.',
+          'Cela veut dire une chose simple : un poivre cultivé ailleurs au Cambodge, même très bon, n\'a pas le droit de s\'appeler « poivre de Kampot ». Quand vous achetez un sachet, regardez donc bien l\'origine écrite sur l\'étiquette.'
         ]
       },
       {
-        title: 'Une liane qui demande des soins',
+        title: 'Une plante qui demande beaucoup de soins',
         paragraphs: [
-          'Le poivre vient d\'une plante grimpante, Piper nigrum. Elle pousse en s\'appuyant sur un support. Une plantation n\'est donc pas un champ de grains déjà prêts à sécher : c\'est un ensemble de pieds qu\'il faut établir, nourrir, arroser et entretenir au cours de l\'année.',
-          'Dans les plantations de Kampot, la gestion de l\'eau est essentielle. Pendant la saison des pluies, les parcelles doivent pouvoir évacuer l\'excès d\'humidité ; pendant la saison sèche, les poivriers ont besoin d\'être irrigués. Le soin apporté au sol est tout aussi important. Le cahier des charges prévoit des pratiques de fertilisation spécifiques et exclut les engrais chimiques.',
-          'Le travail agricole ne se résume donc pas à cueillir quelques grappes. La qualité se prépare en amont, sur des mois de surveillance, et reste exposée aux contraintes de la météo comme aux coûts de production.'
+          'Le poivre pousse sur une liane. Elle grimpe le long de poteaux plantés dans les champs. Une liane bien soignée donne du poivre pendant plusieurs années.',
+          'Le travail ne s\'arrête jamais vraiment. Il faut arroser pendant la saison sèche. Il faut éviter que l\'eau stagne pendant la saison des pluies. Il faut nourrir la terre, tailler, désherber, surveiller les grappes. Dans beaucoup de familles, tout se fait à la main, et ce savoir se transmet de génération en génération.'
         ]
       },
       {
-        title: 'Des variétés et des gestes à préserver',
+        title: 'Deux variétés locales',
         paragraphs: [
-          'Les poivriers admis pour le poivre de Kampot appartiennent à deux variétés locales désignées Kamchay et Lampong, cette dernière étant également appelée Belantoeung. Ces noms ne doivent pas être confondus avec les quatre couleurs sous lesquelles le poivre est commercialisé.',
-          'Pour multiplier les plants, les agriculteurs utilisent notamment des boutures de poivrier. L\'entretien des parcelles, la conduite des tiges et la surveillance des grappes demandent ensuite des gestes répétés. Certains savoir-faire se transmettent entre producteurs, mais il serait abusif de prétendre que toutes les fermes suivent exactement le même rythme ou la même organisation familiale.',
-          'Ce qui les rassemble est plus concret : le respect d\'un produit défini, d\'une aire de production et de pratiques contrôlées. La transmission ne se limite pas au récit du passé ; elle se retrouve dans le travail de la plantation.'
+          'À Kampot, on cultive deux variétés locales de poivrier : Kamchay et Belle. On les multiplie par boutures, c\'est-à-dire en replantant des morceaux de tige. Le goût peut changer un peu d\'un champ à l\'autre : la terre, l\'eau et le travail du producteur comptent autant que la variété.'
         ]
       },
       {
-        title: 'Ce que racontent les couleurs des grains',
+        title: 'Vert, noir, rouge, blanc : la même plante, quatre couleurs',
         paragraphs: [
-          'Vert, noir, rouge et blanc ne désignent pas quatre plantes sans rapport. Ils correspondent surtout au moment de la récolte et au traitement des baies.',
-          'Le poivre vert provient de grappes cueillies alors que les fruits sont encore jeunes. Le noir est obtenu à partir de grains récoltés à un stade plus avancé, puis séchés. Le rouge vient de baies arrivées à maturité et séchées. Pour obtenir le blanc, on travaille des baies mûres afin d\'en retirer leur enveloppe extérieure.',
-          'La transformation change l\'aspect et les usages du poivre. Mais cette diversité ne doit pas masquer ce que les quatre formes ont en commun : elles résultent d\'une culture située dans la même région de production et de méthodes de préparation encadrées. Ces couleurs renvoient aux gestes agricoles et aux choix de préparation ; les usages en cuisine varient ensuite selon les plats et les familles.'
+          'Les quatre couleurs ne viennent pas de quatre plantes différentes. Tout dépend du moment où l\'on cueille les grappes, et de ce qu\'on en fait ensuite.',
+          'Le vert : les grappes sont cueillies jeunes. Le grain est frais, vif, presque juteux.',
+          'Le noir : les baies sont encore vertes quand on les cueille, puis on les fait sécher. C\'est le plus chaud et le plus corsé.',
+          'Le rouge : les baies sont bien mûres, séchées avec leur peau. Le goût est plus fruité.',
+          'Le blanc : les baies mûres sont trempées, puis on retire la peau. Le goût est plus direct, plus net.'
         ]
       },
       {
-        title: 'Après la récolte, le travail continue',
+        title: 'Après la cueillette, le travail continue',
         paragraphs: [
-          'Une fois les grappes cueillies, le poivre n\'est pas encore prêt à être vendu. Selon le produit recherché, les grains passent par différentes étapes de préparation : séparation, séchage ou traitement adapté, tri et conditionnement. La rigueur de ces étapes contribue à préserver les caractéristiques recherchées et à écarter les grains qui ne répondent pas aux critères attendus.',
-          'Ce travail est moins visible que la plantation, mais il occupe une place importante dans l\'histoire du produit. La maturité de la baie ne se décide pas au moment où l\'on ouvre un sachet : elle a déjà guidé la récolte. Et la présentation finale dépend ensuite de la manière dont le poivre a été préparé.',
-          'Il serait trompeur de décrire ici une journée type de récolte comme si nous avions suivi une exploitation particulière. Les pratiques peuvent différer d\'une ferme à l\'autre dans le cadre des exigences communes.'
+          'Cueillir ne suffit pas. Il faut séparer les grains des grappes, les sécher, les trier un par un, écarter ceux qui ne sont pas bons, puis les mettre en sachets. C\'est ce tri, fait à la main, qui fait une grande part de la qualité.'
         ]
       },
       {
-        title: 'Pourquoi l\'origine du poivre de Kampot est protégée',
+        title: 'À table',
         paragraphs: [
-          'Le nom « poivre de Kampot » bénéficie d\'une protection en tant qu\'indication géographique. Cette protection vise à empêcher qu\'un poivre sans lien avec l\'aire et les méthodes reconnues profite indûment de sa réputation.',
-          'Les règles ne portent pas seulement sur la carte. Elles encadrent aussi la production et la traçabilité. Une association de producteurs et d\'opérateurs participe au respect du cahier des charges et au suivi du produit. La reconnaissance internationale a renforcé la visibilité du poivre de Kampot, tout en rendant plus importante la lutte contre les imitations.',
-          'Cette protection ne garantit pas que chaque récolte sera identique, ni qu\'un poivre protégé correspondra automatiquement aux goûts de tous. Elle donne plutôt au nom une signification vérifiable : une origine, des pratiques et des contrôles.'
-        ]
-      },
-      {
-        title: 'De Kampot à Kep, puis à la table',
-        paragraphs: [
-          'Dans cette partie du Cambodge, le poivre n\'est pas séparé des autres produits du territoire. À Kep, sur le littoral, son association avec le crabe est devenue particulièrement connue. Ce rapprochement entre ce qui vient de la mer et ce qui pousse dans les terres permet de comprendre pourquoi un ingrédient peut être lié à la cuisine d\'une région entière.',
-          'Pour autant, le poivre de Kampot ne sert pas seulement à accompagner le crabe. Il trouve sa place dans différents plats où l\'on veut souligner un parfum, relever une bouchée ou terminer un assaisonnement. Le choix entre vert, noir, rouge et blanc appartient ensuite à la cuisine, au produit disponible et au résultat recherché.',
-          'Ce que l\'on retient d\'une plantation ne tient finalement pas en un seul adjectif de dégustation. Il y a une plante, un climat, du travail et des règles communes derrière chaque grain. C\'est ce lien entre le lieu et les personnes qui donne toute sa portée au nom « poivre de Kampot ».'
+          'À Kep, on le sert avec le crabe : c\'est le plat le plus connu de la région. À la maison, il est parfait dans le lok lak, le bœuf sauté servi avec un jus de citron vert. Le poivre chauffe d\'abord, puis le citron rafraîchit la bouche.',
+          'Un dernier conseil : moulez-le au dernier moment, juste avant de servir. C\'est là qu\'il donne tout son parfum.',
+          'Pour choisir, conserver et utiliser chaque couleur : voir la fiche « Poivre de Kampot » (/ingredients/poivre-de-kampot/). Pour le goûter tout de suite : la recette du lok lak.'
         ]
       }
     ],
