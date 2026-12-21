@@ -1,1 +1,836 @@
-{"schemaVersion":1,"product":"cuisine-du-cambodge","siteUrl":"https://www.cuisine-du-cambodge.com","items":[{"id":"recette:amok-trey","kind":"recette","title":"Amok Trey","url":"https://www.cuisine-du-cambodge.com/recettes/amok-trey/","summary":"Un poisson tendre, du lait de coco et un kroeung très parfumé, cuits doucement à la vapeur.","facts":["Un poisson tendre, du lait de coco et un kroeung très parfumé, cuits doucement à la vapeur.","Une recette d’amok de poisson accessible, crémeuse et parfumée, avec des repères simples pour réussir la cuisson vapeur.","L’amok varie selon les familles. Ici, on cherche surtout une texture souple et crémeuse, avec un poisson qui reste tendre et bien parfumé.","Cuisson douce","Rectifier l’assaisonnement avant les œufs et le poisson crus"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-amok-trey-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-amok-trey.jpg","imageRole":"article","fingerprint":"fd19d74bf5789fae"},{"id":"recette:lok-lak","kind":"recette","title":"Lok Lak","url":"https://www.cuisine-du-cambodge.com/recettes/lok-lak/","summary":"Du bœuf saisi à feu vif, du poivre fraîchement moulu et un condiment au citron vert.","facts":["Du bœuf saisi à feu vif, du poivre fraîchement moulu et un condiment au citron vert.","Un lok lak rapide et gourmand, avec du bœuf bien doré et un condiment vif au citron vert et au poivre.","C’est une bonne recette pour débuter : peu d’ingrédients, une poêle très chaude et quelques repères faciles à observer.","Poêle très chaude","Deux petites fournées"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-lok-lak-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-lok-lak.jpg","imageRole":"article","fingerprint":"48ec042400b737f3"},{"id":"recette:kroeung-jaune","kind":"recette","title":"Kroeung jaune","url":"https://www.cuisine-du-cambodge.com/recettes/kroeung-jaune/","summary":"Une pâte aromatique de citronnelle, galanga, curcuma et combava.","facts":["Une pâte aromatique de citronnelle, galanga, curcuma et combava.","Une pâte fraîche de citronnelle, galanga, curcuma et combava, préparée au mortier pour libérer tout le parfum des aromates.","Il existe plusieurs sortes de kroeung. Cette version, bien jaune grâce au curcuma, est idéale pour apprendre le geste du mortier.","Couper fin avant de piler","Commencer par les ingrédients les plus fibreux"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/kroeung-1600.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-kroeung-jaune.jpg","imageRole":"article","fingerprint":"cb46395c4b26d49f"},{"id":"recette:bai-sach-chrouk","kind":"recette","title":"Bai Sach Chrouk","url":"https://www.cuisine-du-cambodge.com/recettes/bai-sach-chrouk/","summary":"Du porc bien caramélisé, du riz chaud et des pickles croquants : un petit-déjeuner cambodgien simple et généreux.","facts":["Du porc bien caramélisé, du riz chaud et des pickles croquants : un petit-déjeuner cambodgien simple et généreux.","Une version facile à faire à la maison, avec une marinade douce-salée et du porc bien doré sur les bords.","Le plaisir vient du contraste entre le porc chaud et caramélisé, le riz moelleux et les légumes frais et acidulés.","Tranches fines","Cuisson vive"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-bai-sach-chrouk.jpg","imageRole":"article","fingerprint":"669e87185aaae649"},{"id":"recette:kuy-teav","kind":"recette","title":"Kuy Teav","url":"https://www.cuisine-du-cambodge.com/recettes/kuy-teav/","summary":"Un grand bol de bouillon chaud, de nouilles de riz, de porc et d’herbes fraîches à ajouter au dernier moment.","facts":["Un grand bol de bouillon chaud, de nouilles de riz, de porc et d’herbes fraîches à ajouter au dernier moment.","Une version accessible du kuy teav, avec un bouillon léger, des nouilles de riz et beaucoup de garnitures fraîches.","Le bol se termine à table : chacun ajoute les herbes, le citron vert et les condiments selon ses envies.","Bouillon frémissant, pas bouillant à gros bouillons","Nouilles cuites à part"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v18-kuy-teav.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-kuy-teav.jpg","imageRole":"article","fingerprint":"74d7691f8ad29d1e"},{"id":"recette:num-banh-chok","kind":"recette","title":"Num Banh Chok","url":"https://www.cuisine-du-cambodge.com/recettes/num-banh-chok/","summary":"Des nouilles de riz souples, une sauce chaude au poisson et au kroeung, et une belle poignée d’herbes fraîches.","facts":["Des nouilles de riz souples, une sauce chaude au poisson et au kroeung, et une belle poignée d’herbes fraîches.","Une version accessible du num banh chok, avec une sauce parfumée au kroeung et beaucoup d’herbes et de crudités au moment de servir.","Le plaisir vient du contraste entre nouilles souples, sauce chaude et garnitures très fraîches.","Sauce parfumée mais fluide","Garnitures très fraîches"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-num-banh-chok-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-num-banh-chok.jpg","imageRole":"article","fingerprint":"b232719c62cbdb04"},{"id":"recette:num-pang","kind":"recette","title":"Num Pang","url":"https://www.cuisine-du-cambodge.com/recettes/num-pang/","summary":"Une petite baguette croustillante, une garniture généreuse, des pickles et beaucoup d’herbes fraîches.","facts":["Une petite baguette croustillante, une garniture généreuse, des pickles et beaucoup d’herbes fraîches.","Un sandwich cambodgien frais et croustillant, garni de viande, de pickles et de coriandre.","Pour qu’il soit vraiment bon, il faut garder le pain croustillant, les pickles bien égouttés et les herbes fraîches jusqu’au dernier moment.","Pain chaud","Pickles bien égouttés"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v18-num-pang.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-num-pang.jpg","imageRole":"article","fingerprint":"191d39d11a2008fe"},{"id":"recette:samlor-machu","kind":"recette","title":"Samlor Machu","url":"https://www.cuisine-du-cambodge.com/recettes/samlor-machu/","summary":"Une soupe légère, acidulée et parfumée, agréable à servir avec du riz et des herbes fraîches.","facts":["Une soupe légère, acidulée et parfumée, agréable à servir avec du riz et des herbes fraîches.","Une soupe cambodgienne acidulée, facile à ajuster en goûtant le bouillon au fur et à mesure.","Ajoutez le tamarin petit à petit et goûtez entre chaque ajout : la soupe doit rester fraîche et agréable, jamais agressive.","Ajouter le tamarin progressivement","Goûter à chaque correction"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v18-samlor-machu.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-samlor-machu.jpg","imageRole":"article","fingerprint":"37a68ee11d17d8ed"},{"id":"recette:prahok-ktis","kind":"recette","title":"Prahok Ktis","url":"https://www.cuisine-du-cambodge.com/recettes/prahok-ktis/","summary":"Porc, lait de coco, kroeung et prahok : une préparation onctueuse et très parfumée à partager avec des légumes frais.","facts":["Porc, lait de coco, kroeung et prahok : une préparation onctueuse et très parfumée à partager avec des légumes frais.","Une version accessible du prahok ktis, adoucie par le lait de coco et servie tiède avec beaucoup de crudités.","Le prahok a beaucoup de caractère. Commencez par une petite quantité et ajustez l’assaisonnement seulement après cuisson complète de la préparation.","Prahok ajouté progressivement","Toujours servir avec une grande part de légumes frais"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/prahok-1600.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-prahok-ktis.jpg","imageRole":"article","fingerprint":"c95cfe1a29676050"},{"id":"recette:chek-ktis","kind":"recette","title":"Chek Ktis","url":"https://www.cuisine-du-cambodge.com/recettes/chek-ktis/","summary":"Bananes, lait de coco et une pointe de sel : un dessert très simple à servir tiède.","facts":["Bananes, lait de coco et une pointe de sel : un dessert très simple à servir tiède.","Un dessert cambodgien accessible à base de bananes et de lait de coco.","Avec peu d’ingrédients, tout se joue sur la cuisson : un coco crémeux, des bananes encore entières et juste assez de sucre.","Bananes pas trop mûres","Frémissement doux"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v17-chek-ktis-960.jpg","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-chek-ktis.jpg","imageRole":"article","fingerprint":"65d25a5472eb70e1"},{"id":"recette:samlor-kako","kind":"recette","title":"Samlor Kako","url":"https://www.cuisine-du-cambodge.com/recettes/samlor-kako/","summary":"Une soupe khmère généreuse où les légumes, le poisson, le riz grillé et les aromates mijotent ensemble.","facts":["Une soupe khmère généreuse où les légumes, le poisson, le riz grillé et les aromates mijotent ensemble.","Samlor Kako : une soupe cambodgienne traditionnelle au poisson, légumes variés, kroeung et riz grillé, expliquée étape par étape.","La composition du samlor kako varie d’une famille à l’autre. Cette version accessible met à l’honneur le poisson, des légumes de saison, la pâte kroeung et le riz grillé qui donne de la tenue au bouillon.","Riz grillé pour lier le bouillon","Légumes ajoutés selon leur temps de cuisson"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v18-samlor-kako-premium.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-samlor-kako.jpg","imageRole":"article","fingerprint":"a21bdabd27032db4"},{"id":"recette:cha-kroeung","kind":"recette","title":"Cha Kroeung","url":"https://www.cuisine-du-cambodge.com/recettes/cha-kroeung/","summary":"Un sauté khmer vif et parfumé où le kroeung dore autour de fines tranches de poulet et de haricots croquants.","facts":["Un sauté khmer vif et parfumé où le kroeung dore autour de fines tranches de poulet et de haricots croquants.","Cha Kroeung : poulet sauté aux aromates khmers, citronnelle, galanga, curcuma et haricots, avec les bons gestes de cuisson.","Cha signifie sauté et kroeung désigne un mélange d’aromates pilés. Cette version au poulet privilégie une poêle bien chaude et une pâte aromatique préparée avant la cuisson.","Kroeung parfumé sans brûler","Cuisson vive en petites fournées"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v18-cha-kroeung-premium.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-cha-kroeung.jpg","imageRole":"article","fingerprint":"172178067795a721"},{"id":"recette:num-plae-ai","kind":"recette","title":"Num Plae Ai","url":"https://www.cuisine-du-cambodge.com/recettes/num-plae-ai/","summary":"De petites boulettes de riz gluant au cœur de sucre de palme fondu, roulées dans la noix de coco.","facts":["De petites boulettes de riz gluant au cœur de sucre de palme fondu, roulées dans la noix de coco.","Num Plae Ai : douceur traditionnelle khmère à base de farine de riz gluant, sucre de palme et noix de coco, avec méthode pas à pas.","Ces bouchées très appréciées se préparent avec une pâte souple de riz gluant qui enveloppe un petit morceau de sucre de palme. Cette recette privilégie une petite taille pour une cuisson homogène.","Farine de riz gluant, et non farine de riz ordinaire","Bien fermer chaque boulette"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v17-num-plae-ai-641.jpg","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-num-plae-ai.jpg","imageRole":"article","fingerprint":"996889119537d2e9"},{"id":"recette:nataing","kind":"recette","title":"Nataing (Natin), sauce cambodgienne au porc et au coco","url":"https://www.cuisine-du-cambodge.com/recettes/nataing/","summary":"Au Cambodge, le Nataing se partage à l’apéritif. Trempez du pain ou des galettes de riz dans cette sauce crémeuse au porc et au coco, parsemée d’arachides grillées. Cette fiche reprend les proportions et la méthode de notre ancienne recette.","facts":["Au Cambodge, le Nataing se partage à l’apéritif. Trempez du pain ou des galettes de riz dans cette sauce crémeuse au porc et au coco, parsemée d’arachides grillées. Cette fiche reprend les proportions et la méthode de notre ancienne recette.","Le Nataing, aussi appelé Natin, est une sauce cambodgienne au porc haché, au lait de coco et aux arachides, à servir avec du pain ou des galettes de riz.","Le Nataing se partage à l’apéritif avec du pain ou des galettes de riz à tremper. Cette fiche reprend les proportions et les sept étapes de notre ancienne recette.","Arachides grillées séparément","Laissez frémir à découvert jusqu’à ce que la sauce nappe la cuillère."],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/nataing-original.jpg","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-nataing.jpg","imageRole":"article","fingerprint":"9a02d545780525a4"},{"id":"recette:nems-cambodgiens","kind":"recette","title":"Nems cambodgiens","url":"https://www.cuisine-du-cambodge.com/recettes/nems-cambodgiens/","summary":"Des rouleaux bien dorés et croustillants, une farce au porc parfumée au poivre de Kampot, servis avec beaucoup d’herbes fraîches.","facts":["Des rouleaux bien dorés et croustillants, une farce au porc parfumée au poivre de Kampot, servis avec beaucoup d’herbes fraîches.","Les cha yaw, les nems du Cambodge : une farce crue de porc, crevettes séchées, taro et vermicelles de soja, roulée dans des galettes de riz et frite en une seule fois, comme sur les marchés.","Nés dans la communauté sino-cambodgienne, les cha yaw sont devenus un classique des marchés et des plats à partager. La farce se roule crue, ce qui les rend plus légers que beaucoup d’autres nems frits, et l’assaisonnement se fait à la sauce de poisson, pas à la sauce soja.","La farce se roule crue, comme au Cambodge","Une seule friture, en petites fournées"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v20-nems-cambodgiens-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-nems-cambodgiens.jpg","imageRole":"article","fingerprint":"83127d1593ee7f8a"},{"id":"recette:num-krok","kind":"recette","title":"Num Krok","url":"https://www.cuisine-du-cambodge.com/recettes/num-krok/","summary":"De petites galettes de riz au lait de coco, dorées et croustillantes à l’extérieur, fondantes à l’intérieur, parsemées de ciboule.","facts":["De petites galettes de riz au lait de coco, dorées et croustillantes à l’extérieur, fondantes à l’intérieur, parsemées de ciboule.","Le num krok, en-cas des rues cambodgiennes : une pâte de farine de riz et de lait de coco, cuite dans une poêle en fonte à alvéoles.","On les achète tout chauds sur les marchés, dès leur sortie de la poêle. Traditionnellement, on assemble deux demi-galettes l’une contre l’autre pour former une petite boule, à tremper dans une sauce douce.","Pâte reposée 20 minutes","Poêle bien chaude avant de verser"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v20-num-krok-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-num-krok.jpg","imageRole":"article","fingerprint":"7fcd98fc2ac2c5d5"},{"id":"recette:curry-poulet-khmer","kind":"recette","title":"Curry de poulet khmer au lait de coco et au tamarin","url":"https://www.cuisine-du-cambodge.com/recettes/curry-poulet-khmer/","summary":"Un curry familial parfumé au lait de coco, dont le poulet marine d’abord au tamarin : une recette historique du site, réécrite et clarifiée pour être cuisinée chez soi aujourd’hui.","facts":["Un curry familial parfumé au lait de coco, dont le poulet marine d’abord au tamarin : une recette historique du site, réécrite et clarifiée pour être cuisinée chez soi aujourd’hui.","Curry cambodgien au poulet, lait de coco, citronnelle, galanga et tamarin : ingrédients précis et préparation étape par étape.","Cette recette figurait sur l’ancienne version de Cuisine du Cambodge. Elle se distingue du samlor kari des fêtes, souvent garni de pommes de terre ou de patate douce : ici, le poulet marine dans le jus de tamarin, qui parfume la chair avant la cuisson douce au lait de coco.","Marinade au tamarin de 30 minutes","Pâte aromatique pilée ou mixée finement"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v21-curry-poulet-khmer-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-curry-poulet-khmer.jpg","imageRole":"article","fingerprint":"8ef5c64cdba35db1"},{"id":"recette:nom-krob-totim","kind":"recette","title":"Nom Krob Totim : châtaignes d’eau et perles de tapioca au coco","url":"https://www.cuisine-du-cambodge.com/recettes/nom-krob-totim/","summary":"Des cubes croquants de châtaigne d’eau, enveloppés d’une fine couche translucide de tapioca, servis dans un lait de coco sucré et très frais.","facts":["Des cubes croquants de châtaigne d’eau, enveloppés d’une fine couche translucide de tapioca, servis dans un lait de coco sucré et très frais.","Dessert Nom Krob Totim : châtaignes d’eau enrobées de fécule de tapioca, lait de coco et glace pilée. Recette expliquée pas à pas.","Cette recette est une adaptation explicite de la préparation citée en 2017 sur le Routard, à propos de l’ancien site. Elle joue sur le contraste entre le croquant de la châtaigne d’eau, le moelleux de l’enrobage de tapioca et la fraîcheur du lait de coco glacé.","Cubes réguliers d’environ un centimètre","Enrobage fin et régulier, sans paquets de fécule"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v21-nom-krob-totim-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-nom-krob-totim.jpg","imageRole":"article","fingerprint":"a0f2de193aab90c5"},{"id":"recette:samla-mchou-yuon","kind":"recette","title":"Samla M’Chou Yuon : soupe acidulée au poisson, à la tomate et à l’ananas","url":"https://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon/","summary":"Une soupe acidulée qui associe poisson, tamarin, tomate, ananas et herbes fraîches. Son ancien nom apparaît encore dans des publications qui renvoyaient vers Cuisine du Cambodge.","facts":["Une soupe acidulée qui associe poisson, tamarin, tomate, ananas et herbes fraîches. Son ancien nom apparaît encore dans des publications qui renvoyaient vers Cuisine du Cambodge.","Préparer Samla M’Chou Yuon, une soupe cambodgienne acidulée au poisson, tamarin, tomate et ananas, avec des repères clairs de cuisson.","Cette variante se distingue de notre recette de base Samlor Machu par ses gestes et sa garniture : le poisson est d’abord saisi à la poêle avec l’ail et déglacé à la sauce de poisson, puis seulement transféré dans le bouillon acidulé, avec les tiges de nénuphar quand on peut les identifier à coup sûr.","Poisson saisi puis déglacé à la sauce de poisson","Tamarin ajouté en deux fois, pour équilibrer à la fin"],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v21-samla-mchou-yuon-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/recette-samla-mchou-yuon.jpg","imageRole":"article","fingerprint":"035a1f9925ad96de"},{"id":"ingredient:kroeung","kind":"ingredient","title":"Kroeung","url":"https://www.cuisine-du-cambodge.com/ingredients/kroeung/","summary":"Une pâte d’aromates fraîche et très parfumée, au cœur de nombreux plats khmers.","facts":["Une pâte d’aromates fraîche et très parfumée, au cœur de nombreux plats khmers.","Le kroeung est une famille de pâtes fraîches d’aromates pilés. Il apporte dès le début de la cuisson les parfums de citronnelle, galanga, curcuma, combava et autres aromates.","Émincer très finement avant de piler.","Travailler les ingrédients les plus fibreux en premier.","Au mixeur, ajouter le moins de liquide possible."],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/workshops/mortier-etape-04.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/ingredient-kroeung.jpg","imageRole":"illustration","fingerprint":"d8db54409c2ca8a7"},{"id":"ingredient:poivre-de-kampot","kind":"ingredient","title":"Poivre de Kampot","url":"https://www.cuisine-du-cambodge.com/ingredients/poivre-de-kampot/","summary":"Un poivre très parfumé, à moudre au dernier moment pour profiter pleinement de ses arômes.","facts":["Un poivre très parfumé, à moudre au dernier moment pour profiter pleinement de ses arômes.","Selon sa maturité et son traitement, le poivre de Kampot peut être végétal, chaud, fruité ou plus délicat. Son parfum peut vraiment changer la personnalité d’un plat.","Moudre au dernier moment.","Éviter une cuisson longue pour préserver les arômes.","Comparer plusieurs maturités sur un même plat."],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/kampot-1600.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/ingredient-poivre-de-kampot.jpg","imageRole":"article","fingerprint":"2c16fd1134f6dba9"},{"id":"ingredient:tamarin","kind":"ingredient","title":"Tamarin","url":"https://www.cuisine-du-cambodge.com/ingredients/tamarin/","summary":"Une pulpe acidulée et fruitée, parfaite pour réveiller une sauce ou une soupe sans l’agresser.","facts":["Une pulpe acidulée et fruitée, parfaite pour réveiller une sauce ou une soupe sans l’agresser.","Le tamarin apporte une acidité plus douce et fruitée que le citron. Il fonctionne particulièrement bien dans les soupes, les sauces et les préparations aigres-douces.","Diluer la pulpe puis filtrer.","Ajouter progressivement et goûter.","Équilibrer avec sucre, sel et umami."],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/tamarind-1600.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/ingredient-tamarin.jpg","imageRole":"article","fingerprint":"061d53546018eb77"},{"id":"ingredient:prahok","kind":"ingredient","title":"Prahok","url":"https://www.cuisine-du-cambodge.com/ingredients/prahok/","summary":"Un condiment de poisson fermenté au goût puissant, utilisé avec beaucoup de finesse dans la cuisine khmère.","facts":["Un condiment de poisson fermenté au goût puissant, utilisé avec beaucoup de finesse dans la cuisine khmère.","Le prahok apporte du sel, de l’umami et un goût fermenté très reconnaissable. Selon le plat, on en utilise une petite touche ou une quantité plus généreuse.","Commencer par une petite quantité.","Tenir compte de sa salinité avant d’ajouter d’autres sauces.","Le faire cuire quand la recette le demande pour arrondir le profil."],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/prahok-1600.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/ingredient-prahok.jpg","imageRole":"article","fingerprint":"f374c3de4646f064"},{"id":"culture:le-riz-symbole-de-vie-au-cambodge","kind":"culture","title":"Le riz, au cœur de la vie cambodgienne","url":"https://www.cuisine-du-cambodge.com/culture/le-riz-symbole-de-vie-au-cambodge/","summary":"Dans une maison de village, sur une table de Phnom Penh ou au bord d’une rizière, le riz est bien davantage qu’un accompagnement : il nourrit, rassemble et fait vivre.","facts":["Dans une maison de village, sur une table de Phnom Penh ou au bord d’une rizière, le riz est bien davantage qu’un accompagnement : il nourrit, rassemble et fait vivre.","Au Cambodge, le riz se retrouve dans des cuisines très différentes, chez les familles modestes comme dans les grandes maisons, sur les marchés, dans les cantines et au restaurant."],"sourceReferences":["https://www.fao.org/hand-in-hand/previous-editions/hih-IF-2024/cambodia/en","https://www.fao.org/cambodia/our-office/cambodia-at-a-glance/en","https://www.akp.gov.kh/fr/post/detail/352733","https://vietnam.vnanet.vn/french/tin-van/le-riz-vietnamien-st25-sacre-trois-fois-meilleur-riz-du-monde-414190.html","https://akp.gov.kh/fr/post/detail/358182","https://cambodianess.com/index.php/article/exploring-the-roots-of-the-water-festival","https://www.akp.gov.kh/fr/post/detail/352424"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v17-khmer-table-1280.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-le-riz-symbole-de-vie-au-cambodge.jpg","imageRole":"illustration","fingerprint":"430fe2ac59a44266"},{"id":"culture:poivre-de-kampot","kind":"culture","title":"Le poivre de Kampot, de la plantation à la table","url":"https://www.cuisine-du-cambodge.com/culture/poivre-de-kampot/","summary":"Un grain de poivre paraît minuscule dans une assiette.","facts":["Un grain de poivre paraît minuscule dans une assiette.","Kampot et Kep se trouvent dans le sud du Cambodge, non loin du golfe de Thaïlande."],"sourceReferences":["https://www.wipo.int/fr/web/lisbon-system/w/news/2021/news_0001","https://www.fao.org/one-country-one-priority-product/asia-pacific/good-practices/detail/cambodia-s-kampot-pepper/en","https://www.kampotpepper-kppa.com/fr/production/","https://www.cambodiaip.gov.kh/wp-content/uploads/DocResources/962f66de-749b-40ae-aa6b-632f8b3c06c2_c848dcff-d931-496b-95b4-377ee747b45a-en.pdf"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/kampot-1600.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-poivre-de-kampot.jpg","imageRole":"article","fingerprint":"8988ea757453f783"},{"id":"culture:comprendre-le-kroeung","kind":"culture","title":"Le kroeung, une mémoire de la cuisine khmère","url":"https://www.cuisine-du-cambodge.com/culture/comprendre-le-kroeung/","summary":"Qu'est-ce qui fait qu'un parfum devient un souvenir de pays ?","facts":["Qu'est-ce qui fait qu'un parfum devient un souvenir de pays ?","Dans les cuisines cambodgiennes, le kroeung traverse plusieurs familles de plats."],"sourceReferences":["https://link.springer.com/article/10.1186/s42779-019-0027-1","https://mekongreview.com/eating-amok/","https://yourstory.tenement.org/stories/kroeung/","https://angkordatabase.asia/publications/khmer-cuisine-vocabulary"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/carnet-kroeung-memoire-1536.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-comprendre-le-kroeung.jpg","imageRole":"illustration","fingerprint":"455a79b48867c3c3"},{"id":"culture:comprendre-amok","kind":"culture","title":"L’amok, entre patrimoine et tables d’aujourd’hui","url":"https://www.cuisine-du-cambodge.com/culture/comprendre-amok/","summary":"L’amok de poisson est devenu l’un des plats les plus reconnaissables de la cuisine cambodgienne.","facts":["L’amok de poisson est devenu l’un des plats les plus reconnaissables de la cuisine cambodgienne.","Certains plats finissent par représenter un pays aux yeux des visiteurs."],"sourceReferences":["https://www.audreygillan.com/archives/cambodia-the-art-of-amok","https://www.cambodiaembassyuk.org/fish-amok-recipe/","https://www.chefnak.com/cambodian-fish-amok","https://www.phnomenon.com/index.php/cambodian-food/meta/amokalypse-now-byline-ahoy/","https://www.latimes.com/archives/la-xpm-1990-05-13-ca-276-story.html","https://www.arte.tv/fr/videos/119582-140-A/voyage-en-cuisine/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/amok-alt-1600.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-comprendre-amok.jpg","imageRole":"article","fingerprint":"6625a4d7d9577ff0"},{"id":"culture:kep-marche-crabe-poivre","kind":"culture","title":"Kep, au marché des crabes, entre mer et poivre","url":"https://www.cuisine-du-cambodge.com/culture/kep-marche-crabe-poivre/","summary":"À Kep, le marché aux crabes relie deux paysages du sud du Cambodge : la côte où vivent les pêcheurs et les terres voisines où pousse le poivre de Kampot.","facts":["À Kep, le marché aux crabes relie deux paysages du sud du Cambodge : la côte où vivent les pêcheurs et les terres voisines où pousse le poivre de Kampot.","Kep se trouve sur la côte méridionale du Cambodge, près de Kampot et du golfe de Thaïlande."],"sourceReferences":["https://repository.seafdec.or.th/handle/20.500.12067/1471","https://www.fao.org/cambodia/news/detail/850-000-blue-swimming-crablets-released-in-kampot-to-support-coastal-fisheries-and-climate-resilience/en","https://repository.seafdec.org/handle/20.500.12066/6449","https://www.wipo.int/fr/web/lisbon-system/w/news/2021/news_0001"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/kep-market-1600.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-kep-marche-crabe-poivre.jpg","imageRole":"article","fingerprint":"e6a30d62b5f91d55"},{"id":"culture:prahok-fermentation-umami","kind":"culture","title":"Prahok, quand la pêche devient patrimoine","url":"https://www.cuisine-du-cambodge.com/culture/prahok-fermentation-umami/","summary":"Au Cambodge, le prahok est bien plus qu'un goût reconnaissable.","facts":["Au Cambodge, le prahok est bien plus qu'un goût reconnaissable.","Au centre du Cambodge, le lac Tonlé Sap est lié au Mékong par un système d'eaux dont le mouvement varie fortement au cours de l'année."],"sourceReferences":["https://link.springer.com/article/10.1186/s42779-019-0027-1","https://doi.org/10.1080/07409710.2025.2564492","https://link.springer.com/article/10.1007/s10113-026-02706-8","https://www.fao.org/fishery/facp/KHM/en"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/prahok-1600.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-prahok-fermentation-umami.jpg","imageRole":"article","fingerprint":"4fcd98e13e78c5dd"},{"id":"culture:construire-repas-cambodgien","kind":"culture","title":"Le repas cambodgien : riz, plats et partage","url":"https://www.cuisine-du-cambodge.com/culture/construire-repas-cambodgien/","summary":"Au Cambodge, un repas familial réunit souvent plusieurs plats à partager autour du riz : une soupe, du poisson, des légumes ou une grillade.","facts":["Au Cambodge, un repas familial réunit souvent plusieurs plats à partager autour du riz : une soupe, du poisson, des légumes ou une grillade.","Le riz blanc accompagne une grande partie des repas quotidiens au Cambodge."],"sourceReferences":["https://www.chefnak.com/cambodian-cuisine-guide","https://pmc.ncbi.nlm.nih.gov/articles/PMC13499906/","https://journals.sagepub.com/doi/10.1177/0956247819863246","https://pmc.ncbi.nlm.nih.gov/articles/PMC9545030/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-table-partage-desktop-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-construire-repas-cambodgien.jpg","imageRole":"illustration","fingerprint":"9397f0588d70b420"},{"id":"culture:sucre-de-palme-kampong-speu","kind":"culture","title":"Sucre de palme au Cambodge, les gestes des producteurs de Kampong Speu","url":"https://www.cuisine-du-cambodge.com/culture/sucre-de-palme-kampong-speu/","summary":"Sur la photographie d’ouverture, prise à Angkor, le sucre encore souple est réparti dans de petits moules ronds.","facts":["Sur la photographie d’ouverture, prise à Angkor, le sucre encore souple est réparti dans de petits moules ronds.","Entre la cime du palmier et le foyer, le travail commence par la récupération des récipients suspendus près des fleurs."],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/carnets/kampong-speu/moulage-angkor-1920.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-sucre-de-palme-kampong-speu.jpg","imageRole":"article","fingerprint":"58677de429e00662"},{"id":"culture:calendrier-des-fruits-du-cambodge","kind":"culture","title":"Le calendrier des fruits du Cambodge","url":"https://www.cuisine-du-cambodge.com/culture/calendrier-des-fruits-du-cambodge/","summary":"Au Cambodge, les fruits changent avec les saisons.","facts":["Au Cambodge, les fruits changent avec les saisons.","Le Cambodge a deux saisons : la saison sèche, de novembre à avril, et la saison des pluies, de mai à octobre."],"sourceReferences":["https://cambodiarecipe.com/cambodian-fruit-calendar/","https://www.aurapedia.org/index.php/Fruits_of_Cambodia","https://cambodiakingdom.com/food/tropical-fruit","https://thefoodsmap.com/en/camboya/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/carnets/fruits-saisons/grimpeur-palmier-960.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-calendrier-des-fruits-du-cambodge.jpg","imageRole":"illustration","fingerprint":"5ec4fa923ecee6ba"},{"id":"atelier:atelier-pratique-kroeung-jaune","kind":"atelier","title":"Préparer un kroeung jaune au mortier","url":"https://www.cuisine-du-cambodge.com/apprendre/pratique/kroeung-jaune/","summary":"Émincer finement puis piler la citronnelle, le galanga et le curcuma pour obtenir une pâte liée plutôt qu'un amas de fibres","facts":["Émincer finement puis piler la citronnelle, le galanga et le curcuma pour obtenir une pâte liée plutôt qu'un amas de fibres","Un petit pot de pâte aromatique kroeung jaune, prêt à parfumer une préparation cuite","La mise en place évite de manquer un parfum essentiel.","La qualité de la coupe détermine la texture finale.","L'ordre et le volume de pilage ont un effet réel sur la texture."],"sourceReferences":["https://www.cuisine-du-cambodge.com/recettes/kroeung-jaune/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-mortier-kroeung-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/atelier-atelier-pratique-kroeung-jaune.jpg","imageRole":"illustration","fingerprint":"9fc6d244172d72a5"},{"id":"atelier:lok-lak-de-la-poele-a-l-assiette","kind":"atelier","title":"Réaliser un Lok Lak complet, de la saisie au service","url":"https://www.cuisine-du-cambodge.com/apprendre/pratique/lok-lak-de-la-poele-a-l-assiette/","summary":"Maîtriser la saisie du bœuf par petites fournées, apprendre à le glacer avec sa sauce et dresser un Lok Lak complet sans détremper la viande.","facts":["Maîtriser la saisie du bœuf par petites fournées, apprendre à le glacer avec sa sauce et dresser un Lok Lak complet sans détremper la viande.","Un Lok Lak complet avec bœuf bien saisi, crudités et condiment citron vert–poivre.","La bonne organisation permet de mariner au frais, puis de saisir à bon rythme.","Une découpe régulière et une marinade bien répartie favorisent une cuisson homogène et un goût équilibré.","La marinade apporte de la profondeur au bœuf tandis que le citron vert et le poivre apportent de la fraîcheur au service."],"sourceReferences":["https://www.cuisine-du-cambodge.com/recettes/lok-lak/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-lok-lak-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/atelier-lok-lak-de-la-poele-a-l-assiette.jpg","imageRole":"illustration","fingerprint":"89e0bb632e032673"},{"id":"atelier:samlor-machu-soupe-acidulee-guidee","kind":"atelier","title":"Cuisiner un Samlor Machu et équilibrer son acidité","url":"https://www.cuisine-du-cambodge.com/apprendre/pratique/samlor-machu-soupe-acidulee-guidee/","summary":"Préparer entièrement une soupe aigre-douce, cuire correctement le poisson ou le poulet et apprendre à équilibrer le tamarin sans masquer le goût du bouillon.","facts":["Préparer entièrement une soupe aigre-douce, cuire correctement le poisson ou le poulet et apprendre à équilibrer le tamarin sans masquer le goût du bouillon.","Quatre bols de Samlor Machu, soupe cambodgienne acidulée, avec garniture cuite et herbes fraîches.","Une soupe acidulée équilibrée commence par un bouillon qui laisse de la place au tamarin.","La préparation des éléments séparés rend l'ajustement de l'acidité plus précis.","La cuisson douce protège la garniture et conserve un bouillon équilibrable."],"sourceReferences":["https://www.cuisine-du-cambodge.com/recettes/samlor-machu/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v18-samlor-machu.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/atelier-samlor-machu-soupe-acidulee-guidee.jpg","imageRole":"illustration","fingerprint":"e12658638e3fdcfb"},{"id":"atelier:num-banh-chok-sauce-et-herbes-fraiches","kind":"atelier","title":"Préparer un Num Banh Chok, sauce au poisson et garnitures","url":"https://www.cuisine-du-cambodge.com/apprendre/pratique/num-banh-chok-sauce-et-herbes-fraiches/","summary":"Réaliser un bol complet de nouilles cambodgiennes, réussir la sauce chaude au poisson et maîtriser le contraste avec les légumes et herbes de finition.","facts":["Réaliser un bol complet de nouilles cambodgiennes, réussir la sauce chaude au poisson et maîtriser le contraste avec les légumes et herbes de finition.","Quatre bols de Num Banh Chok avec nouilles de riz, sauce chaude au poisson, coco, kroeung et herbes fraîches.","Une préparation à composants multiples demande une mise en place lisible.","La fraîcheur finale se prépare dès le début, même si elle n'est ajoutée qu'à la fin.","Pocher doucement donne à la sauce une chair facile à incorporer."],"sourceReferences":["https://www.cuisine-du-cambodge.com/recettes/num-banh-chok/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-num-banh-chok-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/atelier-num-banh-chok-sauce-et-herbes-fraiches.jpg","imageRole":"illustration","fingerprint":"50284cf9992205f1"},{"id":"atelier:kuy-teav-bouillon-et-nouilles","kind":"atelier","title":"Cuisiner un Kuy Teav, du bouillon au bol de nouilles","url":"https://www.cuisine-du-cambodge.com/apprendre/pratique/kuy-teav-bouillon-et-nouilles/","summary":"préparer un bouillon cambodgien clair et correctement assaisonné, cuire le porc et les nouilles séparément puis dresser des bols généreux de Kuy Teav.","facts":["préparer un bouillon cambodgien clair et correctement assaisonné, cuire le porc et les nouilles séparément puis dresser des bols généreux de Kuy Teav.","Quatre bols de Kuy Teav complets : nouilles de riz, porc entièrement cuit, bouillon parfumé et garnitures fraîches.","Le dressage d'un bol commence avec un bouillon maîtrisé et une organisation simple.","Une garniture nette et fraîche complète le bouillon, mais se prépare à part.","Assaisonner avec retenue aide à conserver un bouillon agréable jusqu'au service."],"sourceReferences":["https://www.cuisine-du-cambodge.com/recettes/kuy-teav/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v18-kuy-teav.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/atelier-kuy-teav-bouillon-et-nouilles.jpg","imageRole":"illustration","fingerprint":"89f6ba637a88a99e"},{"id":"atelier:bai-sach-chrouk-porc-riz-et-pickles","kind":"atelier","title":"Préparer un Bai Sach Chrouk, porc grillé et riz jasmin","url":"https://www.cuisine-du-cambodge.com/apprendre/pratique/bai-sach-chrouk-porc-riz-et-pickles/","summary":"Réaliser un repas cambodgien complet, préparer une marinade équilibrée, cuire le riz et colorer le porc sans compromettre sa cuisson à cœur.","facts":["Réaliser un repas cambodgien complet, préparer une marinade équilibrée, cuire le riz et colorer le porc sans compromettre sa cuisson à cœur.","Des assiettes de Bai Sach Chrouk avec porc entièrement cuit, riz jasmin chaud et pickles de légumes.","Le Bai Sach Chrouk exige une organisation simple entre marinade, riz et viande chaude.","La régularité des tranches facilite la coloration et la cuisson complète.","Une marinade au frais parfume le porc. Pendant ce temps, on peut cuire le riz et préparer les pickles."],"sourceReferences":["https://www.cuisine-du-cambodge.com/recettes/bai-sach-chrouk/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/atelier-bai-sach-chrouk-porc-riz-et-pickles.jpg","imageRole":"illustration","fingerprint":"ca4d3fbaad68e569"},{"id":"atelier:atelier-pratique-amok-trey","kind":"atelier","title":"Amok Trey — Réussir un poisson au lait de coco à la vapeur","url":"https://www.cuisine-du-cambodge.com/apprendre/pratique/amok-trey/","summary":"Savoir préparer et assaisonner la base avant les ingrédients crus, découper le poisson en morceaux réguliers et vérifier la cuisson complète sans dessécher l’amok.","facts":["Savoir préparer et assaisonner la base avant les ingrédients crus, découper le poisson en morceaux réguliers et vérifier la cuisson complète sans dessécher l’amok.","Amok Trey chaud, au centre pris mais souple, avec poisson et œufs complètement cuits, servi avec du riz jasmin préparé séparément.","Mesurer selon la fiche, préparer le kroeung à l’avance et séparer cru et finition.","Laver les herbes, émincer le combava sans nervure, puis tailler le poisson régulièrement avec le matériel réservé au cru.","Goûter la base avant les ingrédients crus, incorporer délicatement et répartir dans les ramequins."],"sourceReferences":["https://www.cuisine-du-cambodge.com/recettes/amok-trey/"],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-amok-trey-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/atelier-atelier-pratique-amok-trey.jpg","imageRole":"illustration","fingerprint":"8b132bfa7e4900c5"},{"id":"technique:bouillon-leger-maison","kind":"technique","title":"Comment préparer un bouillon léger pour les soupes cambodgiennes ?","url":"https://www.cuisine-du-cambodge.com/techniques/bouillon-leger-maison/","summary":"Bouillon de poulet ou de porc peu salé : proportions, cuisson, filtration et alternative végétale pour le kuy teav, le samlor machu et le samlor kako.","facts":["Bouillon de poulet ou de porc peu salé : proportions, cuisson, filtration et alternative végétale pour le kuy teav, le samlor machu et le samlor kako.","Dans une recette, « bouillon léger » veut dire un liquide parfumé, filtré, peu gras et peu salé. Voici une base maison simple : elle n’est pas une recette familiale cambodgienne unique, mais un point de départ précis pour les soupes du site.","Mettre les ingrédients dans la casserole : Placez les os de volaille ou de porc, l’oignon, les échalotes et éventuellement le gingembre dans une grande casserole. Ajoutez 1,8 l d’eau froide.","Chauffer puis écumer : Amenez doucement à frémissement. Retirez avec une écumoire la mousse qui se forme à la surface. Baissez le feu : quelques petites bulles suffisent, sans gros bouillons."],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v18-kuy-teav.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/technique-bouillon-leger-maison.jpg","imageRole":"article","fingerprint":"e218b2bf1cd1c158"},{"id":"technique:pickles-carotte-concombre","kind":"technique","title":"Pickles rapides de carotte et de concombre : comment les préparer ?","url":"https://www.cuisine-du-cambodge.com/techniques/pickles-carotte-concombre/","summary":"Recette simple de pickles de carotte et concombre au vinaigre de riz : quantités exactes, découpe, temps de repos et utilisation dans le bai sach chrouk et le num pang.","facts":["Recette simple de pickles de carotte et concombre au vinaigre de riz : quantités exactes, découpe, temps de repos et utilisation dans le bai sach chrouk et le num pang.","Les pickles sont des légumes légèrement vinaigrés qui apportent du croquant et de la fraîcheur aux viandes grillées et aux sandwichs. Dans les recettes du site, « pickles » désigne cette préparation déjà égouttée, et non des légumes nature.","Préparer les légumes : Lavez la carotte et le concombre. Pelez la carotte et coupez-la en fins bâtonnets. Coupez le demi-concombre en demi-rondelles fines ou en bâtonnets. Retirez le cœur très aqueux si nécessaire.","Dissoudre le sucre et le sel : Dans un bol propre, mélangez 120 ml de vinaigre de riz, 120 ml d’eau, 1 c. à soupe de sucre et ½ c. à café de sel jusqu’à dissolution."],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/technique-pickles-carotte-concombre.jpg","imageRole":"article","fingerprint":"e7572f2cdbc84d6a"}],"news":[{"id":"culture:actualite-saison-du-sucre-de-palme","kind":"culture","title":"La saison du sucre de palme bat son plein","url":"https://www.cuisine-du-cambodge.com/actualites/saison-du-sucre-de-palme/","summary":"De novembre à avril, les grimpeurs montent aux palmiers matin et soir. La sève coule, et le sucre de palme est à son meilleur.","facts":["De novembre à avril, les grimpeurs montent aux palmiers matin et soir. La sève coule, et le sucre de palme est à son meilleur.","Les grimpeurs sont aux palmiers depuis novembre. La sève coule, les marmites fument : c’est le meilleur moment pour le sucre roux de Kampong Speu.","Le palmier à sucre pousse partout au Cambodge, au bord des rizières et des chemins. En saison sèche, il donne sa sève. Les grimpeurs vont la chercher deux fois par jour, tôt le matin et en fin de journée. C’est un travail dur. C’est aussi lui qui remplit les marchés de sucre roux pendant des mois."],"sourceReferences":[],"originalImageUrl":"https://www.cuisine-du-cambodge.com/images/carnets/kampong-speu/recolte-illustree-960.webp","imageUrl":"https://www.cuisine-du-cambodge.com/social-assets/culture-actualite-saison-du-sucre-de-palme.jpg","imageRole":"illustration","fingerprint":"f3274fd75ab5d03a","publishedOn":"2026-12-19"}]}
+{
+  "schemaVersion": 1,
+  "product": "cuisine-du-cambodge",
+  "siteUrl": "https://www.cuisine-du-cambodge.com",
+  "items": [
+    {
+      "id": "recette:amok-trey",
+      "kind": "recette",
+      "title": "Amok Trey",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/amok-trey/",
+      "summary": "Un poisson tendre, du lait de coco et un kroeung très parfumé, cuits doucement à la vapeur.",
+      "facts": [
+        "Un poisson tendre, du lait de coco et un kroeung très parfumé, cuits doucement à la vapeur.",
+        "Une recette d’amok de poisson accessible, crémeuse et parfumée, avec des repères simples pour réussir la cuisson vapeur.",
+        "L’amok varie selon les familles. Ici, on cherche surtout une texture souple et crémeuse, avec un poisson qui reste tendre et bien parfumé.",
+        "Cuisson douce",
+        "Rectifier l’assaisonnement avant les œufs et le poisson crus"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-amok-trey-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-amok-trey.jpg",
+      "imageRole": "article",
+      "fingerprint": "fd19d74bf5789fae"
+    },
+    {
+      "id": "recette:lok-lak",
+      "kind": "recette",
+      "title": "Lok Lak",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/lok-lak/",
+      "summary": "Du bœuf saisi à feu vif, du poivre fraîchement moulu et un condiment au citron vert.",
+      "facts": [
+        "Du bœuf saisi à feu vif, du poivre fraîchement moulu et un condiment au citron vert.",
+        "Un lok lak rapide et gourmand, avec du bœuf bien doré et un condiment vif au citron vert et au poivre.",
+        "C’est une bonne recette pour débuter : peu d’ingrédients, une poêle très chaude et quelques repères faciles à observer.",
+        "Poêle très chaude",
+        "Deux petites fournées"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-lok-lak-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-lok-lak.jpg",
+      "imageRole": "article",
+      "fingerprint": "48ec042400b737f3"
+    },
+    {
+      "id": "recette:kroeung-jaune",
+      "kind": "recette",
+      "title": "Kroeung jaune",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/kroeung-jaune/",
+      "summary": "Une pâte aromatique de citronnelle, galanga, curcuma et combava.",
+      "facts": [
+        "Une pâte aromatique de citronnelle, galanga, curcuma et combava.",
+        "Une pâte fraîche de citronnelle, galanga, curcuma et combava, préparée au mortier pour libérer tout le parfum des aromates.",
+        "Il existe plusieurs sortes de kroeung. Cette version, bien jaune grâce au curcuma, est idéale pour apprendre le geste du mortier.",
+        "Couper fin avant de piler",
+        "Commencer par les ingrédients les plus fibreux"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/kroeung-1600.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-kroeung-jaune.jpg",
+      "imageRole": "article",
+      "fingerprint": "cb46395c4b26d49f"
+    },
+    {
+      "id": "recette:bai-sach-chrouk",
+      "kind": "recette",
+      "title": "Bai Sach Chrouk",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/bai-sach-chrouk/",
+      "summary": "Du porc bien caramélisé, du riz chaud et des pickles croquants : un petit-déjeuner cambodgien simple et généreux.",
+      "facts": [
+        "Du porc bien caramélisé, du riz chaud et des pickles croquants : un petit-déjeuner cambodgien simple et généreux.",
+        "Une version facile à faire à la maison, avec une marinade douce-salée et du porc bien doré sur les bords.",
+        "Le plaisir vient du contraste entre le porc chaud et caramélisé, le riz moelleux et les légumes frais et acidulés.",
+        "Tranches fines",
+        "Cuisson vive"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-bai-sach-chrouk.jpg",
+      "imageRole": "article",
+      "fingerprint": "669e87185aaae649"
+    },
+    {
+      "id": "recette:kuy-teav",
+      "kind": "recette",
+      "title": "Kuy Teav",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/kuy-teav/",
+      "summary": "Un grand bol de bouillon chaud, de nouilles de riz, de porc et d’herbes fraîches à ajouter au dernier moment.",
+      "facts": [
+        "Un grand bol de bouillon chaud, de nouilles de riz, de porc et d’herbes fraîches à ajouter au dernier moment.",
+        "Une version accessible du kuy teav, avec un bouillon léger, des nouilles de riz et beaucoup de garnitures fraîches.",
+        "Le bol se termine à table : chacun ajoute les herbes, le citron vert et les condiments selon ses envies.",
+        "Bouillon frémissant, pas bouillant à gros bouillons",
+        "Nouilles cuites à part"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v18-kuy-teav.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-kuy-teav.jpg",
+      "imageRole": "article",
+      "fingerprint": "74d7691f8ad29d1e"
+    },
+    {
+      "id": "recette:num-banh-chok",
+      "kind": "recette",
+      "title": "Num Banh Chok",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/num-banh-chok/",
+      "summary": "Des nouilles de riz souples, une sauce chaude au poisson et au kroeung, et une belle poignée d’herbes fraîches.",
+      "facts": [
+        "Des nouilles de riz souples, une sauce chaude au poisson et au kroeung, et une belle poignée d’herbes fraîches.",
+        "Une version accessible du num banh chok, avec une sauce parfumée au kroeung et beaucoup d’herbes et de crudités au moment de servir.",
+        "Le plaisir vient du contraste entre nouilles souples, sauce chaude et garnitures très fraîches.",
+        "Sauce parfumée mais fluide",
+        "Garnitures très fraîches"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-num-banh-chok-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-num-banh-chok.jpg",
+      "imageRole": "article",
+      "fingerprint": "b232719c62cbdb04"
+    },
+    {
+      "id": "recette:num-pang",
+      "kind": "recette",
+      "title": "Num Pang",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/num-pang/",
+      "summary": "Une petite baguette croustillante, une garniture généreuse, des pickles et beaucoup d’herbes fraîches.",
+      "facts": [
+        "Une petite baguette croustillante, une garniture généreuse, des pickles et beaucoup d’herbes fraîches.",
+        "Un sandwich cambodgien frais et croustillant, garni de viande, de pickles et de coriandre.",
+        "Pour qu’il soit vraiment bon, il faut garder le pain croustillant, les pickles bien égouttés et les herbes fraîches jusqu’au dernier moment.",
+        "Pain chaud",
+        "Pickles bien égouttés"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v18-num-pang.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-num-pang.jpg",
+      "imageRole": "article",
+      "fingerprint": "191d39d11a2008fe"
+    },
+    {
+      "id": "recette:samlor-machu",
+      "kind": "recette",
+      "title": "Samlor Machu",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/samlor-machu/",
+      "summary": "Une soupe légère, acidulée et parfumée, agréable à servir avec du riz et des herbes fraîches.",
+      "facts": [
+        "Une soupe légère, acidulée et parfumée, agréable à servir avec du riz et des herbes fraîches.",
+        "Une soupe cambodgienne acidulée, facile à ajuster en goûtant le bouillon au fur et à mesure.",
+        "Ajoutez le tamarin petit à petit et goûtez entre chaque ajout : la soupe doit rester fraîche et agréable, jamais agressive.",
+        "Ajouter le tamarin progressivement",
+        "Goûter à chaque correction"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v18-samlor-machu.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-samlor-machu.jpg",
+      "imageRole": "article",
+      "fingerprint": "37a68ee11d17d8ed"
+    },
+    {
+      "id": "recette:prahok-ktis",
+      "kind": "recette",
+      "title": "Prahok Ktis",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/prahok-ktis/",
+      "summary": "Porc, lait de coco, kroeung et prahok : une préparation onctueuse et très parfumée à partager avec des légumes frais.",
+      "facts": [
+        "Porc, lait de coco, kroeung et prahok : une préparation onctueuse et très parfumée à partager avec des légumes frais.",
+        "Une version accessible du prahok ktis, adoucie par le lait de coco et servie tiède avec beaucoup de crudités.",
+        "Le prahok a beaucoup de caractère. Commencez par une petite quantité et ajustez l’assaisonnement seulement après cuisson complète de la préparation.",
+        "Prahok ajouté progressivement",
+        "Toujours servir avec une grande part de légumes frais"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/prahok-1600.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-prahok-ktis.jpg",
+      "imageRole": "article",
+      "fingerprint": "c95cfe1a29676050"
+    },
+    {
+      "id": "recette:chek-ktis",
+      "kind": "recette",
+      "title": "Chek Ktis",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/chek-ktis/",
+      "summary": "Bananes, lait de coco et une pointe de sel : un dessert très simple à servir tiède.",
+      "facts": [
+        "Bananes, lait de coco et une pointe de sel : un dessert très simple à servir tiède.",
+        "Un dessert cambodgien accessible à base de bananes et de lait de coco.",
+        "Avec peu d’ingrédients, tout se joue sur la cuisson : un coco crémeux, des bananes encore entières et juste assez de sucre.",
+        "Bananes pas trop mûres",
+        "Frémissement doux"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v17-chek-ktis-960.jpg",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-chek-ktis.jpg",
+      "imageRole": "article",
+      "fingerprint": "65d25a5472eb70e1"
+    },
+    {
+      "id": "recette:samlor-kako",
+      "kind": "recette",
+      "title": "Samlor Kako",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/samlor-kako/",
+      "summary": "Une soupe khmère généreuse où les légumes, le poisson, le riz grillé et les aromates mijotent ensemble.",
+      "facts": [
+        "Une soupe khmère généreuse où les légumes, le poisson, le riz grillé et les aromates mijotent ensemble.",
+        "Samlor Kako : une soupe cambodgienne traditionnelle au poisson, légumes variés, kroeung et riz grillé, expliquée étape par étape.",
+        "La composition du samlor kako varie d’une famille à l’autre. Cette version accessible met à l’honneur le poisson, des légumes de saison, la pâte kroeung et le riz grillé qui donne de la tenue au bouillon.",
+        "Riz grillé pour lier le bouillon",
+        "Légumes ajoutés selon leur temps de cuisson"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v18-samlor-kako-premium.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-samlor-kako.jpg",
+      "imageRole": "article",
+      "fingerprint": "a21bdabd27032db4"
+    },
+    {
+      "id": "recette:cha-kroeung",
+      "kind": "recette",
+      "title": "Cha Kroeung",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/cha-kroeung/",
+      "summary": "Un sauté khmer vif et parfumé où le kroeung dore autour de fines tranches de poulet et de haricots croquants.",
+      "facts": [
+        "Un sauté khmer vif et parfumé où le kroeung dore autour de fines tranches de poulet et de haricots croquants.",
+        "Cha Kroeung : poulet sauté aux aromates khmers, citronnelle, galanga, curcuma et haricots, avec les bons gestes de cuisson.",
+        "Cha signifie sauté et kroeung désigne un mélange d’aromates pilés. Cette version au poulet privilégie une poêle bien chaude et une pâte aromatique préparée avant la cuisson.",
+        "Kroeung parfumé sans brûler",
+        "Cuisson vive en petites fournées"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v18-cha-kroeung-premium.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-cha-kroeung.jpg",
+      "imageRole": "article",
+      "fingerprint": "172178067795a721"
+    },
+    {
+      "id": "recette:num-plae-ai",
+      "kind": "recette",
+      "title": "Num Plae Ai",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/num-plae-ai/",
+      "summary": "De petites boulettes de riz gluant au cœur de sucre de palme fondu, roulées dans la noix de coco.",
+      "facts": [
+        "De petites boulettes de riz gluant au cœur de sucre de palme fondu, roulées dans la noix de coco.",
+        "Num Plae Ai : douceur traditionnelle khmère à base de farine de riz gluant, sucre de palme et noix de coco, avec méthode pas à pas.",
+        "Ces bouchées très appréciées se préparent avec une pâte souple de riz gluant qui enveloppe un petit morceau de sucre de palme. Cette recette privilégie une petite taille pour une cuisson homogène.",
+        "Farine de riz gluant, et non farine de riz ordinaire",
+        "Bien fermer chaque boulette"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v17-num-plae-ai-641.jpg",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-num-plae-ai.jpg",
+      "imageRole": "article",
+      "fingerprint": "996889119537d2e9"
+    },
+    {
+      "id": "recette:nataing",
+      "kind": "recette",
+      "title": "Nataing (Natin), sauce cambodgienne au porc et au coco",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/nataing/",
+      "summary": "Au Cambodge, le Nataing se partage à l’apéritif. Trempez du pain ou des galettes de riz dans cette sauce crémeuse au porc et au coco, parsemée d’arachides grillées. Cette fiche reprend les proportions et la méthode de notre ancienne recette.",
+      "facts": [
+        "Au Cambodge, le Nataing se partage à l’apéritif. Trempez du pain ou des galettes de riz dans cette sauce crémeuse au porc et au coco, parsemée d’arachides grillées. Cette fiche reprend les proportions et la méthode de notre ancienne recette.",
+        "Le Nataing, aussi appelé Natin, est une sauce cambodgienne au porc haché, au lait de coco et aux arachides, à servir avec du pain ou des galettes de riz.",
+        "Le Nataing se partage à l’apéritif avec du pain ou des galettes de riz à tremper. Cette fiche reprend les proportions et les sept étapes de notre ancienne recette.",
+        "Arachides grillées séparément",
+        "Laissez frémir à découvert jusqu’à ce que la sauce nappe la cuillère."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/nataing-original.jpg",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-nataing.jpg",
+      "imageRole": "article",
+      "fingerprint": "9a02d545780525a4"
+    },
+    {
+      "id": "recette:nems-cambodgiens",
+      "kind": "recette",
+      "title": "Nems cambodgiens",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/nems-cambodgiens/",
+      "summary": "Des rouleaux bien dorés et croustillants, une farce au porc parfumée au poivre de Kampot, servis avec beaucoup d’herbes fraîches.",
+      "facts": [
+        "Des rouleaux bien dorés et croustillants, une farce au porc parfumée au poivre de Kampot, servis avec beaucoup d’herbes fraîches.",
+        "Les cha yaw, les nems du Cambodge : une farce crue de porc, crevettes séchées, taro et vermicelles de soja, roulée dans des galettes de riz et frite en une seule fois, comme sur les marchés.",
+        "Nés dans la communauté sino-cambodgienne, les cha yaw sont devenus un classique des marchés et des plats à partager. La farce se roule crue, ce qui les rend plus légers que beaucoup d’autres nems frits, et l’assaisonnement se fait à la sauce de poisson, pas à la sauce soja.",
+        "La farce se roule crue, comme au Cambodge",
+        "Une seule friture, en petites fournées"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v20-nems-cambodgiens-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-nems-cambodgiens.jpg",
+      "imageRole": "article",
+      "fingerprint": "83127d1593ee7f8a"
+    },
+    {
+      "id": "recette:num-krok",
+      "kind": "recette",
+      "title": "Num Krok",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/num-krok/",
+      "summary": "De petites galettes de riz au lait de coco, dorées et croustillantes à l’extérieur, fondantes à l’intérieur, parsemées de ciboule.",
+      "facts": [
+        "De petites galettes de riz au lait de coco, dorées et croustillantes à l’extérieur, fondantes à l’intérieur, parsemées de ciboule.",
+        "Le num krok, en-cas des rues cambodgiennes : une pâte de farine de riz et de lait de coco, cuite dans une poêle en fonte à alvéoles.",
+        "On les achète tout chauds sur les marchés, dès leur sortie de la poêle. Traditionnellement, on assemble deux demi-galettes l’une contre l’autre pour former une petite boule, à tremper dans une sauce douce.",
+        "Pâte reposée 20 minutes",
+        "Poêle bien chaude avant de verser"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v20-num-krok-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-num-krok.jpg",
+      "imageRole": "article",
+      "fingerprint": "7fcd98fc2ac2c5d5"
+    },
+    {
+      "id": "recette:curry-poulet-khmer",
+      "kind": "recette",
+      "title": "Curry de poulet khmer au lait de coco et au tamarin",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/curry-poulet-khmer/",
+      "summary": "Un curry familial parfumé au lait de coco, dont le poulet marine d’abord au tamarin : une recette historique du site, réécrite et clarifiée pour être cuisinée chez soi aujourd’hui.",
+      "facts": [
+        "Un curry familial parfumé au lait de coco, dont le poulet marine d’abord au tamarin : une recette historique du site, réécrite et clarifiée pour être cuisinée chez soi aujourd’hui.",
+        "Curry cambodgien au poulet, lait de coco, citronnelle, galanga et tamarin : ingrédients précis et préparation étape par étape.",
+        "Cette recette figurait sur l’ancienne version de Cuisine du Cambodge. Elle se distingue du samlor kari des fêtes, souvent garni de pommes de terre ou de patate douce : ici, le poulet marine dans le jus de tamarin, qui parfume la chair avant la cuisson douce au lait de coco.",
+        "Marinade au tamarin de 30 minutes",
+        "Pâte aromatique pilée ou mixée finement"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v21-curry-poulet-khmer-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-curry-poulet-khmer.jpg",
+      "imageRole": "article",
+      "fingerprint": "8ef5c64cdba35db1"
+    },
+    {
+      "id": "recette:nom-krob-totim",
+      "kind": "recette",
+      "title": "Nom Krob Totim : châtaignes d’eau et perles de tapioca au coco",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/nom-krob-totim/",
+      "summary": "Des cubes croquants de châtaigne d’eau, enveloppés d’une fine couche translucide de tapioca, servis dans un lait de coco sucré et très frais.",
+      "facts": [
+        "Des cubes croquants de châtaigne d’eau, enveloppés d’une fine couche translucide de tapioca, servis dans un lait de coco sucré et très frais.",
+        "Dessert Nom Krob Totim : châtaignes d’eau enrobées de fécule de tapioca, lait de coco et glace pilée. Recette expliquée pas à pas.",
+        "Cette recette est une adaptation explicite de la préparation citée en 2017 sur le Routard, à propos de l’ancien site. Elle joue sur le contraste entre le croquant de la châtaigne d’eau, le moelleux de l’enrobage de tapioca et la fraîcheur du lait de coco glacé.",
+        "Cubes réguliers d’environ un centimètre",
+        "Enrobage fin et régulier, sans paquets de fécule"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v21-nom-krob-totim-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-nom-krob-totim.jpg",
+      "imageRole": "article",
+      "fingerprint": "a0f2de193aab90c5"
+    },
+    {
+      "id": "recette:samla-mchou-yuon",
+      "kind": "recette",
+      "title": "Samla M’Chou Yuon : soupe acidulée au poisson, à la tomate et à l’ananas",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon/",
+      "summary": "Une soupe acidulée qui associe poisson, tamarin, tomate, ananas et herbes fraîches. Son ancien nom apparaît encore dans des publications qui renvoyaient vers Cuisine du Cambodge.",
+      "facts": [
+        "Une soupe acidulée qui associe poisson, tamarin, tomate, ananas et herbes fraîches. Son ancien nom apparaît encore dans des publications qui renvoyaient vers Cuisine du Cambodge.",
+        "Préparer Samla M’Chou Yuon, une soupe cambodgienne acidulée au poisson, tamarin, tomate et ananas, avec des repères clairs de cuisson.",
+        "Cette variante se distingue de notre recette de base Samlor Machu par ses gestes et sa garniture : le poisson est d’abord saisi à la poêle avec l’ail et déglacé à la sauce de poisson, puis seulement transféré dans le bouillon acidulé, avec les tiges de nénuphar quand on peut les identifier à coup sûr.",
+        "Poisson saisi puis déglacé à la sauce de poisson",
+        "Tamarin ajouté en deux fois, pour équilibrer à la fin"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v21-samla-mchou-yuon-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-samla-mchou-yuon.jpg",
+      "imageRole": "article",
+      "fingerprint": "035a1f9925ad96de"
+    },
+    {
+      "id": "ingredient:kroeung",
+      "kind": "ingredient",
+      "title": "Kroeung",
+      "url": "https://www.cuisine-du-cambodge.com/ingredients/kroeung/",
+      "summary": "Une pâte d’aromates fraîche et très parfumée, au cœur de nombreux plats khmers.",
+      "facts": [
+        "Une pâte d’aromates fraîche et très parfumée, au cœur de nombreux plats khmers.",
+        "Le kroeung est une famille de pâtes fraîches d’aromates pilés. Il apporte dès le début de la cuisson les parfums de citronnelle, galanga, curcuma, combava et autres aromates.",
+        "Émincer très finement avant de piler.",
+        "Travailler les ingrédients les plus fibreux en premier.",
+        "Au mixeur, ajouter le moins de liquide possible."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/workshops/mortier-etape-04.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/ingredient-kroeung.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "d8db54409c2ca8a7"
+    },
+    {
+      "id": "ingredient:poivre-de-kampot",
+      "kind": "ingredient",
+      "title": "Poivre de Kampot",
+      "url": "https://www.cuisine-du-cambodge.com/ingredients/poivre-de-kampot/",
+      "summary": "Un poivre très parfumé, à moudre au dernier moment pour profiter pleinement de ses arômes.",
+      "facts": [
+        "Un poivre très parfumé, à moudre au dernier moment pour profiter pleinement de ses arômes.",
+        "Selon sa maturité et son traitement, le poivre de Kampot peut être végétal, chaud, fruité ou plus délicat. Son parfum peut vraiment changer la personnalité d’un plat.",
+        "Moudre au dernier moment.",
+        "Éviter une cuisson longue pour préserver les arômes.",
+        "Comparer plusieurs maturités sur un même plat."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/kampot-1600.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/ingredient-poivre-de-kampot.jpg",
+      "imageRole": "article",
+      "fingerprint": "2c16fd1134f6dba9"
+    },
+    {
+      "id": "ingredient:tamarin",
+      "kind": "ingredient",
+      "title": "Tamarin",
+      "url": "https://www.cuisine-du-cambodge.com/ingredients/tamarin/",
+      "summary": "Une pulpe acidulée et fruitée, parfaite pour réveiller une sauce ou une soupe sans l’agresser.",
+      "facts": [
+        "Une pulpe acidulée et fruitée, parfaite pour réveiller une sauce ou une soupe sans l’agresser.",
+        "Le tamarin apporte une acidité plus douce et fruitée que le citron. Il fonctionne particulièrement bien dans les soupes, les sauces et les préparations aigres-douces.",
+        "Diluer la pulpe puis filtrer.",
+        "Ajouter progressivement et goûter.",
+        "Équilibrer avec sucre, sel et umami."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/tamarind-1600.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/ingredient-tamarin.jpg",
+      "imageRole": "article",
+      "fingerprint": "061d53546018eb77"
+    },
+    {
+      "id": "ingredient:prahok",
+      "kind": "ingredient",
+      "title": "Prahok",
+      "url": "https://www.cuisine-du-cambodge.com/ingredients/prahok/",
+      "summary": "Un condiment de poisson fermenté au goût puissant, utilisé avec beaucoup de finesse dans la cuisine khmère.",
+      "facts": [
+        "Un condiment de poisson fermenté au goût puissant, utilisé avec beaucoup de finesse dans la cuisine khmère.",
+        "Le prahok apporte du sel, de l’umami et un goût fermenté très reconnaissable. Selon le plat, on en utilise une petite touche ou une quantité plus généreuse.",
+        "Commencer par une petite quantité.",
+        "Tenir compte de sa salinité avant d’ajouter d’autres sauces.",
+        "Le faire cuire quand la recette le demande pour arrondir le profil."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/prahok-1600.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/ingredient-prahok.jpg",
+      "imageRole": "article",
+      "fingerprint": "f374c3de4646f064"
+    },
+    {
+      "id": "culture:le-riz-symbole-de-vie-au-cambodge",
+      "kind": "culture",
+      "title": "Le riz, au cœur de la vie cambodgienne",
+      "url": "https://www.cuisine-du-cambodge.com/culture/le-riz-symbole-de-vie-au-cambodge/",
+      "summary": "Dans une maison de village, sur une table de Phnom Penh ou au bord d’une rizière, le riz est bien davantage qu’un accompagnement : il nourrit, rassemble et fait vivre.",
+      "facts": [
+        "Dans une maison de village, sur une table de Phnom Penh ou au bord d’une rizière, le riz est bien davantage qu’un accompagnement : il nourrit, rassemble et fait vivre.",
+        "Au Cambodge, le riz se retrouve dans des cuisines très différentes, chez les familles modestes comme dans les grandes maisons, sur les marchés, dans les cantines et au restaurant."
+      ],
+      "sourceReferences": [
+        "https://www.fao.org/hand-in-hand/previous-editions/hih-IF-2024/cambodia/en",
+        "https://www.fao.org/cambodia/our-office/cambodia-at-a-glance/en",
+        "https://www.akp.gov.kh/fr/post/detail/352733",
+        "https://vietnam.vnanet.vn/french/tin-van/le-riz-vietnamien-st25-sacre-trois-fois-meilleur-riz-du-monde-414190.html",
+        "https://akp.gov.kh/fr/post/detail/358182",
+        "https://cambodianess.com/index.php/article/exploring-the-roots-of-the-water-festival",
+        "https://www.akp.gov.kh/fr/post/detail/352424"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v17-khmer-table-1280.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-le-riz-symbole-de-vie-au-cambodge.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "430fe2ac59a44266"
+    },
+    {
+      "id": "culture:poivre-de-kampot",
+      "kind": "culture",
+      "title": "Le poivre de Kampot, de la plantation à la table",
+      "url": "https://www.cuisine-du-cambodge.com/culture/poivre-de-kampot/",
+      "summary": "Un grain de poivre, c'est petit.",
+      "facts": [
+        "Un grain de poivre, c'est petit.",
+        "Kampot et Kep sont deux provinces du sud du Cambodge, près de la mer."
+      ],
+      "sourceReferences": [
+        "https://www.wipo.int/fr/web/lisbon-system/w/news/2021/news_0001",
+        "https://www.fao.org/one-country-one-priority-product/asia-pacific/good-practices/detail/cambodia-s-kampot-pepper/en",
+        "https://www.kampotpepper-kppa.com/fr/production/",
+        "https://www.cambodiaip.gov.kh/wp-content/uploads/DocResources/962f66de-749b-40ae-aa6b-632f8b3c06c2_c848dcff-d931-496b-95b4-377ee747b45a-en.pdf"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/kampot-1600.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-poivre-de-kampot.jpg",
+      "imageRole": "article",
+      "fingerprint": "586228fd5a010623"
+    },
+    {
+      "id": "culture:comprendre-le-kroeung",
+      "kind": "culture",
+      "title": "Le kroeung, une mémoire de la cuisine khmère",
+      "url": "https://www.cuisine-du-cambodge.com/culture/comprendre-le-kroeung/",
+      "summary": "Qu'est-ce qui fait qu'un parfum devient un souvenir de pays ?",
+      "facts": [
+        "Qu'est-ce qui fait qu'un parfum devient un souvenir de pays ?",
+        "Dans les cuisines cambodgiennes, le kroeung traverse plusieurs familles de plats."
+      ],
+      "sourceReferences": [
+        "https://link.springer.com/article/10.1186/s42779-019-0027-1",
+        "https://mekongreview.com/eating-amok/",
+        "https://yourstory.tenement.org/stories/kroeung/",
+        "https://angkordatabase.asia/publications/khmer-cuisine-vocabulary"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/carnet-kroeung-memoire-1536.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-comprendre-le-kroeung.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "455a79b48867c3c3"
+    },
+    {
+      "id": "culture:comprendre-amok",
+      "kind": "culture",
+      "title": "L’amok, entre patrimoine et tables d’aujourd’hui",
+      "url": "https://www.cuisine-du-cambodge.com/culture/comprendre-amok/",
+      "summary": "L’amok de poisson est devenu l’un des plats les plus reconnaissables de la cuisine cambodgienne.",
+      "facts": [
+        "L’amok de poisson est devenu l’un des plats les plus reconnaissables de la cuisine cambodgienne.",
+        "Certains plats finissent par représenter un pays aux yeux des visiteurs."
+      ],
+      "sourceReferences": [
+        "https://www.audreygillan.com/archives/cambodia-the-art-of-amok",
+        "https://www.cambodiaembassyuk.org/fish-amok-recipe/",
+        "https://www.chefnak.com/cambodian-fish-amok",
+        "https://www.phnomenon.com/index.php/cambodian-food/meta/amokalypse-now-byline-ahoy/",
+        "https://www.latimes.com/archives/la-xpm-1990-05-13-ca-276-story.html",
+        "https://www.arte.tv/fr/videos/119582-140-A/voyage-en-cuisine/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/amok-alt-1600.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-comprendre-amok.jpg",
+      "imageRole": "article",
+      "fingerprint": "6625a4d7d9577ff0"
+    },
+    {
+      "id": "culture:kep-marche-crabe-poivre",
+      "kind": "culture",
+      "title": "Kep, au marché des crabes, entre mer et poivre",
+      "url": "https://www.cuisine-du-cambodge.com/culture/kep-marche-crabe-poivre/",
+      "summary": "À Kep, le marché aux crabes relie deux paysages du sud du Cambodge : la côte où vivent les pêcheurs et les terres voisines où pousse le poivre de Kampot.",
+      "facts": [
+        "À Kep, le marché aux crabes relie deux paysages du sud du Cambodge : la côte où vivent les pêcheurs et les terres voisines où pousse le poivre de Kampot.",
+        "Kep se trouve sur la côte méridionale du Cambodge, près de Kampot et du golfe de Thaïlande."
+      ],
+      "sourceReferences": [
+        "https://repository.seafdec.or.th/handle/20.500.12067/1471",
+        "https://www.fao.org/cambodia/news/detail/850-000-blue-swimming-crablets-released-in-kampot-to-support-coastal-fisheries-and-climate-resilience/en",
+        "https://repository.seafdec.org/handle/20.500.12066/6449",
+        "https://www.wipo.int/fr/web/lisbon-system/w/news/2021/news_0001"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/kep-market-1600.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-kep-marche-crabe-poivre.jpg",
+      "imageRole": "article",
+      "fingerprint": "e6a30d62b5f91d55"
+    },
+    {
+      "id": "culture:prahok-fermentation-umami",
+      "kind": "culture",
+      "title": "Prahok, quand la pêche devient patrimoine",
+      "url": "https://www.cuisine-du-cambodge.com/culture/prahok-fermentation-umami/",
+      "summary": "Au Cambodge, le prahok est bien plus qu'un goût reconnaissable.",
+      "facts": [
+        "Au Cambodge, le prahok est bien plus qu'un goût reconnaissable.",
+        "Au centre du Cambodge, le lac Tonlé Sap est lié au Mékong par un système d'eaux dont le mouvement varie fortement au cours de l'année."
+      ],
+      "sourceReferences": [
+        "https://link.springer.com/article/10.1186/s42779-019-0027-1",
+        "https://doi.org/10.1080/07409710.2025.2564492",
+        "https://link.springer.com/article/10.1007/s10113-026-02706-8",
+        "https://www.fao.org/fishery/facp/KHM/en"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/prahok-1600.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-prahok-fermentation-umami.jpg",
+      "imageRole": "article",
+      "fingerprint": "4fcd98e13e78c5dd"
+    },
+    {
+      "id": "culture:construire-repas-cambodgien",
+      "kind": "culture",
+      "title": "Le repas cambodgien : riz, plats et partage",
+      "url": "https://www.cuisine-du-cambodge.com/culture/construire-repas-cambodgien/",
+      "summary": "Au Cambodge, un repas familial réunit souvent plusieurs plats à partager autour du riz : une soupe, du poisson, des légumes ou une grillade.",
+      "facts": [
+        "Au Cambodge, un repas familial réunit souvent plusieurs plats à partager autour du riz : une soupe, du poisson, des légumes ou une grillade.",
+        "Le riz blanc accompagne une grande partie des repas quotidiens au Cambodge."
+      ],
+      "sourceReferences": [
+        "https://www.chefnak.com/cambodian-cuisine-guide",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13499906/",
+        "https://journals.sagepub.com/doi/10.1177/0956247819863246",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9545030/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-table-partage-desktop-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-construire-repas-cambodgien.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "9397f0588d70b420"
+    },
+    {
+      "id": "culture:sucre-de-palme-kampong-speu",
+      "kind": "culture",
+      "title": "Sucre de palme au Cambodge, les gestes des producteurs de Kampong Speu",
+      "url": "https://www.cuisine-du-cambodge.com/culture/sucre-de-palme-kampong-speu/",
+      "summary": "Sur la photographie d’ouverture, prise à Angkor, le sucre encore souple est réparti dans de petits moules ronds.",
+      "facts": [
+        "Sur la photographie d’ouverture, prise à Angkor, le sucre encore souple est réparti dans de petits moules ronds.",
+        "Entre la cime du palmier et le foyer, le travail commence par la récupération des récipients suspendus près des fleurs."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/carnets/kampong-speu/moulage-angkor-1920.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-sucre-de-palme-kampong-speu.jpg",
+      "imageRole": "article",
+      "fingerprint": "58677de429e00662"
+    },
+    {
+      "id": "culture:calendrier-des-fruits-du-cambodge",
+      "kind": "culture",
+      "title": "Le calendrier des fruits du Cambodge",
+      "url": "https://www.cuisine-du-cambodge.com/culture/calendrier-des-fruits-du-cambodge/",
+      "summary": "Au Cambodge, les fruits changent avec les saisons.",
+      "facts": [
+        "Au Cambodge, les fruits changent avec les saisons.",
+        "Le Cambodge a deux saisons : la saison sèche, de novembre à avril, et la saison des pluies, de mai à octobre."
+      ],
+      "sourceReferences": [
+        "https://cambodiarecipe.com/cambodian-fruit-calendar/",
+        "https://www.aurapedia.org/index.php/Fruits_of_Cambodia",
+        "https://cambodiakingdom.com/food/tropical-fruit",
+        "https://thefoodsmap.com/en/camboya/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/carnets/fruits-saisons/grimpeur-palmier-960.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-calendrier-des-fruits-du-cambodge.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "5ec4fa923ecee6ba"
+    },
+    {
+      "id": "atelier:atelier-pratique-kroeung-jaune",
+      "kind": "atelier",
+      "title": "Préparer un kroeung jaune au mortier",
+      "url": "https://www.cuisine-du-cambodge.com/apprendre/pratique/kroeung-jaune/",
+      "summary": "Émincer finement puis piler la citronnelle, le galanga et le curcuma pour obtenir une pâte liée plutôt qu'un amas de fibres",
+      "facts": [
+        "Émincer finement puis piler la citronnelle, le galanga et le curcuma pour obtenir une pâte liée plutôt qu'un amas de fibres",
+        "Un petit pot de pâte aromatique kroeung jaune, prêt à parfumer une préparation cuite",
+        "La mise en place évite de manquer un parfum essentiel.",
+        "La qualité de la coupe détermine la texture finale.",
+        "L'ordre et le volume de pilage ont un effet réel sur la texture."
+      ],
+      "sourceReferences": [
+        "https://www.cuisine-du-cambodge.com/recettes/kroeung-jaune/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-mortier-kroeung-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/atelier-atelier-pratique-kroeung-jaune.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "9fc6d244172d72a5"
+    },
+    {
+      "id": "atelier:lok-lak-de-la-poele-a-l-assiette",
+      "kind": "atelier",
+      "title": "Réaliser un Lok Lak complet, de la saisie au service",
+      "url": "https://www.cuisine-du-cambodge.com/apprendre/pratique/lok-lak-de-la-poele-a-l-assiette/",
+      "summary": "Maîtriser la saisie du bœuf par petites fournées, apprendre à le glacer avec sa sauce et dresser un Lok Lak complet sans détremper la viande.",
+      "facts": [
+        "Maîtriser la saisie du bœuf par petites fournées, apprendre à le glacer avec sa sauce et dresser un Lok Lak complet sans détremper la viande.",
+        "Un Lok Lak complet avec bœuf bien saisi, crudités et condiment citron vert–poivre.",
+        "La bonne organisation permet de mariner au frais, puis de saisir à bon rythme.",
+        "Une découpe régulière et une marinade bien répartie favorisent une cuisson homogène et un goût équilibré.",
+        "La marinade apporte de la profondeur au bœuf tandis que le citron vert et le poivre apportent de la fraîcheur au service."
+      ],
+      "sourceReferences": [
+        "https://www.cuisine-du-cambodge.com/recettes/lok-lak/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-lok-lak-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/atelier-lok-lak-de-la-poele-a-l-assiette.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "89e0bb632e032673"
+    },
+    {
+      "id": "atelier:samlor-machu-soupe-acidulee-guidee",
+      "kind": "atelier",
+      "title": "Cuisiner un Samlor Machu et équilibrer son acidité",
+      "url": "https://www.cuisine-du-cambodge.com/apprendre/pratique/samlor-machu-soupe-acidulee-guidee/",
+      "summary": "Préparer entièrement une soupe aigre-douce, cuire correctement le poisson ou le poulet et apprendre à équilibrer le tamarin sans masquer le goût du bouillon.",
+      "facts": [
+        "Préparer entièrement une soupe aigre-douce, cuire correctement le poisson ou le poulet et apprendre à équilibrer le tamarin sans masquer le goût du bouillon.",
+        "Quatre bols de Samlor Machu, soupe cambodgienne acidulée, avec garniture cuite et herbes fraîches.",
+        "Une soupe acidulée équilibrée commence par un bouillon qui laisse de la place au tamarin.",
+        "La préparation des éléments séparés rend l'ajustement de l'acidité plus précis.",
+        "La cuisson douce protège la garniture et conserve un bouillon équilibrable."
+      ],
+      "sourceReferences": [
+        "https://www.cuisine-du-cambodge.com/recettes/samlor-machu/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v18-samlor-machu.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/atelier-samlor-machu-soupe-acidulee-guidee.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "e12658638e3fdcfb"
+    },
+    {
+      "id": "atelier:num-banh-chok-sauce-et-herbes-fraiches",
+      "kind": "atelier",
+      "title": "Préparer un Num Banh Chok, sauce au poisson et garnitures",
+      "url": "https://www.cuisine-du-cambodge.com/apprendre/pratique/num-banh-chok-sauce-et-herbes-fraiches/",
+      "summary": "Réaliser un bol complet de nouilles cambodgiennes, réussir la sauce chaude au poisson et maîtriser le contraste avec les légumes et herbes de finition.",
+      "facts": [
+        "Réaliser un bol complet de nouilles cambodgiennes, réussir la sauce chaude au poisson et maîtriser le contraste avec les légumes et herbes de finition.",
+        "Quatre bols de Num Banh Chok avec nouilles de riz, sauce chaude au poisson, coco, kroeung et herbes fraîches.",
+        "Une préparation à composants multiples demande une mise en place lisible.",
+        "La fraîcheur finale se prépare dès le début, même si elle n'est ajoutée qu'à la fin.",
+        "Pocher doucement donne à la sauce une chair facile à incorporer."
+      ],
+      "sourceReferences": [
+        "https://www.cuisine-du-cambodge.com/recettes/num-banh-chok/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-num-banh-chok-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/atelier-num-banh-chok-sauce-et-herbes-fraiches.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "50284cf9992205f1"
+    },
+    {
+      "id": "atelier:kuy-teav-bouillon-et-nouilles",
+      "kind": "atelier",
+      "title": "Cuisiner un Kuy Teav, du bouillon au bol de nouilles",
+      "url": "https://www.cuisine-du-cambodge.com/apprendre/pratique/kuy-teav-bouillon-et-nouilles/",
+      "summary": "préparer un bouillon cambodgien clair et correctement assaisonné, cuire le porc et les nouilles séparément puis dresser des bols généreux de Kuy Teav.",
+      "facts": [
+        "préparer un bouillon cambodgien clair et correctement assaisonné, cuire le porc et les nouilles séparément puis dresser des bols généreux de Kuy Teav.",
+        "Quatre bols de Kuy Teav complets : nouilles de riz, porc entièrement cuit, bouillon parfumé et garnitures fraîches.",
+        "Le dressage d'un bol commence avec un bouillon maîtrisé et une organisation simple.",
+        "Une garniture nette et fraîche complète le bouillon, mais se prépare à part.",
+        "Assaisonner avec retenue aide à conserver un bouillon agréable jusqu'au service."
+      ],
+      "sourceReferences": [
+        "https://www.cuisine-du-cambodge.com/recettes/kuy-teav/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v18-kuy-teav.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/atelier-kuy-teav-bouillon-et-nouilles.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "89f6ba637a88a99e"
+    },
+    {
+      "id": "atelier:bai-sach-chrouk-porc-riz-et-pickles",
+      "kind": "atelier",
+      "title": "Préparer un Bai Sach Chrouk, porc grillé et riz jasmin",
+      "url": "https://www.cuisine-du-cambodge.com/apprendre/pratique/bai-sach-chrouk-porc-riz-et-pickles/",
+      "summary": "Réaliser un repas cambodgien complet, préparer une marinade équilibrée, cuire le riz et colorer le porc sans compromettre sa cuisson à cœur.",
+      "facts": [
+        "Réaliser un repas cambodgien complet, préparer une marinade équilibrée, cuire le riz et colorer le porc sans compromettre sa cuisson à cœur.",
+        "Des assiettes de Bai Sach Chrouk avec porc entièrement cuit, riz jasmin chaud et pickles de légumes.",
+        "Le Bai Sach Chrouk exige une organisation simple entre marinade, riz et viande chaude.",
+        "La régularité des tranches facilite la coloration et la cuisson complète.",
+        "Une marinade au frais parfume le porc. Pendant ce temps, on peut cuire le riz et préparer les pickles."
+      ],
+      "sourceReferences": [
+        "https://www.cuisine-du-cambodge.com/recettes/bai-sach-chrouk/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/atelier-bai-sach-chrouk-porc-riz-et-pickles.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "ca4d3fbaad68e569"
+    },
+    {
+      "id": "atelier:atelier-pratique-amok-trey",
+      "kind": "atelier",
+      "title": "Amok Trey — Réussir un poisson au lait de coco à la vapeur",
+      "url": "https://www.cuisine-du-cambodge.com/apprendre/pratique/amok-trey/",
+      "summary": "Savoir préparer et assaisonner la base avant les ingrédients crus, découper le poisson en morceaux réguliers et vérifier la cuisson complète sans dessécher l’amok.",
+      "facts": [
+        "Savoir préparer et assaisonner la base avant les ingrédients crus, découper le poisson en morceaux réguliers et vérifier la cuisson complète sans dessécher l’amok.",
+        "Amok Trey chaud, au centre pris mais souple, avec poisson et œufs complètement cuits, servi avec du riz jasmin préparé séparément.",
+        "Mesurer selon la fiche, préparer le kroeung à l’avance et séparer cru et finition.",
+        "Laver les herbes, émincer le combava sans nervure, puis tailler le poisson régulièrement avec le matériel réservé au cru.",
+        "Goûter la base avant les ingrédients crus, incorporer délicatement et répartir dans les ramequins."
+      ],
+      "sourceReferences": [
+        "https://www.cuisine-du-cambodge.com/recettes/amok-trey/"
+      ],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-amok-trey-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/atelier-atelier-pratique-amok-trey.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "8b132bfa7e4900c5"
+    },
+    {
+      "id": "technique:bouillon-leger-maison",
+      "kind": "technique",
+      "title": "Comment préparer un bouillon léger pour les soupes cambodgiennes ?",
+      "url": "https://www.cuisine-du-cambodge.com/techniques/bouillon-leger-maison/",
+      "summary": "Bouillon de poulet ou de porc peu salé : proportions, cuisson, filtration et alternative végétale pour le kuy teav, le samlor machu et le samlor kako.",
+      "facts": [
+        "Bouillon de poulet ou de porc peu salé : proportions, cuisson, filtration et alternative végétale pour le kuy teav, le samlor machu et le samlor kako.",
+        "Dans une recette, « bouillon léger » veut dire un liquide parfumé, filtré, peu gras et peu salé. Voici une base maison simple : elle n’est pas une recette familiale cambodgienne unique, mais un point de départ précis pour les soupes du site.",
+        "Mettre les ingrédients dans la casserole : Placez les os de volaille ou de porc, l’oignon, les échalotes et éventuellement le gingembre dans une grande casserole. Ajoutez 1,8 l d’eau froide.",
+        "Chauffer puis écumer : Amenez doucement à frémissement. Retirez avec une écumoire la mousse qui se forme à la surface. Baissez le feu : quelques petites bulles suffisent, sans gros bouillons."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v18-kuy-teav.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/technique-bouillon-leger-maison.jpg",
+      "imageRole": "article",
+      "fingerprint": "e218b2bf1cd1c158"
+    },
+    {
+      "id": "technique:pickles-carotte-concombre",
+      "kind": "technique",
+      "title": "Pickles rapides de carotte et de concombre : comment les préparer ?",
+      "url": "https://www.cuisine-du-cambodge.com/techniques/pickles-carotte-concombre/",
+      "summary": "Recette simple de pickles de carotte et concombre au vinaigre de riz : quantités exactes, découpe, temps de repos et utilisation dans le bai sach chrouk et le num pang.",
+      "facts": [
+        "Recette simple de pickles de carotte et concombre au vinaigre de riz : quantités exactes, découpe, temps de repos et utilisation dans le bai sach chrouk et le num pang.",
+        "Les pickles sont des légumes légèrement vinaigrés qui apportent du croquant et de la fraîcheur aux viandes grillées et aux sandwichs. Dans les recettes du site, « pickles » désigne cette préparation déjà égouttée, et non des légumes nature.",
+        "Préparer les légumes : Lavez la carotte et le concombre. Pelez la carotte et coupez-la en fins bâtonnets. Coupez le demi-concombre en demi-rondelles fines ou en bâtonnets. Retirez le cœur très aqueux si nécessaire.",
+        "Dissoudre le sucre et le sel : Dans un bol propre, mélangez 120 ml de vinaigre de riz, 120 ml d’eau, 1 c. à soupe de sucre et ½ c. à café de sel jusqu’à dissolution."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/technique-pickles-carotte-concombre.jpg",
+      "imageRole": "article",
+      "fingerprint": "e7572f2cdbc84d6a"
+    }
+  ],
+  "news": [
+    {
+      "id": "culture:actualite-saison-du-sucre-de-palme",
+      "kind": "culture",
+      "title": "La saison du sucre de palme bat son plein",
+      "url": "https://www.cuisine-du-cambodge.com/actualites/saison-du-sucre-de-palme/",
+      "summary": "De novembre à avril, les grimpeurs montent aux palmiers matin et soir. La sève coule, et le sucre de palme est à son meilleur.",
+      "facts": [
+        "De novembre à avril, les grimpeurs montent aux palmiers matin et soir. La sève coule, et le sucre de palme est à son meilleur.",
+        "Les grimpeurs sont aux palmiers depuis novembre. La sève coule, les marmites fument : c’est le meilleur moment pour le sucre roux de Kampong Speu.",
+        "Le palmier à sucre pousse partout au Cambodge, au bord des rizières et des chemins. En saison sèche, il donne sa sève. Les grimpeurs vont la chercher deux fois par jour, tôt le matin et en fin de journée. C’est un travail dur. C’est aussi lui qui remplit les marchés de sucre roux pendant des mois."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/carnets/kampong-speu/recolte-illustree-960.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-actualite-saison-du-sucre-de-palme.jpg",
+      "imageRole": "illustration",
+      "fingerprint": "f3274fd75ab5d03a",
+      "publishedOn": "2026-12-19"
+    }
+  ]
+}
