@@ -53,17 +53,17 @@ export const ingredientGuides: IngredientGuide[] = [
     seoDescription: 'Poivre de Kampot : profils vert, noir, rouge et blanc, conseils d’achat, conservation, usages avec le lok lak et les produits de la mer.',
     role: 'Selon sa maturité et son traitement, le poivre de Kampot peut être végétal, chaud, fruité ou plus délicat. Son parfum peut vraiment changer la personnalité d’un plat.',
     deepDive: [
-      'Le poivre vert frais est végétal, vif et juteux. Le noir est plus chaud et structuré, le rouge plus mûr et fruité, le blanc plus direct. Ces profils permettent de choisir le poivre selon le plat plutôt que de l’utiliser automatiquement.',
+      'Le poivre vert frais est végétal, vif et juteux. Le noir est plus chaud et plus corsé, le rouge plus mûr et fruité, le blanc plus direct. Ces profils permettent de choisir le poivre selon le plat plutôt que de l’utiliser automatiquement.',
       'Dans une recette comme le lok lak, le poivre fonctionne avec l’acidité du citron vert : la chaleur du poivre arrive d’abord, puis l’acidité rafraîchit la bouche. Sur les produits de la mer, quelques grains ou une mouture fraîche suffisent souvent.',
-      'Le Poivre de Kampot bénéficie d’une protection liée à son origine et à son cahier des charges. Cette notion de terroir explique pourquoi il mérite d’être traité comme un produit à part entière.'
+      'Le poivre de Kampot est protégé par une IGP. Il ne peut venir que de Kampot et de Kep, et il est produit selon des règles strictes. C’est ce qui en fait un produit à part.'
     ],
     profile: ['Noir : puissant et chaud', 'Rouge : plus mûr et fruité', 'Blanc : fin et direct', 'Vert frais : végétal et vif'],
     uses: ['Lok lak', 'Crabe et fruits de mer', 'Sauces au citron vert', 'Viandes grillées', 'Assaisonnement final'],
-    tips: ['Moudre au dernier moment.', 'Éviter une cuisson longue pour préserver les arômes.', 'Comparer plusieurs maturités sur un même plat.', 'Commencer par peu : un poivre frais peut être très expressif.'],
+    tips: ['Moudre au dernier moment.', 'Éviter une cuisson longue pour préserver les arômes.', 'Comparer plusieurs maturités sur un même plat.', 'Commencer par peu : un poivre frais peut être très fort en goût.'],
     choose: ['Chercher une origine clairement indiquée et un emballage qui protège de l’humidité.', 'Pour les grains secs, privilégier des grains entiers plutôt qu’une poudre déjà moulue.', 'Le poivre vert frais doit rester ferme et bien coloré.'],
     keep: ['Conserver les grains secs au sec, à l’abri de la lumière et de la chaleur.', 'Moudre uniquement la quantité nécessaire.', 'Le poivre vert frais se conserve au réfrigérateur et doit être utilisé rapidement.'],
     pairings: ['Bœuf', 'Crabe', 'Crevettes', 'Citron vert', 'Ail', 'Sauces courtes'],
-    mistakes: ['Le poivre déjà moulu depuis longtemps.', 'Une cuisson prolongée qui écrase les notes florales.', 'Surcharger une sauce au point de masquer l’acidité et le produit principal.'],
+    mistakes: ['Le poivre déjà moulu depuis longtemps.', 'Une cuisson prolongée qui écrase les parfums.', 'Surcharger une sauce au point de masquer l’acidité et le produit principal.'],
     seoKeywords: ['poivre de Kampot', 'poivre cambodgien', 'poivre vert Kampot', 'lok lak poivre', 'épices Cambodge'],
     image: '/images/cuisine/kampot-1600.webp',
     imageAlt: 'Grappes de poivre vert de Kampot sur le plant',
