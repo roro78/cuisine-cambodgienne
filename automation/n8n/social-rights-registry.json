@@ -237,6 +237,18 @@
       "adaptation": "Recadrage social 1080 × 1080",
       "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
       "originalSha256": "d920d87ee5ec31fa382863ad78ad509e6cf9a8b575ae768f185f2834c9975e2b"
+    },
+    "recette:crevettes-ciboulette-poivre-vert": {
+      "path": "/images/cuisine/v25-crevettes-ciboulette-poivre-vert-1440.webp",
+      "assetVersion": "v20261222",
+      "sha256": "8087d24c903099c63f68a3050eb7864e3463f3d9f266dec1126cefe41a024087",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v25-crevettes-ciboulette-poivre-vert-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "2c16908385767e81a41b84557a98b45c686ae93e213efff22485bdde1fd006a2"
     }
   }
 }
