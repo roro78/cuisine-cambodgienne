@@ -1003,6 +1003,54 @@ export const recipes: Recipe[] = [
     imageWidths: [480, 800, 1200, 1440],
     visualTone: 'river'
   },
+  {
+    slug: 'crevettes-ciboulette-poivre-vert',
+    title: 'Crevettes à la ciboulette et au poivre vert',
+    intro: 'Des crevettes roses sautées à feu vif, marinées à la sauce d’huître et à la sauce de poisson, avec de la ciboulette khmère et du poivre vert frais.',
+    description: 'Un sauté de crevettes très rapide : une marinade courte, 2 minutes de cuisson à feu vif, puis les légumes et le poivre vert pour 3 minutes de plus.',
+    context: 'C’est un plat de tous les jours, préparé en quelques minutes et servi dès la sortie de la sauteuse. Le poivre vert s’y met frais, en grappes : il parfume le plat sans le rendre trop piquant.',
+    beforeYouStart: 'Tout cuit très vite : décortiquez les crevettes, préparez la marinade et coupez les légumes avant d’allumer le feu.',
+    prepHeading: 'Tout préparer avant le feu',
+    servingTip: 'Servez dès la sortie de la sauteuse, bien chaud.',
+    servingHeading: 'Bien chaud, dès la sortie de la sauteuse',
+    baseServings: 4,
+    prepTime: '5 min',
+    cookTime: '5 min',
+    difficulty: 'Facile',
+    category: 'Plat principal',
+    moment: 'Dîner rapide',
+    ingredients: [
+      { quantity: 400, unit: 'g', name: 'crevettes roses', group: 'Base' },
+      { quantity: 1, unit: 'c. à soupe', name: 'sauce d’huître', group: 'Marinade' },
+      { quantity: 1, unit: 'c. à soupe', name: 'sauce de poisson', group: 'Marinade' },
+      { quantity: 1, unit: 'c. à café', name: 'sucre', group: 'Marinade' },
+      { quantity: 100, unit: 'g', name: 'ciboulette khmère', note: 'ou tiges d’oignon', group: 'Légumes' },
+      { quantity: 50, unit: 'g', name: 'poivre vert', group: 'Légumes' },
+      { quantity: 0.5, name: 'poivron vert', group: 'Légumes' },
+      { quantity: 5, unit: 'c. à soupe', name: 'huile', group: 'Cuisson' }
+    ],
+    steps: [
+      { title: 'Mariner les crevettes', text: 'Décortiquez les crevettes et faites-les mariner dans la sauce d’huître, la sauce de poisson et le sucre. Réservez.', cue: 'Les crevettes sont bien enrobées de marinade.' },
+      { title: 'Préparer les légumes', text: 'Découpez les tiges de ciboulette en morceaux de 5 cm, épépinez le poivron vert et coupez-le en lanières.', cue: 'Des tronçons de ciboulette de 5 cm et des lanières fines de poivron.' },
+      { title: 'Saisir les crevettes', text: 'Dans une sauteuse huilée, faites revenir à feu vif les crevettes et la marinade pendant 2 minutes.', duration: '2 min', cue: 'Les crevettes rosissent et commencent à se recourber.' },
+      { title: 'Ajouter les légumes et le poivre vert', text: 'Ajoutez les tiges de ciboulette, le poivron et le poivre vert et poursuivez la cuisson 3 minutes.', duration: '3 min', cue: 'La ciboulette reste verte et le poivre vert garde ses grappes entières.' }
+    ],
+    keyPoints: ['Une marinade courte : sauce d’huître, sauce de poisson et sucre', 'Cuisson à feu vif, 2 minutes puis 3 minutes', 'Les légumes et le poivre vert se mettent à la fin'],
+    substitutions: ['À défaut de ciboulette khmère, prenez des tiges d’oignon : la recette le prévoit.'],
+    equipment: ['Sauteuse'],
+    faqs: [
+      { question: 'Combien de temps cuisent les crevettes ?', answer: 'Cinq minutes en tout : 2 minutes à feu vif avec la marinade, puis 3 minutes avec la ciboulette, le poivron et le poivre vert.' },
+      { question: 'Peut-on remplacer la ciboulette khmère ?', answer: 'Oui, par des tiges d’oignon. La recette le prévoit dès sa liste d’ingrédients.' }
+    ],
+    glossarySlugs: ['sauce-poisson'],
+    tags: ['crevettes', 'poivre vert', 'rapide'],
+    image: '/images/cuisine/v25-crevettes-ciboulette-poivre-vert-1440.webp',
+    imageAlt: 'Assiette de crevettes roses sautées, grappes de poivre vert frais, ciboulette et lanières de poivron vert',
+    imageWidth: 1440,
+    imageHeight: 960,
+    imageWidths: [480, 800, 1200, 1440],
+    visualTone: 'pepper'
+  }
 ];
 
 export function getRecipe(slug: string) {
