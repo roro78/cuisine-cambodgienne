@@ -8,6 +8,8 @@ interface Props {
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
+  /** Ajoute la balise d'autodécouverte du flux RSS des Actualités dans le head. */
+  rssAlternate?: boolean;
   preloadFonts?: string[];
   preloadImage?: string;
 }
@@ -18,6 +20,7 @@ const {
   image,
   imageAlt = 'Cuisine cambodgienne',
   noindex = false,
+  rssAlternate = false,
   preloadFonts = [],
   preloadImage
 } = Astro.props;
@@ -74,6 +77,7 @@ const webpageSchema = {
 {preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high" />}
 {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <link rel="canonical" href={canonicalURL} />
+{rssAlternate && <link rel="alternate" type="application/rss+xml" title="Actualités — Cuisine du Cambodge" href="/actualites/rss.xml" />}
 <title>{title}</title>
 
 <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
