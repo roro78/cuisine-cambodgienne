@@ -365,6 +365,25 @@
       "fingerprint": "035a1f9925ad96de"
     },
     {
+      "id": "recette:crevettes-ciboulette-poivre-vert",
+      "kind": "recette",
+      "title": "Crevettes à la ciboulette et au poivre vert",
+      "url": "https://www.cuisine-du-cambodge.com/recettes/crevettes-ciboulette-poivre-vert/",
+      "summary": "Des crevettes roses sautées à feu vif, marinées à la sauce d’huître et à la sauce de poisson, avec de la ciboulette khmère et du poivre vert frais.",
+      "facts": [
+        "Des crevettes roses sautées à feu vif, marinées à la sauce d’huître et à la sauce de poisson, avec de la ciboulette khmère et du poivre vert frais.",
+        "Un sauté de crevettes très rapide : une marinade courte, 2 minutes de cuisson à feu vif, puis les légumes et le poivre vert pour 3 minutes de plus.",
+        "C’est un plat de tous les jours, préparé en quelques minutes et servi dès la sortie de la sauteuse. Le poivre vert s’y met frais, en grappes : il parfume le plat sans le rendre trop piquant.",
+        "Une marinade courte : sauce d’huître, sauce de poisson et sucre",
+        "Cuisson à feu vif, 2 minutes puis 3 minutes"
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/cuisine/v25-crevettes-ciboulette-poivre-vert-1440.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/recette-crevettes-ciboulette-poivre-vert.jpg",
+      "imageRole": "article",
+      "fingerprint": "0337dcb57b2e2c8d"
+    },
+    {
       "id": "ingredient:kroeung",
       "kind": "ingredient",
       "title": "Kroeung",
