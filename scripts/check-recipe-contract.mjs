@@ -190,7 +190,8 @@ const usedIngredientTokens = {
   'num-krok': ['farine de riz','lait de coco','eau','sucre','sel','ciboule','huile'],
   'curry-poulet-khmer': ['poulet','tamarin','lait de coco','citronnelle','galanga','gingembre','curcuma','coriandre','combava','échalotes','ail','piment','sel','riz jasmin'],
   'nom-krob-totim': ['châtaignes d’eau','fécule de tapioca','lait de coco','sucre','colorant','glace pilée','sel'],
-  'samla-mchou-yuon': ['poisson','ananas','tomate','tamarin','ail','sauce de poisson','sucre','sel','herbes']
+  'samla-mchou-yuon': ['poisson','ananas','tomate','tamarin','ail','sauce de poisson','sucre','sel','herbes'],
+  'crevettes-ciboulette-poivre-vert': ['crevettes','sauce d’huître','sauce de poisson','sucre','ciboulette','poivron','poivre vert']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';
