@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Cuisine du Cambodge — Actualités</title>
+    <link>https://www.cuisine-du-cambodge.com/actualites/</link>
+    <atom:link href="https://www.cuisine-du-cambodge.com/actualites/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Les saisons, les fêtes et les produits du Cambodge, au fil des semaines : récoltes, marchés et rendez-vous de la cuisine khmère.</description>
+    <language>fr-FR</language>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>La saison du sucre de palme bat son plein</title>
+      <link>https://www.cuisine-du-cambodge.com/actualites/saison-du-sucre-de-palme/</link>
+      <guid isPermaLink="true">https://www.cuisine-du-cambodge.com/actualites/saison-du-sucre-de-palme/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Les grimpeurs sont aux palmiers depuis décembre. La sève coule, les marmites fument : c’est le meilleur moment pour le sucre roux de Kampong Speu.</description>
+    </item>
+    <item>
+      <title>La cuisine khmère prépare son dossier pour l’UNESCO</title>
+      <link>https://www.cuisine-du-cambodge.com/actualites/cuisine-khmere-dossier-unesco/</link>
+      <guid isPermaLink="true">https://www.cuisine-du-cambodge.com/actualites/cuisine-khmere-dossier-unesco/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Le 3 décembre 2026, la ministre de la Culture a annoncé la préparation de deux dossiers pour l’UNESCO : la cuisine khmère et le Nouvel An khmer.</description>
+    </item>
+    <item>
+      <title>Le riz cambodgien laisse sa couronne, mais garde ses sept titres</title>
+      <link>https://www.cuisine-du-cambodge.com/actualites/riz-cambodgien-couronne/</link>
+      <guid isPermaLink="true">https://www.cuisine-du-cambodge.com/actualites/riz-cambodgien-couronne/</guid>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+      <description>En octobre 2026, le titre de meilleur riz du monde est parti au Myanmar. Le Cambodge, sept fois vainqueur, n’était pas sur le podium cette année.</description>
+    </item>
+    <item>
+      <title>Le riz cambodgien en vedette à Rome</title>
+      <link>https://www.cuisine-du-cambodge.com/actualites/riz-cambodgien-exposition-fao-rome/</link>
+      <guid isPermaLink="true">https://www.cuisine-du-cambodge.com/actualites/riz-cambodgien-exposition-fao-rome/</guid>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
+      <description>À Rome, du 8 au 12 octobre 2026, le Cambodge a présenté son Phka Rumduol à l’exposition mondiale de la FAO, « From Seeds to Foods ».</description>
+    </item>
+    <item>
+      <title>Kampot veut devenir Ville créative de gastronomie</title>
+      <link>https://www.cuisine-du-cambodge.com/actualites/kampot-ville-creative-gastronomie-unesco/</link>
+      <guid isPermaLink="true">https://www.cuisine-du-cambodge.com/actualites/kampot-ville-creative-gastronomie-unesco/</guid>
+      <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Le 24 juin 2026, à Kampot, un atelier a relu et peaufiné le dossier de candidature de la ville au Réseau des villes créatives de l’UNESCO, catégorie gastronomie.</description>
+    </item>
+    <item>
+      <title>Quatre nouveaux produits cambodgiens protégés par leur origine</title>
+      <link>https://www.cuisine-du-cambodge.com/actualites/nouveaux-produits-cambodgiens-proteges/</link>
+      <guid isPermaLink="true">https://www.cuisine-du-cambodge.com/actualites/nouveaux-produits-cambodgiens-proteges/</guid>
+      <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
+      <description>Le 3 avril 2026, le ministère du Commerce a enregistré quatre nouveaux produits en indication géographique. Le pays en compte désormais douze.</description>
+    </item>
+    <item>
+      <title>Une ferme de poivre de Kampot primée à Paris</title>
+      <link>https://www.cuisine-du-cambodge.com/actualites/la-plantation-trophee-humanitaire/</link>
+      <guid isPermaLink="true">https://www.cuisine-du-cambodge.com/actualites/la-plantation-trophee-humanitaire/</guid>
+      <pubDate>Tue, 03 Mar 2026 00:00:00 GMT</pubDate>
+      <description>Le 3 mars 2026, au Quai d’Orsay, Nathalie Chaboche a reçu le Trophée humanitaire pour La Plantation, la ferme de poivre de Kampot fondée en 2013 avec Guy Porré.</description>
+    </item>
+  </channel>
+</rss>
