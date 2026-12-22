@@ -57,6 +57,8 @@ export interface Actualite {
   sections: { title: string; paragraphs: string[] }[];
   /** Figure secondaire insérée après la section d'index `afterSection`. */
   secondFigure?: ActualiteFigure & { afterSection: number };
+  /** Source presse de l'information, affichée en fin d'article avec son lien. */
+  source?: { label: string; url: string };
   /** Boutons rouges de fin d'article, vers des pages existantes. */
   actions: { label: string; href: string }[];
   /** Bloc « À lire aussi » : une recette et un carnet liés. */
@@ -143,6 +145,88 @@ export const actualites: Actualite[] = [
     ]
   },
   {
+    slug: 'cuisine-khmere-dossier-unesco',
+    title: 'La cuisine khmère prépare son dossier pour l’UNESCO',
+    outlineWord: 'UNESCO',
+    date: '2026-12-03',
+    dateLabel: '3 décembre 2026',
+    intro: 'Le Cambodge veut faire reconnaître sa cuisine par l’UNESCO. Le ministère de la Culture prépare le dossier. Le Nouvel An khmer est aussi sur la liste.',
+    excerpt: 'Le 3 décembre 2026, la ministre de la Culture a annoncé la préparation de deux dossiers pour l’UNESCO : la cuisine khmère et le Nouvel An khmer.',
+    seoTitle: 'La cuisine khmère prépare son dossier UNESCO | Cuisine du Cambodge',
+    seoDescription: 'Le 3 décembre 2026, le Cambodge a annoncé la préparation d’un dossier UNESCO pour sa cuisine et pour le Nouvel An khmer, au lendemain de l’inscription du mariage traditionnel khmer.',
+    readingTime: '2 min',
+    keywords: ['cuisine khmère', 'UNESCO', 'patrimoine culturel immatériel', 'Phoeurng Sackona', 'mariage traditionnel khmer'],
+    image: '/images/actualites/amok-unesco-960.webp',
+    imageAlt: 'Un amok servi dans une feuille de bananier, avec du riz blanc',
+    imageWidth: 960,
+    imageHeight: 1280,
+    imageWidths: [480, 960],
+    imageCaption: 'L’amok, le plat de fête servi dans une feuille de bananier.',
+    imageIsIllustration: false,
+    lede: 'Le 3 décembre 2026, à l’aéroport international Techo de Phnom Penh, la ministre de la Culture Phoeurng Sackona a annoncé la préparation de dossiers de candidature pour l’UNESCO. Deux sujets sont visés : la cuisine khmère et le Nouvel An khmer. L’annonce tombe au lendemain d’une autre bonne nouvelle pour le pays.',
+    sections: [
+      {
+        title: 'Une annonce au retour de Chine',
+        paragraphs: [
+          'La ministre parlait au retour d’un voyage à Xiamen, en Chine. La délégation cambodgienne, menée par la Première dame Pich Chanmony, y a obtenu l’inscription du mariage traditionnel khmer au patrimoine culturel immatériel de l’humanité, le 2 décembre 2026. C’est le huitième élément cambodgien reconnu par l’UNESCO.',
+          'Devant ce succès, le ministère veut continuer. Les savoir-faire de la cuisine et la fête du Nouvel An sont les prochains dossiers.'
+        ]
+      },
+      {
+        title: 'Des dossiers à préparer',
+        paragraphs: [
+          'Rien n’est encore gagné. Un dossier UNESCO demande du temps : il faut décrire la tradition, montrer qu’elle vit encore, et expliquer comment le pays la protège. Le ministère étudie aussi des candidatures communes avec des pays voisins qui partagent les mêmes traditions. L’UNESCO encourage ce type de dossier.',
+          'Les candidatures seront déposées quand la fenêtre de dépôt de l’UNESCO ouvrira, selon son calendrier.'
+        ]
+      },
+      {
+        title: 'Ce que cela changerait pour nos plats',
+        paragraphs: [
+          'Une inscription ne change pas les recettes. L’amok, le num banh chok et les soupes samlor resteront ce qu’ils sont : des plats de famille, cuisinés depuis des générations.',
+          'Mais la reconnaissance dit au monde entier que cette cuisine compte. Elle aide à transmettre les gestes, à protéger les produits, et à faire connaître les marchés et les cuisinières du pays.'
+        ]
+      }
+    ],
+    secondFigure: {
+      afterSection: 0,
+      image: '/images/actualites/mariage-khmer-960.webp',
+      imageAlt: 'Les tenues du mariage traditionnel khmer, dorées et brodées, présentées sur des mannequins',
+      imageWidth: 960,
+      imageHeight: 1280,
+      imageWidths: [480, 960],
+      caption: 'Les tenues du mariage traditionnel khmer, inscrit au patrimoine de l’UNESCO le 2 décembre 2026.',
+      credit: 'Photo Ttee9898 · CC0',
+      creditSource: 'https://commons.wikimedia.org/wiki/File:Traditional_Khmer_wedding_dress.jpg'
+    },
+    source: { label: 'KPS99TV, 4 décembre 2026', url: 'https://www.kps-tv.com/en/news/detail/11978' },
+    actions: [
+      { label: 'Voir la recette de l’amok trey', href: '/recettes/amok-trey/' },
+      { label: 'Lire le carnet sur le repas cambodgien', href: '/culture/construire-repas-cambodgien/' }
+    ],
+    related: [
+      {
+        type: 'Recette',
+        title: 'Amok Trey',
+        href: '/recettes/amok-trey/',
+        image: '/images/cuisine/v19-amok-trey-1440.webp',
+        imageAlt: 'Amok Trey au poisson et lait de coco dans une feuille de bananier, avec du riz',
+        imageWidth: 1440,
+        imageHeight: 960,
+        imageWidths: [480, 800, 1200, 1440]
+      },
+      {
+        type: 'Carnet',
+        title: 'Le repas cambodgien : riz, plats et partage',
+        href: '/culture/construire-repas-cambodgien/',
+        image: '/images/cuisine/v19-table-partage-desktop-1440.webp',
+        imageAlt: 'Illustration éditoriale de convives partageant des plats et du riz autour d’une table',
+        imageWidth: 1440,
+        imageHeight: 810,
+        imageWidths: [800, 1200, 1440]
+      }
+    ]
+  },
+  {
     slug: 'riz-cambodgien-couronne',
     title: 'Le riz cambodgien laisse sa couronne, mais garde ses sept titres',
     outlineWord: 'Riz',
@@ -210,8 +294,315 @@ export const actualites: Actualite[] = [
         imageWidths: []
       }
     ]
+  },
+  {
+    slug: 'riz-cambodgien-exposition-fao-rome',
+    title: 'Le riz cambodgien en vedette à Rome',
+    outlineWord: 'Rome',
+    date: '2026-10-08',
+    dateLabel: '8 octobre 2026',
+    intro: 'Du 8 au 12 octobre 2026, le riz parfumé du Cambodge était présenté à Rome, à la grande exposition mondiale de la FAO.',
+    excerpt: 'À Rome, du 8 au 12 octobre 2026, le Cambodge a présenté son Phka Rumduol à l’exposition mondiale de la FAO, « From Seeds to Foods ».',
+    seoTitle: 'Le riz cambodgien à l’exposition de la FAO à Rome | Cuisine du Cambodge',
+    seoDescription: 'Du 8 au 12 octobre 2026, le riz Phka Rumduol du Cambodge, sept fois meilleur riz du monde, était présenté au Circo Massimo de Rome, à l’exposition mondiale de la FAO.',
+    readingTime: '2 min',
+    keywords: ['riz cambodgien', 'Phka Rumduol', 'FAO', 'From Seeds to Foods', 'Rome'],
+    image: '/images/actualites/riz-recolte-960.webp',
+    imageAlt: 'Une cultivatrice récolte le riz à la faucille, un chapeau tressé sur la tête',
+    imageWidth: 960,
+    imageHeight: 1280,
+    imageWidths: [480, 960],
+    imageCaption: 'La récolte du riz à la faucille, dans les plaines du Cambodge.',
+    imageIsIllustration: false,
+    lede: 'Du 8 au 12 octobre 2026, au Circo Massimo de Rome, la FAO a tenu son exposition mondiale « From Seeds to Foods ». Le Cambodge y présentait ses produits. Parmi eux, son riz parfumé, le Phka Rumduol.',
+    sections: [
+      {
+        title: 'Une exposition mondiale sur ce que l’on mange',
+        paragraphs: [
+          'La FAO est l’organisation des Nations unies pour l’alimentation et l’agriculture. Pour cette exposition, elle a réuni des produits, des plantes et des savoir-faire venus du monde entier.',
+          'Le pavillon Asie-Pacifique comptait à lui seul plus de 200 produits, présentés par une vingtaine de pays.'
+        ]
+      },
+      {
+        title: 'Le Phka Rumduol dans les bols',
+        paragraphs: [
+          'Au pavillon, le Cambodge a servi ses riz de qualité dans des bols décorés, pour les faire goûter aux visiteurs. Le Phka Rumduol, vendu sous le nom Malys Angkor, est le riz parfumé des fêtes et des plats du quotidien.',
+          'Il a été élu meilleur riz du monde sept fois. Le dernier titre date de 2025.'
+        ]
+      },
+      {
+        title: 'Le riz, ambassadeur du pays',
+        paragraphs: [
+          'Le même mois, le titre de meilleur riz du monde 2026 partait au Myanmar. À Rome, le riz cambodgien montrait un autre visage : celui des champs, des familles qui le cultivent et des plats qu’il accompagne.',
+          'C’est ce riz-là qui arrive dans les assiettes du site, avec l’amok, le lok lak et les currys.'
+        ]
+      }
+    ],
+    secondFigure: {
+      afterSection: 1,
+      image: '/images/actualites/riz-epis-960.webp',
+      imageAlt: 'Des épis de riz long mûrs, dorés, prêts pour la récolte',
+      imageWidth: 960,
+      imageHeight: 1280,
+      imageWidths: [480, 960],
+      caption: 'Les épis mûrs du riz long, avant la récolte.',
+      credit: 'Photo Paxse · CC BY-SA 3.0',
+      creditSource: 'https://commons.wikimedia.org/wiki/File:Long_grain_rice_Bakan.JPG'
+    },
+    source: { label: 'Khmer Times, repris par SSRiceNews, octobre 2026', url: 'https://ssricenews.com/rice-news/featured-news/cambodias-award-winning-phka-rumduol-rice-showcased-at-fao-exhibition-in-rome.html' },
+    actions: [
+      { label: 'Lire l’actualité sur les sept titres du riz cambodgien', href: '/actualites/riz-cambodgien-couronne/' },
+      { label: 'Lire le carnet sur le riz', href: '/culture/le-riz-symbole-de-vie-au-cambodge/' }
+    ],
+    related: [
+      {
+        type: 'Recette',
+        title: 'Kuy Teav',
+        href: '/recettes/kuy-teav/',
+        image: '/images/cuisine/v18-kuy-teav.webp',
+        imageAlt: 'Kuy Teav, soupe de nouilles khmère servie avec des tranches de viande et de la coriandre',
+        imageWidth: 717,
+        imageHeight: 724,
+        imageWidths: []
+      },
+      {
+        type: 'Carnet',
+        title: 'Le riz, au cœur de la vie cambodgienne',
+        href: '/culture/le-riz-symbole-de-vie-au-cambodge/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Cambodia%27s_rice_fields.jpg/1280px-Cambodia%27s_rice_fields.jpg',
+        imageAlt: 'Rizières verdoyantes près de Siem Reap, au Cambodge, avec des palmiers à l’horizon',
+        imageWidth: 1280,
+        imageHeight: 720,
+        imageWidths: []
+      }
+    ]
+  },
+  {
+    slug: 'kampot-ville-creative-gastronomie-unesco',
+    title: 'Kampot veut devenir Ville créative de gastronomie',
+    outlineWord: 'Kampot',
+    date: '2026-06-24',
+    dateLabel: '24 juin 2026',
+    intro: 'Kampot prépare sa candidature au Réseau des villes créatives de l’UNESCO, dans la catégorie gastronomie. Le dossier a été relu une dernière fois en juin 2026.',
+    excerpt: 'Le 24 juin 2026, à Kampot, un atelier a relu et peaufiné le dossier de candidature de la ville au Réseau des villes créatives de l’UNESCO, catégorie gastronomie.',
+    seoTitle: 'Kampot candidate Ville créative de gastronomie UNESCO | Cuisine du Cambodge',
+    seoDescription: 'Kampot prépare sa candidature au Réseau des villes créatives de l’UNESCO pour la gastronomie. Le dossier, relu le 24 juin 2026, s’appuie sur le poivre, le sel et les produits de la mer.',
+    readingTime: '2 min',
+    keywords: ['Kampot', 'UNESCO', 'ville créative', 'gastronomie', 'poivre de Kampot', 'Battambang'],
+    image: '/images/actualites/kampot-tri-poivre-960.webp',
+    imageAlt: 'Une employée trie à la main des grains de poivre vert sur un plateau, dans une ferme de Kampot',
+    imageWidth: 960,
+    imageHeight: 1280,
+    imageWidths: [480, 960],
+    imageCaption: 'Le tri des grains de poivre vert, à la main, dans une ferme de Kampot.',
+    imageIsIllustration: false,
+    lede: 'Le 24 juin 2026, à Kampot, un atelier de travail a relu le dossier de candidature de la ville au Réseau des villes créatives de l’UNESCO. La catégorie visée : la gastronomie. Le dossier partira bientôt vers l’UNESCO.',
+    sections: [
+      {
+        title: 'Un atelier pour relire le dossier',
+        paragraphs: [
+          'Autour de la table : les ministères, les représentants de l’UNESCO, les autorités de la province, les producteurs et des membres de la société civile. L’atelier était présidé par Huot Hak, ministre du Tourisme, avec Flavio Bonetti, représentant de l’UNESCO au Cambodge.',
+          'Le but était simple : vérifier chaque page, corriger ce qui manque et rendre le dossier clair, selon les critères du réseau.'
+        ]
+      },
+      {
+        title: 'Les trésors de Kampot',
+        paragraphs: [
+          'Le dossier s’appuie sur les produits du coin. Le poivre de Kampot d’abord, connu dans le monde entier. Le sel et la fleur de sel des marais salants. La sauce de poisson. Le durian. Et les produits de la mer, pêchés le long de la côte.',
+          'Plusieurs de ces produits sont déjà protégés par une indication géographique. C’est un point fort du dossier.'
+        ]
+      },
+      {
+        title: 'Battambang a ouvert la voie',
+        paragraphs: [
+          'Battambang est membre du réseau depuis octobre 2023, déjà pour la gastronomie. Kampot serait la deuxième ville cambodgienne à y entrer.',
+          'Le label ne récompense pas un seul plat. Il reconnaît une ville qui fait vivre sa cuisine, ses marchés et ses producteurs, toute l’année.'
+        ]
+      }
+    ],
+    secondFigure: {
+      afterSection: 1,
+      image: '/images/actualites/kampot-grappe-poivre-960.webp',
+      imageAlt: 'Une grappe de poivre vert encore sur la liane, dans une plantation de Kampot',
+      imageWidth: 960,
+      imageHeight: 1280,
+      imageWidths: [480, 960],
+      caption: 'Les grappes de poivre vert, avant la récolte.',
+      credit: 'Photo Thalias · CC BY-SA 4.0',
+      creditSource: 'https://commons.wikimedia.org/wiki/File:Kampot_Pepper.jpg'
+    },
+    source: { label: 'Agence Kampuchea Presse, 25 juin 2026', url: 'https://www.akp.gov.kh/post/detail/374030' },
+    actions: [
+      { label: 'Découvrir le poivre de Kampot', href: '/culture/poivre-de-kampot/' },
+      { label: 'Voir la fiche du poivre de Kampot', href: '/ingredients/poivre-de-kampot/' }
+    ],
+    related: [
+      {
+        type: 'Carnet',
+        title: 'Le poivre de Kampot, de la plantation à la table',
+        href: '/culture/poivre-de-kampot/',
+        image: '/images/cuisine/kampot-1600.webp',
+        imageAlt: 'Grappes de poivre vert de Kampot sur le plant',
+        imageWidth: 1600,
+        imageHeight: 1067,
+        imageWidths: [480, 800, 1200, 1600]
+      },
+      {
+        type: 'Recette',
+        title: 'Lok Lak',
+        href: '/recettes/lok-lak/',
+        image: '/images/cuisine/v19-lok-lak-1440.webp',
+        imageAlt: 'Lok Lak au bœuf poivré, crudités, condiment citron vert et riz',
+        imageWidth: 1440,
+        imageHeight: 960,
+        imageWidths: [480, 800, 1200, 1440]
+      }
+    ]
+  },
+  {
+    slug: 'nouveaux-produits-cambodgiens-proteges',
+    title: 'Quatre nouveaux produits cambodgiens protégés par leur origine',
+    outlineWord: 'Origine',
+    date: '2026-04-03',
+    dateLabel: '3 avril 2026',
+    intro: 'Le crabe de boue de Koh Kong, la noix de cajou de Kampong Thom, la mangue d’Oddar Meanchey et la soie dorée de Phnom Srok rejoignent la liste des produits protégés du Cambodge.',
+    excerpt: 'Le 3 avril 2026, le ministère du Commerce a enregistré quatre nouveaux produits en indication géographique. Le pays en compte désormais douze.',
+    seoTitle: 'Quatre nouveaux produits cambodgiens protégés (IG) | Cuisine du Cambodge',
+    seoDescription: 'Le 3 avril 2026, le Cambodge a enregistré quatre indications géographiques : crabe de boue de Koh Kong, noix de cajou de Kampong Thom, mangue d’Oddar Meanchey et soie dorée de Phnom Srok.',
+    readingTime: '2 min',
+    keywords: ['indication géographique', 'Koh Kong', 'crabe de boue', 'noix de cajou', 'Kampong Thom', 'produits cambodgiens'],
+    image: '/images/actualites/crabe-boue-960.webp',
+    imageAlt: 'Des crabes de boue vivants, les pinces attachées, dans un bac au marché',
+    imageWidth: 960,
+    imageHeight: 1280,
+    imageWidths: [480, 960],
+    imageCaption: 'Des crabes de boue vivants, les pinces attachées, prêts pour le marché.',
+    imageIsIllustration: false,
+    lede: 'Le 3 avril 2026, le ministère du Commerce a enregistré quatre nouveaux produits cambodgiens en indication géographique. Trois viennent de la cuisine. Le quatrième est une soie. Le pays compte désormais douze produits protégés.',
+    sections: [
+      {
+        title: 'Quatre noms rejoignent la liste',
+        paragraphs: [
+          'Le crabe de boue de Koh Kong vit dans les mangroves de la côte. Sa chair est ferme et douce. La noix de cajou de Kampong Thom est connue pour ses grosses amandes, croquantes, au goût de beurre. La mangue d’Oddar Meanchey a une chair ferme et juteuse, douce avec un peu d’acidité.',
+          'La soie dorée de Phnom Srok, dans la province de Banteay Meanchey, ne se mange pas. Elle est tissée à la main, avec des teintures naturelles. Elle rejoint la liste elle aussi.'
+        ]
+      },
+      {
+        title: 'Ce que le label protège',
+        paragraphs: [
+          'Une indication géographique lie un produit à son lieu. Seuls les produits du lieu, faits selon les règles du cahier des charges, peuvent porter le nom.',
+          'Pour les producteurs, le label défend le nom et le prix. Un crabe vendu comme « de Koh Kong » doit vraiment venir de Koh Kong. Les copies ne peuvent plus prendre le nom.'
+        ]
+      },
+      {
+        title: 'Dans la famille des protégés',
+        paragraphs: [
+          'Les quatre nouveaux rejoignent des produits déjà connus : le poivre de Kampot, le sucre de palme de Kampong Speu, le sel de Kampot-Kep, le miel sauvage de Mondulkiri ou le prahok de Siem Reap. Certains sont aussi protégés en Europe.',
+          'C’est une bonne nouvelle pour les marchés du pays : chaque produit protégé raconte son coin de Cambodge.'
+        ]
+      }
+    ],
+    source: { label: 'Agence Kampuchea Presse, 27 avril 2026', url: 'https://www.akp.gov.kh/post/detail/368742' },
+    actions: [
+      { label: 'Lire le carnet sur le poivre de Kampot', href: '/culture/poivre-de-kampot/' },
+      { label: 'Découvrir le sucre de palme de Kampong Speu', href: '/culture/sucre-de-palme-kampong-speu/' }
+    ],
+    related: [
+      {
+        type: 'Carnet',
+        title: 'Kep, au marché des crabes, entre mer et poivre',
+        href: '/culture/kep-marche-crabe-poivre/',
+        image: '/images/cuisine/kep-crab-market-1280.webp',
+        imageAlt: 'Le marché de Kep et ses visiteurs sous les auvents colorés, au Cambodge',
+        imageWidth: 1280,
+        imageHeight: 960,
+        imageWidths: [480, 800, 1200, 1280]
+      },
+      {
+        type: 'Carnet',
+        title: 'Le sucre de palme de Kampong Speu',
+        href: '/culture/sucre-de-palme-kampong-speu/',
+        image: '/images/carnets/kampong-speu/recolte-illustree-960.webp',
+        imageAlt: 'Un grimpeur sur une échelle de bambou récolte la sève d’un palmier à sucre, au-dessus des rizières',
+        imageWidth: 960,
+        imageHeight: 1280,
+        imageWidths: [480, 960]
+      }
+    ]
+  },
+  {
+    slug: 'la-plantation-trophee-humanitaire',
+    title: 'Une ferme de poivre de Kampot primée à Paris',
+    outlineWord: 'Poivre',
+    date: '2026-03-03',
+    dateLabel: '3 mars 2026',
+    intro: 'Le 3 mars 2026, à Paris, La Plantation a reçu le Trophée humanitaire des Français de l’étranger. Une récompense pour une ferme de poivre et pour les familles qui travaillent avec elle.',
+    excerpt: 'Le 3 mars 2026, au Quai d’Orsay, Nathalie Chaboche a reçu le Trophée humanitaire pour La Plantation, la ferme de poivre de Kampot fondée en 2013 avec Guy Porré.',
+    seoTitle: 'La Plantation (poivre de Kampot) primée à Paris | Cuisine du Cambodge',
+    seoDescription: 'Le 3 mars 2026, Nathalie Chaboche a reçu le Trophée humanitaire des Français de l’étranger pour La Plantation, ferme de poivre de Kampot qui travaille avec plus de 200 familles de fermiers.',
+    readingTime: '2 min',
+    keywords: ['La Plantation', 'poivre de Kampot', 'Trophées des Français de l’étranger', 'Nathalie Chaboche', 'Quai d’Orsay'],
+    image: '/images/actualites/la-plantation-rangs-960.webp',
+    imageAlt: 'Les rangs de poivriers de La Plantation, couverts de feuilles de palmier pour les protéger du soleil',
+    imageWidth: 960,
+    imageHeight: 1280,
+    imageWidths: [480, 960],
+    imageCaption: 'Les poivriers de La Plantation, protégés du soleil par des feuilles de palmier.',
+    imageIsIllustration: false,
+    lede: 'Le 3 mars 2026, à Paris, dans les salons du Quai d’Orsay, Nathalie Chaboche a reçu le Trophée humanitaire des Français de l’étranger. La récompense distingue La Plantation, la ferme de poivre qu’elle a fondée à Kampot avec Guy Porré.',
+    sections: [
+      {
+        title: 'Une cérémonie au Quai d’Orsay',
+        paragraphs: [
+          'Les Trophées des Français de l’étranger sont organisés par Lepetitjournal.com. Chaque année, ils distinguent des Français installés hors de France. Pour cette 14e édition, six lauréats ont été choisis parmi quelque 800 candidatures.',
+          'Le trophée humanitaire revient à Nathalie Chaboche, distinguée pour son engagement au Cambodge.'
+        ]
+      },
+      {
+        title: 'Une ferme créée en 2013',
+        paragraphs: [
+          'Nathalie Chaboche et Guy Porré forment un couple franco-belge. En 2013, ils ont quitté leurs carrières à Paris et à Londres pour cultiver le poivre de Kampot, près du lac Secret, entre Kampot et Kep.',
+          'La ferme produit du poivre protégé par l’indication géographique, et d’autres épices. Elle ouvre aussi ses portes aux visiteurs.'
+        ]
+      },
+      {
+        title: 'Le poivre, et les gens autour',
+        paragraphs: [
+          'La Plantation travaille avec plus de 200 familles de fermiers partenaires de la région. Pour elles, ce sont des revenus réguliers. La ferme soutient aussi l’école des enfants du village, par son association.',
+          'Le trophée récompense ce travail-là : un poivre d’exception, et les gens qui le font vivre.'
+        ]
+      }
+    ],
+    source: { label: 'Français dans le monde, mars 2026', url: 'https://francaisdanslemonde.fr/episode/des-francais-de-letranger-recompenses-au-quai-dorsay/' },
+    actions: [
+      { label: 'Lire le carnet sur le poivre de Kampot', href: '/culture/poivre-de-kampot/' },
+      { label: 'Voir la recette du lok lak', href: '/recettes/lok-lak/' }
+    ],
+    related: [
+      {
+        type: 'Recette',
+        title: 'Lok Lak',
+        href: '/recettes/lok-lak/',
+        image: '/images/cuisine/v19-lok-lak-1440.webp',
+        imageAlt: 'Lok Lak au bœuf poivré, crudités, condiment citron vert et riz',
+        imageWidth: 1440,
+        imageHeight: 960,
+        imageWidths: [480, 800, 1200, 1440]
+      },
+      {
+        type: 'Carnet',
+        title: 'Le poivre de Kampot, de la plantation à la table',
+        href: '/culture/poivre-de-kampot/',
+        image: '/images/cuisine/kampot-1600.webp',
+        imageAlt: 'Grappes de poivre vert de Kampot sur le plant',
+        imageWidth: 1600,
+        imageHeight: 1067,
+        imageWidths: [480, 800, 1200, 1600]
+      }
+    ]
   }
 ];
+
 
 /** Actualités triées de la plus récente à la plus ancienne, pour l'index et le sitemap. */
 export const actualitesSorted: Actualite[] = [...actualites].sort((a, b) => b.date.localeCompare(a.date));

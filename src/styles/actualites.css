@@ -101,6 +101,8 @@
 }
 .actualites .actu-figure figcaption a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 .actualites .actu-figure figcaption .actu-credit{font-size:.92rem}
+.actualites .actu-source{margin-top:clamp(26px,3.4vw,38px);font-size:.98rem;color:var(--aink-soft)}
+.actualites .actu-source a{color:var(--achili);text-decoration:underline;text-underline-offset:.15em}
 .actualites .actu-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(30px,4vw,44px)}
 @media(max-width:640px){
   .actualites .actu-actions{flex-direction:column}

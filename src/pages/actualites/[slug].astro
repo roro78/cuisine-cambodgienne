@@ -45,7 +45,7 @@ const breadcrumbSchema = {
   ]
 };
 ---
-<BaseLayout title={article.seoTitle} description={article.seoDescription} image={article.image} imageAlt={article.imageAlt}>
+<BaseLayout title={article.seoTitle} description={article.seoDescription} image={article.image} imageAlt={article.imageAlt} rssAlternate>
   <SiteHeader />
   <main class="actualites">
     <article>
@@ -113,6 +113,10 @@ const breadcrumbSchema = {
                 )}
               </>
             ))}
+
+            {article.source && (
+              <p class="actu-source">Source : <a href={article.source.url} target="_blank" rel="noreferrer">{article.source.label}</a></p>
+            )}
 
             <div class="actu-actions">
               {article.actions.map((action) => (
