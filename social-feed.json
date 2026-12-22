@@ -850,6 +850,96 @@
       "imageRole": "illustration",
       "fingerprint": "c75a2bdd64b3dbe3",
       "publishedOn": "2026-12-19"
+    },
+    {
+      "id": "culture:actualite-cuisine-khmere-dossier-unesco",
+      "kind": "culture",
+      "title": "La cuisine khmère prépare son dossier pour l’UNESCO",
+      "url": "https://www.cuisine-du-cambodge.com/actualites/cuisine-khmere-dossier-unesco/",
+      "summary": "Le Cambodge veut faire reconnaître sa cuisine par l’UNESCO. Le ministère de la Culture prépare le dossier. Le Nouvel An khmer est aussi sur la liste.",
+      "facts": [
+        "Le Cambodge veut faire reconnaître sa cuisine par l’UNESCO. Le ministère de la Culture prépare le dossier. Le Nouvel An khmer est aussi sur la liste.",
+        "Le 3 décembre 2026, la ministre de la Culture a annoncé la préparation de deux dossiers pour l’UNESCO : la cuisine khmère et le Nouvel An khmer.",
+        "Le 3 décembre 2026, à l’aéroport international Techo de Phnom Penh, la ministre de la Culture Phoeurng Sackona a annoncé la préparation de dossiers de candidature pour l’UNESCO. Deux sujets sont visés : la cuisine khmère et le Nouvel An khmer. L’annonce tombe au lendemain d’une autre bonne nouvelle pour le pays."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/actualites/amok-unesco-960.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-actualite-cuisine-khmere-dossier-unesco.jpg",
+      "imageRole": "article",
+      "fingerprint": "2f80375e10763382",
+      "publishedOn": "2026-12-03"
+    },
+    {
+      "id": "culture:actualite-riz-cambodgien-exposition-fao-rome",
+      "kind": "culture",
+      "title": "Le riz cambodgien en vedette à Rome",
+      "url": "https://www.cuisine-du-cambodge.com/actualites/riz-cambodgien-exposition-fao-rome/",
+      "summary": "Du 8 au 12 octobre 2026, le riz parfumé du Cambodge était présenté à Rome, à la grande exposition mondiale de la FAO.",
+      "facts": [
+        "Du 8 au 12 octobre 2026, le riz parfumé du Cambodge était présenté à Rome, à la grande exposition mondiale de la FAO.",
+        "À Rome, du 8 au 12 octobre 2026, le Cambodge a présenté son Phka Rumduol à l’exposition mondiale de la FAO, « From Seeds to Foods ».",
+        "Du 8 au 12 octobre 2026, au Circo Massimo de Rome, la FAO a tenu son exposition mondiale « From Seeds to Foods ». Le Cambodge y présentait ses produits. Parmi eux, son riz parfumé, le Phka Rumduol."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/actualites/riz-recolte-960.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-actualite-riz-cambodgien-exposition-fao-rome.jpg",
+      "imageRole": "article",
+      "fingerprint": "5a72fcd52de879e9",
+      "publishedOn": "2026-10-08"
+    },
+    {
+      "id": "culture:actualite-kampot-ville-creative-gastronomie-unesco",
+      "kind": "culture",
+      "title": "Kampot veut devenir Ville créative de gastronomie",
+      "url": "https://www.cuisine-du-cambodge.com/actualites/kampot-ville-creative-gastronomie-unesco/",
+      "summary": "Kampot prépare sa candidature au Réseau des villes créatives de l’UNESCO, dans la catégorie gastronomie. Le dossier a été relu une dernière fois en juin 2026.",
+      "facts": [
+        "Kampot prépare sa candidature au Réseau des villes créatives de l’UNESCO, dans la catégorie gastronomie. Le dossier a été relu une dernière fois en juin 2026.",
+        "Le 24 juin 2026, à Kampot, un atelier a relu et peaufiné le dossier de candidature de la ville au Réseau des villes créatives de l’UNESCO, catégorie gastronomie.",
+        "Le 24 juin 2026, à Kampot, un atelier de travail a relu le dossier de candidature de la ville au Réseau des villes créatives de l’UNESCO. La catégorie visée : la gastronomie. Le dossier partira bientôt vers l’UNESCO."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/actualites/kampot-tri-poivre-960.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-actualite-kampot-ville-creative-gastronomie-unesco.jpg",
+      "imageRole": "article",
+      "fingerprint": "a2fce76214876705",
+      "publishedOn": "2026-06-24"
+    },
+    {
+      "id": "culture:actualite-nouveaux-produits-cambodgiens-proteges",
+      "kind": "culture",
+      "title": "Quatre nouveaux produits cambodgiens protégés par leur origine",
+      "url": "https://www.cuisine-du-cambodge.com/actualites/nouveaux-produits-cambodgiens-proteges/",
+      "summary": "Le crabe de boue de Koh Kong, la noix de cajou de Kampong Thom, la mangue d’Oddar Meanchey et la soie dorée de Phnom Srok rejoignent la liste des produits protégés du Cambodge.",
+      "facts": [
+        "Le crabe de boue de Koh Kong, la noix de cajou de Kampong Thom, la mangue d’Oddar Meanchey et la soie dorée de Phnom Srok rejoignent la liste des produits protégés du Cambodge.",
+        "Le 3 avril 2026, le ministère du Commerce a enregistré quatre nouveaux produits en indication géographique. Le pays en compte désormais douze.",
+        "Le 3 avril 2026, le ministère du Commerce a enregistré quatre nouveaux produits cambodgiens en indication géographique. Trois viennent de la cuisine. Le quatrième est une soie. Le pays compte désormais douze produits protégés."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/actualites/crabe-boue-960.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-actualite-nouveaux-produits-cambodgiens-proteges.jpg",
+      "imageRole": "article",
+      "fingerprint": "afc79a84def3fa50",
+      "publishedOn": "2026-04-03"
+    },
+    {
+      "id": "culture:actualite-la-plantation-trophee-humanitaire",
+      "kind": "culture",
+      "title": "Une ferme de poivre de Kampot primée à Paris",
+      "url": "https://www.cuisine-du-cambodge.com/actualites/la-plantation-trophee-humanitaire/",
+      "summary": "Le 3 mars 2026, à Paris, La Plantation a reçu le Trophée humanitaire des Français de l’étranger. Une récompense pour une ferme de poivre et pour les familles qui travaillent avec elle.",
+      "facts": [
+        "Le 3 mars 2026, à Paris, La Plantation a reçu le Trophée humanitaire des Français de l’étranger. Une récompense pour une ferme de poivre et pour les familles qui travaillent avec elle.",
+        "Le 3 mars 2026, au Quai d’Orsay, Nathalie Chaboche a reçu le Trophée humanitaire pour La Plantation, la ferme de poivre de Kampot fondée en 2013 avec Guy Porré.",
+        "Le 3 mars 2026, à Paris, dans les salons du Quai d’Orsay, Nathalie Chaboche a reçu le Trophée humanitaire des Français de l’étranger. La récompense distingue La Plantation, la ferme de poivre qu’elle a fondée à Kampot avec Guy Porré."
+      ],
+      "sourceReferences": [],
+      "originalImageUrl": "https://www.cuisine-du-cambodge.com/images/actualites/la-plantation-rangs-960.webp",
+      "imageUrl": "https://www.cuisine-du-cambodge.com/social-assets/culture-actualite-la-plantation-trophee-humanitaire.jpg",
+      "imageRole": "article",
+      "fingerprint": "4613066a86c8f47b",
+      "publishedOn": "2026-03-03"
     }
   ]
 }
