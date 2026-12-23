@@ -108,6 +108,20 @@
   .actualites .actu-actions{flex-direction:column}
   .actualites .actu-actions .actu-btn{justify-content:center}
 }
+@media(max-width:640px){
+  /* Photo principale d'article, mobile uniquement : l'attribut height
+     de l'image écrase le ratio 4/5, elle s'affichait en 351x1280 px,
+     plus d'un écran et demi avant le texte. height:auto rend le ratio
+     effectif : 4/3, hauteur plafonnée, point focal haut. La photo
+     reste grande, mais le début de l'article se voit sans défiler
+     un plein écran d'image. */
+  .actualites .actu-article-body>.actu-figure:first-of-type .fig-portrait{
+    height:auto;
+    aspect-ratio:4/3;
+    object-position:center 32%;
+    max-height:55svh;
+  }
+}
 
 /* ============ À LIRE AUSSI ============ */
 .actualites .actu-also-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.6vw,26px);margin-top:30px}
