@@ -105,6 +105,9 @@ const glossarySchema = {
         card.hidden = !show;
         if (show) visible += 1;
       });
+      // Les cartes affichées doivent apparaître immédiatement : motion.ts
+      // neutralise leur animation d'apparition au défilement.
+      document.dispatchEvent(new CustomEvent('cdc:filters-applied', { detail: { elements: cards } }));
       if (status) status.textContent = visible === 0 ? 'Aucun terme trouvé' : `${visible} terme${visible === 1 ? '' : 's'}`;
     };
 
