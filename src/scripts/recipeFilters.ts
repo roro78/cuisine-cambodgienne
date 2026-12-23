@@ -21,6 +21,10 @@ export function initRecipeFilters() {
       if (show) visible += 1;
     });
 
+    // Les cartes affichées doivent apparaître immédiatement : motion.ts
+    // neutralise leur animation d'apparition au défilement.
+    document.dispatchEvent(new CustomEvent('cdc:filters-applied', { detail: { elements: cards } }));
+
     buttons.forEach((button) => {
       const active = button.dataset.recipeFilter === filter;
       button.classList.toggle('is-active', active);

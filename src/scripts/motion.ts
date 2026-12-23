@@ -3,7 +3,41 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/* Après un filtrage (recettes, glossaire, Carnets), les cartes restées
+   affichées doivent être visibles tout de suite, sans attendre le
+   défilement : on neutralise leur tween d'apparition et on efface les
+   styles en ligne qui les gardaient invisibles. Les scripts de filtre
+   émettent « cdc:filters-applied » en passant leurs cartes. */
+const revealTweens = new Map<HTMLElement, gsap.core.Tween>();
+let revealSettleListening = false;
+
+function settleFilteredReveals(elements: HTMLElement[]) {
+  let settled = false;
+  elements.forEach((el) => {
+    if (el.hidden) return;
+    const tween = revealTweens.get(el);
+    if (tween) {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      revealTweens.delete(el);
+    }
+    gsap.set(el, { clearProps: 'opacity,visibility,transform' });
+    settled = true;
+  });
+  if (settled) ScrollTrigger.refresh();
+}
+
+function listenForFilterSettling() {
+  if (revealSettleListening) return;
+  revealSettleListening = true;
+  document.addEventListener('cdc:filters-applied', (event) => {
+    const elements = (event as CustomEvent<{ elements?: HTMLElement[] }>).detail?.elements;
+    if (elements?.length) settleFilteredReveals(elements);
+  });
+}
+
 export function initGlobalMotion() {
+  listenForFilterSettling();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const objects = gsap.utils.toArray<HTMLElement>('[data-motion-object]');
@@ -63,7 +97,7 @@ export function initGlobalMotion() {
             ? { x: distance, y: 0 }
             : { x: 0, y: distance };
 
-      gsap.fromTo(el, { ...from, autoAlpha: 0 }, {
+      const tween = gsap.fromTo(el, { ...from, autoAlpha: 0 }, {
         x: 0,
         y: 0,
         autoAlpha: 1,
@@ -76,6 +110,7 @@ export function initGlobalMotion() {
           toggleActions: 'play none none reverse'
         }
       });
+      revealTweens.set(el, tween);
     });
 
     parallax.forEach((el) => {
