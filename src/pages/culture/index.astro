@@ -217,6 +217,9 @@ const collectionSchema = {
 
     const selectUniverse = (key: string) => {
       for (const item of items) item.hidden = key !== 'all' && item.dataset.carnetsUniverse !== key;
+      // Les cartes affichées doivent apparaître immédiatement : motion.ts
+      // neutralise leur animation d'apparition au défilement.
+      document.dispatchEvent(new CustomEvent('cdc:filters-applied', { detail: { elements: items } }));
       for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.carnetsFilter === key));
       const count = items.filter((item) => !item.hidden).length;
       const current = buttons.find((button) => button.dataset.carnetsFilter === key);
