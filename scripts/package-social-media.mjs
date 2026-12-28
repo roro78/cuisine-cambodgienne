@@ -10,7 +10,7 @@ import {resolve,dirname,join,relative,isAbsolute} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {runInNewContext} from 'node:vm';
 import sharp from 'sharp';
-import {inspectSocialDimensions} from './social-image-layout.mjs';
+import {inspectSocialDimensions,PORTRAIT_DIMENSIONS,SOCIAL_DIMENSIONS} from './social-image-layout.mjs';
 
 const SITE='https://www.cuisine-du-cambodge.com';
 const SOURCE=/^(?:recette|ingredient|culture|atelier|technique):[a-z0-9-]+$/;
@@ -106,10 +106,13 @@ export async function createSocialMediaBundle({publicDir,outputDir,qualified,exc
     ensure(sha(bytes)===rights.sha256,'media_digest_mismatch:'+id);
     const original=await safeRead(base,rights.path.slice(1),MAX_ORIGINAL);
     ensure(sha(original)===rights.originalSha256,'media_original_digest_mismatch:'+id);
-    const image=sharp(bytes,{limitInputPixels:1080*1080,failOn:'error'});
+    const layout=rights.assetLayout ?? 'square';
+    ensure(layout===(selected.source.imageLayout ?? 'square'),'media_layout_mismatch:'+id);
+    const dimensions=layout==='portrait'?PORTRAIT_DIMENSIONS:SOCIAL_DIMENSIONS;
+    const image=sharp(bytes,{limitInputPixels:dimensions.width*dimensions.height,failOn:'error'});
     const meta=await image.metadata();
     ensure(meta.format==='jpeg','media_not_jpeg:'+id);
-    inspectSocialDimensions(meta,id);
+    inspectSocialDimensions(meta,id,layout);
     // Force full pixel decoding; header metadata alone is not enough.
     await image.raw().toBuffer();
     const name=rights.sha256+'.jpg';

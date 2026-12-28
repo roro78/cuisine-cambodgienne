@@ -14,14 +14,16 @@ const node=(name)=>{
 };
 const execute=(name,context)=>runInNewContext(
   '(function(){\n'+node(name).parameters.jsCode+'\n})()',context,{timeout:1500});
-const img='https://www.cuisine-du-cambodge.com/social-assets/recette-amok-trey.jpg';
+const rights=JSON.parse(readFileSync(new URL('../automation/n8n/social-rights-registry.json',import.meta.url))).rights['recette:samla-mchou-yuon'];
+const img='https://www.cuisine-du-cambodge.com/social-assets/recette-samla-mchou-yuon.jpg';
 const source={
- id:'recette:amok-trey',kind:'recette',title:'Recette de démonstration',
- url:'https://www.cuisine-du-cambodge.com/recettes/amok-trey/',
+ id:'recette:samla-mchou-yuon',kind:'recette',title:'Recette de démonstration',
+ url:'https://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon/',
  summary:'Préparation illustrative pour test à blanc',
  facts:['Une étape de préparation test suffisamment longue pour valider les données.'],
  fingerprint:'abcdefabcdefabcd',imageUrl:img,
- originalImageUrl:'https://www.cuisine-du-cambodge.com/images/cuisine/v19-amok-trey-1440.webp'
+ imageLayout:'portrait',imageTemplate:'fiche-recette-v1',recipeCardFingerprint:rights.recipeCardFingerprint,
+ originalImageUrl:'https://www.cuisine-du-cambodge.com'+rights.path
 };
 
 test('one-shot: existing selector takes one eligible source and excludes one without photo',()=>{
@@ -37,7 +39,7 @@ test('one-shot: existing selector takes one eligible source and excludes one wit
  const result=execute('Choisir un contenu original',context);
  assert.equal(result.length,1);
  assert.equal(result[0].json.sourceId,source.id);
- assert.equal(result[0].json.imageUrl,img.replace('.jpg','-v20261126.jpg'));
+ assert.equal(result[0].json.imageUrl,img.replace('.jpg','-'+rights.assetVersion+'.jpg'));
  assert.equal(result[0].json.fingerprint,source.fingerprint);
 });
 

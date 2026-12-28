@@ -41,7 +41,9 @@ test('reuse the real catalogue and daily rights gate; stage every currently qual
   const outputDir=join(dir,'bundle');
   const manifest=await createSocialMediaBundle({publicDir,outputDir,...selected});
   assert.equal(manifest.entries.length,selected.qualified.length);
-  assert.ok(manifest.entries.length>=12);
+  assert.ok(manifest.entries.filter(e=>!e.sourceId.startsWith('recette:')).length>=10);
+  assert.ok(manifest.entries.some(e=>e.sourceId==='recette:samla-mchou-yuon'));
+  assert.ok(manifest.excluded.includes('recette:amok-trey'));
   assert.ok(manifest.excluded.length>0);
   assert.ok(manifest.entries.some(e=>e.sourceId==='culture:kep-marche-crabe-poivre'&&e.approvedImageUrl.endsWith('-v20261127.jpg')));
   for(const entry of manifest.entries){
@@ -64,10 +66,12 @@ test('the actual selector does not trust a forged rights record from the public 
     originalImageUrl:SITE+'/images/cuisine/v19-amok-trey-1440.webp',imageUrl:SITE+'/social-assets/recette-amok-trey.jpg'};
   const forged={...source,id:'recette:future-unqualified',imageUrl:SITE+'/social-assets/recette-future-unqualified.jpg',
     socialRights:{approved:true,sha256:'f'.repeat(64)}};
-  const feed={product:'cuisine-du-cambodge',schemaVersion:1,items:[source,forged]};
+  const feed={product:'cuisine-du-cambodge',schemaVersion:1,items:[source,forged,{...source,id:'ingredient:tamarin',kind:'ingredient',
+    originalImageUrl:SITE+JSON.parse(await readFile(new URL('../automation/n8n/social-rights-registry.json',import.meta.url))).rights['ingredient:tamarin'].path,
+    imageUrl:SITE+'/social-assets/ingredient-tamarin.jpg'}]};
   const result=selectQualifiedMedia(feed,workflow);
   assert.equal(result.qualified.length,1);
-  assert.deepEqual(result.excluded,[forged.id]);
+  assert.deepEqual(result.excluded,[source.id,forged.id]);
   assert.throws(()=>selectQualifiedMedia({...feed,items:[source,source]},workflow),/media_catalogue_id_invalid/);
 });
 
@@ -124,6 +128,8 @@ test('wrong digest, unapproved rights, foreign URL, and changed original fail be
   const f=await future(t);
   const selection=()=>structuredClone(f.qualified);
   for(const [mutate,reason] of [
+    [s=>{s.source.imageLayout='portrait'},/media_layout_mismatch/],
+    [s=>{s.source.socialRights.assetLayout=s.source.imageLayout='portrait'},/social_asset_dimensions_invalid/],
     [s=>{s.source.socialRights.sha256='f'.repeat(64)},/media_digest_mismatch/],
     [s=>{s.source.socialRights.approved=false},/media_rights_invalid/],
     [s=>{s.imageUrl=s.source.imageUrl='https://other.invalid/private.jpg'},/media_url_invalid/],

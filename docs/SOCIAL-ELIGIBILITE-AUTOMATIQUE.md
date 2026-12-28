@@ -97,3 +97,15 @@ Le commentaire doit vraiment contenir le lien de la recette ; ne pas annoncer un
 Le modèle s'applique à toutes les recettes à diffuser à l'avenir, pas aux photos
 éditoriales du site. Les recettes historiques sans données structurées / fiche
 validée restent exclues jusqu'à préparation éditoriale.
+
+### Contrôle des relances avant Resend
+
+Le constructeur de 01 insère le contrôle dans « Préparer envoi stable ».
+Pour une instance déjà équipée des révisions, travailler sur un export privé
+à jour avec `node scripts/guard-social-recipe-mail.mjs live.json candidate.json`.
+La commande prépare un candidat hors ligne sans activer de workflow. Comparer
+le nœud modifié et conserver les autres nœuds de production. Actualiser aussi
+le sélecteur de 01 et le contrôle d’envoi à chaque évolution du registre.
+Ne pas importer le modèle initial à la place du graphe de production.
+Une recette sans fiche du registre ou dont le JPEG versionné, le modèle,
+les quantités ou les empreintes divergent ne peut pas déclencher de validation.

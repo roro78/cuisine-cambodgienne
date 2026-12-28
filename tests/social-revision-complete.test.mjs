@@ -86,3 +86,18 @@ test('a genuine 72-hour expiry rejects while a missing nonce on a fresh form rem
  const expired=execute(w,'Interpréter la décision',{}, {'Préparer le formulaire courant':form})[0].json;assert.equal(expired.decision,'rejected');assert.equal(expired.approvalRevision,'r1');
  form.source._social_validation_delivery.reserved_at=new Date().toISOString();assert.equal(execute(w,'Interpréter la décision',{}, {'Préparer le formulaire courant':form})[0].json.stale,true);
 });
+
+test('validation mail rejects legacy recipe photos and mismatched versions even on resends',()=>{
+ const w=graph(),id='recette:samla-mchou-yuon';
+ const r=JSON.parse(fs.readFileSync(new URL('../automation/n8n/social-rights-registry.json',import.meta.url))).rights[id];
+ const form={id:'27',approval_revision:'r2',imageUrl:'https://www.cuisine-du-cambodge.com/social-assets/recette-samla-mchou-yuon-'+r.assetVersion+'.jpg',
+   source:{id,socialRights:{...r,approved:true},_social_validation_delivery:{reserved_at:'2026-12-28T07:00:00Z'}}};
+ const send=f=>execute(w,'Préparer envoi stable',{}, {'Préparer le formulaire courant':f});
+ assert.ok(JSON.parse(send(form)[0].json.body).text.includes(form.imageUrl));
+ assert.throws(()=>send({...form,imageUrl:form.imageUrl.replace(r.assetVersion,'v20261218')}),/validation_recipe_card_required/);
+ for(const patch of [{path:'/images/cuisine/old.webp'},{sha256:'0'.repeat(64)},{assetLayout:'square'},{recipeCardFingerprint:null}]){
+  const copy=structuredClone(form);
+  Object.assign(copy.source.socialRights,patch);
+  assert.throws(()=>send(copy),/validation_recipe_card_required/);
+ }
+});
