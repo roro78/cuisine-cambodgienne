@@ -39,3 +39,14 @@ test('Kroeung uses a legible product in a mortar only for social, without editin
   assert.doesNotMatch(layout,/sharp\.strategy\.attention/);
   assert.match(layout,/featherMask/);
 });
+
+
+test('explicitly selected portrait retains full artwork and is not converted into a blurred square',async()=>{
+  const source=await sharp({create:{width:1122,height:1402,channels:3,background:'#f7f1e2'}}).png().toBuffer();
+  const output=await (await socialPhotoTransform(sharp(source),{sourceId:'recette:portrait',layout:'portrait'})).jpeg().toBuffer();
+  const info=await sharp(output).metadata();
+  assert.deepEqual([info.width,info.height],[1080,1350]);
+  assert.doesNotThrow(()=>inspectSocialDimensions(info,'recette:portrait','portrait'));
+  assert.throws(()=>inspectSocialDimensions(info,'recette:portrait'),/dimensions_invalid/);
+  await assert.rejects(socialPhotoTransform(sharp(await sharp({create:{width:1600,height:900,channels:3,background:'white'}}).png().toBuffer()),{layout:'portrait'}),/aspect_invalid/);
+});
