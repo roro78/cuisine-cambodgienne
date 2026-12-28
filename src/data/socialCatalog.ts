@@ -2,6 +2,7 @@ import { actualites } from './actualites';
 import { getWorkshopPresentation } from './workshopPresentation';
 import { createHash } from 'node:crypto';
 import { recipes } from './recipes';
+import { RECIPE_CARD_TEMPLATE, verifiedRecipeCard } from './recipeSocialCard';
 import { restoredRecipes } from './restoredRecipes';
 import { ingredientGuides } from './ingredients';
 import { cultureArticles } from './culture';
@@ -22,6 +23,8 @@ export interface SocialSource {
   imageUrl: string | null;
   imageRole: 'article' | 'illustration' | 'none';
   imageLayout?: 'portrait';
+  imageTemplate?: 'fiche-recette-v1';
+  recipeCardFingerprint?: string;
   publishedOn?: string;
   fingerprint: string;
 }
@@ -67,7 +70,9 @@ const create = (
 /** Build-time, editorially grounded catalog. No model-generated facts enter this feed. */
 export function getSocialCatalog(includeNews = false): SocialSource[] {
   const items: SocialSource[] = [
-    ...recipes.map(recipe => create(
+    ...recipes.map(recipe => {
+      const cardFingerprint = verifiedRecipeCard(recipe);
+      const source = create(
       'recette', recipe.slug, recipe.title, `/recettes/${recipe.slug}/`, recipe.intro,
       [
         // Short, contextual facts for social previews; detailed steps stay in the article.
@@ -77,7 +82,14 @@ export function getSocialCatalog(includeNews = false): SocialSource[] {
       recipe.socialImage ?? recipe.image,
       recipe.socialImage ? 'illustration' : 'article', [],
       recipe.socialImage ? recipe.socialImageLayout : undefined
-    )),
+      );
+      if (cardFingerprint) {
+        source.imageTemplate = RECIPE_CARD_TEMPLATE;
+        source.recipeCardFingerprint = cardFingerprint;
+        source.fingerprint = fingerprint({ sourceFingerprint: source.fingerprint, cardFingerprint, template: RECIPE_CARD_TEMPLATE });
+      }
+      return source;
+    }),
     // Restored historical recipes remain discoverable but are not publishable
     // to Instagram/Facebook without a verified actual photo.
     ...restoredRecipes.map(recipe => create(
