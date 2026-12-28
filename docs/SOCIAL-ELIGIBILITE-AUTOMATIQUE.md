@@ -63,3 +63,37 @@ son fichier sous une URL existante. Si le propriétaire choisit un nouveau visue
 Le script de qualification n'écrit pas dans Supabase et ne déclenche pas
 n8n/Resend/Meta. Une image refusée ou en attente de confirmation ne doit pas
 entrer dans le registre actif.
+
+## Toutes les prochaines recettes : fiche illustrée Nems (28/12/2026)
+
+Standard **fiche-recette-v1** : grand titre vert foncé, nom/sous-titre rouge manuscrit,
+fond ivoire, petit drapeau cambodgien et logo officiel horizontal, plat principal
+illustré au centre, ingrédients accompagnés des quantités exactes dans des
+cartouches crème, bandeau vert « Recette complète en commentaire épinglé ».
+Format 1080 × 1350. Varier la composition avec le plat et le nombre d'ingrédients.
+Le commentaire doit vraiment contenir le lien de la recette ; ne pas annoncer un commentaire épinglé sans le mettre en place.
+
+1. `node scripts/prepare-recipe-social-cards.mjs <slug>` produit les ingrédients,
+   portions et l'empreinte de la recette actuelle. Sans slug : tout le stock de
+   recettes structurées. Le script ne génère ni image ni publication.
+2. Composer et contrôler la fiche (ingrédients visibles, quantités, mentions
+   facultatives, orthographe, logo, fidélité culinaire). Ro valide la fiche.
+3. Enregistrer l'original **séparément** sous `/images/social/recettes/<slug>-vN.jpg`,
+   déclarer sa provenance, puis renseigner `socialImage`, `socialImageLayout: 'portrait'`,
+   `socialImageTemplate: 'fiche-recette-v1'` et `socialImageRecipeFingerprint` avec
+   l'empreinte du brief effectivement validé. Ne jamais modifier `recipe.image`.
+4. Qualifier/versionner le JPEG puis synchroniser le registre. Le sélecteur n8n
+   exige désormais à la fois la fiche explicitement validée dans le catalogue,
+   les droits correspondant à cette même fiche portrait et l'empreinte des
+   ingrédients/portions. Un ancien JPEG ou une recette dont les quantités changent
+   reste inéligible, même si sa photographie a déjà été qualifiée. Les autres
+   familles et les posts historiques restent inchangés.
+5. Avant déploiement, constituer un stock de fiches validées ; sans recette
+   admissible, le sélecteur peut utiliser un autre contenu admissible comme auparavant,
+   ou ne produire aucun brouillon si tout le stock est épuisé. Les brouillons
+   précédemment envoyés doivent passer par le mécanisme de révision et être
+   soumis à une nouvelle décision, jamais remplacés en place.
+
+Le modèle s'applique à toutes les recettes à diffuser à l'avenir, pas aux photos
+éditoriales du site. Les recettes historiques sans données structurées / fiche
+validée restent exclues jusqu'à préparation éditoriale.
