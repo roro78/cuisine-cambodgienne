@@ -25,10 +25,29 @@ const samples = [
   sample('technique','pickles-carotte-concombre','v19-bai-sach-chrouk-1440.webp'),
 ];
 
-const take = (items, history=[], news=[]) => call(draft,'Choisir un contenu original',{
-  $:()=>({first:()=>({json:{product:'cuisine-du-cambodge',schemaVersion:1,items,news}})}),
-  $input:{all:()=>history.map(json=>({json}))},
-});
+const historicalRights=read('social-rights-registry.json').rights;
+// In cadence/caption tests use an explicit *synthetic* reviewed card for recipes.
+// The real legacy-photo exclusion and mismatched card cases are tested separately
+// in social-recipe-card-policy.test.mjs. Never mark historical JPEGs as cards in production.
+const take = (items, history=[], news=[]) => {
+  const rights=structuredClone(historicalRights);
+  const withCards=items.map(source=>{
+    const record=rights[source.id];
+    if(source.kind!=='recette'||!record||source.originalImageUrl!==site+(record.catalogPath??record.path))return source;
+    const path='/images/social/recettes/'+source.id.split(':')[1]+'-test.jpg';
+    const recipeCardFingerprint='a'.repeat(64);
+    const {catalogPath,...prior}=record;
+    rights[source.id]={...prior,path,assetLayout:'portrait',assetTemplate:'fiche-recette-v1',recipeCardFingerprint};
+    return {...source,originalImageUrl:site+path,imageLayout:'portrait',imageTemplate:'fiche-recette-v1',recipeCardFingerprint};
+  });
+  const fixture=structuredClone(draft);
+  const selector=get(fixture,'Choisir un contenu original');
+  selector.parameters.jsCode=selector.parameters.jsCode.replace(/const rights = [\s\S]*?;\n\/\/ Angles/, 'const rights = '+JSON.stringify(rights)+';\n// Angles');
+  return call(fixture,'Choisir un contenu original',{
+    $:()=>({first:()=>({json:{product:'cuisine-du-cambodge',schemaVersion:1,items:withCards,news}})}),
+    $input:{all:()=>history.map(json=>({json}))},
+  });
+};
 
 test('daily drafting keeps private rights, credits third-party photos and omits internal production credits',()=>{
   for (const entry of samples) {
@@ -113,7 +132,7 @@ test('retired one-off nodes are absent and a new human approval binds captions, 
   assert.match(get(draft,'Attendre une décision via formulaire').parameters.formDescription,/socialRights\.credit/);
 });
 
-test('all twelve reviewed sources use verified square assets and accept only grounded Ollama selections', async () => {
+test('all twelve historical square assets remain intact; fixture selections accept only grounded Ollama options', async () => {
   const {build}=await import('esbuild');
   const {default:sharp}=await import('sharp');
   const {createHash}=await import('node:crypto');
@@ -149,7 +168,7 @@ test('all twelve reviewed sources use verified square assets and accept only gro
     assert.deepEqual([metadata.format,metadata.width,metadata.height],['jpeg',1080,1080]);
     assert.equal(Boolean(metadata.xmp?.includes('trainedAlgorithmicMedia')),rights.generated);
     assert.equal(sha(bytes),rights.sha256);
-    assert.equal(sha(readFileSync(new URL('../public'+rights.path,import.meta.url))),rights.originalSha256);
+    assert.equal(sha(readFileSync(new URL('../public'+historicalRights[source.id].path,import.meta.url))),rights.originalSha256);
     for (const top of [0,1064]) {
       const strip=await sharp(bytes).extract({left:0,top,width:1080,height:16}).png().toBuffer();
       const {channels}=await sharp(strip).stats();
@@ -293,3 +312,4 @@ test('stock update preserves live-only rights and other nodes, rejects conflicts
   selector(live).jsCode=code.replace('v19-amok-trey','different');
   assert.throws(()=>prepareStock(live),/rights conflict/);
 });
+
