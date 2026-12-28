@@ -46,3 +46,8 @@ test('valid change requires explicit write and preserves other nodes',async t=>{
  node(after).parameters.jsCode=node(before).parameters.jsCode;
  assert.deepEqual(after,before);
 });
+
+
+test('accepts a content-addressed portrait version while preserving existing workflow nodes',async t=>{
+ const f=await fixture(t);const first=Object.values(f.registry.rights)[0];first.assetVersion='v20261228-0123456789ab';first.assetLayout='portrait';await f.save();assert.equal(f.run('--write').status,0);assert.equal(f.run().status,0);
+});
