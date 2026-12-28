@@ -18,6 +18,9 @@ for(const [id,r] of entries){
  check(typeof r.path==='string','missing_path:'+id);
  check(r.assetVersion===undefined||/^v[0-9]{8}(?:-[a-f0-9]{12})?$/.test(r.assetVersion),'invalid_version:'+id);
  check(r.assetLayout===undefined||r.assetLayout==='portrait','invalid_layout:'+id);
+ if(r.assetTemplate!==undefined||r.recipeCardFingerprint!==undefined) {
+  check(id.startsWith('recette:')&&r.assetLayout==='portrait'&&r.assetTemplate==='fiche-recette-v1'&&/^[a-f0-9]{64}$/.test(r.recipeCardFingerprint??'')&&/^\/images\/social\/recettes\//.test(r.path),'invalid_recipe_card:'+id);
+ }
 }
 check(nodes.length===1,'invalid_selector');
 const code=nodes[0].parameters.jsCode;
