@@ -50,6 +50,9 @@ export interface Recipe {
   glossarySlugs?: string[];
   tags: string[];
   image?: string;
+  /** Optional separately approved social artwork; never changes the recipe hero. */
+  socialImage?: string;
+  socialImageLayout?: 'portrait';
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
@@ -1066,3 +1069,4 @@ export function ingredientText(ingredient: RecipeIngredient) {
   const prefix = [ingredient.quantity, ingredient.unit].filter(Boolean).join(' ');
   return [prefix, ingredient.name, ingredient.note].filter(Boolean).join(' ');
 }
+
