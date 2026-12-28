@@ -949,6 +949,10 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'samla-mchou-yuon',
+    socialImage: '/images/social/recettes/samla-mchou-yuon-fiche-v1.jpg',
+    socialImageLayout: 'portrait',
+    socialImageTemplate: 'fiche-recette-v1',
+    socialImageRecipeFingerprint: 'e5e76f54eb599090fb818a6e80ed5b8905c357ce74e10883c62b8d3f64dc724b',
     title: 'Samla M’Chou Yuon : soupe acidulée au poisson, à la tomate et à l’ananas',
     intro: 'Une soupe acidulée qui associe poisson, tamarin, tomate, ananas et herbes fraîches. Son ancien nom apparaît encore dans des publications qui renvoyaient vers Cuisine du Cambodge.',
     description: 'Préparer Samla M’Chou Yuon, une soupe cambodgienne acidulée au poisson, tamarin, tomate et ananas, avec des repères clairs de cuisson.',

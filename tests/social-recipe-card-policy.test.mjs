@@ -9,7 +9,10 @@ const workflow=JSON.parse(readFileSync(new URL('automation/n8n/01-drafts-email-a
 const code=workflow.nodes.find(n=>n.name==='Choisir un contenu original').parameters.jsCode;
 const registry=JSON.parse(readFileSync(new URL('automation/n8n/social-rights-registry.json',root))).rights;
 const site='https://www.cuisine-du-cambodge.com',id='recette:samla-mchou-yuon';
-const recipe=recipes.find(r=>r.slug==='samla-mchou-yuon'), old=registry[id];
+const recipe=recipes.find(r=>r.slug==='samla-mchou-yuon');
+const {assetTemplate,assetLayout,recipeCardFingerprint:priorCardFingerprint,...priorRecord}=registry[id];
+const old={...priorRecord,path:recipe.image,assetVersion:'v20261218'};
+const legacyRegistry={...registry,[id]:old};
 const cardPath='/images/social/recettes/samla-mchou-yuon-v1.jpg';
 const digest=recipeCardFingerprint(recipe);
 const cardRecipe={...recipe,socialImage:cardPath,socialImageLayout:'portrait',socialImageTemplate:'fiche-recette-v1',socialImageRecipeFingerprint:digest};
@@ -17,7 +20,7 @@ const source=(key,path)=>({id:key,kind:key.split(':')[0],title:'Cuisine cambodgi
 const card={...source(id,cardPath),imageLayout:'portrait',imageTemplate:'fiche-recette-v1',recipeCardFingerprint:digest};
 const cardRights={...old,path:cardPath,assetLayout:'portrait',assetTemplate:'fiche-recette-v1',recipeCardFingerprint:digest};
 const replaceRights=rights=>code.replace(/const rights = [\s\S]*?;\n\/\/ Angles/, 'const rights = '+JSON.stringify(rights)+';\n// Angles');
-const select=(items,rights=registry,history=[])=>runInNewContext('(function(){'+replaceRights(rights)+'})()',{$:()=>({first:()=>({json:{product:'cuisine-du-cambodge',schemaVersion:1,items}})}),$input:{all:()=>history.map(json=>({json}))}});
+const select=(items,rights=legacyRegistry,history=[])=>runInNewContext('(function(){'+replaceRights(rights)+'})()',{$:()=>({first:()=>({json:{product:'cuisine-du-cambodge',schemaVersion:1,items}})}),$input:{all:()=>history.map(json=>({json}))}});
 test('verified card uses separate approved artwork and exact ingredients, never article image',()=>{
  assert.equal(verifiedRecipeCard(cardRecipe),digest);
  assert.equal(verifiedRecipeCard({...cardRecipe,socialImage:recipe.image}),undefined);
