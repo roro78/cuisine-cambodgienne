@@ -53,6 +53,9 @@ export interface Recipe {
   /** Optional separately approved social artwork; never changes the recipe hero. */
   socialImage?: string;
   socialImageLayout?: 'portrait';
+  /** Recorded only after the Nems-style recipe card is visually approved against current quantities. */
+  socialImageTemplate?: 'fiche-recette-v1';
+  socialImageRecipeFingerprint?: string;
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
