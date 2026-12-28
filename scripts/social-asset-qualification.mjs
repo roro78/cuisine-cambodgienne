@@ -29,6 +29,12 @@ export async function planSocialQualification({items, registry, provenance, asse
       const imagePath = safePath(u.pathname);
       const layout = item.imageLayout ?? 'square';
       if (!['square','portrait'].includes(layout)) throw Error('invalid_image_layout');
+      const isRecipeCard = item.id.startsWith('recette:') && layout === 'portrait' &&
+        item.imageTemplate === 'fiche-recette-v1' && /^[a-f0-9]{64}$/.test(item.recipeCardFingerprint ?? '') &&
+        /^\/images\/social\/recettes\//.test(imagePath);
+      if (item.id.startsWith('recette:') && layout === 'portrait' && !isRecipeCard) {
+        report.manual.push(`${item.id} — fiche recette non validée ou ingrédients modifiés`); continue;
+      }
       const stem = item.id.replace(':','-');
       const existingVersion = existing?.assetVersion ?? DEFAULT_ASSET_VERSION;
       if (existing) {
@@ -43,7 +49,8 @@ export async function planSocialQualification({items, registry, provenance, asse
       const originalSha256 = digest(originalBytes);
       const unchanged = existing && (existing.catalogPath ?? existing.path) === imagePath &&
         existing.path === activePath && existing.originalSha256 === originalSha256 &&
-        (existing.assetLayout ?? 'square') === layout;
+        (existing.assetLayout ?? 'square') === layout &&
+        (!isRecipeCard || (existing.assetTemplate === item.imageTemplate && existing.recipeCardFingerprint === item.recipeCardFingerprint));
       if (unchanged) { report.alreadyQualified.push(item.id); continue; }
       if (provenance.images[activePath]?.generated !== true) {
         const message = `${item.id} — ${activePath}: provenance IA non déclarée; qualification manuelle requise`;
@@ -65,6 +72,7 @@ export async function planSocialQualification({items, registry, provenance, asse
         ...(activePath !== imagePath ? { catalogPath: imagePath } : {}),
         assetVersion: version,
         ...(layout !== 'square' ? { assetLayout: layout } : {}),
+        ...(isRecipeCard ? { assetTemplate: item.imageTemplate, recipeCardFingerprint: item.recipeCardFingerprint } : {}),
         sha256, generated: true, author:'Cuisine du Cambodge', license:'Création éditoriale interne',
         original: ORIGIN + activePath, adaptation,
         credit:`Illustration créée avec l’IA pour Cuisine du Cambodge. ${adaptation}. Provenance : ${ORIGIN}/credits-photos/#illustrations-ia`,
