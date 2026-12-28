@@ -190,6 +190,8 @@ jobs:
             tests/workflow-01-full-path-simulation.test.mjs \
             tests/reconcile-kroeung-meta-readonly.test.mjs \
             tests/social-image-contract.test.mjs \
+            tests/social-asset-qualification.test.mjs \
+            tests/social-rights-registry.test.mjs \
             tests/carnets-social-photo-diversity.test.mjs
 
       - name: Enable ffprobe for real MP3 integrity checks
@@ -609,3 +611,4 @@ jobs:
       - run: node --test tests/social-subject-postgres.test.mjs
         env:
           SOCIAL_TEST_DATABASE_URL: postgresql://postgres:test_only@localhost:5432/social_subject_test
+
