@@ -21,6 +21,7 @@ export interface SocialSource {
   originalImageUrl: string | null;
   imageUrl: string | null;
   imageRole: 'article' | 'illustration' | 'none';
+  imageLayout?: 'portrait';
   publishedOn?: string;
   fingerprint: string;
 }
@@ -40,7 +41,8 @@ const create = (
   facts: string[],
   sourceImage: string | undefined,
   imageRole: SocialSource['imageRole'] = 'article',
-  sourceReferences: string[] = []
+  sourceReferences: string[] = [],
+  imageLayout?: 'portrait'
 ): SocialSource => {
   const image = sourceImage?.startsWith('/images/') ? sourceImage : null;
   const safeFacts = compact([summary, ...facts], 9);
@@ -55,9 +57,10 @@ const create = (
     originalImageUrl: image ? full(image) : null,
     imageUrl: image ? full(`/social-assets/${kind}-${slug}.jpg`) : null,
     imageRole: image ? imageRole : 'none',
+    ...(image && imageLayout ? { imageLayout } : {}),
     fingerprint: ''
   };
-  source.fingerprint = fingerprint({ title, summary, facts: safeFacts, image, sourceReferences });
+  source.fingerprint = fingerprint({ title, summary, facts: safeFacts, image, sourceReferences, ...(imageLayout ? { imageLayout } : {}) });
   return source;
 };
 
@@ -71,7 +74,9 @@ export function getSocialCatalog(includeNews = false): SocialSource[] {
         recipe.description, recipe.context,
         ...(recipe.keyPoints ?? []).slice(0, 2)
       ],
-      recipe.image
+      recipe.socialImage ?? recipe.image,
+      recipe.socialImage ? 'illustration' : 'article', [],
+      recipe.socialImage ? recipe.socialImageLayout : undefined
     )),
     // Restored historical recipes remain discoverable but are not publishable
     // to Instagram/Facebook without a verified actual photo.
@@ -145,3 +150,4 @@ export function getSocialCatalog(includeNews = false): SocialSource[] {
   if (ids.length !== new Set(ids).size) throw new Error('social_catalog_duplicate_ids');
   return items;
 }
+
