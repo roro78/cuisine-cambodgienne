@@ -191,6 +191,7 @@ jobs:
             tests/reconcile-kroeung-meta-readonly.test.mjs \
             tests/social-image-contract.test.mjs \
             tests/social-asset-qualification.test.mjs \
+            tests/social-recipe-card-policy.test.mjs \
             tests/social-rights-registry.test.mjs \
             tests/carnets-social-photo-diversity.test.mjs
 
