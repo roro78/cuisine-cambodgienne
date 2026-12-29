@@ -167,7 +167,7 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'kroeung-jaune',
-    socialImage: '/images/social/recettes/kroeung-jaune-fiche-v1.jpg',
+    socialImage: '/images/social/recettes/kroeung-jaune-fiche-v2.jpg',
     socialImageLayout: 'portrait',
     socialImageTemplate: 'fiche-recette-v1',
     socialImageRecipeFingerprint: 'e8c72e9e6efd982efad96711993c1250c99efeb986d5849b940443b60a2b6407',
@@ -261,7 +261,7 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'kuy-teav',
-    socialImage: '/images/social/recettes/kuy-teav-fiche-v1.jpg',
+    socialImage: '/images/social/recettes/kuy-teav-fiche-v2.jpg',
     socialImageLayout: 'portrait',
     socialImageTemplate: 'fiche-recette-v1',
     socialImageRecipeFingerprint: '25daf4804b2d21e760991d09258a9f3708dd9c2f3e0de0b5e587c6684322977e',
@@ -437,7 +437,7 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'prahok-ktis',
-    socialImage: '/images/social/recettes/prahok-ktis-fiche-v1.jpg',
+    socialImage: '/images/social/recettes/prahok-ktis-fiche-v2.jpg',
     socialImageLayout: 'portrait',
     socialImageTemplate: 'fiche-recette-v1',
     socialImageRecipeFingerprint: '31ccaa42c926e07d61288267149cf635edc0230f397b7e7604a876dd4637e5d7',
@@ -485,7 +485,7 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'chek-ktis',
-    socialImage: '/images/social/recettes/chek-ktis-fiche-v1.jpg',
+    socialImage: '/images/social/recettes/chek-ktis-fiche-v2.jpg',
     socialImageLayout: 'portrait',
     socialImageTemplate: 'fiche-recette-v1',
     socialImageRecipeFingerprint: '1287c32b94c87c452249b74d31d282f946a16cfa784d6b49fb753df2fb464892',
@@ -530,7 +530,7 @@ export const recipes: Recipe[] = [
 
   {
     slug: 'samlor-kako',
-    socialImage: '/images/social/recettes/samlor-kako-fiche-v1.jpg',
+    socialImage: '/images/social/recettes/samlor-kako-fiche-v2.jpg',
     socialImageLayout: 'portrait',
     socialImageTemplate: 'fiche-recette-v1',
     socialImageRecipeFingerprint: '1d459ffbe14be8396c3eb7c819c642315cd521e1e5037ce3acbbd9997cf0aafa',
@@ -585,7 +585,7 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'cha-kroeung',
-    socialImage: '/images/social/recettes/cha-kroeung-fiche-v1.jpg',
+    socialImage: '/images/social/recettes/cha-kroeung-fiche-v2.jpg',
     socialImageLayout: 'portrait',
     socialImageTemplate: 'fiche-recette-v1',
     socialImageRecipeFingerprint: '9c6ff62d96dcbe81b232ae6fd60610463f9274d0cae5c8d8ee6f5735fd6e1330',
@@ -1039,7 +1039,7 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'crevettes-ciboulette-poivre-vert',
-    socialImage: '/images/social/recettes/crevettes-ciboulette-poivre-vert-fiche-v1.png',
+    socialImage: '/images/social/recettes/crevettes-ciboulette-poivre-vert-fiche-v2.jpg',
     socialImageLayout: 'portrait',
     socialImageTemplate: 'fiche-recette-v1',
     socialImageRecipeFingerprint: '10ffb5807571ad9036b89af7710c4d45753124b199449828ffc50fb43b630f68',

@@ -1,51 +1,51 @@
 {
   "version": 1,
-  "policy": "Légendes gourmandes relues ; commentaire Facebook distinct avec URL canonique. Publication seulement après validation humaine et création effective du post. Épinglage à vérifier, jamais prétendu sans confirmation.",
+  "policy": "Légendes gourmandes relues ; premier commentaire Facebook distinct avec URL canonique. Publication seulement après validation humaine et création effective du post. Aucun épinglage promis.",
   "recipes": {
     "recette:crevettes-ciboulette-poivre-vert": {
-      "fingerprint": "9766803574190849",
+      "fingerprint": "48d7250494c3e22a",
       "facebookCaption": "Des crevettes bien saisies, du poivre vert frais et de la ciboulette khmère : un sauté parfumé qui se prépare en quelques minutes. À servir bien chaud !",
       "instagramCaption": "Des crevettes bien saisies, du poivre vert frais et de la ciboulette khmère : un sauté parfumé qui se prépare en quelques minutes. À servir bien chaud !",
       "facebookComment": "Vous aimez le poivre vert en grappes ? Essayez cette recette de crevettes, rapide et pleine de parfum. Découvrez les quantités et tous les gestes ici : https://www.cuisine-du-cambodge.com/recettes/crevettes-ciboulette-poivre-vert/",
       "commentSha256": "3fdf06f0b143569a5e3a574ecefa336633a78d5ed387bb587e1c134cdef0a11d"
     },
     "recette:kuy-teav": {
-      "fingerprint": "86b181acc491500f",
+      "fingerprint": "acb4e0f1814de59c",
       "facebookCaption": "Un bol de bouillon chaud, des nouilles de riz et des herbes fraîches à ajouter selon ses envies. Le citron vert apporte la touche finale à ce grand classique cambodgien.",
       "instagramCaption": "Un bol de bouillon chaud, des nouilles de riz et des herbes fraîches à ajouter selon ses envies. Le citron vert apporte la touche finale à ce grand classique cambodgien.",
       "facebookComment": "Et vous, comment aimez-vous garnir votre Kuy Teav ? Retrouvez la recette complète pour composer votre bol à la maison : https://www.cuisine-du-cambodge.com/recettes/kuy-teav/",
       "commentSha256": "fef47bfce6a5cf5383b189e914901c5b5db5be36acb81576e396f95a0bd5fb16"
     },
     "recette:chek-ktis": {
-      "fingerprint": "5e86f29fa9693d1d",
+      "fingerprint": "bf8d49ed204ec2a5",
       "facebookCaption": "Des bananes fondantes dans un lait de coco crémeux, juste assez de sucre et une pointe de sel. Le Chek Ktis est un dessert cambodgien tout en douceur, à déguster tiède.",
       "instagramCaption": "Des bananes fondantes dans un lait de coco crémeux, juste assez de sucre et une pointe de sel. Le Chek Ktis est un dessert cambodgien tout en douceur, à déguster tiède.",
       "facebookComment": "Vous le serviriez tiède pour le goûter ou en dessert ? Découvrez la recette du Chek Ktis et le secret d’une cuisson douce : https://www.cuisine-du-cambodge.com/recettes/chek-ktis/",
       "commentSha256": "b3d4c64e507299c408f6595dd03f73cb523e89d32d469c624f0dafdee1895609"
     },
     "recette:cha-kroeung": {
-      "fingerprint": "e41382ddee773141",
+      "fingerprint": "2addec7a18d557f4",
       "facebookCaption": "Le parfum de la citronnelle, du galanga et du curcuma dans un sauté de poulet aux haricots croquants. Quelques minutes dans une poêle bien chaude suffisent à révéler les aromates.",
       "instagramCaption": "Le parfum de la citronnelle, du galanga et du curcuma dans un sauté de poulet aux haricots croquants. Quelques minutes dans une poêle bien chaude suffisent à révéler les aromates.",
       "facebookComment": "Envie de retrouver ces parfums dans votre cuisine ? Retrouvez les ingrédients et les étapes du Cha Kroeung : https://www.cuisine-du-cambodge.com/recettes/cha-kroeung/",
       "commentSha256": "c109e4dadf4ea82c2f71d42b7b1fc7b70c69369474b7b0f55c1648244f261522"
     },
     "recette:prahok-ktis": {
-      "fingerprint": "2c61abfeab5b5d9b",
+      "fingerprint": "f6f48b6a2228c9d5",
       "facebookCaption": "Le caractère du prahok, la douceur du lait de coco et la fraîcheur des crudités : une préparation onctueuse et parfumée à partager autour de la table.",
       "instagramCaption": "Le caractère du prahok, la douceur du lait de coco et la fraîcheur des crudités : une préparation onctueuse et parfumée à partager autour de la table.",
       "facebookComment": "Concombre, chou ou haricots longs : avec quoi aimez-vous déguster le Prahok Ktis ? Voici la recette pour le préparer à la maison : https://www.cuisine-du-cambodge.com/recettes/prahok-ktis/",
       "commentSha256": "3c4c85f50b73b491cec7f7b0e36da45f4bd5c9d0bf914aefcca6cf904befbafe"
     },
     "recette:samlor-kako": {
-      "fingerprint": "fc7f2c44439e6ad3",
+      "fingerprint": "ac4b9f00fa995e12",
       "facebookCaption": "Poisson, légumes, kroeung et riz grillé se retrouvent dans le Samlor Kako, une soupe généreuse où le bouillon prend délicatement de la tenue en mijotant.",
       "instagramCaption": "Poisson, légumes, kroeung et riz grillé se retrouvent dans le Samlor Kako, une soupe généreuse où le bouillon prend délicatement de la tenue en mijotant.",
       "facebookComment": "Quels légumes mettriez-vous dans votre Samlor Kako ? Découvrez notre version et ses étapes de cuisson : https://www.cuisine-du-cambodge.com/recettes/samlor-kako/",
       "commentSha256": "8cc929c60ac9147fef72b9e9d8ae68645e1a6bad55ec444c6b635ed65a516157"
     },
     "recette:kroeung-jaune": {
-      "fingerprint": "0212b3311bf8ba31",
+      "fingerprint": "c3f5cc2254205b79",
       "facebookCaption": "Citronnelle, galanga, curcuma et combava : le kroeung jaune libère ses parfums au fil du travail au mortier. Une pâte aromatique au cœur de nombreuses préparations khmères.",
       "instagramCaption": "Citronnelle, galanga, curcuma et combava : le kroeung jaune libère ses parfums au fil du travail au mortier. Une pâte aromatique au cœur de nombreuses préparations khmères.",
       "facebookComment": "Vous avez déjà préparé votre kroeung maison ? Découvrez les proportions et les gestes du mortier : https://www.cuisine-du-cambodge.com/recettes/kroeung-jaune/",
