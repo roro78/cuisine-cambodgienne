@@ -16,7 +16,11 @@ for(const [id,r] of entries){
  check(/^https:\/\//.test(r.original),'invalid_original:'+id);
  for(const p of [r.path,r.catalogPath].filter(v=>v!==undefined))check(/^\/images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(webp|jpg|jpeg|png)$/i.test(p),'invalid_path:'+id);
  check(typeof r.path==='string','missing_path:'+id);
- check(r.assetVersion===undefined||/^v[0-9]{8}$/.test(r.assetVersion),'invalid_version:'+id);
+ check(r.assetVersion===undefined||/^v[0-9]{8}(?:-[a-f0-9]{12})?$/.test(r.assetVersion),'invalid_version:'+id);
+ check(r.assetLayout===undefined||r.assetLayout==='portrait','invalid_layout:'+id);
+ if(r.assetTemplate!==undefined||r.recipeCardFingerprint!==undefined) {
+  check(id.startsWith('recette:')&&r.assetLayout==='portrait'&&r.assetTemplate==='fiche-recette-v1'&&/^[a-f0-9]{64}$/.test(r.recipeCardFingerprint??'')&&/^\/images\/social\/recettes\//.test(r.path),'invalid_recipe_card:'+id);
+ }
 }
 check(nodes.length===1,'invalid_selector');
 const code=nodes[0].parameters.jsCode;
@@ -29,3 +33,4 @@ else if(process.argv.length===3&&process.argv[2]==='--write'){
  if(next!==code){const before=JSON.stringify(code),after=JSON.stringify(next);check(original.split(before).length===2,'selector_serialization_mismatch');await writeFile(target,original.replace(before,()=>after));}
  console.log('SOCIAL_RIGHTS_REGISTRY_SYNCED',entries.length);
 }else throw Error('usage: node scripts/sync-social-rights-registry.mjs [--write]');
+

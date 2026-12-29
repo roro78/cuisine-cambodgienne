@@ -50,6 +50,12 @@ export interface Recipe {
   glossarySlugs?: string[];
   tags: string[];
   image?: string;
+  /** Optional separately approved social artwork; never changes the recipe hero. */
+  socialImage?: string;
+  socialImageLayout?: 'portrait';
+  /** Recorded only after the Nems-style recipe card is visually approved against current quantities. */
+  socialImageTemplate?: 'fiche-recette-v1';
+  socialImageRecipeFingerprint?: string;
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
@@ -943,6 +949,10 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'samla-mchou-yuon',
+    socialImage: '/images/social/recettes/samla-mchou-yuon-fiche-v1.jpg',
+    socialImageLayout: 'portrait',
+    socialImageTemplate: 'fiche-recette-v1',
+    socialImageRecipeFingerprint: 'e5e76f54eb599090fb818a6e80ed5b8905c357ce74e10883c62b8d3f64dc724b',
     title: 'Samla M’Chou Yuon : soupe acidulée au poisson, à la tomate et à l’ananas',
     intro: 'Une soupe acidulée qui associe poisson, tamarin, tomate, ananas et herbes fraîches. Son ancien nom apparaît encore dans des publications qui renvoyaient vers Cuisine du Cambodge.',
     description: 'Préparer Samla M’Chou Yuon, une soupe cambodgienne acidulée au poisson, tamarin, tomate et ananas, avec des repères clairs de cuisson.',
@@ -1066,3 +1076,4 @@ export function ingredientText(ingredient: RecipeIngredient) {
   const prefix = [ingredient.quantity, ingredient.unit].filter(Boolean).join(' ');
   return [prefix, ingredient.name, ingredient.note].filter(Boolean).join(' ');
 }
+

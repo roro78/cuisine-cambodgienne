@@ -191,16 +191,19 @@
       "originalSha256": "e3e56a9f240488441a839dd9f0d563d63cb8e2c789e6b700df0850f27c934896"
     },
     "recette:samla-mchou-yuon": {
-      "path": "/images/cuisine/v21-samla-mchou-yuon-1440.webp",
-      "assetVersion": "v20261218",
-      "sha256": "ba7094c6158765d3414dafe31478a5b59bb15aa5381335004cf18f5da1e55352",
+      "path": "/images/social/recettes/samla-mchou-yuon-fiche-v1.jpg",
+      "assetVersion": "v20261228-eda91ec5f759",
+      "assetLayout": "portrait",
+      "assetTemplate": "fiche-recette-v1",
+      "recipeCardFingerprint": "e5e76f54eb599090fb818a6e80ed5b8905c357ce74e10883c62b8d3f64dc724b",
+      "sha256": "eda91ec5f759f17468d6b1c4db22d6ad747db358fd6905bec55012514f09e2b2",
+      "originalSha256": "9c259e0844ad5f35f327da81264eb98e08e821f6dca7a8e54167b7a262d493a1",
       "generated": true,
       "author": "Cuisine du Cambodge",
       "license": "Création éditoriale interne",
-      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v21-samla-mchou-yuon-1440.webp",
-      "adaptation": "Recadrage social 1080 × 1080",
-      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
-      "originalSha256": "89ce2b86237a928000a9cf61acb2e32df6f365366b6e8c1d0d32c360d5c363e8"
+      "original": "https://www.cuisine-du-cambodge.com/images/social/recettes/samla-mchou-yuon-fiche-v1.jpg",
+      "adaptation": "Visuel éditorial portrait 1080 × 1350",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Visuel éditorial portrait 1080 × 1350. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia"
     },
     "atelier:atelier-pratique-amok-trey": {
       "path": "/images/cuisine/v19-amok-trey-1440.webp",

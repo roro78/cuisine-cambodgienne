@@ -1,4 +1,5 @@
 /** Complete shared 01 graph. Offline builder: no API, mail or DB writes. */
+import {guardRecipeMail} from './guard-social-recipe-mail.mjs';
 import fs from 'node:fs';import assert from 'node:assert/strict';
 import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
 import {prepareRevisionDispatch} from './prepare-social-revision-dispatch.mjs';
@@ -121,7 +122,7 @@ try{const parameters=(()=>{${contract}\nreturn revisionParameters(prepareSocialR
  w.connections[mail.name]={main:[[edge(classify.name)],[edge(classify.name)]]};connect(classify.name,sent.name);
  w.connections[sent.name]={main:[[edge(ack.name)],[edge(retry.name)]]};w.connections[retry.name]={main:[[edge(authorizeRetry.name)],[edge(pending.name)]]};connect(authorizeRetry.name,pause.name);connect(pause.name,attempt.name);connect(ack.name,toForm.name);w.connections[toForm.name]={main:[[edge('Attendre une décision via formulaire')],[]]};connect(pending.name,stop.name);
  const oldIds=new Set(original.nodes.map(n=>n.id));let layout=0;for(const n of w.nodes)if(!oldIds.has(n.id)){n.position=[3400+(layout%4)*300,500+Math.floor(layout/4)*220];layout++;}
- return w;
+ return guardRecipeMail(w);
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const [input,output,qualifiedAlternatives]=process.argv.slice(2);

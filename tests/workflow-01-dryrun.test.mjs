@@ -22,18 +22,22 @@ const evaluateIfLeftValue = (expression, id) => {
   assert.ok(expression.startsWith('={{') && expression.endsWith('}}'));
   return vm.runInNewContext(expression.slice(3, -2), { $json: { id } });
 };
+const card = load('social-rights-registry.json').rights['recette:samla-mchou-yuon'];
 const source = Object.freeze({
-  id: 'recette:amok-trey', fingerprint: '0123456789abcdef', kind: 'recette',
-  title: 'Amok', summary: 'Cuisine du Cambodge',
-  facts: ['Le poisson cuit doucement à la vapeur avec du lait de coco et un kroeung parfumé.', 'Le poisson doit être entièrement cuit, tandis que la préparation garde une texture souple.'],
-  url: 'https://www.cuisine-du-cambodge.com/recettes/amok',
-  originalImageUrl: 'https://www.cuisine-du-cambodge.com/images/cuisine/v19-amok-trey-1440.webp',
-  imageUrl: 'https://www.cuisine-du-cambodge.com/social-assets/recette-amok-trey.jpg',
+  imageLayout:'portrait', imageTemplate:'fiche-recette-v1', recipeCardFingerprint:card.recipeCardFingerprint,
+  id: 'recette:samla-mchou-yuon', fingerprint: '0123456789abcdef', kind: 'recette',
+  title: 'Samla M’Chou Yuon', summary: 'Cuisine du Cambodge',
+  facts: ['Le poisson est saisi avant de poursuivre sa cuisson dans un bouillon au tamarin.', 'Le poisson doit être entièrement cuit, tandis que la préparation garde une texture souple.'],
+  url: 'https://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon',
+  originalImageUrl: 'https://www.cuisine-du-cambodge.com' + card.path,
+  imageUrl: 'https://www.cuisine-du-cambodge.com/social-assets/recette-samla-mchou-yuon.jpg',
 });
 const sourceOld = Object.freeze({
-  ...source, id: 'recette:bai-sach-chrouk', fingerprint: 'abcdef0123456789',
-  originalImageUrl: 'https://www.cuisine-du-cambodge.com/images/cuisine/v19-bai-sach-chrouk-1440.webp',
-  imageUrl: 'https://www.cuisine-du-cambodge.com/social-assets/recette-bai-sach-chrouk.jpg',
+  id:'ingredient:tamarin',kind:'ingredient',fingerprint:'abcdef0123456789',title:'Tamarin',
+  facts:['Le tamarin apporte une note acidulée à la soupe de poisson.'],
+  url:'https://www.cuisine-du-cambodge.com/ingredients/tamarin/',
+  originalImageUrl:'https://www.cuisine-du-cambodge.com/images/cuisine/tamarind-1600.webp',
+  imageUrl:'https://www.cuisine-du-cambodge.com/social-assets/ingredient-tamarin.jpg',
 });
 const catalog = sources => ({
   'Lire le catalogue du site': { first: () => ({ json: {
@@ -62,7 +66,7 @@ test('real selector preserves catalog metadata, social images, and new-source pr
   assert.equal(out.length, 1);
   assert.equal(out[0].json.sourceId, source.id);
   assert.equal(out[0].json.fingerprint, source.fingerprint);
-  assert.equal(out[0].json.imageUrl, source.imageUrl.replace('.jpg', '-v20261126.jpg'));
+  assert.equal(out[0].json.imageUrl, source.imageUrl.replace('.jpg', '-'+card.assetVersion+'.jpg'));
   assert.equal(out[0].json.source.url, source.url);
   assert.match(out[0].json.scheduledDate, /^\d{4}-\d{2}-\d{2}$/);
 });
@@ -103,16 +107,16 @@ test('unreviewed catalogue revisions fall back without transmitting model prose'
 test('validator accepts only canonical Cuisine URLs without relying on a URL global', () => {
   assert.equal(vm.runInNewContext('typeof URL', {}), 'undefined');
   const out = validate(modelResponse({}))[0].json;
-  assert.match(out.facebookCaption, /https:\/\/www\.cuisine-du-cambodge\.com\/recettes\/amok/);
+  assert.match(out.facebookCaption, /https:\/\/www\.cuisine-du-cambodge\.com\/recettes\/samla-mchou-yuon/);
   for (const invalidUrl of [
     undefined,
     null,
-    '/recettes/amok/',
-    'http://www.cuisine-du-cambodge.com/recettes/amok/',
-    'https://cuisine-du-cambodge.com/recettes/amok/',
-    'https://www.cuisine-du-cambodge.com.evil.example/recettes/amok/',
-    'https://evil.example/recettes/amok/',
-    'https://www.cuisine-du-cambodge.com/recettes/amok/?redirect=https://evil.example/',
+    '/recettes/samla-mchou-yuon/',
+    'http://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon/',
+    'https://cuisine-du-cambodge.com/recettes/samla-mchou-yuon/',
+    'https://www.cuisine-du-cambodge.com.evil.example/recettes/samla-mchou-yuon/',
+    'https://evil.example/recettes/samla-mchou-yuon/',
+    'https://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon/?redirect=https://evil.example/',
   ]) {
     const invalid = { ...source, url: invalidUrl };
     assert.throws(() => execute(workflow01, get(workflow01, 'Vérifier et cadrer les textes').name, {
