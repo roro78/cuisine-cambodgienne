@@ -167,6 +167,10 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'kroeung-jaune',
+    socialImage: '/images/social/recettes/kroeung-jaune-fiche-v2.jpg',
+    socialImageLayout: 'portrait',
+    socialImageTemplate: 'fiche-recette-v1',
+    socialImageRecipeFingerprint: 'e8c72e9e6efd982efad96711993c1250c99efeb986d5849b940443b60a2b6407',
     title: 'Kroeung jaune',
     intro: 'Une pâte aromatique de citronnelle, galanga, curcuma et combava.',
     description: 'Une pâte fraîche de citronnelle, galanga, curcuma et combava, préparée au mortier pour libérer tout le parfum des aromates.',
@@ -257,6 +261,10 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'kuy-teav',
+    socialImage: '/images/social/recettes/kuy-teav-fiche-v2.jpg',
+    socialImageLayout: 'portrait',
+    socialImageTemplate: 'fiche-recette-v1',
+    socialImageRecipeFingerprint: '25daf4804b2d21e760991d09258a9f3708dd9c2f3e0de0b5e587c6684322977e',
     title: 'Kuy Teav',
     intro: 'Un grand bol de bouillon chaud, de nouilles de riz, de porc et d’herbes fraîches à ajouter au dernier moment.',
     description: 'Une version accessible du kuy teav, avec un bouillon léger, des nouilles de riz et beaucoup de garnitures fraîches.',
@@ -429,6 +437,10 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'prahok-ktis',
+    socialImage: '/images/social/recettes/prahok-ktis-fiche-v2.jpg',
+    socialImageLayout: 'portrait',
+    socialImageTemplate: 'fiche-recette-v1',
+    socialImageRecipeFingerprint: '31ccaa42c926e07d61288267149cf635edc0230f397b7e7604a876dd4637e5d7',
     title: 'Prahok Ktis',
     intro: 'Porc, lait de coco, kroeung et prahok : une préparation onctueuse et très parfumée à partager avec des légumes frais.',
     description: 'Une version accessible du prahok ktis, adoucie par le lait de coco et servie tiède avec beaucoup de crudités.',
@@ -473,6 +485,10 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'chek-ktis',
+    socialImage: '/images/social/recettes/chek-ktis-fiche-v2.jpg',
+    socialImageLayout: 'portrait',
+    socialImageTemplate: 'fiche-recette-v1',
+    socialImageRecipeFingerprint: '1287c32b94c87c452249b74d31d282f946a16cfa784d6b49fb753df2fb464892',
     title: 'Chek Ktis',
     intro: 'Bananes, lait de coco et une pointe de sel : un dessert très simple à servir tiède.',
     description: 'Un dessert cambodgien accessible à base de bananes et de lait de coco.',
@@ -514,6 +530,10 @@ export const recipes: Recipe[] = [
 
   {
     slug: 'samlor-kako',
+    socialImage: '/images/social/recettes/samlor-kako-fiche-v2.jpg',
+    socialImageLayout: 'portrait',
+    socialImageTemplate: 'fiche-recette-v1',
+    socialImageRecipeFingerprint: '1d459ffbe14be8396c3eb7c819c642315cd521e1e5037ce3acbbd9997cf0aafa',
     title: 'Samlor Kako',
     khmerName: 'សម្លកកូរ',
     intro: 'Une soupe khmère généreuse où les légumes, le poisson, le riz grillé et les aromates mijotent ensemble.',
@@ -565,6 +585,10 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'cha-kroeung',
+    socialImage: '/images/social/recettes/cha-kroeung-fiche-v2.jpg',
+    socialImageLayout: 'portrait',
+    socialImageTemplate: 'fiche-recette-v1',
+    socialImageRecipeFingerprint: '9c6ff62d96dcbe81b232ae6fd60610463f9274d0cae5c8d8ee6f5735fd6e1330',
     title: 'Cha Kroeung',
     khmerName: 'ឆាគ្រឿង',
     intro: 'Un sauté khmer vif et parfumé où le kroeung dore autour de fines tranches de poulet et de haricots croquants.',
@@ -1015,6 +1039,10 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'crevettes-ciboulette-poivre-vert',
+    socialImage: '/images/social/recettes/crevettes-ciboulette-poivre-vert-fiche-v2.jpg',
+    socialImageLayout: 'portrait',
+    socialImageTemplate: 'fiche-recette-v1',
+    socialImageRecipeFingerprint: '10ffb5807571ad9036b89af7710c4d45753124b199449828ffc50fb43b630f68',
     title: 'Crevettes à la ciboulette et au poivre vert',
     intro: 'Des crevettes roses sautées à feu vif, marinées à la sauce d’huître et à la sauce de poisson, avec de la ciboulette khmère et du poivre vert frais.',
     description: 'Un sauté de crevettes très rapide : une marinade courte, 2 minutes de cuisson à feu vif, puis les légumes et le poivre vert pour 3 minutes de plus.',

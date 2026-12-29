@@ -41,3 +41,16 @@ test('only matching current recipe-card rights and fingerprint allow selection; 
  assert.throws(()=>select([{...card,imageTemplate:undefined}],rights),/aucune_source_inedite/);
  assert.throws(()=>select([card],rights,[{source_id:id}]),/aucune_source_inedite/);
 });
+
+test('seven new portrait recipes use exact current fingerprints; duplicate or obsolete visuals remain blocked',()=>{
+ const targets=['crevettes-ciboulette-poivre-vert','kuy-teav','chek-ktis','cha-kroeung','prahok-ktis','samlor-kako','kroeung-jaune'];
+ for(const slug of targets){
+  const r=recipes.find(x=>x.slug===slug), key='recette:'+slug, right=registry[key];
+  assert.equal(verifiedRecipeCard(r),right.recipeCardFingerprint);
+  assert.notEqual(r.socialImage,r.image);
+  const item={...source(key,r.socialImage),url:site+'/recettes/'+slug+'/',imageLayout:'portrait',imageTemplate:'fiche-recette-v1',recipeCardFingerprint:recipeCardFingerprint(r)};
+  assert.equal(select([item],registry)[0].json.sourceId,key);
+  assert.throws(()=>select([item],registry,[{source_id:key}]),/aucune_source_inedite/);
+  assert.throws(()=>select([{...item,recipeCardFingerprint:'0'.repeat(64)}],registry),/aucune_source_inedite/);
+ }
+});
