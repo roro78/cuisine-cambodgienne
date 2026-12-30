@@ -284,9 +284,12 @@ const recipeSchema = {
         </div>
       </aside>
 
-      <article class="recipe-guided-method" id={relatedVideoWorkshops.length ? undefined : "etapes"}>
+      {relatedVideoWorkshops.length>0 && <div class="recipe-video-group">
         {relatedVideoWorkshops.map((atelier,index) => <RecipeVideoWorkshop atelier={atelier} anchor={index===0 ? "atelier-video" : "atelier-video-"+atelier.episode} />)}
-        <header id={relatedVideoWorkshops.length ? "etapes" : undefined}>
+      </div>}
+
+      <article class="recipe-guided-method" id="etapes">
+        <header>
           <p class="eyebrow">En cuisine</p>
           <h2>La recette, étape par étape.</h2>
           <p>Prenez le temps de préparer les ingrédients et de surveiller la cuisson. Ne goûtez jamais une préparation contenant de la viande, du poisson ou des œufs crus.</p>

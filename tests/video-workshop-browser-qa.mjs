@@ -125,9 +125,11 @@ export async function verifyVideoWorkshopJourney(page, base, width){
     assert.ok(pageOverflow<=3,'no horizontal overflow at '+width+'px');
     assert.equal((await atelier.locator('h2').textContent()).trim(),'La recette en vidéo');
     assert.ok(await atelier.evaluate(el=>Boolean(document.querySelector('#ingredients').compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING) && Boolean(el.compareDocumentPosition(document.querySelector('#etapes'))&Node.DOCUMENT_POSITION_FOLLOWING)),'ingredients then video then preparation, in document order');
-    if(width<=768){
-      const flow=await page.evaluate(()=>Object.fromEntries(['#ingredients','#atelier-video','#etapes'].map(sel=>{const r=document.querySelector(sel).getBoundingClientRect();return [sel,{top:r.top,bottom:r.bottom}]})));
+    const flow=await page.evaluate(()=>Object.fromEntries(['#ingredients','#atelier-video','#etapes'].map(sel=>{const r=document.querySelector(sel).getBoundingClientRect();return [sel,{top:r.top,bottom:r.bottom,left:r.left,right:r.right}]})));
+    if(width<=900){
       assert.ok(flow['#ingredients'].bottom<=flow['#atelier-video'].top+2 && flow['#atelier-video'].bottom<=flow['#etapes'].top+2,'mobile visible flow ingredients then video then steps: '+JSON.stringify(flow));
+    }else{
+      assert.ok(flow['#ingredients'].right<=flow['#atelier-video'].left && Math.abs(flow['#atelier-video'].left-flow['#etapes'].left)<=2 && flow['#atelier-video'].bottom<=flow['#etapes'].top+2,'desktop preserves ingredients column and video above written steps: '+JSON.stringify(flow));
     }
     assert.equal(await atelier.locator('.recipe-video-chapters,nav,.recipe-video-intro').count(),0,'no recommendations or chapter cards');
     assert.equal(await atelier.locator('a').count(),1,'one simple YouTube fallback link');

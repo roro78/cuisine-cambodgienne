@@ -21,11 +21,17 @@ const embedUrl=videoWorkshopEmbedUrl(atelier);
   </div>
 </section>
 <style is:inline>
-  .recipe-v15 .recipe-video-atelier{scroll-margin-top:calc(var(--site-header-offset,4.75rem) + 1rem);min-width:0;margin:0 0 clamp(2rem,4vw,3rem)}
+  .recipe-v15 .recipe-video-atelier{scroll-margin-top:calc(var(--site-header-offset,4.75rem) + 1rem);min-width:0}
   .recipe-v15 .recipe-video-atelier h2{font-family:Anton,'Arial Narrow',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.04;letter-spacing:0;color:var(--cgreen);margin:0 0 .85rem}
   .recipe-v15 .recipe-video-atelier .recipe-video-frame{width:100%;min-width:0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--cgreen)}
   .recipe-v15 .recipe-video-atelier .recipe-video-frame iframe{display:block;width:100%;height:100%;border:0}
   .recipe-v15 .recipe-video-atelier .recipe-video-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.1rem 1rem;margin:.35rem 0 0;font-size:.88rem;color:var(--cink-soft)}
   .recipe-v15 .recipe-video-atelier .recipe-video-caption a{display:inline-flex;align-items:center;min-height:44px;color:var(--cgreen);text-decoration:underline;text-underline-offset:.2em}
-  .recipe-v15 .recipe-guided-method > header#etapes{scroll-margin-top:calc(var(--site-header-offset,4.75rem) + 1rem)}
+  .recipe-v15 .recipe-video-group{min-width:0;display:grid;gap:2rem}
+  @media(min-width:901px){
+    .recipe-v15 .recipe-v15-kitchen:has(.recipe-video-group){grid-template-rows:auto 1fr;row-gap:clamp(2rem,3vw,3rem)}
+    .recipe-v15 .recipe-v15-kitchen:has(.recipe-video-group) > .recipe-v15-sidebar{grid-column:1;grid-row:1 / span 2}
+    .recipe-v15 .recipe-v15-kitchen > .recipe-video-group{grid-column:2;grid-row:1}
+    .recipe-v15 .recipe-v15-kitchen:has(.recipe-video-group) > .recipe-guided-method{grid-column:2;grid-row:2}
+  }
 </style>
