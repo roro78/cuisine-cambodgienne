@@ -8,10 +8,11 @@ import { recipes, ingredientText, getServingsLabel } from '../../data/recipes';
 import type { Recipe, RecipeIngredient } from '../../data/recipes';
 import { ingredientGuides } from '../../data/ingredients';
 import GlossaryStrip from '../../components/GlossaryStrip.astro';
+import RecipeVideoWorkshop from '../../components/RecipeVideoWorkshop.astro';
 import { getGlossaryEntries } from '../../data/glossary';
 import { imageSrcSet } from '../../utils/images';
 import { getWorkshopsForRecipe } from '../../data/workshops';
-import { videoWorkshopHref, videoWorkshops } from '../../data/videoWorkshops';
+import { videoWorkshopEmbedUrl, videoWorkshops } from '../../data/videoWorkshops';
 import { getWorkshopPresentation } from '../../data/workshopPresentation';
 import { getReleasedCookingWorkshopForRecipe, getIntegratedCookingWorkshopForRecipe, completeCookingWorkshopCutoverReady } from '../../data/cookingWorkshopGuides';
 import { getTechniqueGuidesForRecipe } from '../../data/recipeTechniques';
@@ -85,6 +86,20 @@ const recipeFaqSchema = faqs.length ? {
   }))
 } : null;
 
+const recipeUrl = `https://www.cuisine-du-cambodge.com/recettes/${recipe.slug}/`;
+const origin = Astro.site ?? new URL('https://www.cuisine-du-cambodge.com');
+const recipeVideos = relatedVideoWorkshops.map(atelier => ({
+  '@type': 'VideoObject',
+  '@id': recipeUrl + '#atelier-video' + (atelier === relatedVideoWorkshops[0] ? '' : '-' + atelier.episode),
+  name: atelier.title + ' — Les Minutes Gourmandes du Cambodge',
+  description: atelier.description,
+  thumbnailUrl: [new URL(atelier.thumbnail, origin).href],
+  uploadDate: atelier.uploadDate,
+  duration: atelier.duration,
+  embedUrl: videoWorkshopEmbedUrl(atelier),
+  inLanguage: 'fr-FR',
+  publisher: { '@type': 'Organization', name: 'Cuisine du Cambodge' }
+}));
 const recipeSchema = {
   '@context': 'https://schema.org',
   '@type': 'Recipe',
@@ -108,7 +123,8 @@ const recipeSchema = {
   keywords: recipe.tags.join(', '),
   inLanguage: 'fr-FR',
   url: `https://www.cuisine-du-cambodge.com/recettes/${recipe.slug}/`,
-  ...(recipe.image ? { image: new URL(recipe.image, Astro.site ?? new URL('https://www.cuisine-du-cambodge.com')).href } : {})
+  ...(recipe.image ? { image: new URL(recipe.image, Astro.site ?? new URL('https://www.cuisine-du-cambodge.com')).href } : {}),
+  ...(recipeVideos.length ? { video: recipeVideos.length === 1 ? recipeVideos[0] : recipeVideos } : {})
 };
 ---
 <BaseLayout title={`${recipe.title} — Recette cambodgienne | Cuisine du Cambodge`} description={recipe.description} image={recipe.image} imageAlt={recipe.imageAlt}>
@@ -133,6 +149,7 @@ const recipeSchema = {
 
         <nav class="recipe-quick-links" aria-label="Accès rapide à la recette">
           <a href="#ingredients">Voir les ingrédients <span aria-hidden="true">↓</span></a>
+          {relatedVideoWorkshops.length>0 && <a href="#atelier-video">Voir la vidéo <span aria-hidden="true">↓</span></a>}
           <a href="#etapes">Suivre les étapes <span aria-hidden="true">↓</span></a>
         </nav>
       </div>
@@ -267,6 +284,10 @@ const recipeSchema = {
         </div>
       </aside>
 
+      {relatedVideoWorkshops.length>0 && <div class="recipe-video-group">
+        {relatedVideoWorkshops.map((atelier,index) => <RecipeVideoWorkshop atelier={atelier} anchor={index===0 ? "atelier-video" : "atelier-video-"+atelier.episode} />)}
+      </div>}
+
       <article class="recipe-guided-method" id="etapes">
         <header>
           <p class="eyebrow">En cuisine</p>
@@ -340,22 +361,6 @@ const recipeSchema = {
               <span>Atelier {workshop.n} · {workshop.duration}</span>
               <strong>{workshop.title}</strong>
               <em>{workshop.objective}</em>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {relatedVideoWorkshops.length>0 && (
-      <section class="recipe-workshops" aria-label="Atelier vidéo de cette recette">
-        <p class="eyebrow">Les Minutes Gourmandes · Atelier vidéo</p>
-        <h2>Voir les gestes de Dara en vidéo.</h2>
-        <div class="recipe-workshop-links">
-          {relatedVideoWorkshops.map(atelier => (
-            <a href={videoWorkshopHref(atelier)}>
-              <span>Épisode {atelier.episode} · {atelier.durationLabel}</span>
-              <strong>{atelier.title}</strong>
-              <em>Regarder les gestes, puis cuisiner avec la recette.</em>
             </a>
           ))}
         </div>
