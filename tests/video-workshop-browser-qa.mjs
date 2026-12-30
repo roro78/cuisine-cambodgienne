@@ -13,6 +13,14 @@ async function verifyHubCardLayout(page, width){
     const card=cards.nth(i);
     await card.scrollIntoViewIfNeeded();
     await card.locator('.v16-workshop-topline p').waitFor({state:'visible'});
+    assert.equal(await card.locator('.v16-workshop-number').count(),0,'no isolated numbering on current workshop cards');
+    const badge=card.locator('.v16-workshop-topline p');
+    const meta=card.locator('.v16-workshop-topline > span');
+    assert.equal(await badge.locator('svg[aria-hidden="true"]').count(),1,'matching accessible label icon');
+    if(i===0){assert.match((await badge.textContent()).trim(),/^Atelier vidéo$/);assert.match((await meta.textContent()).trim(),/^Épisode 1 · 1 min 49$/)}
+    else{assert.match((await badge.textContent()).trim(),/^Atelier audio$/);assert.match((await meta.textContent()).trim(),/^\d+ min · .+$/)}
+    const br=await badge.boundingBox(), mr=await meta.boundingBox();
+    assert.ok(br&&mr&&mr.y>=br.y+br.height-2,'metadata has its own second line at '+width+'px');
     const img=card.locator('.v19-workshop-shot img');
     await img.scrollIntoViewIfNeeded();
     await img.evaluate(el=>el.decode());
@@ -56,6 +64,7 @@ async function verifyHubCardLayout(page, width){
     previousBottom=b.bottom;
     if(i<2){
       await card.scrollIntoViewIfNeeded();
+      await page.waitForFunction(idx=>Number(getComputedStyle(document.querySelectorAll('.v16-workshop-list > [data-workshop-format]')[idx]).opacity)>=.98,i);
       await card.screenshot({path:'artifacts/video-workshop-hub-'+width+'-'+b.format+'.png',animations:'disabled'});
     }
     console.log('VIDEO_WORKSHOP_HUB '+width+' '+b.format+' '+i+' PASS title='+b.titleSize+'px image='+Math.round(b.imageWidth)+'x'+Math.round(b.imageHeight));
