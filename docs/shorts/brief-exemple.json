@@ -1,0 +1,11 @@
+{
+  "title_lines": ["Crevettes au poivre", "vert de Kampot"],
+  "subtitle": "Le secret de la marinade",
+  "intro_end": 2.35,
+  "final_scene_start": 9.29,
+  "cards": [
+    {"label": "Sauce d’huître", "start": 2.4, "end": 4.35, "y": 410, "width": 390},
+    {"label": "Sauce de poisson", "start": 4.55, "end": 6.35, "y": 410, "width": 449},
+    {"label": "Un peu de sucre", "start": 6.5, "end": 8.75, "y": 410, "width": 418}
+  ]
+}

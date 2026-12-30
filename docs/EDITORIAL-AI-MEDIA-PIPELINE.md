@@ -34,6 +34,8 @@
 
 **Norme permanente pour les textes et visuels :** [Référentiel de génération IA éditoriale et visuelle](REFERENTIEL-GENERATION-IA-EDITORIALE-VISUELLE.md), qui consolide les contrats existants par catégorie, sans les remplacer.
 
+**Norme spécialisée vidéos verticales :** [Shorts Cuisine du Cambodge V9](shorts/README.md), validée le 30 décembre 2026, obligatoire pour les Shorts manuels et IA. Le gabarit et la checklist ne valent pas autorisation de diffusion.
+
 ## Intention produit
 
 **Le pipeline commence avant n8n et Meta : il commence par la CRÉATION du contenu.**
