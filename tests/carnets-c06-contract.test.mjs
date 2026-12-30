@@ -12,9 +12,24 @@ const c06=all.slice(a,b);
 
 assert.match(c06,/title: 'Prahok, quand la pêche devient patrimoine'/);
 assert.match(c06,/eyebrow: 'Mémoire culinaire'/);
-assert.equal([...c06.matchAll(/^        title: /gm)].length,6,'Six cultural chapters required');
-assert.equal([...c06.matchAll(/^          '/gm)].length,18,'Eighteen paragraphs required');
+assert.equal([...c06.matchAll(/^        title: /gm)].length,7,'Seven cultural chapters, including the seasonal cycle, required');
+assert.equal([...c06.matchAll(/^          '/gm)].length,22,'Preserve original eighteen paragraphs and add four seasonal paragraphs');
 assert.match(c06,/Le Tonlé Sap, un paysage qui change avec les saisons/);
+assert.match(c06,/La saison du prahok : de décembre à février/);
+assert.match(c06,/pleine lune/);
+assert.match(c06,/prahok-broyage-battambang-960\.webp/);
+assert.match(c06,/Cristina Bejarano \/ Wikimedia Commons · CC BY 2\.0/);
+assert.ok(existsSync('public/images/actualites/prahok-broyage-battambang-960.webp'));
+const actualites=readFileSync('src/data/actualites.ts','utf8');
+assert.match(actualites,/saison-prahok-2026-2027/);
+assert.match(actualites,/16 au 22 décembre 2026/);
+assert.match(actualites,/\/culture\/prahok-fermentation-umami\//);
+assert.doesNotMatch(actualites,/battambang-festival-gastronomie-khmere/);
+assert.match(template,/\/actualites\/saison-prahok-2026-2027\//);
+for(const photo of ['prahok-tonle-sap-peche','prahok-poissons-marche','prahok-cuves-battambang']){
+  for(const size of [480,960]) assert.ok(existsSync(`public/images/actualites/${photo}-${size}.webp`), 'Missing documentary photo '+photo);
+}
+
 assert.match(c06,/Des savoirs et des revenus portés par des productrices/);
 assert.match(c06,/Préserver le prahok,/);
 assert.match(c06,/image: '\/images\/cuisine\/carnet-prahok-tonle-sap-1536\.webp'/,'Verified editorial hero C06');

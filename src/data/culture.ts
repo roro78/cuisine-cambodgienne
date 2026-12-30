@@ -459,8 +459,8 @@ export const cultureArticles: CultureArticle[] = [
     title: 'Prahok, quand la pêche devient patrimoine',
     eyebrow: 'Mémoire culinaire',
     intro: 'Au Cambodge, le prahok est bien plus qu\'un goût reconnaissable. Cette pâte de poisson fermenté relie les tables à une histoire de rivières, de villages et de saisons de pêche. Derrière un aliment conservé pour durer, il y a des générations de travail et une façon de vivre avec les variations de l\'eau.  Le prahok raconte aussi des réalités contemporaines : les revenus tirés du poisson, la place des femmes dans sa transformation, les échanges entre campagnes et villes, et les inquiétudes devant des ressources moins accessibles. C\'est cette histoire humaine et collective qui mérite sa place dans les Carnets, loin d\'un mode d\'emploi de fermentation.',
-    seoDescription: 'Au Cambodge, le prahok raconte le rythme du Tonlé Sap, le travail des communautés de pêche, les échanges avec les villages et la transmission d’un patrimoine menacé.',
-    readingTime: '4 min',
+    seoDescription: 'Découvrez la saison du prahok au Cambodge, de décembre à février : cycle du Tonlé Sap, calendrier des pêches, savoir-faire et transmission du poisson fermenté.',
+    readingTime: '5 min',
     sections: [
       {
         title: 'Le Tonlé Sap, un paysage qui change avec les saisons',
@@ -468,6 +468,15 @@ export const cultureArticles: CultureArticle[] = [
           'Au centre du Cambodge, le lac Tonlé Sap est lié au Mékong par un système d\'eaux dont le mouvement varie fortement au cours de l\'année. Pendant la saison des pluies, l\'eau gagne les plaines et les zones inondées. Lorsque les niveaux redescendent, le paysage se transforme encore et les poissons se déplacent avec ces changements.',
           'Cette alternance rythme depuis longtemps la vie des communautés riveraines. On ne pêche pas partout de la même manière ni aux mêmes moments, et les activités de nombreuses familles ont dû composer avec la disponibilité saisonnière des poissons d\'eau douce.',
           'Le prahok appartient à ce paysage. Il rappelle qu\'une ressource abondante à certaines périodes peut devenir plus rare à d\'autres. Mais le Tonlé Sap n\'est pas la seule région du Cambodge où l\'on connaît ce produit : son histoire s\'étend au-delà des rives du lac, par les déplacements de personnes et les échanges de marchandises.'
+        ]
+      },
+      {
+        title: 'La saison du prahok : de décembre à février',
+        paragraphs: [
+          'À la fin de la mousson, le Tonlé Sap se vide progressivement vers le Mékong. Les poissons quittent les zones inondées et rejoignent les cours d’eau. Les pêches migratoires connaissent généralement leurs périodes les plus abondantes en décembre et janvier ; l’activité peut encore se poursuivre en février.',
+          'Ce rendez-vous revient chaque année, mais les dates précises varient. Les observations de la Commission du Mékong montrent que les prises augmentent souvent dans les jours précédant la pleine lune. Les niveaux d’eau et les conditions météorologiques jouent également un rôle.',
+          'Au fil de la saison, l’administration cambodgienne des pêches informe les familles et les professionnels des périodes favorables. C’est le moment de s’approvisionner en poissons d’eau douce pour préparer le prahok, mais aussi des poissons séchés ou fumés et de la sauce de poisson.',
+          'La saison du prahok est donc d’abord celle de sa fabrication. Il se déguste toute l’année : un peu dans les soupes et les sauces, ou en ingrédient central du prahok ktis, une préparation au poisson fermenté et au lait de coco.'
         ]
       },
       {
@@ -518,11 +527,22 @@ export const cultureArticles: CultureArticle[] = [
     imageWidths: [480, 800, 1200, 1536],
     socialImage: '/images/cuisine/prahok-1600.webp',
     socialImageRole: 'article',
+    gallery: [{
+      image: '/images/actualites/prahok-broyage-battambang-960.webp',
+      imageAlt: 'Un producteur broie du poisson fermenté pour fabriquer du prahok',
+      caption: 'Broyage du poisson fermenté à Battambang, 21 septembre 2012. Photographie d’archives.',
+      credit: 'Cristina Bejarano / Wikimedia Commons · CC BY 2.0 · redimensionnement',
+      source: 'https://commons.wikimedia.org/wiki/File:Prahoc_market_(8198458865).jpg',
+      width: 960,
+      height: 1280
+    }],
     sources: [
       { label: 'LeGrand, Borarin et Young (mai 2020) — Tonlé Sap, culture et conservation du poisson', url: 'https://link.springer.com/article/10.1186/s42779-019-0027-1' },
       { label: 'Food and Foodways (2025) — femmes productrices et enjeux sociaux du prahok', url: 'https://doi.org/10.1080/07409710.2025.2564492' },
       { label: 'Regional Environmental Change (octobre 2026) — petits poissons entre alimentation et élevage', url: 'https://link.springer.com/article/10.1007/s10113-026-02706-8' },
-      { label: 'FAO — profil des pêches et produits transformés au Cambodge', url: 'https://www.fao.org/fishery/facp/KHM/en' }
+      { label: 'FAO — profil des pêches et produits transformés au Cambodge', url: 'https://www.fao.org/fishery/facp/KHM/en' },
+      {"label": "Commission du Mékong — pêcheries migratoires du Tonlé Sap, p. 115", "url": "https://www.mrcmekong.org/?document_id=01BMXYOADTBKEQ6CLANVHLRSLXESJHEGL2&download_document=1&name=The-Stationary-Trawl-%28Dai%29-Fisheries-of-the-Tonle-Sap-Great-Lake-System%2C-Cambodia.pdf#page=141"},
+      {"label": "FAO — Pêcheries du Cambodge, 13 janvier 2025", "url": "https://www.fao.org/cambodia/news/detail/cambodia-s-fisheries-in-focus--dr.-manuel-barange-s-visit-highlights-sustainability-and-opportunities/en"}
     ]
   },
   {

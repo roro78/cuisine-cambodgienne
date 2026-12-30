@@ -82,10 +82,10 @@ const breadcrumbSchema = {
           {section.paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
         </section>
         {article.gallery && index === 1 && (
-          <div class="rice-photo-report" aria-label="Le riz des champs à la table">
+          <div class:list={["rice-photo-report", { "rice-festival-photo": article.gallery?.length === 1 }]} aria-label={article.slug === "le-riz-symbole-de-vie-au-cambodge" ? "Le riz des champs à la table" : "Photographie documentaire"} style={article.gallery?.length === 1 ? "grid-template-columns: minmax(0, 1fr)" : undefined}>
             {article.gallery.slice(0, 2).map((photo) => (
               <figure>
-                <img src={photo.image} alt={photo.imageAlt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                <img src={photo.image} alt={photo.imageAlt} width={photo.width} height={photo.height} loading="lazy" decoding="async" style={article.gallery?.length === 1 ? "height:auto;width:auto;max-width:100%;margin-inline:auto;object-fit:contain;max-height:34rem" : undefined} />
                 <figcaption>{photo.caption} <small>{photo.credit} · <a href={photo.source} target="_blank" rel="noreferrer">Crédit et licence</a></small></figcaption>
               </figure>
             ))}
@@ -102,6 +102,13 @@ const breadcrumbSchema = {
 
     </article>
     </>)}
+
+    {article.slug === 'prahok-fermentation-umami' && (
+      <nav class="culture-next-stories" aria-label="Actualité sur le prahok">
+        <h2>À lire aussi : l’actualité</h2>
+        <ul><li><a href="/actualites/saison-prahok-2026-2027/">Saison du prahok 2026-2027 : le Tonlé Sap au rythme des pêches</a></li></ul>
+      </nav>
+    )}
 
     {nextCarnets.length > 0 && (
       <nav class="culture-next-stories" aria-label="Poursuivre avec un autre Carnet">
