@@ -140,3 +140,118 @@ const schema = {
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <SiteFooter />
 </BaseLayout>
+
+
+<style>
+  /* List-only responsive cards. The original hero and other pages keep their typography. */
+  main.v16-workshops.pages-charte .v16-workshop-list > .v16-workshop,
+  main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-main{
+    min-inline-size:0;
+    max-inline-size:100%;
+  }
+  main.v16-workshops.pages-charte .v16-workshop-list .v19-workshop-shot{
+    min-inline-size:0;
+    max-inline-size:100%;
+  }
+  main.v16-workshops.pages-charte .v16-workshop-list .v19-workshop-shot img{
+    max-inline-size:100%;
+  }
+  /* A YouTube master contains title/brand text: fitting, not cropping, is essential. */
+  main.v16-workshops.pages-charte .v16-workshop-list [data-workshop-format="video"] .v19-workshop-shot{
+    inline-size:100%;
+    block-size:auto;
+    min-block-size:0;
+    aspect-ratio:16/9;
+    align-self:center;
+    clip-path:none;
+    border-radius:14px;
+    overflow:hidden;
+  }
+  main.v16-workshops.pages-charte .v16-workshop-list [data-workshop-format="video"] .v19-workshop-shot img{
+    display:block;
+    inline-size:100%;
+    block-size:100%;
+    object-fit:contain;
+  }
+  @media(max-width:900px){
+    main.v16-workshops.pages-charte .v16-workshop-list > .v16-workshop{
+      box-sizing:border-box;
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      gap:10px;
+      padding:16px;
+      border-radius:18px;
+      align-items:start;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list > .v16-workshop + .v16-workshop{
+      margin-block-start:14px;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-number{
+      font-size:.95rem;
+      line-height:1.15;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-main{
+      inline-size:100%;
+      max-inline-size:none;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-topline{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:flex-start;
+      align-items:center;
+      gap:.35rem .7rem;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-topline > span{
+      margin:0;
+      line-height:1.3;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-main h2{
+      max-inline-size:100%;
+      font-size:clamp(1.5rem,6.1vw,1.75rem);
+      line-height:1.15;
+      letter-spacing:-.02em;
+      margin:.5rem 0 .45rem;
+      overflow-wrap:anywhere;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-objective{
+      font-size:1rem;
+      line-height:1.45;
+      margin:.35rem 0 .65rem;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-main > a{
+      display:inline-flex;
+      align-items:center;
+      min-height:44px;
+      margin:0;
+      padding:0;
+      line-height:1.3;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v19-workshop-shot{
+      grid-column:1;
+      box-sizing:border-box;
+      inline-size:100%;
+      max-inline-size:100%;
+      min-inline-size:0;
+      block-size:auto;
+      min-block-size:0;
+      aspect-ratio:16/9;
+      margin:0;
+      align-self:start;
+      clip-path:none;
+      border-radius:12px;
+      overflow:hidden;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v19-workshop-shot img{
+      display:block;
+      inline-size:100%;
+      max-inline-size:100%;
+      block-size:100%;
+      min-block-size:0;
+      object-fit:cover;
+      border-radius:0;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list [data-workshop-format="video"] .v19-workshop-shot img{
+      object-fit:contain;
+    }
+  }
+</style>

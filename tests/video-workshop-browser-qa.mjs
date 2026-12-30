@@ -4,6 +4,64 @@ import assert from 'node:assert/strict';
  * The external player is stubbed only for deterministic layout verification;
  * this test does not claim that YouTube playback is accepted in production.
  */
+
+async function verifyHubCardLayout(page, width){
+  const cards=page.locator('.v16-workshop-list > [data-workshop-format]');
+  assert.equal(await cards.count(),8,'all 8 cards rendered');
+  let previousBottom;
+  for(let i=0;i<8;i++){
+    const card=cards.nth(i);
+    await card.scrollIntoViewIfNeeded();
+    await card.locator('.v16-workshop-topline p').waitFor({state:'visible'});
+    const img=card.locator('.v19-workshop-shot img');
+    await img.scrollIntoViewIfNeeded();
+    await img.evaluate(el=>el.decode());
+    const b=await card.evaluate(el=>{
+      const r=el.getBoundingClientRect(), c=getComputedStyle(el);
+      const left=r.left+parseFloat(c.borderLeftWidth)+parseFloat(c.paddingLeft);
+      const right=r.right-parseFloat(c.borderRightWidth)-parseFloat(c.paddingRight);
+      const figure=el.querySelector('.v19-workshop-shot');
+      const image=figure.querySelector('img');
+      const f=figure.getBoundingClientRect(), im=image.getBoundingClientRect();
+      const h=el.querySelector('.v16-workshop-main h2'), hs=getComputedStyle(h);
+      const p=el.querySelector('.v16-workshop-objective'), ps=getComputedStyle(p);
+      const fit=getComputedStyle(image).objectFit;
+      return {format:el.dataset.workshopFormat,left,right,top:r.top+scrollY,bottom:r.bottom+scrollY,
+        figureLeft:f.left,figureRight:f.right,figureWidth:f.width,figureHeight:f.height,
+        imageLeft:im.left,imageRight:im.right,imageWidth:im.width,imageHeight:im.height,
+        titleSize:parseFloat(hs.fontSize),titleLine:parseFloat(hs.lineHeight),bodySize:parseFloat(ps.fontSize),bodyLine:parseFloat(ps.lineHeight),
+        fit,clip:getComputedStyle(figure).clipPath,naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,
+        cardWidth:r.width,cardScrollWidth:el.scrollWidth,cardClientWidth:el.clientWidth};
+    });
+    const label='card '+i+' '+b.format+' at '+width+'px';
+    assert.ok(b.naturalWidth>0&&b.naturalHeight>0,label+' image loaded');
+    assert.ok(b.figureLeft>=b.left-2&&b.figureRight<=b.right+2,label+' figure bounds '+JSON.stringify(b));
+    assert.ok(b.imageLeft>=b.left-2&&b.imageRight<=b.right+2,label+' image bounds '+JSON.stringify(b));
+    assert.ok(b.imageWidth>0&&b.imageHeight>0,label+' nonzero image');
+    if(width<=900){
+      assert.ok(Math.abs((b.imageLeft-b.left)-(b.right-b.imageRight))<=3,label+' symmetric inner margins '+JSON.stringify(b));
+      assert.ok(b.cardScrollWidth<=b.cardClientWidth+3,label+' no clipped card contents');
+      assert.ok(b.titleSize>=24&&b.titleSize<=28.1,label+' compact title '+b.titleSize);
+      assert.ok(b.titleLine/b.titleSize<=1.2,label+' title leading '+b.titleLine);
+      assert.ok(b.bodySize<=17&&b.bodyLine/b.bodySize<=1.5,label+' compact description');
+      assert.ok(Math.abs(b.figureWidth/b.figureHeight-16/9)<0.06,label+' responsive image ratio '+JSON.stringify(b));
+      if(previousBottom!==undefined)assert.ok(b.top-previousBottom>=12,label+' separation '+(b.top-previousBottom));
+    }
+    if(b.format==='video'){
+      assert.equal(b.fit,'contain',label+' master artwork never cropped');
+      assert.equal(b.clip,'none',label+' no clipping polygon on title artwork');
+      assert.ok(Math.abs(b.naturalWidth/b.naturalHeight-16/9)<0.01,label+' official 16:9 image');
+      assert.ok(Math.abs(b.imageWidth/b.imageHeight-16/9)<0.06,label+' master rendered at 16:9 '+JSON.stringify(b));
+    }
+    previousBottom=b.bottom;
+    if(i<2){
+      await card.scrollIntoViewIfNeeded();
+      await card.screenshot({path:'artifacts/video-workshop-hub-'+width+'-'+b.format+'.png',animations:'disabled'});
+    }
+    console.log('VIDEO_WORKSHOP_HUB '+width+' '+b.format+' '+i+' PASS title='+b.titleSize+'px image='+Math.round(b.imageWidth)+'x'+Math.round(b.imageHeight));
+  }
+}
+
 export async function verifyVideoWorkshopJourney(page, base, width){
   const route='/apprendre/video/crevettes-poivre-vert-kampot/';
   const recipeRoute='/recettes/crevettes-ciboulette-poivre-vert/';
@@ -12,6 +70,7 @@ export async function verifyVideoWorkshopJourney(page, base, width){
   await page.route(player, r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>YouTube test placeholder</title>'}));
   try {
     assert.equal((await page.goto(base+'/apprendre/',{waitUntil:'domcontentloaded'}))?.status(),200);
+    await verifyHubCardLayout(page,width);
     const audioCards=page.locator('[data-workshop-format="audio"]');
     assert.equal(await audioCards.count(),7,'The seven released audio workshops remain visible');
     const audioLinks=await audioCards.locator('a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
@@ -101,7 +160,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     }
     assert.ok(ready,'Astro preview runs: '+log);
     browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
-    for(const [width,height] of [[390,844],[768,1024],[1440,900]]){
+    for(const [width,height] of [[360,800],[390,844],[412,915],[430,932],[768,1024],[1440,900]]){
       const page=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
       try{
         await verifyVideoWorkshopJourney(page,base,width);
