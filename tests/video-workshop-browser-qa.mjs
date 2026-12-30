@@ -27,7 +27,13 @@ export async function verifyVideoWorkshopJourney(page, base, width){
     assert.ok(audioLabels.every(x=>x.includes('Atelier audio')));
     const videoCard=page.locator('[data-workshop-format="video"]');
     assert.equal(await videoCard.count(),1);
-    assert.match(await videoCard.innerText(),/Atelier vidéo/i);
+    // Off-screen editorial cards may be subject to CSS content-visibility/scroll reveal.
+    // Verify the actual rendered badge after bringing it into the viewport.
+    await videoCard.scrollIntoViewIfNeeded();
+    const videoLabel=videoCard.locator('.v16-workshop-topline p');
+    await videoLabel.waitFor({state:'visible'});
+    assert.match(await videoLabel.textContent(),/Atelier vidéo/i);
+    assert.ok(await videoLabel.isVisible(),'video badge visible after scroll');
     assert.equal(await videoCard.locator('a').getAttribute('href'),route);
     await videoCard.locator('a').click();
     await page.waitForURL(base+route);
