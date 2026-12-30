@@ -72,11 +72,10 @@ const schema = {
         <div class="v19-section-intro"><p class="v16-page-kicker">Ateliers audio et vidéo</p><h2>Préparez une vraie recette, du premier ingrédient au service.</h2></div>
         {videoWorkshops.map((atelier) => (
           <article class="v16-workshop" data-reveal="up" data-workshop-format="video">
-            <div class="v16-workshop-number">ÉP. {String(atelier.episode).padStart(2,'0')}</div>
             <div class="v16-workshop-main">
               <div class="v16-workshop-topline">
                 <p><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg> Atelier vidéo</p>
-                <span>{atelier.durationLabel} · Les Minutes Gourmandes</span>
+                <span>Épisode {atelier.episode} · {atelier.durationLabel}</span>
               </div>
               <h2>{atelier.title}</h2>
               <p class="v16-workshop-objective">{atelier.description}</p>
@@ -85,12 +84,11 @@ const schema = {
             <figure class="v19-workshop-shot"><img src={atelier.thumbnail} alt={atelier.thumbnailAlt} loading="lazy" decoding="async" width="1280" height="720"/></figure>
           </article>
         ))}
-        {integratedCookingWorkshopGuides.map((guide, i) => {
+        {integratedCookingWorkshopGuides.map((guide) => {
           const recipe=recipes.find(item=>item.slug===guide.sourceRecipeSlug);
           return <article class="v16-workshop" data-reveal="up" data-workshop-format="audio">
-            <div class="v16-workshop-number">{String(i+1).padStart(2,'0')}</div>
             <div class="v16-workshop-main">
-              <div class="v16-workshop-topline"><p><CulinaryIcon name="cook" size={18}/> Atelier audio</p>
+              <div class="v16-workshop-topline"><p><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></svg> Atelier audio</p>
                 <span>{guide.duration.practicalMinutes} min · {guide.difficulty}</span></div>
               <h2>{guide.title}</h2>
               <p class="v16-workshop-objective">{guide.finalPreparation}</p>
@@ -140,3 +138,119 @@ const schema = {
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <SiteFooter />
 </BaseLayout>
+
+
+<style>
+  /* List-only responsive cards. The original hero and other pages keep their typography. */
+  main.v16-workshops.pages-charte .v16-workshop-list > .v16-workshop,
+  main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-main{
+    min-inline-size:0;
+    max-inline-size:100%;
+  }
+  main.v16-workshops.pages-charte .v16-workshop-list .v19-workshop-shot{
+    min-inline-size:0;
+    max-inline-size:100%;
+  }
+  main.v16-workshops.pages-charte .v16-workshop-list .v19-workshop-shot img{
+    max-inline-size:100%;
+  }
+  /* Audio and video use the same label/metadata hierarchy; no decorative numbering column. */
+  main.v16-workshops.pages-charte .v16-workshop-list > [data-workshop-format]{
+    grid-template-columns:minmax(0,1fr) minmax(12rem,.4fr);
+  }
+  main.v16-workshops.pages-charte .v16-workshop-list [data-workshop-format] .v16-workshop-topline{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:.35rem;
+  }
+  main.v16-workshops.pages-charte .v16-workshop-list [data-workshop-format] .v16-workshop-topline > span{
+    margin:0;
+    line-height:1.3;
+  }
+  /* A YouTube master contains title/brand text: fitting, not cropping, is essential. */
+  main.v16-workshops.pages-charte .v16-workshop-list [data-workshop-format="video"] .v19-workshop-shot{
+    inline-size:100%;
+    block-size:auto;
+    min-block-size:0;
+    aspect-ratio:16/9;
+    align-self:center;
+    clip-path:none;
+    border-radius:14px;
+    overflow:hidden;
+  }
+  main.v16-workshops.pages-charte .v16-workshop-list [data-workshop-format="video"] .v19-workshop-shot img{
+    display:block;
+    inline-size:100%;
+    block-size:100%;
+    object-fit:contain;
+  }
+  @media(max-width:900px){
+    main.v16-workshops.pages-charte .v16-workshop-list > .v16-workshop,
+    main.v16-workshops.pages-charte .v16-workshop-list > [data-workshop-format]{
+      box-sizing:border-box;
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      gap:10px;
+      padding:16px;
+      border-radius:18px;
+      align-items:start;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list > .v16-workshop + .v16-workshop{
+      margin-block-start:14px;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-main{
+      inline-size:100%;
+      max-inline-size:none;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-main h2{
+      max-inline-size:100%;
+      font-size:clamp(1.5rem,6.1vw,1.75rem);
+      line-height:1.15;
+      letter-spacing:-.02em;
+      margin:.5rem 0 .45rem;
+      overflow-wrap:anywhere;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-objective{
+      font-size:1rem;
+      line-height:1.45;
+      margin:.35rem 0 .65rem;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v16-workshop-main > a{
+      display:inline-flex;
+      align-items:center;
+      min-height:44px;
+      margin:0;
+      padding:0;
+      line-height:1.3;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v19-workshop-shot{
+      grid-column:1;
+      box-sizing:border-box;
+      inline-size:100%;
+      max-inline-size:100%;
+      min-inline-size:0;
+      block-size:auto;
+      min-block-size:0;
+      aspect-ratio:16/9;
+      margin:0;
+      align-self:start;
+      clip-path:none;
+      border-radius:12px;
+      overflow:hidden;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list .v19-workshop-shot img{
+      display:block;
+      inline-size:100%;
+      max-inline-size:100%;
+      block-size:100%;
+      min-block-size:0;
+      object-fit:cover;
+      border-radius:0;
+    }
+    main.v16-workshops.pages-charte .v16-workshop-list [data-workshop-format="video"] .v19-workshop-shot img{
+      object-fit:contain;
+    }
+  }
+</style>
