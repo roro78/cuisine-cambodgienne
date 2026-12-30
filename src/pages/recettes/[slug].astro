@@ -149,8 +149,8 @@ const recipeSchema = {
 
         <nav class="recipe-quick-links" aria-label="Accès rapide à la recette">
           <a href="#ingredients">Voir les ingrédients <span aria-hidden="true">↓</span></a>
-          <a href="#etapes">Suivre les étapes <span aria-hidden="true">↓</span></a>
           {relatedVideoWorkshops.length>0 && <a href="#atelier-video">Voir la vidéo <span aria-hidden="true">↓</span></a>}
+          <a href="#etapes">Suivre les étapes <span aria-hidden="true">↓</span></a>
         </nav>
       </div>
 
@@ -190,8 +190,6 @@ const recipeSchema = {
         </div>
       )}
     </section>
-
-    {relatedVideoWorkshops.map((atelier,index) => <RecipeVideoWorkshop atelier={atelier} anchor={index===0 ? "atelier-video" : "atelier-video-"+atelier.episode} />)}
 
     <section class="recipe-v15-kitchen">
       <aside class="recipe-v15-sidebar" id="ingredients">
@@ -286,8 +284,9 @@ const recipeSchema = {
         </div>
       </aside>
 
-      <article class="recipe-guided-method" id="etapes">
-        <header>
+      <article class="recipe-guided-method" id={relatedVideoWorkshops.length ? undefined : "etapes"}>
+        {relatedVideoWorkshops.map((atelier,index) => <RecipeVideoWorkshop atelier={atelier} anchor={index===0 ? "atelier-video" : "atelier-video-"+atelier.episode} />)}
+        <header id={relatedVideoWorkshops.length ? "etapes" : undefined}>
           <p class="eyebrow">En cuisine</p>
           <h2>La recette, étape par étape.</h2>
           <p>Prenez le temps de préparer les ingrédients et de surveiller la cuisson. Ne goûtez jamais une préparation contenant de la viande, du poisson ou des œufs crus.</p>

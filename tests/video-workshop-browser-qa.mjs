@@ -74,13 +74,13 @@ async function verifyHubCardLayout(page, width){
 export async function verifyVideoWorkshopJourney(page, base, width){
   const legacyRoute='/apprendre/video/crevettes-poivre-vert-kampot/';
   const recipeRoute='/recettes/crevettes-ciboulette-poivre-vert/';
-  const route=recipeRoute+'#atelier-video';
+  const route=recipeRoute;
   const id='9zsf3kFitNU';
   const player='https://www.youtube-nocookie.com/embed/'+id;
   // Test substitute: retain the official thumbnail for meaningful layout screenshots;
   // no claim of actual external media playback. The real embed URL is still asserted.
   const previewThumb=(await fs.readFile('dist/images/ateliers/ep01-crevettes-poivre-vert-kampot.jpg')).toString('base64');
-  await page.route(player, r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;height:100%;overflow:hidden}img{width:100%;height:100%;object-fit:contain;background:#111}b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:8px;padding:.5em 1em;color:white;background:#d00;font:700 14px sans-serif;text-align:center}</style><img alt="Miniature officielle" src="data:image/jpeg;base64,'+previewThumb+'"><b>▶ Aperçu du lecteur</b>'}));
+  await page.route(player, r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;height:100%;overflow:hidden}img{width:100%;height:100%;object-fit:contain;background:#111}b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:8px;padding:.5em 1em;color:white;background:#d00;font:700 14px sans-serif;text-align:center}</style><img alt="Miniature officielle" src="data:image/jpeg;base64,'+previewThumb+'"><b>▶ Aperçu du lecteur</b>'}));
   try {
     assert.equal((await page.goto(base+'/apprendre/',{waitUntil:'domcontentloaded'}))?.status(),200);
     await verifyHubCardLayout(page,width);
@@ -111,29 +111,36 @@ export async function verifyVideoWorkshopJourney(page, base, width){
     await page.waitForURL(base+route);
     assert.equal((await page.locator('h1').textContent()).trim(),'Crevettes à la ciboulette et au poivre vert');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.cuisine-du-cambodge.com'+recipeRoute);
+    assert.ok(await page.evaluate(()=>scrollY<200),'hub opens the recipe at its beginning, not beyond ingredients');
     const atelier=page.locator('#atelier-video');
     assert.equal(await atelier.count(),1,'one embedded video section');
     assert.ok(await atelier.isVisible());
     const iframe=atelier.locator('.recipe-video-frame iframe');
     assert.equal(await iframe.getAttribute('src'),player);
+    await iframe.scrollIntoViewIfNeeded();
     assert.ok(await iframe.isVisible());
     const rect=await iframe.boundingBox();
     assert.ok(rect && rect.width>0 && Math.abs(rect.width/rect.height-16/9)<0.05,'16:9 player');
     const pageOverflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     assert.ok(pageOverflow<=3,'no horizontal overflow at '+width+'px');
-    assert.ok(await atelier.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#ingredients'))&Node.DOCUMENT_POSITION_FOLLOWING)),'video before ingredients and steps');
+    assert.equal((await atelier.locator('h2').textContent()).trim(),'La recette en vidéo');
+    assert.ok(await atelier.evaluate(el=>Boolean(document.querySelector('#ingredients').compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING) && Boolean(el.compareDocumentPosition(document.querySelector('#etapes'))&Node.DOCUMENT_POSITION_FOLLOWING)),'ingredients then video then preparation, in document order');
+    if(width<=768){
+      const flow=await page.evaluate(()=>Object.fromEntries(['#ingredients','#atelier-video','#etapes'].map(sel=>{const r=document.querySelector(sel).getBoundingClientRect();return [sel,{top:r.top,bottom:r.bottom}]})));
+      assert.ok(flow['#ingredients'].bottom<=flow['#atelier-video'].top+2 && flow['#atelier-video'].bottom<=flow['#etapes'].top+2,'mobile visible flow ingredients then video then steps: '+JSON.stringify(flow));
+    }
+    assert.equal(await atelier.locator('.recipe-video-chapters,nav,.recipe-video-intro').count(),0,'no recommendations or chapter cards');
+    assert.equal(await atelier.locator('a').count(),1,'one simple YouTube fallback link');
     assert.equal(await page.locator('.recipe-v15-cover img').count(),1,'original recipe cover retained');
     assert.equal(await page.locator('.recipe-ingredient-list li').count(),8,'one existing ingredient list, no duplication');
     assert.equal(await page.locator('.recipe-guided-step').count(),4,'existing four steps retained');
     assert.equal(await atelier.locator('.recipe-video-caption a').getAttribute('href'),'https://www.youtube.com/watch?v='+id);
-    const links=await atelier.locator('.recipe-video-chapters a').evaluateAll(nodes=>nodes.map(x=>x.href));
-    assert.deepEqual(links.map(url=>new URL(url).searchParams.get('t')),['29s','51s','60s','70s','81s','87s']);
     const recipeSchema=(await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(x=>JSON.parse(x.textContent)))).find(s=>s['@type']==='Recipe');
     assert.equal(recipeSchema.recipeIngredient.length,8);
     assert.equal(recipeSchema.recipeInstructions.length,4);
     const video=recipeSchema.video;
     assert.equal(video['@type'],'VideoObject');
-    assert.equal(video['@id'],'https://www.cuisine-du-cambodge.com'+route);
+    assert.equal(video['@id'],'https://www.cuisine-du-cambodge.com'+route+'#atelier-video');
     assert.equal(video.embedUrl,player);
     assert.equal(video.duration,'PT1M49S');
     assert.equal(video.uploadDate,'2026-12-30');
@@ -144,8 +151,16 @@ export async function verifyVideoWorkshopJourney(page, base, width){
     assert.equal(await page.locator('[data-serving-current]').first().innerText(),'6');
     assert.equal(await page.locator('[data-ingredient-quantity]').first().innerText(),'600','portions scale the original ingredients');
     await page.locator('[data-serving-value="4"]').click();
-    await atelier.scrollIntoViewIfNeeded();
-    await atelier.screenshot({path:'artifacts/video-workshop-recipe-'+width+'.png',animations:'disabled'});
+    // Scroll explicitly to the anchor and preserve the sticky header's real offset.
+    await atelier.evaluate(el=>el.scrollIntoView({block:'start'}));
+    await page.waitForTimeout(300);
+    await page.screenshot({path:'artifacts/video-workshop-recipe-'+width+'.png',animations:'disabled'});
+    // Mobile evidence must show ingredients and the video together, in this order.
+    if(width<500){
+      await page.evaluate(()=>{const a=document.querySelector('#atelier-video');window.scrollTo(0,a.getBoundingClientRect().top+scrollY-380)});
+      await page.waitForTimeout(250);
+      await page.screenshot({path:'artifacts/video-workshop-flow-'+width+'.png',animations:'disabled'});
+    }
     // Legacy path is a nonduplicative fallback in static preview. Actual Apache 301 is
     // exercised by the source/compiled redirect contract and production HTTP check.
     const old=await page.request.get(base+legacyRoute);
@@ -168,8 +183,11 @@ export async function verifyVideoWorkshopJourney(page, base, width){
     assert.equal(await page.locator('#atelier-video').count(),1);
     assert.equal(await page.locator('.recipe-quick-links a[href="#atelier-video"]').count(),1);
     await page.locator('.recipe-quick-links a[href="#atelier-video"]').click();
-    await page.waitForURL(base+route);
+    await page.waitForURL(base+route+'#atelier-video');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.cuisine-du-cambodge.com'+recipeRoute);
+    await page.locator('.recipe-quick-links a[href="#etapes"]').click();
+    await page.waitForURL(base+route+'#etapes');
+    assert.equal(await page.locator('#etapes h2').textContent(),'La recette, étape par étape.');
     console.log('VIDEO_WORKSHOP_BROWSER '+width+' PASS (audio routes, both catalog entries, legacy fallback, portions, embedded video and canonical schema)');
   }finally{
     await page.unroute(player);

@@ -14,7 +14,7 @@ const expected = [
   'RewriteRule ^nom-krob-totim-dessert-cambodgien-tapioca/?$ https://www.cuisine-du-cambodge.com/recettes/nom-krob-totim/ [R=301,L,NE]',
   'RewriteRule ^recette-cambodgienne-samla-mchou-yuan/?$ https://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon/ [R=301,L,NE]',
   'RewriteRule ^recette/nataing/?$ https://www.cuisine-du-cambodge.com/recettes/nataing/ [R=301,L,NE]',
-  'RewriteRule ^apprendre/video/crevettes-poivre-vert-kampot(?:/index[.]html|/)?$ https://www.cuisine-du-cambodge.com/recettes/crevettes-ciboulette-poivre-vert/#atelier-video [R=301,L,NE]'
+  'RewriteRule ^apprendre/video/crevettes-poivre-vert-kampot(?:/index[.]html|/)?$ https://www.cuisine-du-cambodge.com/recettes/crevettes-ciboulette-poivre-vert/ [R=301,L,NE]'
 ];
 assert.ok(lines.includes('RewriteEngine On'), 'Apache mod_rewrite must be enabled');
 assert.ok(!lines.some((line) => line.startsWith('RedirectMatch ') || line.startsWith('Redirect 301 ')),
