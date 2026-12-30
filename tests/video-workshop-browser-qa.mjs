@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+
+/** Called from the existing responsive editorial QA, using its built-site server.
+ * The external player is stubbed only for deterministic layout verification;
+ * this test does not claim that YouTube playback is accepted in production.
+ */
+export async function verifyVideoWorkshopJourney(page, base, width){
+  const route='/apprendre/video/crevettes-poivre-vert-kampot/';
+  const recipeRoute='/recettes/crevettes-ciboulette-poivre-vert/';
+  const id='9zsf3kFitNU';
+  const player='https://www.youtube-nocookie.com/embed/'+id;
+  await page.route(player, r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>YouTube test placeholder</title>'}));
+  try {
+    assert.equal((await page.goto(base+'/apprendre/',{waitUntil:'domcontentloaded'}))?.status(),200);
+    const audioCards=page.locator('[data-workshop-format="audio"]');
+    assert.equal(await audioCards.count(),7,'The seven released audio workshops remain visible');
+    const audioLinks=await audioCards.locator('a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+    assert.equal(new Set(audioLinks).size,7);
+    for(const url of audioLinks){
+      assert.ok(url?.startsWith('/apprendre/pratique/'));
+      const resp=await page.request.get(base+url);
+      assert.equal(resp.status(),200,url);
+      const html=await resp.text();
+      assert.match(html,/<audio[^>]+src="[^"]+\.mp3"[^>]+data-cooking-audio/,url+' retains audio');
+    }
+    const audioLabels=await audioCards.locator('.v16-workshop-topline p').allTextContents();
+    assert.ok(audioLabels.every(x=>x.includes('Atelier audio')));
+    const videoCard=page.locator('[data-workshop-format="video"]');
+    assert.equal(await videoCard.count(),1);
+    assert.match(await videoCard.innerText(),/Atelier vidéo/i);
+    assert.equal(await videoCard.locator('a').getAttribute('href'),route);
+    await videoCard.locator('a').click();
+    await page.waitForURL(base+route);
+    assert.equal(await page.locator('h1').innerText(),'Crevettes au poivre vert de Kampot');
+    const iframe=page.locator('.video-atelier-frame iframe');
+    assert.equal(await iframe.getAttribute('src'),player);
+    assert.ok(await iframe.isVisible());
+    const rect=await iframe.boundingBox();
+    assert.ok(rect && rect.width>0 && Math.abs(rect.width/rect.height-16/9)<0.05,'16:9 player');
+    const pageOverflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+    assert.ok(pageOverflow<=3,'no horizontal overflow at '+width+'px');
+    assert.equal(await page.locator('.video-atelier-ingredients ul li').count(),8);
+    assert.equal(await page.locator('.video-atelier-chapters ol li').count(),6);
+    assert.equal(await page.locator('.video-atelier-caption a').getAttribute('href'),'https://www.youtube.com/watch?v='+id);
+    const links=await page.locator('.video-atelier-chapter-title a').evaluateAll(nodes=>nodes.map(x=>x.href));
+    assert.deepEqual(links.map(url=>new URL(url).searchParams.get('t')),['29s','51s','60s','70s','81s','87s']);
+    const structured=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(x=>JSON.parse(x.textContent)));
+    const video=structured.find(x=>x['@type']==='VideoObject');
+    assert.ok(video,'VideoObject');
+    assert.equal(video.embedUrl,player);
+    assert.equal(video.duration,'PT1M49S');
+    assert.equal(video.uploadDate,'2026-12-30');
+    const thumbPath=new URL(video.thumbnailUrl[0]).pathname;
+    assert.equal((await page.request.head(base+thumbPath)).status(),200,'local stable video thumbnail');
+    const primary=page.locator('.video-atelier-primary');
+    assert.equal(await primary.getAttribute('href'),recipeRoute);
+    await primary.click();
+    await page.waitForURL(base+recipeRoute);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.cuisine-du-cambodge.com'+recipeRoute);
+    const recipeSchema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(x=>JSON.parse(x.textContent)).find(s=>s['@type']==='Recipe'));
+    assert.equal(recipeSchema.recipeIngredient.length,8);
+    assert.equal(recipeSchema.recipeInstructions.length,4);
+    assert.ok(await page.locator('[data-serving-action="increase"]').isVisible(),'existing recipe portions retained');
+    assert.equal(await page.locator('a[href="'+route+'"]').count(),1,'reciprocal video link');
+    await page.locator('a[href="'+route+'"]').click();
+    await page.waitForURL(base+route);
+    console.log('VIDEO_WORKSHOP_BROWSER '+width+' PASS (audio routes, link roundtrip, metadata and local player layout)');
+  }finally{
+    await page.unroute(player);
+  }
+}

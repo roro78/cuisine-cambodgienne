@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { verifyVideoWorkshopJourney } from './video-workshop-browser-qa.mjs';
 
 const port=4412;
 const base='http://127.0.0.1:'+port;
@@ -88,6 +89,7 @@ try{
       await page.locator('[data-recipe-filter="dessert"]').click();
       const filtered=await page.locator('[data-recipe-card]:not([hidden])').count();
       assert.ok(filtered>0&&filtered<count,'recipe filtering still works');
+      await verifyVideoWorkshopJourney(page,base,width);
       assert.deepEqual(pageErrors,[],'browser JS errors '+JSON.stringify(pageErrors));
     }finally{await page.close()}
   }

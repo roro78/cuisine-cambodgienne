@@ -8,6 +8,7 @@ import { workshops } from '../../data/workshops';
 import { getWorkshopPresentation } from '../../data/workshopPresentation';
 import { integratedCookingWorkshopGuides, completeCookingWorkshopCutoverReady } from '../../data/cookingWorkshopGuides';
 import { recipes } from '../../data/recipes';
+import { videoWorkshops, videoWorkshopHref } from '../../data/videoWorkshops';
 const workshopPhotos: Record<string,string> = {
 'piler-aromates-au-mortier':'/images/cuisine/v17-mortar-hands-1600.jpg',
 'equilibrer-une-sauce':'/images/cuisine/tamarind-1600.webp',
@@ -28,14 +29,14 @@ const schema = {
   '@context':'https://schema.org',
   '@type':'CollectionPage',
   name:'Ateliers de cuisine cambodgienne',
-  description:'Six ateliers pratiques pour apprendre les gestes, les équilibres, le feu, les herbes, le bouillon et la composition d’une table cambodgienne.',
+  description:'Des ateliers audio et vidéo pour apprendre les gestes, les équilibres, le feu, les herbes et la cuisine cambodgienne.',
   url:'https://www.cuisine-du-cambodge.com/apprendre/',
   inLanguage:'fr-FR'
 };
 ---
 <BaseLayout
   title="Ateliers de cuisine cambodgienne : apprendre les gestes"
-  description="Six ateliers pratiques pour apprendre la cuisine cambodgienne par les gestes, les sensations, le feu, les herbes, le bouillon et la table."
+  description="Apprenez les gestes de la cuisine cambodgienne avec des ateliers guidés à écouter et des recettes à suivre en vidéo."
 >
   <SiteHeader />
   <main class="v16-editorial v16-workshops pages-charte">
@@ -66,15 +67,30 @@ const schema = {
       <p>Dans chaque atelier, vous faites un geste, vous regardez ce qui change, puis vous recommencez. C’est la meilleure façon de le réussir ensuite dans une vraie recette.</p>
     </section>
 
-    {integratedCookingWorkshopGuides.length>0 && (
-      <section class="v16-workshop-list" aria-label="Ateliers de cuisine complets">
-        <div class="v19-section-intro"><p class="v16-page-kicker">Ateliers complets</p><h2>Préparez une vraie recette, du premier ingrédient au service.</h2></div>
+    {(videoWorkshops.length>0 || integratedCookingWorkshopGuides.length>0) && (
+      <section class="v16-workshop-list" aria-label="Ateliers audio et vidéo">
+        <div class="v19-section-intro"><p class="v16-page-kicker">Ateliers audio et vidéo</p><h2>Préparez une vraie recette, du premier ingrédient au service.</h2></div>
+        {videoWorkshops.map((atelier) => (
+          <article class="v16-workshop" data-reveal="up" data-workshop-format="video">
+            <div class="v16-workshop-number">ÉP. {String(atelier.episode).padStart(2,'0')}</div>
+            <div class="v16-workshop-main">
+              <div class="v16-workshop-topline">
+                <p><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg> Atelier vidéo</p>
+                <span>{atelier.durationLabel} · Les Minutes Gourmandes</span>
+              </div>
+              <h2>{atelier.title}</h2>
+              <p class="v16-workshop-objective">{atelier.description}</p>
+              <a href={videoWorkshopHref(atelier)}>Regarder et cuisiner →</a>
+            </div>
+            <figure class="v19-workshop-shot"><img src={atelier.thumbnail} alt={atelier.thumbnailAlt} loading="lazy" decoding="async" width="1280" height="720"/></figure>
+          </article>
+        ))}
         {integratedCookingWorkshopGuides.map((guide, i) => {
           const recipe=recipes.find(item=>item.slug===guide.sourceRecipeSlug);
-          return <article class="v16-workshop" data-reveal="up">
+          return <article class="v16-workshop" data-reveal="up" data-workshop-format="audio">
             <div class="v16-workshop-number">{String(i+1).padStart(2,'0')}</div>
             <div class="v16-workshop-main">
-              <div class="v16-workshop-topline"><p><CulinaryIcon name="cook" size={18}/> Atelier pratique</p>
+              <div class="v16-workshop-topline"><p><CulinaryIcon name="cook" size={18}/> Atelier audio</p>
                 <span>{guide.duration.practicalMinutes} min · {guide.difficulty}</span></div>
               <h2>{guide.title}</h2>
               <p class="v16-workshop-objective">{guide.finalPreparation}</p>
