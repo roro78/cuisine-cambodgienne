@@ -109,7 +109,7 @@ export async function verifyVideoWorkshopJourney(page, base, width){
     assert.equal(await videoCard.locator('a').getAttribute('href'),route);
     await videoCard.locator('a').click();
     await page.waitForURL(base+route);
-    assert.equal(await page.locator('h1').innerText(),'Crevettes à la ciboulette et au poivre vert');
+    assert.equal((await page.locator('h1').textContent()).trim(),'Crevettes à la ciboulette et au poivre vert');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.cuisine-du-cambodge.com'+recipeRoute);
     const atelier=page.locator('#atelier-video');
     assert.equal(await atelier.count(),1,'one embedded video section');
