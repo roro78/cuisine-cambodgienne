@@ -330,6 +330,20 @@ jobs:
         id: chrome
         uses: browser-actions/setup-chrome@v2
 
+      - name: Video workshop pilot — focused mobile and desktop journey
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: node tests/video-workshop-browser-qa.mjs
+
+      - name: Upload video workshop visual checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-workshop-responsive
+          path: artifacts/video-workshop-*.png
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Amok V4 portions on the current build
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}

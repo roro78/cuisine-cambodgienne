@@ -69,3 +69,38 @@ export async function verifyVideoWorkshopJourney(page, base, width){
     await page.unroute(player);
   }
 }
+
+
+// Focused CLI entry: serve the production build and exercise all viewport sizes.
+import { spawn } from 'node:child_process';
+import fs from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const port=4413;
+  const base='http://127.0.0.1:'+port;
+  const cli=fileURLToPath(new URL('../node_modules/astro/astro.js',import.meta.url));
+  const proc=spawn(process.execPath,[cli,'preview','--host','127.0.0.1','--port',String(port)],{stdio:['ignore','pipe','pipe']});
+  let log='';
+  for(const stream of [proc.stdout,proc.stderr]) stream.on('data',c=>{log+=String(c)});
+  let browser;
+  try {
+    await fs.mkdir('artifacts',{recursive:true});
+    let ready=false;
+    for(let n=0;n<60;n++){
+      if(proc.exitCode!==null) throw Error('Astro preview failed: '+log);
+      try{if((await fetch(base+'/apprendre/',{signal:AbortSignal.timeout(1700)})).ok){ready=true;break}}catch{}
+      await new Promise(resolve=>setTimeout(resolve,350));
+    }
+    assert.ok(ready,'Astro preview runs: '+log);
+    browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
+    for(const [width,height] of [[390,844],[768,1024],[1440,900]]){
+      const page=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
+      try{
+        await verifyVideoWorkshopJourney(page,base,width);
+        await page.screenshot({path:'artifacts/video-workshop-'+width+'.png',animations:'disabled',fullPage:true});
+      }finally{await page.close()}
+    }
+  }finally{await browser?.close();proc.kill('SIGTERM')}
+}
