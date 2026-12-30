@@ -53,12 +53,15 @@ export interface Actualite {
   imageCaption: string;
   /** L'illustration principale est une création IA déjà déclarée sur /credits-photos/. */
   imageIsIllustration: boolean;
+  imageCredit?: { label: string; url: string; license: string; licenseUrl: string; changes: string };
   lede: string;
   sections: { title: string; paragraphs: string[] }[];
   /** Figure secondaire insérée après la section d'index `afterSection`. */
   secondFigure?: ActualiteFigure & { afterSection: number };
   /** Source presse de l'information, affichée en fin d'article avec son lien. */
   source?: { label: string; url: string };
+  additionalSources?: { label: string; url: string }[];
+  gallery?: (ActualiteFigure & { afterSection: number; license: string; licenseUrl: string; changes: string })[];
   /** Boutons rouges de fin d'article, vers des pages existantes. */
   actions: { label: string; href: string }[];
   /** Bloc « À lire aussi » : une recette et un carnet liés. */
@@ -66,6 +69,152 @@ export interface Actualite {
 }
 
 export const actualites: Actualite[] = [
+  {
+    "title": "Saison du prahok 2026-2027 : le Tonlé Sap au rythme des pêches",
+    "slug": "saison-prahok-2026-2027",
+    "date": "2026-12-30",
+    "dateLabel": "30 décembre 2026",
+    "intro": "En décembre 2026, les marchés de poissons de Phnom Penh et de Kandal ont retrouvé leur effervescence saisonnière. C’est le temps de préparer les réserves de prahok, le poisson fermenté au cœur de la cuisine khmère.",
+    "excerpt": "La période de pêche favorable du 16 au 22 décembre marque un rendez-vous important pour les familles qui préparent leur prahok.",
+    "seoTitle": "Saison du prahok 2026-2027 au Cambodge | Cuisine du Cambodge",
+    "seoDescription": "Au Cambodge, la saison du prahok 2026-2027 s’ouvre avec les grandes pêches du Tonlé Sap. Découvrez les dates, les marchés et les savoir-faire locaux.",
+    "lede": "Le 16 décembre, le ministère cambodgien de l’Agriculture, des Forêts et des Pêches a invité les habitants à profiter d’une fenêtre de pêche favorable, du 16 au 22 décembre 2026, si la météo le permettait. Une annonce attendue à l’approche de la période où les prises de poissons d’eau douce permettent de constituer les réserves de l’année.",
+    "sections": [
+      {
+        "title": "La décrue donne le signal",
+        "paragraphs": [
+          "Lorsque les eaux baissent, les poissons quittent progressivement le lac Tonlé Sap et les zones inondées pour gagner les rivières. Cette année, l’administration des pêches avait particulièrement signalé les secteurs de la rivière Tonlé Sap situés dans la province de Kandal et à Phnom Penh. Ces sept jours correspondent à une période favorable, et non à toute la durée de la saison."
+        ]
+      },
+      {
+        "title": "Sur les marchés, les familles préparent leurs réserves",
+        "paragraphs": [
+          "Le 24 décembre, le Phnom Penh Post rapportait une forte affluence au marché du kilomètre 9, dans la capitale. D’après les autorités citées, le poisson frais s’y vendait autour de 1 300 riels le kilo. Les achats servent notamment à fabriquer du prahok (ប្រហុក), du pha-ak, une autre préparation fermentée, ou à préparer des poissons séchés et fumés."
+        ]
+      },
+      {
+        "title": "Un savoir-faire lié à la santé du lac",
+        "paragraphs": [
+          "Pour les pêcheurs, les commerçants et les transformateurs, cette période représente aussi une source de revenus. Les autorités et les défenseurs du lac rappellent l’importance de préserver les forêts inondées et les ressources halieutiques. De leur santé dépend, entre autres, la transmission de cette tradition culinaire."
+        ]
+      }
+    ],
+    "outlineWord": "Prahok",
+    "readingTime": "2 min",
+    "keywords": [
+      "prahok",
+      "saison du prahok",
+      "Tonlé Sap",
+      "pêche au Cambodge",
+      "Kandal",
+      "cuisine khmère"
+    ],
+    "image": "/images/actualites/prahok-tonle-sap-peche-960.webp",
+    "imageAlt": "Une famille pêche au filet sur une embarcation du Tonlé Sap",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageWidths": [
+      480,
+      960
+    ],
+    "imageCaption": "Pêche sur le Tonlé Sap, 4 janvier 2015. Photographie d’archives, hors saison 2026-2027.",
+    "imageIsIllustration": false,
+    "imageCredit": {
+      "label": "Dmitry A. Mottl / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Fishing_at_Tonle_Sap.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Redimensionnement."
+    },
+    "source": {
+      "label": "Ministère cambodgien de l’Agriculture, des Forêts et des Pêches, 16 décembre 2026",
+      "url": "https://maff.gov.kh/newsdetail/bUJwxCSTnr?lang=en"
+    },
+    "additionalSources": [
+      {
+        "label": "The Phnom Penh Post, 24 décembre 2026",
+        "url": "https://phnompenhpost.com/national/conservationists-urge-protection-of-tonle-sap-during-peak-fishing-season/"
+      }
+    ],
+    "actions": [
+      {
+        "label": "Découvrir le carnet sur le prahok",
+        "href": "/culture/prahok-fermentation-umami/"
+      },
+      {
+        "label": "En savoir plus sur le prahok",
+        "href": "/ingredients/prahok/"
+      }
+    ],
+    "related": [
+      {
+        "type": "Recette",
+        "title": "Prahok Ktis",
+        "href": "/recettes/prahok-ktis/",
+        "image": "/images/cuisine/prahok-1600.webp",
+        "imageAlt": "Préparation cambodgienne à base de prahok",
+        "imageWidth": 1600,
+        "imageHeight": 2133,
+        "imageWidths": [
+          480,
+          800,
+          1200,
+          1600
+        ]
+      },
+      {
+        "type": "Carnet",
+        "title": "Prahok, quand la pêche devient patrimoine",
+        "href": "/culture/prahok-fermentation-umami/",
+        "image": "/images/cuisine/carnet-prahok-tonle-sap-1536.webp",
+        "imageAlt": "Illustration éditoriale de pêcheurs et vendeuses dans un village inspiré du Tonlé Sap",
+        "imageWidth": 1536,
+        "imageHeight": 1024,
+        "imageWidths": [
+          480,
+          800,
+          1200,
+          1536
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "image": "/images/actualites/prahok-poissons-marche-960.webp",
+        "imageAlt": "Étal de poissons et vendeurs sur un marché cambodgien",
+        "imageWidth": 960,
+        "imageHeight": 720,
+        "imageWidths": [
+          480,
+          960
+        ],
+        "caption": "Un marché de poissons au Cambodge, 12 janvier 2015. Photo d’archives ; il ne s’agit pas du marché du kilomètre 9 en 2026.",
+        "credit": "Anilakeo / Wikimedia Commons",
+        "creditSource": "https://commons.wikimedia.org/wiki/File:Fish_Market,_Cambodia.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Redimensionnement.",
+        "afterSection": 1
+      },
+      {
+        "image": "/images/actualites/prahok-cuves-battambang-960.webp",
+        "imageAlt": "Cuves contenant des préparations de poisson fermenté au marché de Battambang",
+        "imageWidth": 960,
+        "imageHeight": 720,
+        "imageWidths": [
+          480,
+          960
+        ],
+        "caption": "Cuves de prahok à Battambang, 21 septembre 2012. Photographie d’archives.",
+        "credit": "Cristina Bejarano / Wikimedia Commons",
+        "creditSource": "https://commons.wikimedia.org/wiki/File:Prahoc_market_(8198458075).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "changes": "Redimensionnement.",
+        "afterSection": 1
+      }
+    ]
+  },
   {
     slug: 'saison-du-sucre-de-palme',
     title: 'La saison du sucre de palme bat son plein',

@@ -63,7 +63,8 @@ const breadcrumbSchema = {
           <div class="actu-article-body">
             <figure class="actu-figure" style="margin-top:0">
               <img
-                class="fig-portrait"
+                class={article.imageCredit ? undefined : "fig-portrait"}
+                style={article.imageCredit ? "height:auto" : undefined}
                 src={article.image}
                 srcset={imageSrcSet(article.image, article.imageWidths)}
                 sizes="(max-width: 760px) 100vw, 46rem"
@@ -74,6 +75,9 @@ const breadcrumbSchema = {
               />
               <figcaption>
                 {article.imageCaption}
+                {article.imageCredit && (
+                  <> <span class="actu-credit">Photo : <a href={article.imageCredit.url} target="_blank" rel="noreferrer">{article.imageCredit.label}</a> · <a href={article.imageCredit.licenseUrl} target="_blank" rel="noreferrer">{article.imageCredit.license}</a>. {article.imageCredit.changes}</span></>
+                )}
                 {article.imageIsIllustration && (
                   <> Illustration éditoriale créée avec l’IA · <a href="/credits-photos/">crédits photo</a>.</>
                 )}
@@ -88,6 +92,16 @@ const breadcrumbSchema = {
                   <h2>{section.title}</h2>
                   {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
                 </section>
+                {!!article.gallery?.some(photo => photo.afterSection === index) && (
+                  <div class="actu-also-grid" aria-label="Photographies d’illustration">
+                    {article.gallery?.filter(photo => photo.afterSection === index).map(photo => (
+                      <figure class="actu-figure" style="margin:0">
+                        <img src={photo.image} srcset={imageSrcSet(photo.image, photo.imageWidths)} sizes="(max-width: 760px) 100vw, 23rem" alt={photo.imageAlt} width={photo.imageWidth} height={photo.imageHeight} loading="lazy" decoding="async" style="height:auto" />
+                        <figcaption>{photo.caption} <span class="actu-credit">Photo : <a href={photo.creditSource} target="_blank" rel="noreferrer">{photo.credit}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>. {photo.changes}</span></figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
                 {article.secondFigure && index === article.secondFigure.afterSection && (
                   <figure class="actu-figure">
                     <img
@@ -117,6 +131,10 @@ const breadcrumbSchema = {
             {article.source && (
               <p class="actu-source">Source : <a href={article.source.url} target="_blank" rel="noreferrer">{article.source.label}</a></p>
             )}
+
+            {article.additionalSources?.map(source => (
+              <p class="actu-source">Source complémentaire : <a href={source.url} target="_blank" rel="noreferrer">{source.label}</a></p>
+            ))}
 
             <div class="actu-actions">
               {article.actions.map((action) => (
