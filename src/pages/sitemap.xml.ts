@@ -8,7 +8,6 @@ import { workshops } from '../data/workshops';
 import { getWorkshopPresentation } from '../data/workshopPresentation';
 import { releasedCookingWorkshopGuides, completeCookingWorkshopCutoverReady } from '../data/cookingWorkshopGuides';
 import { recipeTechniqueGuides } from '../data/recipeTechniques';
-import { videoWorkshops, videoWorkshopHref } from '../data/videoWorkshops';
 
 const staticPaths = ['/', '/recettes/', '/ingredients/', '/culture/', '/actualites/', '/apprendre/', '/a-propos/', '/glossaire/', '/credits-photos/', '/techniques/'];
 
@@ -23,7 +22,6 @@ export const GET: APIRoute = ({ site }) => {
     ...actualites.map((article) => `/actualites/${article.slug}/`),
     ...(!completeCookingWorkshopCutoverReady ? workshops.map((workshop) => `/apprendre/${workshop.slug}/`) : []),
     ...releasedCookingWorkshopGuides.map((guide) => `/apprendre/pratique/${getWorkshopPresentation(guide).publicSlug}/`),
-    ...videoWorkshops.map(videoWorkshopHref),
     ...recipeTechniqueGuides.map((guide) => `/techniques/${guide.slug}/`)
   ];
 

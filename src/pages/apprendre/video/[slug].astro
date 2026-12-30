@@ -1,146 +1,25 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import SiteHeader from '../../../components/SiteHeader.astro';
-import SiteFooter from '../../../components/SiteFooter.astro';
-import { getRecipe, ingredientText, getServingsLabel } from '../../../data/recipes';
-import { videoWorkshops, videoWorkshopHref, videoWorkshopWatchUrl, videoWorkshopEmbedUrl } from '../../../data/videoWorkshops';
+import { videoWorkshops, videoWorkshopHref } from '../../../data/videoWorkshops';
 import type { VideoWorkshop } from '../../../data/videoWorkshops';
-import '../../../styles/v16-editorial.css';
 
 export function getStaticPaths() {
-  return videoWorkshops.map(atelier => ({
-    params: { slug: atelier.slug },
-    props: { atelier }
-  }));
+  return videoWorkshops.map(atelier => ({ params:{slug:atelier.slug}, props:{atelier} }));
 }
-const { atelier } = Astro.props as { atelier: VideoWorkshop };
-const recipe = getRecipe(atelier.sourceRecipeSlug);
-if (!recipe) throw new Error('Recette canonique manquante pour atelier vidéo : ' + atelier.slug);
-const recipeHref = `/recettes/${recipe.slug}/`;
-const watchUrl = videoWorkshopWatchUrl(atelier);
-const embedUrl = videoWorkshopEmbedUrl(atelier);
-const origin = Astro.site ?? new URL('https://www.cuisine-du-cambodge.com');
-const pageUrl = new URL(videoWorkshopHref(atelier), origin).href;
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  '@id': pageUrl + '#video',
-  name: atelier.title + ' — Les Minutes Gourmandes du Cambodge',
-  description: atelier.description,
-  thumbnailUrl: [new URL(atelier.thumbnail, origin).href],
-  uploadDate: atelier.uploadDate,
-  duration: atelier.duration,
-  embedUrl,
-  url: pageUrl,
-  isPartOf: { '@type': 'WebPage', '@id': pageUrl },
-  about: { '@type': 'Recipe', '@id': new URL(recipeHref, origin).href },
-  inLanguage: 'fr-FR',
-  publisher: { '@type': 'Organization', name: 'Cuisine du Cambodge' }
-};
-const minutes = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`;
+const {atelier}=Astro.props as {atelier:VideoWorkshop};
+const target=videoWorkshopHref(atelier);
+const canonical=new URL(`/recettes/${atelier.sourceRecipeSlug}/`,Astro.site ?? new URL('https://www.cuisine-du-cambodge.com')).href;
 ---
-<BaseLayout title={atelier.title + ' — Atelier vidéo | Cuisine du Cambodge'} description={atelier.description} image={atelier.thumbnail} imageAlt={atelier.thumbnailAlt}>
-  <SiteHeader />
-  <main class="v16-editorial video-atelier">
-    <nav class="video-atelier-breadcrumb" aria-label="Fil d’Ariane">
-      <a href="/apprendre/">← Tous les ateliers</a>
-    </nav>
-    <header class="video-atelier-header">
-      <p class="v16-page-kicker">Atelier vidéo · Les Minutes Gourmandes du Cambodge · Épisode {atelier.episode}</p>
-      <h1>{atelier.title}</h1>
-      <p>{atelier.description}</p>
-    </header>
-    <section class="video-atelier-player" aria-label="Démonstration en vidéo">
-      <div class="video-atelier-frame">
-        <iframe src={embedUrl}
-          title={atelier.title + ' — démonstration de Srey Dara'}
-          width="1280" height="720"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen></iframe>
-      </div>
-      <div class="video-atelier-caption">
-        <span>Durée : {atelier.durationLabel} · Français</span>
-        <a href={watchUrl}>Regarder directement sur YouTube ↗</a>
-      </div>
-    </section>
-    <div class="video-atelier-content">
-      <section class="video-atelier-ingredients">
-        <p class="v16-page-kicker">Avant de commencer</p>
-        <h2>Votre plan de travail</h2>
-        <p>{recipe.beforeYouStart}</p>
-        <dl class="video-atelier-facts">
-          <div><dt>Portions</dt><dd>{getServingsLabel(recipe)}</dd></div>
-          <div><dt>Préparation</dt><dd>{recipe.prepTime}</dd></div>
-          <div><dt>Cuisson</dt><dd>{recipe.cookTime}</dd></div>
-          <div><dt>Niveau</dt><dd>{recipe.difficulty}</dd></div>
-        </dl>
-        <h3>Ingrédients de la recette</h3>
-        <ul>{recipe.ingredients.map(ingredient => <li>{ingredientText(ingredient)}</li>)}</ul>
-        <h3>Matériel</h3>
-        <p>{recipe.equipment?.join(', ') || 'Préparez les ustensiles nécessaires.'}</p>
-        <a class="video-atelier-primary" href={recipeHref}>Voir la recette et ajuster les portions →</a>
-        <p class="video-atelier-safety">La sauce de poisson et la sauce d’huître, ainsi que les crevettes, peuvent contenir des allergènes : vérifiez les étiquettes. Ne goûtez pas la marinade crue et vérifiez que les crevettes sont bien cuites avant de servir.</p>
-      </section>
-      <section class="video-atelier-chapters" aria-labelledby="video-atelier-chapters-title">
-        <p class="v16-page-kicker">À vous de jouer</p>
-        <h2 id="video-atelier-chapters-title">Les gestes à suivre avec Dara</h2>
-        <p>Les repères ouvrent directement le passage correspondant sur YouTube. Préparez les gestes à votre rythme.</p>
-        <ol>
-          {atelier.chapters.map(chapter => {
-            const step = chapter.stepIndex === undefined ? undefined : recipe.steps[chapter.stepIndex];
-            return (
-              <li>
-                <div class="video-atelier-chapter-title"><h3>{chapter.title}</h3>
-                  <a href={watchUrl + '&t=' + chapter.seconds + 's'} aria-label={'Voir ' + chapter.title + ' à ' + minutes(chapter.seconds)}>{minutes(chapter.seconds)} ↗</a>
-                </div>
-                <p>{step?.text ?? chapter.note}</p>
-                {step?.cue && <p class="video-atelier-cue"><strong>Le bon repère : </strong>{step.cue}</p>}
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-    </div>
-    <nav class="video-atelier-next" aria-label="Continuer à cuisiner">
-      <a href={recipeHref}>Voir la fiche recette complète →</a>
-      <a href="/apprendre/">← Retrouver tous les ateliers audio et vidéo</a>
-    </nav>
-  </main>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <SiteFooter />
-</BaseLayout>
-
-<style>
-  .video-atelier{padding:clamp(7rem,12vh,10rem) var(--page-pad) clamp(4rem,8vw,7rem)}
-  .video-atelier-breadcrumb,.video-atelier-header,.video-atelier-player,.video-atelier-content,.video-atelier-next{max-width:76rem;margin-inline:auto;min-width:0}
-  .video-atelier-breadcrumb{font-size:.86rem;color:#665a4d;margin-bottom:1.75rem}
-  .video-atelier-header h1{font:400 clamp(2.6rem,6vw,5.3rem)/.98 var(--serif);letter-spacing:-.04em;margin:.55rem 0 1rem}
-  .video-atelier-header>p:last-child{max-width:50rem;color:#625548;line-height:1.6;margin:0 0 1.65rem;font-size:clamp(1rem,1.3vw,1.15rem)}
-  .video-atelier-frame{aspect-ratio:16/9;background:#18251c;border-radius:1rem;overflow:hidden}
-  .video-atelier-frame iframe{width:100%;height:100%;display:block;border:0}
-  .video-atelier-caption{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;font-size:.88rem;margin:.5rem 0 0;color:#665a4d}
-  .video-atelier-caption a,.video-atelier-breadcrumb a,.video-atelier-next a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
-  .video-atelier-content{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);gap:clamp(1.5rem,5vw,4rem);margin-block:clamp(2rem,6vw,4rem)}
-  .video-atelier-ingredients,.video-atelier-chapters{min-width:0}
-  .video-atelier-ingredients{padding:clamp(1.1rem,3vw,2rem);background:var(--v16-cream);border:1px solid var(--v16-line);border-radius:1rem;align-self:start}
-  .video-atelier-content h2{font:400 clamp(1.8rem,3vw,2.7rem)/1.07 var(--serif);margin:.55rem 0 1rem}
-  .video-atelier-content p,.video-atelier-content ul,.video-atelier-content ol{line-height:1.6}
-  .video-atelier-content h3{margin:1rem 0 .45rem;font-size:1.05rem}
-  .video-atelier-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-block:1.3rem}
-  .video-atelier-facts div{padding:.75rem;border-top:1px solid var(--v16-line)}
-  .video-atelier-facts dt{font-size:.8rem;color:#665a4d}
-  .video-atelier-facts dd{font-weight:600;margin:.2rem 0 0}
-  .video-atelier-ingredients ul{padding-left:1.2rem;margin:.4rem 0 1.5rem}
-  .video-atelier-primary{background:var(--v16-green);color:#fff!important;padding:.8rem 1rem;min-height:44px;display:inline-flex;align-items:center;border-radius:.5rem;font-weight:600;text-align:left}
-  .video-atelier-safety{font-size:.85rem;color:#665a4d}
-  .video-atelier-chapters ol{padding-left:1.5rem}
-  .video-atelier-chapters li{padding:.65rem 0 1.1rem;border-bottom:1px solid var(--v16-line)}
-  .video-atelier-chapter-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
-  .video-atelier-chapter-title h3{margin:.5rem 0}
-  .video-atelier-chapter-title a{font-size:.85rem;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:0 .5rem;border-radius:.4rem;border:1px solid var(--v16-line)}
-  .video-atelier-chapters li p{margin:.35rem 0}
-  .video-atelier-cue{color:#665a4d}
-  .video-atelier-next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;border-top:1px solid var(--v16-line);padding-top:1rem}
-  @media(max-width:760px){.video-atelier-content{grid-template-columns:1fr}.video-atelier{padding-top:6.5rem}}
-</style>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="refresh" content={'0; url='+target} />
+    <title>Atelier intégré à la recette | Cuisine du Cambodge</title>
+  </head>
+  <body>
+    <p><a href={target}>Accéder à la recette et à son atelier vidéo.</a></p>
+  </body>
+</html>

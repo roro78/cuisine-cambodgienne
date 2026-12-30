@@ -1,5 +1,5 @@
 /**
- * Public watch companions to already published canonical recipes.
+ * Video ateliers embedded in already published canonical recipes.
  * No independent recipe quantities, CMS drafts, social entries or MP3 assets.
  */
 export interface VideoWorkshop {
@@ -43,7 +43,7 @@ export const videoWorkshops: VideoWorkshop[] = [
 ];
 
 export function videoWorkshopHref(atelier: VideoWorkshop) {
-  return `/apprendre/video/${atelier.slug}/`;
+  return `/recettes/${atelier.sourceRecipeSlug}/#atelier-video`;
 }
 
 export function videoWorkshopWatchUrl(atelier: VideoWorkshop) {

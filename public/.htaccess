@@ -22,6 +22,10 @@ RewriteRule ^recette-cambodgienne-samla-mchou-yuan/?$ https://www.cuisine-du-cam
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^recette/nataing/?$ https://www.cuisine-du-cambodge.com/recettes/nataing/ [R=301,L,NE]
 
+# Atelier vidéo EP01 intégré à sa fiche recette canonique.
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^apprendre/video/crevettes-poivre-vert-kampot(?:/index[.]html|/)?$ https://www.cuisine-du-cambodge.com/recettes/crevettes-ciboulette-poivre-vert/#atelier-video [R=301,L,NE]
+
 # Ancien domaine sans www : conserver le chemin demandé et les paramètres UTM.
 RewriteCond %{HTTP_HOST} ^cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^(.*)$ https://www.cuisine-du-cambodge.com/$1 [R=301,L,NE]

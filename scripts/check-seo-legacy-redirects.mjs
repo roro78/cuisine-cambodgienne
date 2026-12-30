@@ -13,7 +13,8 @@ const expected = [
   'RewriteRule ^recettes/recettes_khmeres_poulet_curry[.]php$ https://www.cuisine-du-cambodge.com/recettes/curry-poulet-khmer/ [R=301,L,NE]',
   'RewriteRule ^nom-krob-totim-dessert-cambodgien-tapioca/?$ https://www.cuisine-du-cambodge.com/recettes/nom-krob-totim/ [R=301,L,NE]',
   'RewriteRule ^recette-cambodgienne-samla-mchou-yuan/?$ https://www.cuisine-du-cambodge.com/recettes/samla-mchou-yuon/ [R=301,L,NE]',
-  'RewriteRule ^recette/nataing/?$ https://www.cuisine-du-cambodge.com/recettes/nataing/ [R=301,L,NE]'
+  'RewriteRule ^recette/nataing/?$ https://www.cuisine-du-cambodge.com/recettes/nataing/ [R=301,L,NE]',
+  'RewriteRule ^apprendre/video/crevettes-poivre-vert-kampot(?:/index[.]html|/)?$ https://www.cuisine-du-cambodge.com/recettes/crevettes-ciboulette-poivre-vert/#atelier-video [R=301,L,NE]'
 ];
 assert.ok(lines.includes('RewriteEngine On'), 'Apache mod_rewrite must be enabled');
 assert.ok(!lines.some((line) => line.startsWith('RedirectMatch ') || line.startsWith('Redirect 301 ')),
@@ -64,7 +65,9 @@ if (existsSync('dist/')) {
   if(workshopCutoverApproved()){
     for(const [from,to] of legacyWorkshopRedirects)
       assert.ok(read('dist/.htaccess').includes(workshopRedirectRule(from,to)),'Missing workshop 301 '+from);
-  } else assert.ok(!read('dist/.htaccess').includes('RewriteRule ^apprendre/'),'Early 301 to a noindex draft');
+  } else {
+    for(const [from,to] of legacyWorkshopRedirects) assert.ok(!read('dist/.htaccess').includes(workshopRedirectRule(from,to)),'Early historical redirect '+from);
+  }
   for (const file of [
     'dist/recettes/curry-poulet-khmer/index.html',
     'dist/recettes/nom-krob-totim/index.html',
@@ -73,6 +76,8 @@ if (existsSync('dist/')) {
     'dist/culture/le-riz-symbole-de-vie-au-cambodge/index.html'
   ]) assert.ok(existsSync(file), `Missing destination after build: ${file}`);
   const sitemap = read('dist/sitemap.xml');
+  assert.ok(!sitemap.includes('/apprendre/video/crevettes-poivre-vert-kampot/'),'Retired watch URL must not be indexed');
+  assert.ok(sitemap.includes('/recettes/crevettes-ciboulette-poivre-vert/'),'Canonical video recipe must remain indexed');
   assert.ok(sitemap.includes('/recettes/nataing/'), 'Sitemap missing Nataing');
   for (const slug of ['curry-poulet-khmer', 'nom-krob-totim', 'samla-mchou-yuon'])
     assert.ok(sitemap.includes(`/recettes/${slug}/`), `Sitemap missing: ${slug}`);

@@ -72,11 +72,15 @@ async function verifyHubCardLayout(page, width){
 }
 
 export async function verifyVideoWorkshopJourney(page, base, width){
-  const route='/apprendre/video/crevettes-poivre-vert-kampot/';
+  const legacyRoute='/apprendre/video/crevettes-poivre-vert-kampot/';
   const recipeRoute='/recettes/crevettes-ciboulette-poivre-vert/';
+  const route=recipeRoute+'#atelier-video';
   const id='9zsf3kFitNU';
   const player='https://www.youtube-nocookie.com/embed/'+id;
-  await page.route(player, r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>YouTube test placeholder</title>'}));
+  // Test substitute: retain the official thumbnail for meaningful layout screenshots;
+  // no claim of actual external media playback. The real embed URL is still asserted.
+  const previewThumb=(await fs.readFile('dist/images/ateliers/ep01-crevettes-poivre-vert-kampot.jpg')).toString('base64');
+  await page.route(player, r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;height:100%;overflow:hidden}img{width:100%;height:100%;object-fit:contain;background:#111}b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:8px;padding:.5em 1em;color:white;background:#d00;font:700 14px sans-serif;text-align:center}</style><img alt="Miniature officielle" src="data:image/jpeg;base64,'+previewThumb+'"><b>▶ Aperçu du lecteur</b>'}));
   try {
     assert.equal((await page.goto(base+'/apprendre/',{waitUntil:'domcontentloaded'}))?.status(),200);
     await verifyHubCardLayout(page,width);
@@ -105,40 +109,68 @@ export async function verifyVideoWorkshopJourney(page, base, width){
     assert.equal(await videoCard.locator('a').getAttribute('href'),route);
     await videoCard.locator('a').click();
     await page.waitForURL(base+route);
-    assert.equal(await page.locator('h1').innerText(),'Crevettes au poivre vert de Kampot');
-    const iframe=page.locator('.video-atelier-frame iframe');
+    assert.equal(await page.locator('h1').innerText(),'Crevettes à la ciboulette et au poivre vert');
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.cuisine-du-cambodge.com'+recipeRoute);
+    const atelier=page.locator('#atelier-video');
+    assert.equal(await atelier.count(),1,'one embedded video section');
+    assert.ok(await atelier.isVisible());
+    const iframe=atelier.locator('.recipe-video-frame iframe');
     assert.equal(await iframe.getAttribute('src'),player);
     assert.ok(await iframe.isVisible());
     const rect=await iframe.boundingBox();
     assert.ok(rect && rect.width>0 && Math.abs(rect.width/rect.height-16/9)<0.05,'16:9 player');
     const pageOverflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     assert.ok(pageOverflow<=3,'no horizontal overflow at '+width+'px');
-    assert.equal(await page.locator('.video-atelier-ingredients ul li').count(),8);
-    assert.equal(await page.locator('.video-atelier-chapters ol li').count(),6);
-    assert.equal(await page.locator('.video-atelier-caption a').getAttribute('href'),'https://www.youtube.com/watch?v='+id);
-    const links=await page.locator('.video-atelier-chapter-title a').evaluateAll(nodes=>nodes.map(x=>x.href));
+    assert.ok(await atelier.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#ingredients'))&Node.DOCUMENT_POSITION_FOLLOWING)),'video before ingredients and steps');
+    assert.equal(await page.locator('.recipe-v15-cover img').count(),1,'original recipe cover retained');
+    assert.equal(await page.locator('.recipe-ingredient-list li').count(),8,'one existing ingredient list, no duplication');
+    assert.equal(await page.locator('.recipe-guided-step').count(),4,'existing four steps retained');
+    assert.equal(await atelier.locator('.recipe-video-caption a').getAttribute('href'),'https://www.youtube.com/watch?v='+id);
+    const links=await atelier.locator('.recipe-video-chapters a').evaluateAll(nodes=>nodes.map(x=>x.href));
     assert.deepEqual(links.map(url=>new URL(url).searchParams.get('t')),['29s','51s','60s','70s','81s','87s']);
-    const structured=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(x=>JSON.parse(x.textContent)));
-    const video=structured.find(x=>x['@type']==='VideoObject');
-    assert.ok(video,'VideoObject');
+    const recipeSchema=(await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(x=>JSON.parse(x.textContent)))).find(s=>s['@type']==='Recipe');
+    assert.equal(recipeSchema.recipeIngredient.length,8);
+    assert.equal(recipeSchema.recipeInstructions.length,4);
+    const video=recipeSchema.video;
+    assert.equal(video['@type'],'VideoObject');
+    assert.equal(video['@id'],'https://www.cuisine-du-cambodge.com'+route);
     assert.equal(video.embedUrl,player);
     assert.equal(video.duration,'PT1M49S');
     assert.equal(video.uploadDate,'2026-12-30');
     const thumbPath=new URL(video.thumbnailUrl[0]).pathname;
     assert.equal((await page.request.head(base+thumbPath)).status(),200,'local stable video thumbnail');
-    const primary=page.locator('.video-atelier-primary');
-    assert.equal(await primary.getAttribute('href'),recipeRoute);
-    await primary.click();
-    await page.waitForURL(base+recipeRoute);
-    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.cuisine-du-cambodge.com'+recipeRoute);
-    const recipeSchema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(x=>JSON.parse(x.textContent)).find(s=>s['@type']==='Recipe'));
-    assert.equal(recipeSchema.recipeIngredient.length,8);
-    assert.equal(recipeSchema.recipeInstructions.length,4);
     assert.ok(await page.locator('[data-serving-action="increase"]').isVisible(),'existing recipe portions retained');
-    assert.equal(await page.locator('a[href="'+route+'"]').count(),1,'reciprocal video link');
-    await page.locator('a[href="'+route+'"]').click();
+    await page.locator('[data-serving-value="6"]').click();
+    assert.equal(await page.locator('[data-serving-current]').first().innerText(),'6');
+    assert.equal(await page.locator('[data-ingredient-quantity]').first().innerText(),'600','portions scale the original ingredients');
+    await page.locator('[data-serving-value="4"]').click();
+    await atelier.scrollIntoViewIfNeeded();
+    await atelier.screenshot({path:'artifacts/video-workshop-recipe-'+width+'.png',animations:'disabled'});
+    // Legacy path is a nonduplicative fallback in static preview. Actual Apache 301 is
+    // exercised by the source/compiled redirect contract and production HTTP check.
+    const old=await page.request.get(base+legacyRoute);
+    assert.equal(old.status(),200);
+    const oldHtml=await old.text();
+    assert.match(oldHtml,/name="robots" content="noindex,follow"/);
+    assert.ok(oldHtml.includes('href="https://www.cuisine-du-cambodge.com'+recipeRoute+'"'));
+    assert.ok(oldHtml.includes('0; url='+route));
+    assert.ok(!oldHtml.includes('<iframe')&&!oldHtml.includes('application/ld+json')&&!oldHtml.includes('recipeIngredient'));
+    await page.goto(base+legacyRoute,{waitUntil:'domcontentloaded'});
     await page.waitForURL(base+route);
-    console.log('VIDEO_WORKSHOP_BROWSER '+width+' PASS (audio routes, link roundtrip, metadata and local player layout)');
+    assert.equal(await page.locator('#atelier-video').count(),1,'legacy route forwards to the same recipe');
+    // Also discover the same existing fiche from the Recettes listing, not only Ateliers.
+    await page.goto(base+'/recettes/',{waitUntil:'domcontentloaded'});
+    const recipeCard=page.locator('[data-recipe-card][href="'+recipeRoute+'"]');
+    assert.equal(await recipeCard.count(),1,'existing recipe catalog entry retained');
+    await recipeCard.scrollIntoViewIfNeeded();
+    await recipeCard.click();
+    await page.waitForURL(base+recipeRoute);
+    assert.equal(await page.locator('#atelier-video').count(),1);
+    assert.equal(await page.locator('.recipe-quick-links a[href="#atelier-video"]').count(),1);
+    await page.locator('.recipe-quick-links a[href="#atelier-video"]').click();
+    await page.waitForURL(base+route);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.cuisine-du-cambodge.com'+recipeRoute);
+    console.log('VIDEO_WORKSHOP_BROWSER '+width+' PASS (audio routes, both catalog entries, legacy fallback, portions, embedded video and canonical schema)');
   }finally{
     await page.unroute(player);
   }
