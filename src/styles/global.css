@@ -6066,3 +6066,15 @@ html.menu-open .site-nav[data-site-header]{
   .footer-primary{grid-template-columns:repeat(3,minmax(0,1fr))}
   .footer-meta{display:flex}
 }
+
+/* Pied de page mobile simplifié (Ro, 2026-12-31) : en mobile, on garde la
+   ligne pays, le titre et les trois rubriques en titres seuls. Le paragraphe
+   d'intro et les descriptions des rubriques disparaissent. */
+@media (max-width: 720px) {
+  .footer-intro > p:last-child { display: none; }
+  /* Le pied raccourci ne laisse plus assez de course de défilement pour
+     déclencher l'animation d'apparition des rubriques : on les force visibles. */
+  .footer-primary { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  .footer-primary a > em { display: none; }
+  .footer-primary a > span { display: block; margin-bottom: 2px; }
+}
