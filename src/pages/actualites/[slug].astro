@@ -78,9 +78,6 @@ const breadcrumbSchema = {
                 {article.imageCredit && (
                   <> <span class="actu-credit">Photo : <a href={article.imageCredit.url} target="_blank" rel="noreferrer">{article.imageCredit.label}</a> · <a href={article.imageCredit.licenseUrl} target="_blank" rel="noreferrer">{article.imageCredit.license}</a>. {article.imageCredit.changes}</span></>
                 )}
-                {article.imageIsIllustration && (
-                  <> Illustration éditoriale créée avec l’IA · <a href="/credits-photos/">crédits photo</a>.</>
-                )}
               </figcaption>
             </figure>
 
