@@ -87,7 +87,7 @@ export const actualites: Actualite[] = [
     imageHeight: 1280,
     imageWidths: [480, 960],
     imageCaption: 'Le lok lak à la cambodgienne, en entier : le riz sauté rouge à la tomate bien au centre, le bœuf, l’œuf au plat, les crudités — et le petit bol de poivre, posé à côté.',
-    imageIsIllustration: false,
+    imageIsIllustration: true,
     lede: 'C’est le plat de bœuf le plus connu du Cambodge. On le sert partout, des gargotes de Phnom Penh aux tables de famille. Du bœuf saisi très vite, des crudités fraîches, un œuf, du riz. Et une petite sauce à part, où l’on trempe chaque morceau. En khmer, on l’écrit ឡុកឡាក់ : lok lak.',
     sections: [
       {
