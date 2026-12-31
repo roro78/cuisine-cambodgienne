@@ -70,6 +70,90 @@ export interface Actualite {
 
 export const actualites: Actualite[] = [
   {
+    slug: 'origines-du-lok-lak',
+    title: 'Les origines du lok lak',
+    outlineWord: 'Lok lak',
+    date: '2026-12-31',
+    dateLabel: '31 décembre 2026',
+    intro: 'Un bœuf sauté, un riz rouge à la tomate, un petit bol de poivre au citron vert. Le lok lak est né entre Saïgon et Phnom Penh, au temps de l’Indochine. Le Cambodge l’a fait sien — et il l’a signé.',
+    excerpt: 'Né entre Saïgon et Phnom Penh au temps de l’Indochine, le lok lak est devenu cambodgien par son riz rouge à la tomate et son tuk meric au poivre de Kampot.',
+    seoTitle: 'Les origines du lok lak | Cuisine du Cambodge',
+    seoDescription: 'D’où vient le lok lak ? Un nom venu du vietnamien, une naissance en Indochine, et une signature cambodgienne : le riz rouge à la tomate et le tuk meric au poivre de Kampot.',
+    readingTime: '2 min',
+    keywords: ['lok lak', 'origines du lok lak', 'bò lúc lắc', 'tuk meric', 'poivre de Kampot', 'cuisine khmère'],
+    image: '/images/actualites/lok-lak-riz-rouge-960.webp',
+    imageAlt: 'Assiette complète de lok lak cambodgien : riz sauté rouge à la tomate, bœuf sauté au poivre, œuf au plat, crudités et petit bol de tuk meric',
+    imageWidth: 960,
+    imageHeight: 1280,
+    imageWidths: [480, 960],
+    imageCaption: 'Le lok lak à la cambodgienne, en entier : le riz sauté rouge à la tomate bien au centre, le bœuf, l’œuf au plat, les crudités — et le petit bol de poivre, posé à côté.',
+    imageIsIllustration: true,
+    lede: 'C’est le plat de bœuf le plus connu du Cambodge. On le sert partout, des gargotes de Phnom Penh aux tables de famille. Du bœuf saisi très vite, des crudités fraîches, un œuf, du riz. Et une petite sauce à part, où l’on trempe chaque morceau. En khmer, on l’écrit ឡុកឡាក់ : lok lak.',
+    sections: [
+      {
+        title: 'Né entre Saïgon et Phnom Penh',
+        paragraphs: [
+          'Son nom vient du vietnamien : bò lúc lắc, le « bœuf secoué », celui qu’on remue sans cesse dans le wok. Le plat naît en Indochine, fin XIXe – début XXe siècle. Le bœuf et le beurre arrivent avec les Français. Le wok, la sauce soja et la sauce d’huître viennent des cuisiniers chinois. L’assaisonnement — sauce de poisson, sucre, ail, poivre — est d’ici. Aucun inventeur, aucune date : les recherches n’ont retrouvé ni l’un ni l’autre. Mais le plat était déjà cuisiné au Cambodge avant 1975 : les familles parties à la fin des années 1960 l’emportaient déjà avec elles.'
+        ]
+      },
+      {
+        title: 'Le riz rouge et le tuk meric, la signature',
+        paragraphs: [
+          'Ce qui rend le lok lak cambodgien, ce n’est pas seulement la viande. C’est d’abord le riz : souvent sauté rouge, au concentré de tomate, comme sur la photo. C’est lui qui donne sa couleur à l’assiette. C’est ensuite le tuk meric, servi à part : jus de citron vert, sel et poivre noir de Kampot fraîchement moulu. On y trempe la viande, morceau après morceau. Autour : laitue, tomate, concombre, oignon cru — et très souvent un œuf au plat.'
+        ]
+      },
+      {
+        title: 'Deux assiettes, une histoire partagée',
+        paragraphs: [
+          'Les deux plats ont la même racine. Ils se sont séparés en chemin. Au Vietnam, les cubes et les poivrons cuits dans le wok. Au Cambodge, le riz rouge, l’œuf et le bol de poivre au citron vert. Pas besoin de se disputer la paternité : l’histoire est commune, le goût, lui, a pris deux chemins.'
+        ]
+      }
+    ],
+    secondFigure: {
+      afterSection: 1,
+      image: '/images/actualites/bo-luc-lac-vietnam-960.webp',
+      imageAlt: 'Bò lúc lắc vietnamien : bœuf sauté aux oignons servi sur un lit de laitue',
+      imageWidth: 960,
+      imageHeight: 1280,
+      imageWidths: [480, 960],
+      caption: 'Le cousin vietnamien, le bò lúc lắc : le bœuf sauté aux oignons, servi sur laitue. Pas d’œuf, pas de tuk meric, pas de riz rouge. Photo recadrée.',
+      credit: 'Photo Nick Nguyen · CC BY-SA 2.0',
+      creditSource: 'https://commons.wikimedia.org/wiki/File:Bo_Luc_Lac-_the_shaking_beef.jpg'
+    },
+    source: { label: '« Bœuf lôc lac », Wikipédia', url: 'https://fr.wikipedia.org/wiki/B%C5%93uf_l%C3%B4c_lac' },
+    additionalSources: [
+      { label: '« Shaking beef », Wikipédia (anglophone)', url: 'https://en.wikipedia.org/wiki/Shaking_beef' },
+      { label: 'Sabrina Gérard, « Lok Lak – Recette Traditionnelle Cambodgienne », 196 flavors, 2018', url: 'https://www.196flavors.com/fr/cambodge-lok-lak/' },
+      { label: 'Terence Carter et Lara Dunston, « Beef Lok Lak Recipe », Grantourismo, 2017', url: 'https://grantourismotravels.com/beef-lok-lak-recipe/' }
+    ],
+    actions: [
+      { label: 'Voir la recette du lok lak', href: '/recettes/lok-lak/' },
+      { label: 'Lire le carnet sur le riz', href: '/culture/le-riz-symbole-de-vie-au-cambodge/' }
+    ],
+    related: [
+      {
+        type: 'Recette',
+        title: 'Lok Lak',
+        href: '/recettes/lok-lak/',
+        image: '/images/cuisine/v19-lok-lak-1440.webp',
+        imageAlt: 'Lok Lak au bœuf poivré, crudités, condiment citron vert et riz',
+        imageWidth: 1440,
+        imageHeight: 960,
+        imageWidths: [480, 800, 1200, 1440]
+      },
+      {
+        type: 'Carnet',
+        title: 'Le riz, au cœur de la vie cambodgienne',
+        href: '/culture/le-riz-symbole-de-vie-au-cambodge/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Cambodia%27s_rice_fields.jpg/1280px-Cambodia%27s_rice_fields.jpg',
+        imageAlt: 'Rizières verdoyantes près de Siem Reap, au Cambodge, avec des palmiers à l’horizon',
+        imageWidth: 1280,
+        imageHeight: 720,
+        imageWidths: []
+      }
+    ]
+  },
+  {
     "title": "Saison du prahok 2026-2027 : le Tonlé Sap au rythme des pêches",
     "slug": "saison-prahok-2026-2027",
     "date": "2026-12-30",
