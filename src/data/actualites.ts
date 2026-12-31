@@ -87,7 +87,7 @@ export const actualites: Actualite[] = [
     imageHeight: 1280,
     imageWidths: [480, 960],
     imageCaption: 'Le lok lak à la cambodgienne, en entier : le riz sauté rouge à la tomate bien au centre, le bœuf, l’œuf au plat, les crudités — et le petit bol de poivre, posé à côté.',
-    imageIsIllustration: true,
+    imageIsIllustration: false,
     lede: 'C’est le plat de bœuf le plus connu du Cambodge. On le sert partout, des gargotes de Phnom Penh aux tables de famille. Du bœuf saisi très vite, des crudités fraîches, un œuf, du riz. Et une petite sauce à part, où l’on trempe chaque morceau. En khmer, on l’écrit ឡុកឡាក់ : lok lak.',
     sections: [
       {
@@ -116,9 +116,7 @@ export const actualites: Actualite[] = [
       imageWidth: 960,
       imageHeight: 1280,
       imageWidths: [480, 960],
-      caption: 'Le cousin vietnamien, le bò lúc lắc : le bœuf sauté aux oignons, servi sur laitue. Pas d’œuf, pas de tuk meric, pas de riz rouge. Photo recadrée.',
-      credit: 'Photo Nick Nguyen · CC BY-SA 2.0',
-      creditSource: 'https://commons.wikimedia.org/wiki/File:Bo_Luc_Lac-_the_shaking_beef.jpg'
+      caption: 'Le cousin vietnamien, le bò lúc lắc : le bœuf sauté aux oignons, servi sur laitue. Pas d’œuf, pas de tuk meric, pas de riz rouge.',
     },
     source: { label: '« Bœuf lôc lac », Wikipédia', url: 'https://fr.wikipedia.org/wiki/B%C5%93uf_l%C3%B4c_lac' },
     additionalSources: [
