@@ -116,9 +116,7 @@ export const actualites: Actualite[] = [
       imageWidth: 960,
       imageHeight: 1280,
       imageWidths: [480, 960],
-      caption: 'Le cousin vietnamien, le bò lúc lắc : le bœuf sauté aux oignons, servi sur laitue. Pas d’œuf, pas de tuk meric, pas de riz rouge. Photo recadrée.',
-      credit: 'Photo Nick Nguyen · CC BY-SA 2.0',
-      creditSource: 'https://commons.wikimedia.org/wiki/File:Bo_Luc_Lac-_the_shaking_beef.jpg'
+      caption: 'Le cousin vietnamien, le bò lúc lắc : le bœuf sauté aux oignons, servi sur laitue. Pas d’œuf, pas de tuk meric, pas de riz rouge.',
     },
     source: { label: '« Bœuf lôc lac », Wikipédia', url: 'https://fr.wikipedia.org/wiki/B%C5%93uf_l%C3%B4c_lac' },
     additionalSources: [
