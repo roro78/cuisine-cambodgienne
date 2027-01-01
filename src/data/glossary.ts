@@ -145,6 +145,124 @@ export const glossaryEntries: GlossaryEntry[] = [
     cue: 'Les grains doivent rester distincts, souples et légèrement parfumés.'
   },
   {
+    slug: 'ail',
+    term: 'Ail',
+    short: 'Bulbe formé de petites gousses à la peau fine, au goût fort et piquant une fois pilé ou haché. C’est l’une des bases aromatiques les plus présentes dans la cuisine cambodgienne.',
+    family: 'Base aromatique',
+    culinaryUse: 'Il entre dans la composition des kroeung, aux côtés de la citronnelle et du galanga, et il parfume de nombreux sautés, marinades et soupes.',
+    cue: 'Un bon ail a des gousses fermes et serrées, sans germe vert ni taches ; il se conserve au sec, à l’air libre.'
+  },
+  {
+    slug: 'oignon',
+    term: 'Oignon',
+    short: 'Bulbe à la chair juteuse, vif et piquant quand il est cru, doux et fondant une fois cuit. Il apporte une note sucrée de fond à beaucoup de plats.',
+    family: 'Base aromatique',
+    culinaryUse: 'Il accompagne le lok lak en lamelles crues, entre dans les salades et fait partie des bases fondues des sautés et des samlor.',
+    cue: 'Un oignon de qualité est lourd et ferme, à la peau sèche ; des germes verts signalent un oignon déjà vieux.'
+  },
+  {
+    slug: 'coriandre',
+    term: 'Coriandre',
+    short: 'Herbe fraîche aux feuilles dentelées, au parfum citronné et légèrement poivré. C’est l’une des herbes de finition les plus courantes.',
+    family: 'Herbe & racine',
+    culinaryUse: 'Ses feuilles parfument les soupes comme le kuy teav, les samlor et les salades, où leur fraîcheur contraste avec les bouillons chauds.',
+    cue: 'Elle se reconnaît à ses feuilles fines et à son parfum, qui se dégage dès qu’on la froisse ; fraîche, elle est d’un vert vif, sans feuilles jaunies.'
+  },
+  {
+    slug: 'gingembre',
+    term: 'Gingembre',
+    short: 'Rhizome à la peau fine et beige, à la chair juteuse, piquante et citronnée. Il est plus vif et plus tendre que le galanga, auquel il est apparenté.',
+    family: 'Herbe & racine',
+    culinaryUse: 'Il parfume les sautés comme le cha kney, les marinades et certaines soupes, où il apporte à la fois chaleur et fraîcheur.',
+    cue: 'Le gingembre frais a une peau lisse et tendue et une chair qui casse nettement ; un rhizome ridé et léger a perdu son jus.'
+  },
+  {
+    slug: 'anis-etoile',
+    term: 'Anis étoilé',
+    short: 'Fruit séché en forme d’étoile à huit branches, au parfum doux et anisé, très reconnaissable. Son goût rappelle celui de la réglisse et du fenouil.',
+    family: 'Produit',
+    culinaryUse: 'Il parfume les bouillons longs, comme celui du kuy teav, et les plats mijotés au caramel comme le kaw.',
+    cue: 'Les étoiles entières, aux branches régulières et brunes, sont les plus parfumées ; réduit en poudre, l’anis étoilé perd vite son arôme.'
+  },
+  {
+    slug: 'clou-de-girofle',
+    term: 'Clou de girofle',
+    short: 'Bouton floral séché, brun et dur, en forme de petit clou. Son parfum est chaud, puissant, presque médicinal.',
+    family: 'Produit',
+    culinaryUse: 'Il parfume en très petite quantité certains bouillons et plats mijotés, où il se remarque en arrière-plan plutôt qu’au premier plan.',
+    cue: 'Un clou de qualité est brun foncé et entier, avec sa petite tête ronde ; friable et terne, il a perdu son huile parfumée.'
+  },
+  {
+    slug: 'ciboule',
+    term: 'Ciboule',
+    short: 'Oignon jeune récolté avec sa longue tige verte. Le blanc est doux, le vert a une fraîcheur proche de celle de la ciboulette.',
+    family: 'Herbe & racine',
+    culinaryUse: 'Elle garnit les soupes comme le kuy teav et les sautés, dont elle relève à la fois le goût et la présentation.',
+    cue: 'Elle se reconnaît à ses tiges vertes bien droites et à son petit bulbe blanc à peine formé ; des tiges flétries indiquent un produit fatigué.'
+  },
+  {
+    slug: 'feuilles-de-combava',
+    term: 'Feuilles de combava',
+    short: 'Feuilles du combava, brillantes, vert foncé et comme doublées d’une seconde feuille. Leur parfum d’agrume est intense, proche du zeste du fruit — l’entrée « Combava » du glossaire concerne le fruit lui-même.',
+    family: 'Herbe & racine',
+    culinaryUse: 'Elles parfument l’amok, les currys et les soupes, où leur arôme citronné est l’une des signatures de la cuisine khmère.',
+    cue: 'Elles se reconnaissent à leur forme en deux lobes soudés et à leur parfum, qui se libère dès qu’on les froisse entre les doigts.'
+  },
+  {
+    slug: 'liseron-deau',
+    term: 'Liseron d’eau',
+    short: 'Légume aquatique aux longues tiges creuses et aux feuilles tendres, en forme de lance. Très courant sur les marchés cambodgiens, il a un goût vert et délicat.',
+    family: 'Produit',
+    culinaryUse: 'Il est le légume du cha trakuon, le sauté à l’ail, et il entre aussi dans certaines soupes, où ses tiges restent croquantes.',
+    cue: 'Il se reconnaît à ses tiges creuses qui craquent sous les doigts ; des tiges molles et des feuilles jaunies signalent un légume passé.'
+  },
+  {
+    slug: 'piment',
+    term: 'Piment',
+    short: 'Petit fruit allongé, vert puis rouge à maturité, employé frais ou séché. Sa force varie beaucoup selon les variétés, de doux à très brûlant.',
+    family: 'Produit',
+    culinaryUse: 'Dans la cuisine cambodgienne, il relève les sauces, les salades et le prahok ktis avec mesure : il accompagne les plats plus qu’il ne les domine.',
+    cue: 'Un piment frais a la peau lisse, tendue et brillante ; les petits piments oiseau comptent parmi les plus forts.'
+  },
+  {
+    slug: 'sauce-soja',
+    term: 'Sauce soja',
+    short: 'Sauce fermentée à base de soja, liquide, brune et salée. Son goût est franc, avec une profondeur qui vient de la fermentation.',
+    family: 'Condiment',
+    culinaryUse: 'Elle assaisonne les marinades des viandes grillées, les sautés et certaines sauces à tremper, aux côtés de la sauce de poisson ou à sa place.',
+    cue: 'Une sauce soja de qualité a une odeur fermentée nette, sans aigreur ; elle se conserve longtemps à l’abri de la lumière.'
+  },
+  {
+    slug: 'sauce-huitre',
+    term: 'Sauce à l’huître',
+    short: 'Sauce épaisse et brune, à base d’extrait d’huître, salée avec une pointe sucrée. Sa texture enrobe et son goût est rond et profond.',
+    family: 'Condiment',
+    culinaryUse: 'Elle est caractéristique des sautés cambodgiens, de légumes ou de viande, auxquels elle donne liant et brillant, et elle entre aussi dans des marinades.',
+    cue: 'Elle se reconnaît à sa consistance sirupeuse et à sa couleur brun foncé ; après ouverture, elle se garde au réfrigérateur.'
+  },
+  {
+    slug: 'sauce-chili-douce',
+    term: 'Sauce chili douce',
+    short: 'Sauce rouge translucide, douce et légèrement pimentée, parsemée de morceaux de piment et d’ail. C’est la « sweet chili sauce » nommée dans l’article d’époque.',
+    family: 'Condiment',
+    culinaryUse: 'C’est la sauce d’accompagnement classique des fritures — nems, beignets, grillades — et une base fréquente des sauces aigre-douces.',
+    cue: 'Sa douceur vient avant le piquant : le sucre domine en bouche, la chaleur du piment n’arrive qu’ensuite.'
+  },
+  {
+    slug: 'persil',
+    term: 'Persil',
+    short: 'Herbe fraîche aux feuilles plates ou frisées, au goût vert et légèrement poivré. Elle appartient aux herbes de finition, comme la coriandre.',
+    family: 'Herbe & racine',
+    culinaryUse: 'Il apparaît en touche finale sur certains plats et dans les assiettes d’herbes qui accompagnent les soupes.',
+    cue: 'Il se reconnaît à ses feuilles d’un vert soutenu et à son parfum herbacé discret ; des tiges jaunies ou molles indiquent une herbe fatiguée.'
+  },
+  {
+    slug: 'fleur-de-bananier',
+    term: 'Fleur de bananier',
+    short: 'Utilisée en salade ou en soupe ; grosse fleur de couleur pourpre.',
+    family: 'Produit'
+  },
+  {
     slug: 'cha',
     term: 'Cha (ឆា)',
     short: 'Sauter au wok à feu très vif, en remuant sans arrêt. C’est le geste de tous les plats « cha », parfumés au kroeung, au gingembre ou au poivre.',
