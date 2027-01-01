@@ -61,29 +61,18 @@ const webpageSchema = {
 <meta name="theme-color" content="#efe8dc" />
 <meta name="google-site-verification" content="CTkK3FJHUbgBf2vYP4Eb02IFaiVa4s47eFZSdmDowTg" />
 
-<!-- Google Analytics 4 : stub immédiat, chargement du tag différé (après load, au repos ou à la première interaction) pour ne pas pénaliser le temps de blocage -->
+<!-- Google Analytics 4 : chargé uniquement sur le domaine de production (aucune mesure sur local, preview ou staging) -->
 <script is:inline>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-7WRX50RKJ3');
-  (function(){
-    var loaded=false;
-    function loadGA(){
-      if(loaded)return; loaded=true;
-      var s=document.createElement('script');
-      s.async=true;
-      s.src='https://www.googletagmanager.com/gtag/js?id=G-7WRX50RKJ3';
-      document.head.appendChild(s);
-    }
-    ['scroll','click','keydown','touchstart','pointerdown'].forEach(function(e){
-      window.addEventListener(e, loadGA, {once:true, passive:true});
-    });
-    window.addEventListener('load', function(){
-      if('requestIdleCallback' in window) requestIdleCallback(loadGA, {timeout:3500});
-      else setTimeout(loadGA, 2000);
-    });
-  })();
+  if (location.hostname === 'www.cuisine-du-cambodge.com' || location.hostname === 'cuisine-du-cambodge.com') {
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7WRX50RKJ3');
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-7WRX50RKJ3';
+    document.head.appendChild(s);
+  }
 </script>
 
 <meta property="og:type" content="website" />
