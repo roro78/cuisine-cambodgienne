@@ -27,11 +27,22 @@ export const GET: APIRoute = ({ site }) => {
 
   const lastmodByPath = new Map(actualites.map((article) => [`/actualites/${article.slug}/`, article.date]));
 
+  // Date de dernière modification réelle des autres pages : le lot GA4 + Search
+  // Console (PR #358, déployé le 2027-01-01) a modifié le <head> de toutes les
+  // pages via BaseLayout, et le lot titres + descriptions (PR #359, même jour)
+  // a retouché les 10 recettes prioritaires. Vérifié page par page dans
+  // l'historique de la branche ovh-production (git log du fichier HTML compilé
+  // de chaque page) : 2027-01-01 pour les 61 URL du sitemap.
+  // À avancer à chaque lot qui modifie le HTML compilé des pages concernées.
+  // Les articles Actualités gardent leur date éditoriale (article.date),
+  // qui prime sur cette date par défaut.
+  const siteLastmod = '2027-01-01';
+
   const urls = paths
     .map((path) => {
       const depth = path.split('/').filter(Boolean).length;
       const priority = path === '/' ? '1.0' : depth === 1 ? '0.9' : '0.8';
-      const lastmod = lastmodByPath.get(path);
+      const lastmod = lastmodByPath.get(path) ?? siteLastmod;
       return `  <url><loc>${new URL(path, base).href}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<priority>${priority}</priority></url>`;
     })
     .join('\n');
