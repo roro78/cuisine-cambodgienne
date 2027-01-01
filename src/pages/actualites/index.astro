@@ -65,7 +65,7 @@ const breadcrumbSchema = {
 
     <section class="actu-section" aria-label="La dernière actualité">
       <div class="actu-wrap">
-        <article class="actu-feature" data-reveal="up">
+        <article class:list={["actu-feature", { "actu-feature--teaser": !!latest.teaser }]} data-reveal="up">
           <figure>
             <img
               src={latest.image}
@@ -82,7 +82,7 @@ const breadcrumbSchema = {
             <p class="actu-date"><time datetime={latest.date}>{latest.dateLabel}</time> · {latest.readingTime}</p>
             <h2>{latest.title}</h2>
             <p class="af-text">{latest.excerpt}</p>
-            <p class="af-link"><a class="actu-text-link" href={`/actualites/${latest.slug}/`}>Lire l’actualité →</a></p>
+            <p class="af-link"><a class="actu-text-link" href={`/actualites/${latest.slug}/`}>{latest.teaser ? "Voir la bande-annonce →" : "Lire l’actualité →"}</a></p>
           </div>
         </article>
 

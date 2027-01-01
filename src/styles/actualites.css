@@ -157,3 +157,23 @@
 }
 .actualites .actu-back-link:hover{background:var(--agreen)}
 @media(max-width:640px){.actualites .actu-article-nav{flex-direction:column;align-items:flex-start}}
+
+/* Bande-annonce de lancement : lecteur natif, sans chargement automatique. */
+.actualites .actu-teaser video{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;
+  border-radius:20px;background:#111;
+}
+.actualites .actu-teaser-cta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px;
+}
+.actualites .actu-teaser-cta .actu-btn{background:#c91e16;color:#fff}
+.actualites .actu-teaser-cta .actu-btn:hover{background:#a81912}
+.actualites .actu-teaser-cta .actu-btn svg{flex:none}
+.actualites .actu-teaser-cta a:focus-visible{outline:3px solid var(--agreen);outline-offset:4px}
+.actualites .actu-teaser-description{font-size:.98rem}
+.actualites .actu-feature--teaser figure img{object-position:left center}
+@media(max-width:640px){
+  .actualites .actu-teaser-cta{flex-direction:column;align-items:stretch}
+  .actualites .actu-teaser-cta .actu-btn{justify-content:center;text-align:center}
+  .actualites .actu-teaser-cta .actu-text-link{align-self:center}
+}
