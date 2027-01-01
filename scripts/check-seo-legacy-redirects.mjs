@@ -1,4 +1,5 @@
 import { expectedWorkshopHtaccess, workshopCutoverApproved, legacyWorkshopRedirects, workshopRedirectRule } from './workshop-cutover-seo.mjs';
+import { legacyRedirects, legacyRedirectRule, expectedLegacyHtaccess } from './legacy-redirects-seo.mjs';
 // SEO contract: one-hop historical links + canonical HTTPS/www + compiled OVH output.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -59,9 +60,25 @@ assert.ok(sitemapSource.includes('recipes.map'), 'Sitemap missing shared recipes
 assert.ok(index.includes('recipes.map'), 'Catalog missing shared recipe cards');
 assert.ok(sharedRecipes.includes("slug: 'nataing'"), 'Nataing missing from the shared recipe model');
 
+// Legacy redirects (audit 2027-01-01): generated into the compiled file only.
+// The short source must stay free of them, and every rule must be compiled.
+for (const [from, to] of legacyRedirects) {
+  assert.ok(!apache.includes(legacyRedirectRule(from, to)),
+    `Legacy redirect must not live in the source .htaccess: ${from}`);
+}
+assert.equal(new Set(legacyRedirects.map(([from]) => from)).size, legacyRedirects.length,
+  'Duplicate legacy redirect source');
+
 if (existsSync('dist/')) {
   assert.ok(existsSync('dist/.htaccess'), 'Compiled Apache redirect file missing');
-  assert.equal(read('dist/.htaccess'), expectedWorkshopHtaccess(apache), 'Compiled .htaccess differs from gated source');
+  assert.equal(read('dist/.htaccess'), expectedLegacyHtaccess(expectedWorkshopHtaccess(apache)), 'Compiled .htaccess differs from gated source');
+  for (const [from, to] of legacyRedirects) {
+    assert.ok(read('dist/.htaccess').includes(legacyRedirectRule(from, to)), 'Missing legacy 301 in compiled .htaccess: ' + from);
+    assert.ok(existsSync('dist' + to + 'index.html'), 'Legacy redirect target missing after build: ' + to);
+    assert.ok(!existsSync('dist/' + from + '/index.html'), 'Legacy redirect source is a live page: ' + from);
+    if (/\.[a-z0-9]+$/i.test(from))
+      assert.ok(!existsSync('dist/' + from), 'Legacy redirect source is a live file: ' + from);
+  }
   if(workshopCutoverApproved()){
     for(const [from,to] of legacyWorkshopRedirects)
       assert.ok(read('dist/.htaccess').includes(workshopRedirectRule(from,to)),'Missing workshop 301 '+from);
