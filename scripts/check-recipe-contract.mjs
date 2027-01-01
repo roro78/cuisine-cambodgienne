@@ -199,7 +199,13 @@ const usedIngredientTokens = {
   'brochettes-satay': ['satay','huile végétale','sauce soja','lait de coco','viande'],
   'nom-bak-bin': ['manioc','sucre en poudre','sel','lait de coco'],
   'ragout-porc-caramel-oeufs': ['œufs','viande de porc','ail','caramel','sauce soja noir','sauce nuoc mam','poivre','riz blanc'],
-  'cha-kwai': ['farine','lait','levure','sucre','bicarbonate','huile']
+  'cha-kwai': ['farine','lait','levure','sucre','bicarbonate','huile'],
+  'perles-coco': ['graine de soja','sucre','coco râpé','lait de coco','farine de riz gluant','levure chimique','sel'],
+  'beignets-banane': ['œuf','farine','levure','sucre','noix de coco râpée','bananes','huile'],
+  'soupe-phnom-penh': ['oignon','os de bœuf','sauce de poisson','mix wonton','sucre','ail','nouilles','boulettes','ciboulette'],
+  'samlor-korko': ['poulet','poitrine de porc','papaye','carottes','aubergines thaï','haricots verts','riz','kreung','épinards','sel'],
+  'nom-chakachan': ['sucre','farines','lait de coco','colorant rose','sirop'],
+  'nom-korng': ['farines','eau','sucre','graines de sésame']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';

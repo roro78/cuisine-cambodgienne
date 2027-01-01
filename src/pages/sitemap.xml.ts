@@ -36,7 +36,10 @@ export const GET: APIRoute = ({ site }) => {
   // À avancer à chaque lot qui modifie le HTML compilé des pages concernées.
   // Les articles Actualités gardent leur date éditoriale (article.date),
   // qui prime sur cette date par défaut.
-  const siteLastmod = '2027-01-01';
+  // Lot du 2027-01-02 (vagues suivantes, bloc 1) : 6 recettes restaurées
+  // ajoutées ; les sections « recettes liées » des fiches existantes sont
+  // recalculées, donc le HTML compilé des pages recettes change ce jour-là.
+  const siteLastmod = '2027-01-02';
 
   const urls = paths
     .map((path) => {

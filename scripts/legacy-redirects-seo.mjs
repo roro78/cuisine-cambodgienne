@@ -18,6 +18,12 @@
 // des archives : l'image de la fiche est une illustration IA autorisée par
 // Ro, déclarée dans automation/n8n/social-image-provenance.json et sur
 // /credits-photos/ (lot V27).
+// Lot du 02/01/2027 (vagues suivantes, bloc 1) : +15 anciennes URL variantes
+// des 6 recettes restaurées (perles de coco, beignets de banane, soupe
+// Phnom Penh, samlor korko, nom chakachan, Nhom Kroch) redirigées vers
+// leurs nouvelles pages. Le riz coco-taro du même bloc reste en attente :
+// sa photo d'origine n'existe pas dans les archives Wayback (aucun
+// snapshot), aucune image IA n'a été générée.
 const BASE='https://www.cuisine-du-cambodge.com';
 // [ancienne URL (sans slash initial ni final), URL cible actuelle]
 export const legacyRedirects=[
@@ -76,6 +82,7 @@ export const legacyRedirects=[
   ['cambodge/sandwich-cambodgien','/recettes/num-pang/'],
   ['cambodge/sauce-cambodgienne-prahok','/ingredients/prahok/'],
   ['cambodge/sauce-khmere-prahok','/ingredients/prahok/'],
+  ['cambodge/soupe-phnom-penh','/recettes/soupe-phnom-penh/'],
   ['cambodge/soupe-prahok','/ingredients/prahok/'],
   ['cambodge/tik-kroeung','/ingredients/kroeung/'],
   ['cambodge/toast-crevette','/recettes/crevettes-ciboulette-poivre-vert/'],
@@ -170,7 +177,9 @@ export const legacyRedirects=[
   ['recette-cambodgienne-boeuf-loc-lac','/recettes/lok-lak/'],
   ['recette-cambodgienne-bok-lhong-khmer','/recettes/salade-papaye-verte/'],
   ['recette-cambodgienne-de-brochettes-de-viande-au-satay','/recettes/brochettes-satay/'],
+  ['recette-cambodgienne-des-perles-de-coco','/recettes/perles-coco/'],
   ['recette-cambodgienne-du-amok','/recettes/amok-trey/'],
+  ['recette-cambodgienne-du-somlor-kor-ko','/recettes/samlor-korko/'],
   ['recette-cambodgienne-katiev-sack-kho','/recettes/kuy-teav/'],
   ['recette-cambodgienne-loc-lac','/recettes/lok-lak/'],
   ['recette-cambodgienne-nems-a-la-khmere','/recettes/nems-cambodgiens/'],
@@ -183,6 +192,7 @@ export const legacyRedirects=[
   ['recette-lab-hache-boeuf-riz-frit','/recettes/lab-boeuf-hache/'],
   ['recette-loc-lac','/recettes/lok-lak/'],
   ['recette-lok-lak','/recettes/lok-lak/'],
+  ['recette-nom-chakachan','/recettes/nom-chakachan/'],
   ['recette-nom-krok-galettes-riz-au-coco','/recettes/num-krok/'],
   ['recette-nom-paw','/recettes/ban-baoh/'],
   ['recette-nom-paw-ban-baoh-baozi','/recettes/ban-baoh/'],
@@ -197,24 +207,30 @@ export const legacyRedirects=[
   ['recette/nems-porc','/recettes/nems-cambodgiens/'],
   ['recette/nhom-krok-galettes-riz-coco','/recettes/num-krok/'],
   ['recette/nom-bak-bin-la-recette-khmere-du-gateau-au-manioc','/recettes/nom-bak-bin/'],
+  ['recette/nom-korng-les-boules-sucrees-au-sesame','/recettes/nom-korng/'],
   ['recette/nom-krob-totim-recette-dessert-cambodgien-tapioca','/recettes/nom-krob-totim/'],
   ['recette/poisson-cambodge-sucre-palme','/culture/sucre-de-palme-kampong-speu/'],
+  ['recette/perles-coco','/recettes/perles-coco/'],
   ['recette/ragout-porc-caramel-oeufs','/recettes/ragout-porc-caramel-oeufs/'],
   ['recette/realiser-coupelle-feuilles-banane-amok','/recettes/amok-trey/'],
   ['recette/recette-amok-cambodgien','/recettes/amok-trey/'],
   ['recette/recette-bay-tcha-crevette-le-riz-saute-a-la-crevette','/recettes/crevettes-ciboulette-poivre-vert/'],
   ['recette/recette-brochettes-boeuf-roti-kroeung','/ingredients/kroeung/'],
+  ['recette/recette-cambodgienne-beignets-de-banane','/recettes/beignets-banane/'],
   ['recette/recette-cambodgienne-boeuf-loc-lac','/recettes/lok-lak/'],
   ['recette/recette-cambodgienne-katiev-sack-kho','/recettes/kuy-teav/'],
   ['recette/recette-cambodgienne-de-brochettes-de-viande-au-satay','/recettes/brochettes-satay/'],
   ['recette/recette-cambodgienne-salade-papaye-verte','/recettes/salade-papaye-verte/'],
   ['recette/recette-flan-cambodgien','/recettes/flan-cambodgien/'],
+  ['recette/recette-gateau-cambodgien-nom-chakachan','/recettes/nom-chakachan/'],
   ['recette/recette-nom-paw-ban-baoh-baozi','/recettes/ban-baoh/'],
   ['recette/recette-samla-num-banh-chok','/recettes/num-banh-chok/'],
+  ['recette/recette-somlor-kor-ko','/recettes/samlor-korko/'],
   ['recette/recette-steak-boeuf-poivre-kampot','/ingredients/poivre-de-kampot/'],
   ['recette/sandwich-cambodgien-num-pang-de-grillade-de-porc-au-miel','/recettes/num-pang/'],
   ['recette/sauce-nems','/recettes/nems-cambodgiens/'],
   ['recette/sauce-poisson-tuk-trey','/glossaire/'],
+  ['recette/soupe-cambodgienne-kuteav-prahet-kho','/recettes/soupe-phnom-penh/'],
   ['recette/soupe-cambodgienne-poisson-samla-mchou-yuon','/recettes/samla-mchou-yuon/'],
   ['recette/tuk-kroeung-sauce-prahok','/ingredients/kroeung/'],
   ['recettes/condiment_khmer_kreung.php','/ingredients/kroeung/'],
@@ -225,6 +241,7 @@ export const legacyRedirects=[
   ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_loc_lac.php','/recettes/lok-lak/'],
   ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_nems.php','/recettes/nems-cambodgiens/'],
   ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_num-pang.php','/recettes/num-pang/'],
+  ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_somlor_korko.php','/recettes/samlor-korko/'],
   ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_toast_crevettes.php','/recettes/crevettes-ciboulette-poivre-vert/'],
   ['recettes/recette_khmere_steak_poivre_kampot.php','/ingredients/poivre-de-kampot/'],
   ['recettes/recettes_khmeres_amok.php','/recettes/amok-trey/'],
@@ -232,6 +249,8 @@ export const legacyRedirects=[
   ['recettes/recettes_khmeres_loc_lac.php','/recettes/lok-lak/'],
   ['recettes/recettes_khmeres_nems.php','/recettes/nems-cambodgiens/'],
   ['recettes/recettes_khmeres_num-pang.php','/recettes/num-pang/'],
+  ['recettes/recettes_khmeres_perles_coco.php','/recettes/perles-coco/'],
+  ['recettes/recettes_khmeres_somlor_korko.php','/recettes/samlor-korko/'],
   ['recettes/recettes_khmeres_toast_crevettes.php','/recettes/crevettes-ciboulette-poivre-vert/'],
   ['recipe/lab-hache-boeuf-riz-frit','/recettes/lab-boeuf-hache/'],
   ['recipe/nems-porc','/recettes/nems-cambodgiens/'],
@@ -247,6 +266,8 @@ export const legacyRedirects=[
   ['sandwich-cambodgien-num-pang-de-grillade-de-porc-au-miel','/recettes/num-pang/'],
   ['sauce-cambodgienne-prahok','/ingredients/prahok/'],
   ['sauce-khmere-prahok','/ingredients/prahok/'],
+  ['soupe-du-cambodge-kuteav-prahet-sach-kho','/recettes/soupe-phnom-penh/'],
+  ['soupe-phnom-penh','/recettes/soupe-phnom-penh/'],
   ['soupe-prahok','/ingredients/prahok/'],
   ['sucre-palme-cambodge','/culture/sucre-de-palme-kampong-speu/'],
   ['sucre-palme-cambodge/cuisine-du-cambodge.com','/culture/sucre-de-palme-kampong-speu/'],
