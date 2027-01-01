@@ -24,7 +24,7 @@ try {
   });
   const routes = [
     '/recettes/crevettes-ciboulette-poivre-vert/',
-    '/apprendre/piler-aromates-au-mortier/',
+    '/apprendre/pratique/kroeung-jaune/',
     '/actualites/lancement-chaine-youtube/',
     '/culture/prahok-fermentation-umami/',
     '/culture/le-riz-symbole-de-vie-au-cambodge/'
@@ -33,7 +33,7 @@ try {
     const page = await context.newPage();
     await page.setViewportSize({ width, height: 900 });
     for (const route of routes) {
-      assert.equal((await page.goto(base+route+'#test-share', { waitUntil: 'domcontentloaded' })).status(), 200);
+      assert.equal((await page.goto(base+route+'#test-share', { waitUntil: 'domcontentloaded' })).status(), 200, route + ' : HTTP status');
       const panel = page.locator('[data-content-share]');
       assert.equal(await panel.count(), 1);
       const copy=panel.locator('[data-copy-share]');
