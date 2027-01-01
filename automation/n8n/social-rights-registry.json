@@ -218,16 +218,16 @@
       "originalSha256": "eef9c3d054fef15dd545c09b10ab54fe5f9059e4bc7313d20ee5ead31d3372df"
     },
     "culture:actualite-saison-du-sucre-de-palme": {
-      "path": "/images/carnets/kampong-speu/sucre-palme-morceaux-960.webp",
-      "assetVersion": "v20270101-bfa6f87a8170",
-      "sha256": "bfa6f87a8170adc11528ed7f47920aef5aa8c904228dbbb2e39f6e0f54725838",
+      "path": "/images/carnets/kampong-speu/recolte-illustree-960.webp",
+      "assetVersion": "v20261220",
+      "sha256": "7f83817de2e48dd48b74486eaf106d9a869510eb4846c6e3898c1eb3192ce414",
       "generated": true,
       "author": "Cuisine du Cambodge",
       "license": "Création éditoriale interne",
-      "original": "https://www.cuisine-du-cambodge.com/images/carnets/kampong-speu/sucre-palme-morceaux-960.webp",
+      "original": "https://www.cuisine-du-cambodge.com/images/carnets/kampong-speu/recolte-illustree-960.webp",
       "adaptation": "Recadrage social 1080 × 1080",
-      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
-      "originalSha256": "f43ebd56144bb992db113ee758195a02a614e946bfc3a2c79e3f7b6f77b0f3c6"
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social carré. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "ab2b582016d17b89c39a484153ad2f960d5d3a032bcca5e4b9d1f76116fa71c0"
     },
     "culture:calendrier-des-fruits-du-cambodge": {
       "path": "/images/carnets/fruits-saisons/grimpeur-palmier-960.webp",
