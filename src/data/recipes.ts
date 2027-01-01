@@ -207,6 +207,11 @@ export const recipes: Recipe[] = [
       { title: 'Finir la texture', text: 'Continuez jusqu’à ne presque plus sentir de gros morceaux sous le pilon.', cue: 'La pâte se tient et les longues fibres deviennent difficiles à distinguer.' }
     ],
     keyPoints: ['Couper fin avant de piler', 'Commencer par les ingrédients les plus fibreux'],
+    notes: [
+      'Version prête à l’emploi, revenue à l’huile — pour 4 à 6 personnes, préparation 20 minutes, cuisson 2 minutes. Même base d’aromates que la pâte fraîche ci-dessus, mais finie à la poêle dans l’huile : c’est sous cette forme toute prête qu’on l’utilise, par exemple dans les galettes de poisson à la citronnelle.',
+      'Pour cette version : 150 g de tiges de citronnelle, 5 feuilles de citron kaffir dont on enlève la tige centrale, 50 g de galanga, 50 g de curcuma, 50 g d’échalotes, 2 gousses d’ail et 3 cuillères à soupe d’huile.',
+      'Taillez finement la citronnelle, épluchez et coupez très finement le galanga, le curcuma, l’ail et les échalotes, puis pilez le tout au mortier ou mixez-le. Faites chauffer l’huile dans une poêle et faites-y revenir la pâte 2 minutes, sans arrêter de remuer.'
+    ],
     substitutions: ['Un petit mixeur peut dépanner : mixez par impulsions sans ajouter beaucoup d’eau.'],
     equipment: ['Mortier et pilon ou petit mixeur'],
     faqs: [
