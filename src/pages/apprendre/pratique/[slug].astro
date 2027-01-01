@@ -1,4 +1,5 @@
 ---
+import ContentShare from '../../../components/ContentShare.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
@@ -222,6 +223,7 @@ const audioTexts = [guide.audio.intro,...guide.phases.map((phase)=>phase.audioSc
       <p>À retenir : {guide.phases.at(-1)?.learning} Recommencez cette recette plus tard en vous servant des critères de réussite, pas seulement des durées indiquées.</p>
       <a class="fca-primary" href={presentation.finishLink ?? recipeHref}>{presentation.finishLabel ?? 'Retrouver la recette complète'} <span aria-hidden="true">→</span></a>
     </section>
+    {guide.status === 'release_ready' && <ContentShare title={guide.title} label="Partager cet atelier" />}
     <footer class="fca-outro">
       <a href="/apprendre/">← Revenir aux ateliers</a>
     </footer>

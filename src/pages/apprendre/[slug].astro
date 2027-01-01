@@ -1,4 +1,5 @@
 ---
+import ContentShare from '../../components/ContentShare.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -335,6 +336,8 @@ const howToSchema = {
         </div>
       </section>
     )}
+
+    <ContentShare title={workshop.title} label="Partager cet atelier" />
 
     <GlossaryStrip entries={glossary} alwaysVisible />
 
