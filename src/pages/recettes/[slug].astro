@@ -127,7 +127,7 @@ const recipeSchema = {
   ...(recipeVideos.length ? { video: recipeVideos.length === 1 ? recipeVideos[0] : recipeVideos } : {})
 };
 ---
-<BaseLayout title={`${recipe.title} — Recette cambodgienne | Cuisine du Cambodge`} description={recipe.description} image={recipe.image} imageAlt={recipe.imageAlt}>
+<BaseLayout title={recipe.seoTitle ?? `${recipe.title} — Recette cambodgienne | Cuisine du Cambodge`} description={recipe.seoDescription ?? recipe.description} image={recipe.image} imageAlt={recipe.imageAlt}>
   <SiteHeader />
 
   <main class="recipe-v15 recipe-v16" data-generated-artwork={(recipe.image?.includes('-genere.webp') || (recipe.image?.includes('/v18-') || recipe.image?.includes('/v19-'))) ? 'true' : undefined}>

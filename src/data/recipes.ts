@@ -26,6 +26,8 @@ export interface Recipe {
   khmerName?: string;
   intro: string;
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
   context: string;
   beforeYouStart?: string;
   prepHeading?: string;
@@ -70,6 +72,8 @@ export const recipes: Recipe[] = [
     khmerName: 'អាម៉ុកត្រី',
     intro: 'Un poisson tendre, du lait de coco et un kroeung très parfumé, cuits doucement à la vapeur.',
     description: 'Une recette d’amok de poisson accessible, crémeuse et parfumée, avec des repères simples pour réussir la cuisson vapeur.',
+    seoTitle: 'Amok trey : poisson vapeur au lait de coco et kroeung | Cuisine du Cambodge',
+    seoDescription: 'L’amok, plat emblématique du Cambodge : poisson tendre cuit à la vapeur dans le lait de coco et le kroeung jaune. 55 min, pour 4 personnes, pas à pas.',
     context: 'L’amok varie selon les familles. Ici, on cherche surtout une texture souple et crémeuse, avec un poisson qui reste tendre et bien parfumé.',
     beforeYouStart: 'Préparez les ramequins et le panier vapeur avant de mélanger la base. Rectifiez l’assaisonnement tant que la préparation ne contient ni œufs ni poisson crus.',
     prepHeading: 'Préparer la vapeur avant le mélange',
@@ -120,6 +124,8 @@ export const recipes: Recipe[] = [
     title: 'Lok Lak',
     intro: 'Du bœuf saisi à feu vif, du poivre fraîchement moulu et un condiment au citron vert.',
     description: 'Un lok lak rapide et gourmand, avec du bœuf bien doré et un condiment vif au citron vert et au poivre.',
+    seoTitle: 'Lok lak : bœuf sauté cambodgien au poivre de Kampot | Cuisine du Cambodge',
+    seoDescription: 'La vraie recette du lok lak : bœuf saisi au wok, tuk meric au poivre de Kampot et citron vert, riz et crudités. 30 min, facile, pour 4 personnes.',
     context: 'C’est une bonne recette pour débuter : peu d’ingrédients, une poêle très chaude et quelques repères faciles à observer.',
     beforeYouStart: 'Lavez les crudités et préparez le condiment citron-poivre avant de chauffer la poêle : la viande devra être servie dès qu’elle est cuite.',
     prepHeading: 'Tout préparer avant la première saisie',
@@ -221,6 +227,8 @@ export const recipes: Recipe[] = [
     title: 'Bai Sach Chrouk',
     intro: 'Du porc bien caramélisé, du riz chaud et des pickles croquants : un petit-déjeuner cambodgien simple et généreux.',
     description: 'Une version facile à faire à la maison, avec une marinade douce-salée et du porc bien doré sur les bords.',
+    seoTitle: 'Bai sach chrouk : porc grillé et riz, le petit-déjeuner khmer | Cuisine du Cambodge',
+    seoDescription: 'Porc mariné douce-salé, bien doré sur les bords, servi sur riz chaud avec pickles de carotte et concombre. 45 min, facile, pour 4 personnes.',
     context: 'Le plaisir vient du contraste entre le porc chaud et caramélisé, le riz moelleux et les légumes frais et acidulés.',
     beforeYouStart: 'Profitez du temps de marinade pour lancer le riz et préparer les légumes croquants : tout pourra arriver chaud à table.',
     prepHeading: 'Le riz cuit pendant la marinade',
@@ -268,6 +276,8 @@ export const recipes: Recipe[] = [
     title: 'Kuy Teav',
     intro: 'Un grand bol de bouillon chaud, de nouilles de riz, de porc et d’herbes fraîches à ajouter au dernier moment.',
     description: 'Une version accessible du kuy teav, avec un bouillon léger, des nouilles de riz et beaucoup de garnitures fraîches.',
+    seoTitle: 'Kuy teav : soupe cambodgienne de nouilles de riz au bouillon léger | Cuisine du Cambodge',
+    seoDescription: 'La soupe de Phnom Penh : bouillon clair, nouilles de riz et garnitures fraîches à ajouter à table. 1 h 15, pour 4 personnes, expliquée pas à pas.',
     context: 'Le bol se termine à table : chacun ajoute les herbes, le citron vert et les condiments selon ses envies.',
     beforeYouStart: 'Préparez les herbes, le citron vert et les bols pendant que le bouillon frémit. Gardez les nouilles à part jusqu’au dernier moment.',
     prepHeading: 'Garder les herbes à part',
@@ -311,6 +321,8 @@ export const recipes: Recipe[] = [
     title: 'Num Banh Chok',
     intro: 'Des nouilles de riz souples, une sauce chaude au poisson et au kroeung, et une belle poignée d’herbes fraîches.',
     description: 'Une version accessible du num banh chok, avec une sauce parfumée au kroeung et beaucoup d’herbes et de crudités au moment de servir.',
+    seoTitle: 'Num banh chok : nouilles de riz au kroeung et herbes fraîches | Cuisine du Cambodge',
+    seoDescription: 'Le plat du matin au Cambodge : nouilles de riz, sauce au kroeung jaune et au poisson, herbes et crudités à volonté. 1 h 10, pour 4 personnes.',
     context: 'Le plaisir vient du contraste entre nouilles souples, sauce chaude et garnitures très fraîches.',
     beforeYouStart: 'Lavez et égouttez les herbes et les légumes avant de préparer la sauce ; ces garnitures resteront fraîches jusqu’au service.',
     prepHeading: 'La fraîcheur se prépare d’abord',
@@ -396,6 +408,8 @@ export const recipes: Recipe[] = [
     title: 'Samlor Machu',
     intro: 'Une soupe légère, acidulée et parfumée, agréable à servir avec du riz et des herbes fraîches.',
     description: 'Une soupe cambodgienne acidulée, facile à ajuster en goûtant le bouillon au fur et à mesure.',
+    seoTitle: 'Samlor machu : la soupe acidulée cambodgienne, pas à pas | Cuisine du Cambodge',
+    seoDescription: 'Une soupe cambodgienne acidulée qui s’équilibre en goûtant le bouillon au fur et à mesure, avec légumes et herbes fraîches. 50 min, pour 4 personnes.',
     context: 'Ajoutez le tamarin petit à petit et goûtez entre chaque ajout : la soupe doit rester fraîche et agréable, jamais agressive.',
     beforeYouStart: 'Diluez le tamarin dans un petit bol et gardez un peu de bouillon nature pour corriger l’acidité si nécessaire.',
     prepHeading: 'Le tamarin à portée de main',
@@ -444,6 +458,8 @@ export const recipes: Recipe[] = [
     title: 'Prahok Ktis',
     intro: 'Porc, lait de coco, kroeung et prahok : une préparation onctueuse et très parfumée à partager avec des légumes frais.',
     description: 'Une version accessible du prahok ktis, adoucie par le lait de coco et servie tiède avec beaucoup de crudités.',
+    seoTitle: 'Prahok ktis : prahok crémeux au lait de coco et crudités | Cuisine du Cambodge',
+    seoDescription: 'Le prahok adouci par le lait de coco, servi tiède avec un grand plat de crudités à tremper. Un plat de caractère, expliqué simplement. 50 min, pour 4.',
     context: 'Le prahok a beaucoup de caractère. Commencez par une petite quantité et ajustez l’assaisonnement seulement après cuisson complète de la préparation.',
     beforeYouStart: 'Lavez et découpez les crudités avant de démarrer la cuisson ; elles apporteront le croquant qui équilibre cette préparation riche.',
     prepHeading: 'Préparer les crudités en premier',
@@ -739,6 +755,8 @@ export const recipes: Recipe[] = [
     khmerName: 'ចៃយ៉',
     intro: 'Des rouleaux bien dorés et croustillants, une farce au porc parfumée au poivre de Kampot, servis avec beaucoup d’herbes fraîches.',
     description: 'Les cha yaw, les nems du Cambodge : une farce crue de porc, crevettes séchées, taro et vermicelles de soja, roulée dans des galettes de riz et frite en une seule fois, comme sur les marchés.',
+    seoTitle: 'Nems cambodgiens (cha yaw) : la recette des marchés | Cuisine du Cambodge',
+    seoDescription: 'Les cha yaw, nems du Cambodge : farce crue de porc, taro et vermicelles, roulés dans des galettes de riz et frits une seule fois. Environ 20 nems, 1 h.',
     context: 'Nés dans la communauté sino-cambodgienne, les cha yaw sont devenus un classique des marchés et des plats à partager. La farce se roule crue, ce qui les rend plus légers que beaucoup d’autres nems frits, et l’assaisonnement se fait à la sauce de poisson, pas à la sauce soja.',
     beforeYouStart: 'Préparez la sauce et lavez les herbes pendant que les vermicelles trempent : une fois les nems roulés, on passe directement à la friture.',
     prepHeading: 'La sauce et les herbes d’abord',
@@ -804,6 +822,8 @@ export const recipes: Recipe[] = [
     khmerName: 'នំគ្រក',
     intro: 'De petites galettes de riz au lait de coco, dorées et croustillantes à l’extérieur, fondantes à l’intérieur, parsemées de ciboule.',
     description: 'Le num krok, en-cas des rues cambodgiennes : une pâte de farine de riz et de lait de coco, cuite dans une poêle en fonte à alvéoles.',
+    seoTitle: 'Num krok : galettes de riz au lait de coco croustillantes | Cuisine du Cambodge',
+    seoDescription: 'L’en-cas des rues cambodgiennes : petites galettes de riz au lait de coco, dorées et croustillantes dehors, fondantes dedans. Environ 20 galettes, 35 min.',
     context: 'On les achète tout chauds sur les marchés, dès leur sortie de la poêle. Traditionnellement, on assemble deux demi-galettes l’une contre l’autre pour former une petite boule, à tremper dans une sauce douce.',
     beforeYouStart: 'Préparez la pâte en premier et laissez-la reposer : pendant ce temps, ciselez la ciboule et faites chauffer la poêle.',
     prepHeading: 'La pâte repose, la poêle chauffe',
@@ -855,6 +875,8 @@ export const recipes: Recipe[] = [
     title: 'Curry de poulet khmer au lait de coco et au tamarin',
     intro: 'Un curry familial parfumé au lait de coco, dont le poulet marine d’abord au tamarin : une recette historique du site, réécrite et clarifiée pour être cuisinée chez soi aujourd’hui.',
     description: 'Curry cambodgien au poulet, lait de coco, citronnelle, galanga et tamarin : ingrédients précis et préparation étape par étape.',
+    seoTitle: 'Curry de poulet khmer au lait de coco et tamarin | Cuisine du Cambodge',
+    seoDescription: 'Curry cambodgien au poulet, lait de coco, citronnelle, galanga et tamarin : ingrédients précis, étapes détaillées. 1 h 20, pour 4 à 5 personnes.',
     context: 'Cette recette figurait sur l’ancienne version de Cuisine du Cambodge. Elle se distingue du samlor kari des fêtes, souvent garni de pommes de terre ou de patate douce : ici, le poulet marine dans le jus de tamarin, qui parfume la chair avant la cuisson douce au lait de coco.',
     beforeYouStart: 'Lancez la marinade au tamarin en premier : pendant les 30 minutes de repos du poulet, vous aurez le temps de préparer la pâte aromatique.',
     prepHeading: 'La marinade d’abord, la pâte ensuite',
