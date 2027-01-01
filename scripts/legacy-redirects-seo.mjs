@@ -12,9 +12,12 @@
 // Lot du 01/01/2027 (vague 1 des recréations) : +30 anciennes URL variantes
 // des 7 recettes restaurées (flan, lab, ban baoh, salade de papaye verte,
 // brochettes satay, nom bak bin, ragoût porc-caramel-œufs) redirigées vers
-// leurs nouvelles pages. Le cha kwai reste en attente (photo d'origine
-// introuvable dans les archives) : ses variantes ne sont pas ajoutées tant
-// que la page n'existe pas.
+// leurs nouvelles pages.
+// Lot du 01/01/2027 (cha kwai, clôture de la vague 1) : +1 ancienne URL du
+// cha kwai redirigée vers sa nouvelle page. Sa photo d'origine est absente
+// des archives : l'image de la fiche est une illustration IA autorisée par
+// Ro, déclarée dans automation/n8n/social-image-provenance.json et sur
+// /credits-photos/ (lot V27).
 const BASE='https://www.cuisine-du-cambodge.com';
 // [ancienne URL (sans slash initial ni final), URL cible actuelle]
 export const legacyRedirects=[
@@ -188,6 +191,7 @@ export const legacyRedirects=[
   ['recette-prahok','/ingredients/prahok/'],
   ['recette-salade-de-mangue-verte-et-sale-de-crabe','/culture/kep-marche-crabe-poivre/'],
   ['recette-steak-de-boeuf-au-poivre-de-kampot','/ingredients/poivre-de-kampot/'],
+  ['recette/cha-kwai-you-tiao-banh-quay-beignets-frits','/recettes/cha-kwai/'],
   ['recette/curry-cambodgien','/recettes/curry-poulet-khmer/'],
   ['recette/lab-hache-boeuf-riz-frit','/recettes/lab-boeuf-hache/'],
   ['recette/nems-porc','/recettes/nems-cambodgiens/'],

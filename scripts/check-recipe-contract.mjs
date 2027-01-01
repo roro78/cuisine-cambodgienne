@@ -198,7 +198,8 @@ const usedIngredientTokens = {
   'salade-papaye-verte': ['ail','piment','crevettes','crabe','papaye','carottes','tomates','haricots'],
   'brochettes-satay': ['satay','huile végétale','sauce soja','lait de coco','viande'],
   'nom-bak-bin': ['manioc','sucre en poudre','sel','lait de coco'],
-  'ragout-porc-caramel-oeufs': ['œufs','viande de porc','ail','caramel','sauce soja noir','sauce nuoc mam','poivre','riz blanc']
+  'ragout-porc-caramel-oeufs': ['œufs','viande de porc','ail','caramel','sauce soja noir','sauce nuoc mam','poivre','riz blanc'],
+  'cha-kwai': ['farine','lait','levure','sucre','bicarbonate','huile']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';

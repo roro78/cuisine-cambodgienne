@@ -345,6 +345,18 @@
       "adaptation": "Visuel éditorial portrait 1080 × 1350",
       "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Visuel éditorial portrait 1080 × 1350. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
       "originalSha256": "caa1af0bcbdc7c1cd16b4fd4e693600d86d8ed9f8f61ec4658e14bbe912b7ffb"
+    },
+    "recette:cha-kwai": {
+      "path": "/images/cuisine/v27-cha-kwai-1440.webp",
+      "assetVersion": "v20270101-6a74a3a1426d",
+      "sha256": "6a74a3a1426dfc1d5dae7c8078a12a4dea9b9da4c8293b22054825b9b794f414",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v27-cha-kwai-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "52a790dbc0dc372b840db88a6a72251a65828061863af621daceeb385bb4f755"
     }
   }
 }
