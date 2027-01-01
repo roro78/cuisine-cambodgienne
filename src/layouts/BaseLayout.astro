@@ -59,6 +59,21 @@ const webpageSchema = {
 <meta name="description" content={description} />
 <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
 <meta name="theme-color" content="#efe8dc" />
+<meta name="google-site-verification" content="CTkK3FJHUbgBf2vYP4Eb02IFaiVa4s47eFZSdmDowTg" />
+
+<!-- Google Analytics 4 : chargé uniquement sur le domaine de production (aucune mesure sur local, preview ou staging) -->
+<script is:inline>
+  if (location.hostname === 'www.cuisine-du-cambodge.com' || location.hostname === 'cuisine-du-cambodge.com') {
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7WRX50RKJ3');
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-7WRX50RKJ3';
+    document.head.appendChild(s);
+  }
+</script>
 
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="fr_FR" />

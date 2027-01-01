@@ -353,6 +353,7 @@ try{
   response=await context.request.post(linkedUrl,{form:{csrf:staleForm.csrf,creation_id:cid,expected_version:'2',review_action:'approve',review_chapter:'intro',review_confirm:'1'},maxRedirects:0});
   assert.equal(response.status(),409,'server rejects stale source visas');
   assert.ok(external.every(url=>{
+    if(url==='https://www.googletagmanager.com/gtag/js?id=G-7WRX50RKJ3')return true;
     const item=new URL(url);return item.origin==='https://www.cuisine-du-cambodge.com'
       && /^\/(?:images\/|social-assets\/)/.test(item.pathname);
   }),'no provider/audio/publication request: '+JSON.stringify(external));
