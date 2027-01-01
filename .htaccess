@@ -557,6 +557,9 @@ RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^recette-steak-de-boeuf-au-poivre-de-kampot/?$ https://www.cuisine-du-cambodge.com/ingredients/poivre-de-kampot/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^recette/cha-kwai-you-tiao-banh-quay-beignets-frits/?$ https://www.cuisine-du-cambodge.com/recettes/cha-kwai/ [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^recette/curry-cambodgien/?$ https://www.cuisine-du-cambodge.com/recettes/curry-poulet-khmer/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
