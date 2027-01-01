@@ -54,6 +54,10 @@ export interface Actualite {
   /** L'illustration principale est une création IA déjà déclarée sur /credits-photos/. */
   imageIsIllustration: boolean;
   imageCredit?: { label: string; url: string; license: string; licenseUrl: string; changes: string };
+  /** Teaser promotionnel hébergé sur le site, indépendant du lecteur YouTube. */
+  teaser?: { src: string; title: string; subscriptionUrl: string; channelUrl: string; description: string };
+  /** Un lancement réservé au site ne doit pas entrer dans le stock n8n sans accord dédié. */
+  distribution?: 'site-only';
   lede: string;
   sections: { title: string; paragraphs: string[] }[];
   /** Figure secondaire insérée après la section d'index `afterSection`. */
@@ -69,6 +73,96 @@ export interface Actualite {
 }
 
 export const actualites: Actualite[] = [
+  {
+    "slug": "lancement-chaine-youtube",
+    "title": "Les Minutes Gourmandes du Cambodge arrivent sur YouTube",
+    "outlineWord": "À table !",
+    "date": "2027-01-01",
+    "dateLabel": "1er janvier 2027",
+    "intro": "Le Cambodge s’invite dans votre cuisine : découvrez notre nouvelle émission vidéo et rejoignez-nous sur YouTube.",
+    "excerpt": "Cuisine du Cambodge lance Les Minutes Gourmandes : des recettes khmères en vidéo, des gestes à reproduire chez soi et un nouveau rendez-vous gourmand. Découvrez la bande-annonce.",
+    "seoTitle": "Les Minutes Gourmandes du Cambodge : notre chaîne YouTube",
+    "seoDescription": "Découvrez Les Minutes Gourmandes du Cambodge, notre nouvelle émission de cuisine khmère en vidéo. Regardez le teaser et abonnez-vous sur YouTube.",
+    "readingTime": "1 min",
+    "keywords": [
+      "Cuisine du Cambodge",
+      "Les Minutes Gourmandes du Cambodge",
+      "recettes cambodgiennes en vidéo",
+      "YouTube",
+      "cuisine khmère"
+    ],
+    "image": "/images/actualites/teaser-minutes-gourmandes-960.webp",
+    "imageAlt": "Brochettes de bœuf grillées et titre animé Le Cambodge à table !, extrait de la bande-annonce",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "imageWidths": [
+      480,
+      960
+    ],
+    "imageCaption": "Les Minutes Gourmandes du Cambodge — la bande-annonce (20 secondes).",
+    "imageIsIllustration": true,
+    "teaser": {
+      "src": "/videos/les-minutes-gourmandes-teaser-v5.mp4",
+      "title": "Bande-annonce des Minutes Gourmandes du Cambodge",
+      "subscriptionUrl": "https://www.youtube.com/@cuisineducambodge?sub_confirmation=1",
+      "channelUrl": "https://www.youtube.com/@cuisineducambodge",
+      "description": "Un aperçu gourmand de notre émission : crevettes sautées, brochettes grillées et autres spécialités cambodgiennes. Retrouvez-nous régulièrement sur YouTube et suivez Cuisine du Cambodge sur Facebook et Instagram."
+    },
+    "distribution": "site-only",
+    "lede": "Une pincée de poivre de Kampot, le parfum d’une marinade, des crevettes qui grésillent dans la poêle… Avec Les Minutes Gourmandes du Cambodge, nous vous invitons à découvrir les saveurs khmères en vidéo, aux côtés de Dara.",
+    "sections": [
+      {
+        "title": "Des recettes à regarder et à refaire",
+        "paragraphs": [
+          "Au fil des épisodes, retrouvez les ingrédients, les gestes essentiels et les étapes qui donnent leur caractère aux plats cambodgiens. Pour vous mettre en appétit : des crevettes au poivre vert de Kampot et des brochettes de bœuf grillées, deux recettes de nos premiers épisodes."
+        ]
+      },
+      {
+        "title": "Votre nouveau rendez-vous gourmand",
+        "paragraphs": [
+          "De nouveaux épisodes vous attendront régulièrement. Abonnez-vous à notre chaîne YouTube et activez les notifications pour ne pas manquer les prochaines recettes. Retrouvez aussi les recettes écrites, les ingrédients et les ateliers sur notre site."
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": "Découvrir nos recettes",
+        "href": "/recettes/"
+      }
+    ],
+    "related": [
+      {
+        "type": "Recette",
+        "title": "Crevettes à la ciboulette et au poivre vert",
+        "href": "/recettes/crevettes-ciboulette-poivre-vert/",
+        "image": "/images/cuisine/v25-crevettes-ciboulette-poivre-vert-1440.webp",
+        "imageAlt": "Crevettes sautées avec poivre vert frais et ciboulette",
+        "imageWidth": 1440,
+        "imageHeight": 960,
+        "imageWidths": [
+          480,
+          800,
+          1200,
+          1440
+        ]
+      },
+      {
+        "type": "Recette",
+        "title": "Lok Lak",
+        "href": "/recettes/lok-lak/",
+        "image": "/images/cuisine/v19-lok-lak-1440.webp",
+        "imageAlt": "Lok lak au bœuf et poivre de Kampot",
+        "imageWidth": 1440,
+        "imageHeight": 960,
+        "imageWidths": [
+          480,
+          800,
+          1200,
+          1440
+        ]
+      }
+    ]
+  },
   {
     slug: 'origines-du-lok-lak',
     title: 'Les origines du lok lak',

@@ -114,7 +114,7 @@ export function getSocialCatalog(includeNews = false): SocialSource[] {
       ingredient.slug === 'kroeung' ? 'illustration' : 'article'
     )),
     // Keep the existing social family for PostgreSQL and n8n, with a distinct ID.
-    ...(includeNews ? actualites : []).map(article => ({
+    ...(includeNews ? actualites.filter(article => article.distribution !== 'site-only') : []).map(article => ({
       ...create('culture', 'actualite-' + article.slug, article.title,
         '/actualites/' + article.slug + '/', article.intro,
         [article.excerpt, article.lede], article.image,

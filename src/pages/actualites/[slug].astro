@@ -32,7 +32,12 @@ const newsSchema = {
   keywords: article.keywords.join(', '),
   author: { '@type': 'Organization', name: 'Cuisine du Cambodge', url: `${siteURL}/` },
   publisher: { '@type': 'Organization', name: 'Cuisine du Cambodge', url: `${siteURL}/` },
-  mainEntityOfPage: { '@type': 'WebPage', '@id': pageURL }
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageURL },
+  ...(article.teaser ? { video: {
+    '@type': 'VideoObject', name: article.teaser.title, description: article.teaser.description,
+    thumbnailUrl: [imageURL], uploadDate: article.date, duration: 'PT20S',
+    contentUrl: new URL(article.teaser.src, siteURL).href
+  } } : {})
 };
 
 const breadcrumbSchema = {
@@ -61,6 +66,25 @@ const breadcrumbSchema = {
       <section class="actu-section">
         <div class="actu-wrap">
           <div class="actu-article-body">
+            {article.teaser ? (
+              <div class="actu-teaser">
+                <figure class="actu-figure" style="margin-top:0">
+                  <video controls playsinline preload="none" poster={article.image} width="1280" height="720" aria-label={article.teaser.title}>
+                    <source src={article.teaser.src} type="video/mp4" />
+                    <p><a href={article.teaser.src}>Voir la bande-annonce</a></p>
+                  </video>
+                  <figcaption>{article.imageCaption}</figcaption>
+                </figure>
+                <div class="actu-teaser-cta">
+                  <a class="actu-btn actu-btn--chili" href={article.teaser.subscriptionUrl}>
+                    <svg aria-hidden="true" width="23" height="16" viewBox="0 0 23 16" fill="none" focusable="false"><rect width="23" height="16" rx="4" fill="currentColor"/><path d="M9 4.5 15 8l-6 3.5z" fill="#e23b22"/></svg>
+                    S’abonner sur YouTube
+                  </a>
+                  <a class="actu-text-link" href={article.teaser.channelUrl}>Découvrir la chaîne →</a>
+                </div>
+                <p class="actu-teaser-description">{article.teaser.description}</p>
+              </div>
+            ) : (
             <figure class="actu-figure" style="margin-top:0">
               <img
                 class={article.imageCredit ? undefined : "fig-portrait"}
@@ -80,6 +104,7 @@ const breadcrumbSchema = {
                 )}
               </figcaption>
             </figure>
+            )}
 
             <p class="actu-article-lede" style="margin-top:clamp(30px,4vw,44px)">{article.lede}</p>
 
