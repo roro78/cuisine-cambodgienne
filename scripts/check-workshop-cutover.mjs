@@ -4,6 +4,7 @@ import { existsSync,readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildSync } from 'esbuild';
 import { legacyWorkshopRedirects,retiredWorkshopAudioPaths,workshopCutoverApproved,expectedWorkshopHtaccess } from './workshop-cutover-seo.mjs';
+import { expectedLegacyHtaccess } from './legacy-redirects-seo.mjs';
 const ready=workshopCutoverApproved(),read=p=>readFileSync(p,'utf8');
 const page=p=>join('dist',p.replace(/^\//,''),'index.html');
 const sitemap=read('dist/sitemap.xml');
@@ -27,7 +28,7 @@ if(ready){
    assert.ok(existsSync(join('dist',new URL(item.imageUrl).pathname.slice(1))),'Missing released social image '+item.id);
  }
 }
-assert.equal(read('dist/.htaccess'),expectedWorkshopHtaccess(read('public/.htaccess')),'Gated Apache rules mismatch');
+assert.equal(read('dist/.htaccess'),expectedLegacyHtaccess(expectedWorkshopHtaccess(read('public/.htaccess'))),'Gated Apache rules mismatch');
 assert.equal(retiredWorkshopAudioPaths.length,11,'Only six previous workshop recordings and five outdated V2 files may be pruned');
 for(const path of retiredWorkshopAudioPaths)
   assert.equal(existsSync(join('dist',path.replace(/^\//,''))),!ready,
