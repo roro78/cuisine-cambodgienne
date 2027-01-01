@@ -78,7 +78,7 @@ export const cultureArticles: CultureArticle[] = [
     eyebrow: 'Vie quotidienne',
     intro: 'Dans une maison de village, sur une table de Phnom Penh ou au bord d’une rizière, le riz est bien davantage qu’un accompagnement : il nourrit, rassemble et fait vivre. Découvrons le riz cambodgien, de ses variétés parfumées aux plats du quotidien.',
     seoDescription: 'Le riz au cœur de la vie cambodgienne : rizières, familles, fêtes, variétés et première place partagée du Phka Rumduol au concours mondial 2025.',
-    readingTime: '5 min',
+    readingTime: '7 min',
     sections: [
       {
         title: 'Le riz, au cœur du quotidien cambodgien',
@@ -110,6 +110,18 @@ export const cultureArticles: CultureArticle[] = [
           'Il n’existe pas un seul riz cambodgien. Le pays cultive différents types de riz : des grains longs parfumés, des riz blancs plus courants, du riz gluant et d’autres variétés adaptées aux terres et aux saisons. Leur parfum, leur texture et leur tenue à la cuisson ne sont pas identiques.',
           'Le Phka Rumduol, souvent cité sous l’orthographe Phka Romdoul, est une variété cambodgienne de riz parfumé. Le nom commercial Malys Angkor est associé à ce riz de qualité destiné notamment aux marchés d’exportation. Il ne faut pas confondre le nom de la variété, le nom utilisé sur le marché et l’ensemble des riz produits au Cambodge.',
           'Sur les marchés, le mot « jasmin » peut désigner des riz parfumés venant de pays différents. La provenance et les appellations commerciales ne se confondent pas avec une variété cultivée sur un territoire particulier. Le développement des filières d’exportation a aussi donné au riz cambodgien une visibilité nouvelle au-delà des frontières.'
+        ]
+      },
+      {
+        title: 'Quel riz choisir pour cuisiner cambodgien ?',
+        paragraphs: [
+          'Dans une épicerie asiatique, les noms des riz ne désignent pas tous la même chose. Le parfum ou la texture collante dépendent notamment de la variété ; la couleur peut venir des pigments naturels du grain ; le riz complet et le riz cassé décrivent aussi la façon dont le grain a été préparé. Un même riz peut donc être à la fois parfumé et rouge, ou parfumé et complet.',
+          'Le riz parfumé (riz jasmin). Le Phka Rumduol cambodgien est connu pour ses grains longs, son arôme délicat et sa texture tendre après cuisson. Rincé puis cuit par absorption ou au cuiseur à riz, il accompagne parfaitement un amok, un lok lak ou un curry. Le riz blanc non parfumé se prête lui aussi aux repas quotidiens et convient lorsque l’on recherche un goût plus neutre.',
+          'Le riz rouge. Sa couleur provient de pigments naturellement présents dans les couches externes du grain, conservées lorsqu’il est peu poli. Le Cambodge commercialise notamment du riz rouge parfumé. Il offre une texture plus ferme et une saveur qui rappelle la noisette. Essayez-le avec des légumes, du poisson ou des brochettes grillées ; comptez généralement une cuisson plus longue qu’avec du riz blanc.',
+          'Le riz brun, ou riz complet. Le grain a été débarrassé de sa balle, mais conserve l’essentiel du son et du germe. Sa texture est plus ferme que celle du riz blanc ; il demande en général davantage d’eau et de temps. Il peut accompagner les mêmes plats en sauce que le riz parfumé blanc. Le riz rouge complet est lui aussi une forme de riz complet : ces catégories ne sont pas exclusives.',
+          'Le riz gluant. Son amidon est particulièrement riche en amylopectine, ce qui explique que les grains adhèrent les uns aux autres après cuisson. On le retrouve dans les douceurs cambodgiennes, notamment les gâteaux de riz gluant à la banane enveloppés de feuilles de bananier (num ansom chek). Pour une préparation traditionnelle à la vapeur, on le fait généralement tremper au préalable. Sa farine sert aussi à préparer les num plae ai, petites boulettes au cœur de sucre de palme. Le riz gluant est cultivé au Cambodge, mais sur une superficie bien moindre que les riz aromatiques et non aromatiques, selon le recensement agricole de 2023.',
+          'Le riz cassé, simple ou double cassé. Il ne s’agit pas d’une variété de riz : les brisures sont des fragments de grains issus de la transformation et du tri. Les mentions « cassé une fois » et « cassé deux fois », présentes notamment sur des sacs de riz cambodgien vendus en France, servent à différencier des calibres commerciaux ; la taille exacte peut varier selon le fournisseur. Les brisures plus petites permettent d’obtenir facilement une texture fondante et conviennent particulièrement au bobor, la bouillie de riz du quotidien. Les grains cassés peuvent rester parfumés si le riz d’origine l’est.',
+          'En pratique, choisissez votre riz selon le plat et la texture souhaitée, plutôt que selon un classement de qualité unique. Pour réussir la cuisson, ajustez l’eau et le temps à la variété, au degré de polissage et à la taille des grains, en suivant les indications du paquet comme point de départ.'
         ]
       },
       {
@@ -178,7 +190,13 @@ export const cultureArticles: CultureArticle[] = [
       { label: 'Vietnam News Agency (10 novembre 2025) — Le titre 2025 partagé avec le riz vietnamien ST25', url: 'https://vietnam.vnanet.vn/french/tin-van/le-riz-vietnamien-st25-sacre-trois-fois-meilleur-riz-du-monde-414190.html' },
       { label: 'Agence Kampuchea Presse (5 janvier 2026) — Riz Phka Rumduol et exportations', url: 'https://akp.gov.kh/fr/post/detail/358182' },
       { label: 'Ang Choulean — entretien sur les origines de la fête de l’Eau et l’Ok Ambok (novembre 2025)', url: 'https://cambodianess.com/index.php/article/exploring-the-roots-of-the-water-festival' },
-      { label: 'Agence Kampuchea Presse — fête de l’Eau et Ok Ambok (3 novembre 2025)', url: 'https://www.akp.gov.kh/fr/post/detail/352424' }
+      { label: 'Agence Kampuchea Presse — fête de l’Eau et Ok Ambok (3 novembre 2025)', url: 'https://www.akp.gov.kh/fr/post/detail/352424' },
+      { label: 'IRRI (2014) — Phka Rumduol, caractéristiques de la variété parfumée', url: 'https://news.irri.org/2014/01/cambodia-rice-variety-named-worlds-best.html' },
+      { label: 'FAO/OMS, Codex Alimentarius CXS 198-1995 — définitions du riz complet, blanc et gluant', url: 'https://www.fao.org/input/download/standards/61/CXS_198e.pdf' },
+      { label: 'Institut national de la statistique du Cambodge — recensement agricole 2023, types de riz cultivés', url: 'https://www.nis.gov.kh/nis/Agriculture%20Census/2-CAC2023-Main%20Report_EN.pdf' },
+      { label: 'City Rice — exemple commercial de riz rouge jasmin cambodgien', url: 'https://www.cityrice.com/products/red-jasmine/' },
+      { label: 'CBI (2019) — étude de la filière riz cambodgienne, utilisation des brisures parfumées dans les bouillies', url: 'https://www.cbi.eu/sites/default/files/2019_vca_cambodia_rice.pdf' },
+      { label: 'Tradco France — exemple des mentions commerciales riz cambodgien simple et double cassé', url: 'https://tradcofrance.com/457-riz-brizures-5kg' }
     ]
   },
   {
