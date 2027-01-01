@@ -191,7 +191,14 @@ const usedIngredientTokens = {
   'curry-poulet-khmer': ['poulet','tamarin','lait de coco','citronnelle','galanga','gingembre','curcuma','coriandre','combava','échalotes','ail','piment','sel','riz jasmin'],
   'nom-krob-totim': ['châtaignes d’eau','fécule de tapioca','lait de coco','sucre','colorant','glace pilée','sel'],
   'samla-mchou-yuon': ['poisson','ananas','tomate','tamarin','ail','sauce de poisson','sucre','sel','herbes'],
-  'crevettes-ciboulette-poivre-vert': ['crevettes','sauce d’huître','sauce de poisson','sucre','ciboulette','poivron','poivre vert']
+  'crevettes-ciboulette-poivre-vert': ['crevettes','sauce d’huître','sauce de poisson','sucre','ciboulette','poivron','poivre vert'],
+  'flan-cambodgien': ['œufs','lait concentré','lait de coco','farine','sucre','noix de coco râpée','caramel'],
+  'lab-boeuf-hache': ['riz','concombre','boeuf','huile végétale','galanga','ail','piments','sauce de poisson','vinaigre','sucre','sel','échalotes'],
+  'ban-baoh': ['farine','sucre','lait','levure boulangère','saucisse chinoise','champignons','œufs durs','oignons','vinaigre blanc','huile'],
+  'salade-papaye-verte': ['ail','piment','crevettes','crabe','papaye','carottes','tomates','haricots'],
+  'brochettes-satay': ['satay','huile végétale','sauce soja','lait de coco','viande'],
+  'nom-bak-bin': ['manioc','sucre en poudre','sel','lait de coco'],
+  'ragout-porc-caramel-oeufs': ['œufs','viande de porc','ail','caramel','sauce soja noir','sauce nuoc mam','poivre','riz blanc']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';
