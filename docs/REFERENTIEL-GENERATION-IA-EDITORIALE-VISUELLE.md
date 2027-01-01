@@ -1,5 +1,9 @@
 # Cuisine du Cambodge — Référentiel permanent de génération IA éditoriale et visuelle
 
+## Référence vidéo verticale validée — 30 décembre 2026
+
+Pour **tous les Shorts**, appliquer le [standard officiel CDC-SHORTS-V9](shorts/README.md), indépendamment du créateur et de l'outil. Il est prioritaire pour leur montage, habillage, formats, générique et contrôle final ; les exigences d'exactitude culinaire, de droits et d'approbation humaine restent applicables. Aucune publication ou activation d'automatisation n'est autorisée par la validation du gabarit.
+
 ## Référence éditoriale validée — 9 décembre 2026
 
 Le propriétaire valide le Carnet C07 réécrit dans la [PR #276](https://github.com/roro78/cuisine-cambodgienne/pull/276) comme exemple de qualité rédactionnelle : **« Le repas cambodgien : riz, plats et partage »**. Texte canonique de référence : [src/data/culture.ts, entrée `construire-repas-cambodgien`](../src/data/culture.ts), version approuvée `5fe42dd072f71012b3c50b4f9226d155652fffda`. URL publique inchangée : https://www.cuisine-du-cambodge.com/culture/construire-repas-cambodgien/. Ce visa éditorial ne prouve pas sa livraison OVH.

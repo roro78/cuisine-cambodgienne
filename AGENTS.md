@@ -40,6 +40,10 @@ Lire aussi **`docs/REFERENTIEL-GENERATION-IA-EDITORIALE-VISUELLE.md`** avant de 
 - Les pages et ateliers nouvellement approuvés doivent rejoindre les mêmes données Astro, gabarits, contrôles et médias que les anciennes ; ne jamais inventer une filière parallèle d'édition/publication.
 - Éligibilité sociale n8n : après l'ajout d'un contenu au catalogue, lancer `node scripts/qualify-social-content.mjs --write` (voir `docs/SOCIAL-ELIGIBILITE-AUTOMATIQUE.md`) et inclure `social-feed.json` + les `social-assets/` nouveaux/modifiés dans le périmètre du lot de livraison. Seules les images IA déclarées dans `automation/n8n/social-image-provenance.json` sont qualifiées automatiquement ; une photo sous licence tierce reste une qualification manuelle.
 
+## Référence obligatoire — Shorts Cuisine du Cambodge
+
+**Lire [le standard officiel CDC-SHORTS-V9](docs/shorts/README.md) avant toute création, adaptation ou validation d'un Short**, que le producteur soit humain, IA ou prestataire. Format validé par Romé le 30 décembre 2026 : vertical Full HD, nom explicite de la recette, filigrane officiel discret, générique transparent sans fond (logo à −4 s, identifiant YouTube à −3 s, abonnement à −2 s). Les assets et le gabarit local sont dans `docs/shorts/`. Ne pas réintroduire un fanion, un cartouche ni un dégradé. Vérifier le lecteur Shorts sur smartphone et obtenir une autorisation distincte avant publication. Toute évolution de la charte nécessite une validation humaine et une PR.
+
 ## Autres garde-fous
 
 Utiliser une seule PR par chantier. Ne pas modifier `main` directement ; ne jamais perdre le travail local. Ne pas présenter une CI GitHub verte comme preuve d'un transfert OVH. Les brouillons privés existants en production sont conservés et non migrés sans décision spécifique.
