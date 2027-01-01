@@ -1473,6 +1473,56 @@ export const recipes: Recipe[] = [
     imageHeight: 695,
     imageWidths: [480, 800, 988],
     visualTone: 'fire'
+  },
+  {
+    slug: 'cha-kwai',
+    title: 'Cha Kwai (You Tiao, Banh Quay) : beignets frits',
+    intro: 'Si vous êtes comme moi et que vous raffolez de beignets. Voici notre recette des beignets frits. Les Cha Kwai tirent leur origine de la Chine, ces beignets chinois You Tiao sont très populaires en Asie et se dégustent le matin avec un bon kuteav ou tous autres plats. Ces beignets chinois sont à l’honneur dans les plats cambodgiens.',
+    description: 'Les beignets frits venus de Chine et adoptés au Cambodge : une pâte levée, étalée en lamelles collées deux à deux, dorée en quelques secondes à la friture.',
+    seoTitle: 'Cha Kwai (You Tiao, Banh Quay) : la recette des beignets frits | Cuisine du Cambodge',
+    seoDescription: 'La recette des cha kwai, beignets frits (you tiao, banh quay) : pâte levée à la farine riche en gluten, lamelles dorées 30 secondes à 180 °C. 3 h de préparation, pour 2 personnes, pas à pas.',
+    context: 'Une recette historique du site, publiée en 2018 : la pâte lève en deux temps, d’abord 1 h 30, puis encore 1 h après l’ajout du bicarbonate, avant d’être étalée, coupée en lamelles et frite.',
+    beforeYouStart: 'Prévoyez le temps des deux levées : la pâte repose 1 h 30, puis 1 h de plus une fois le bicarbonate incorporé. La friture, elle, ne prend que quelques secondes par beignet.',
+    prepHeading: 'Deux levées avant la friture éclair',
+    servingTip: 'Servez de suite, dès la sortie de l’huile : les beignets se dégustent chaud, le matin, avec un kuy teav.',
+    servingHeading: 'Chaud, dès la sortie de l’huile',
+    baseServings: 2,
+    prepTime: '3 h',
+    cookTime: '2 min',
+    difficulty: 'Avancé',
+    category: 'Accompagnement',
+    moment: 'Petit déjeuner',
+    ingredients: [
+      { quantity: 200, unit: 'g', name: 'farine à haute teneur en gluten' },
+      { quantity: 150, unit: 'ml', name: 'lait demi-écrémé', note: 'à moyenne température' },
+      { quantity: 4, unit: 'g', name: 'levure boulangère' },
+      { quantity: 10, unit: 'g', name: 'sucre blanc' },
+      { quantity: 0.5, unit: 'c. à café', name: 'bicarbonate de soude' },
+      { quantity: 2, unit: 'pincées', name: 'sel' },
+      { quantity: 250, unit: 'ml', name: 'huile à friture' }
+    ],
+    steps: [
+      { title: 'Activer la levure', text: 'Chauffez le lait à moyenne température, ajoutez la levure et laissez au repos pendant 10 min.', duration: '10 min' },
+      { title: 'Mélanger la pâte', text: 'Dans un grand saladier, tamisez la farine, le sucre et ajoutez en plusieurs fois le mix lait-levure dans le saladier. Mélangez le tout avec une spatule ou à la main.' },
+      { title: 'Première levée', text: 'Pétrissez la pâte obtenue à la main ou au robot. Recouvrir ensuite la pâte d’un film alimentaire et laisser la pâte se lever pendant 1h30 dans un coin de votre cuisine à 25°c environ.', duration: '1 h 30' },
+      { title: 'Ajouter le bicarbonate, seconde levée', text: 'La pâte devrait gonfler de volume, ajoutez le bicarbonate et malaxez à la main ou au robot. Laissez la pâte se lever pendant 1h.', duration: '1 h' },
+      { title: 'Étaler la pâte', text: 'Sur le plan de travail, mettez un peu de farine et aplatissez la pâte à 2 mm d’épaisseur en forme rectangulaire.' },
+      { title: 'Couper les lamelles', text: 'Coupez votre pâte de moitié en 2 sur la largeur et faîtes des lamelles en coupant en longueur.' },
+      { title: 'Marquer les lamelles', text: 'A l’aide d’une baguette chinoise, faites une empreinte sur vos lamelles dans toute la longueur' },
+      { title: 'Coller les lamelles deux à deux', text: 'Mettez une lamelle sur une autre sur la longueur et pressez une seconde fois avec une baguette chinoise jusqu’à coller la lamelle du dessus à celle du dessous.' },
+      { title: 'Frire les beignets', text: 'Chauffez l’huile à 180°c, mettez les lamelles dans l’huile frémissante, tournez le beignet constamment pour qu’il devienne doré de façon homogène. La cuisson du beignet est rapide, il faut compter 30 secondes maximum !', duration: '30 s' },
+      { title: 'Égoutter et servir', text: 'Sortir le beignet et égouttez les sur du papier absorbant. Servez de suite.' },
+      { title: 'Déguster chaud', text: 'Beignets frits à déguster chaud 😉' }
+    ],
+    keyPoints: ['Une pâte levée en deux temps : 1 h 30, puis 1 h après l’ajout du bicarbonate', 'Les lamelles se collent deux à deux à la baguette chinoise', 'Friture très rapide : 30 secondes maximum à 180 °C, en tournant constamment'],
+    equipment: ['Grand saladier', 'Film alimentaire', 'Baguette chinoise', 'Papier absorbant'],
+    tags: ['beignets', 'friture', 'petit déjeuner', 'classique'],
+    image: '/images/cuisine/v27-cha-kwai-1440.webp',
+    imageAlt: 'Beignets cha kwai dorés au premier plan, avec un bol de porridge de riz derrière',
+    imageWidth: 1440,
+    imageHeight: 1080,
+    imageWidths: [480, 800, 1200, 1440],
+    visualTone: 'fire'
   }
 ];
 
