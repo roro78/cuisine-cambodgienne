@@ -1,4 +1,5 @@
 ---
+import ContentShare from '../../components/ContentShare.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -102,6 +103,8 @@ const breadcrumbSchema = {
 
     </article>
     </>)}
+
+    <ContentShare title={article.title} label="Partager ce carnet" />
 
     {article.slug === 'prahok-fermentation-umami' && (
       <nav class="culture-next-stories" aria-label="Actualité sur le prahok">

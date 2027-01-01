@@ -1,4 +1,5 @@
 ---
+import ContentShare from '../../components/ContentShare.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -157,6 +158,8 @@ const breadcrumbSchema = {
             {article.additionalSources?.map(source => (
               <p class="actu-source">Source complémentaire : <a href={source.url} target="_blank" rel="noreferrer">{source.label}</a></p>
             ))}
+
+            <ContentShare title={article.title} label="Partager cet article" />
 
             <div class="actu-actions">
               {article.actions.map((action) => (

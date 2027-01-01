@@ -1,4 +1,5 @@
 ---
+import ContentShare from '../../components/ContentShare.astro';
 import PortionText from '../../components/PortionText.astro';
 import {portionBindings,renderPortionText} from '../../utils/recipePortions';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -398,6 +399,8 @@ const recipeSchema = {
         </div>
       </section>
     )}
+
+    <ContentShare title={recipe.title} label="Partager cette recette" />
 
     {relatedRecipes.length > 0 && (
       <section class="recipe-v18-more" aria-labelledby="recipe-v18-more-title">
