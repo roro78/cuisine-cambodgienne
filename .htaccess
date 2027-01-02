@@ -74,6 +74,15 @@ RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^ban-baoh/?$ https://www.cuisine-du-cambodge.com/recettes/ban-baoh/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^banh-chew/?$ https://www.cuisine-du-cambodge.com/recettes/banh-cheo/ [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^banh-chew-les-crepes-de-viande-jaune/?$ https://www.cuisine-du-cambodge.com/recettes/banh-cheo/ [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^banh-xeo/?$ https://www.cuisine-du-cambodge.com/recettes/banh-cheo/ [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^baozi/?$ https://www.cuisine-du-cambodge.com/recettes/ban-baoh/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
@@ -108,6 +117,12 @@ RewriteRule ^cambodge/amok-poulet/?$ https://www.cuisine-du-cambodge.com/recette
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^cambodge/ban-baoh/?$ https://www.cuisine-du-cambodge.com/recettes/ban-baoh/ [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^cambodge/banh-chew/?$ https://www.cuisine-du-cambodge.com/recettes/banh-cheo/ [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^cambodge/banh-xeo/?$ https://www.cuisine-du-cambodge.com/recettes/banh-cheo/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^cambodge/baozi/?$ https://www.cuisine-du-cambodge.com/recettes/ban-baoh/ [R=301,L,NE]
@@ -479,6 +494,9 @@ RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^recette-amok/?$ https://www.cuisine-du-cambodge.com/recettes/amok-trey/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^recette-banh-chew-crepes-de-viande-jaune/?$ https://www.cuisine-du-cambodge.com/recettes/banh-cheo/ [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^recette-brochettes-de-boeuf-au-kroeung/?$ https://www.cuisine-du-cambodge.com/ingredients/kroeung/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
@@ -609,6 +627,9 @@ RewriteRule ^recette/realiser-coupelle-feuilles-banane-amok/?$ https://www.cuisi
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^recette/recette-amok-cambodgien/?$ https://www.cuisine-du-cambodge.com/recettes/amok-trey/ [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^recette/recette-banh-chew-crepes-de-viande-jaune/?$ https://www.cuisine-du-cambodge.com/recettes/banh-cheo/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^recette/recette-bay-tcha-crevette-le-riz-saute-a-la-crevette/?$ https://www.cuisine-du-cambodge.com/recettes/crevettes-ciboulette-poivre-vert/ [R=301,L,NE]
