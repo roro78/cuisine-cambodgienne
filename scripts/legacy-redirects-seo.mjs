@@ -31,6 +31,15 @@
 // Lot du 02/01/2027 (vagues suivantes, bloc 2) : +7 anciennes URL variantes
 // du banh chéo redirigées vers sa nouvelle page (les 5 autres recettes du
 // bloc sont ajoutées ci-dessous au fil de leur publication).
+// Lot du 02/01/2027 (vagues suivantes, bloc 2 — suite et fin, lot V31) :
+// +9 anciennes URL des 5 dernières recettes du bloc (somlo pset au poulet,
+// sngao mreah, samla mchou tra koun, salade de mangue verte au poisson
+// fumé, smoothie mangue) redirigées vers leurs nouvelles pages. Leurs
+// photos d'origine sont absentes des archives (Wayback, Common Crawl et
+// arquivo.pt épuisés) : les images des fiches sont des illustrations IA
+// autorisées par Ro le 02/01/2027, déclarées dans
+// automation/n8n/social-image-provenance.json et sur /credits-photos/
+// (lot V31).
 const BASE='https://www.cuisine-du-cambodge.com';
 // [ancienne URL (sans slash initial ni final), URL cible actuelle]
 export const legacyRedirects=[
@@ -90,6 +99,7 @@ export const legacyRedirects=[
   ['cambodge/recette-nom-paw','/recettes/ban-baoh/'],
   ['cambodge/recette-prahok','/ingredients/prahok/'],
   ['cambodge/salade-crabe','/culture/kep-marche-crabe-poivre/'],
+  ['cambodge/salade-mangue','/recettes/salade-mangue-verte/'],
   ['cambodge/samla-mchou-yuon','/recettes/samla-mchou-yuon/'],
   ['cambodge/sandwich-cambodgien','/recettes/num-pang/'],
   ['cambodge/sauce-cambodgienne-prahok','/ingredients/prahok/'],
@@ -178,6 +188,7 @@ export const legacyRedirects=[
   ['phka-malis-et-malys-angkor-le-riz-cambodgien-elu-meilleur-riz-du-monde-une-4eme-fois/fn-2018-10-12-12-04-47-4','/actualites/riz-cambodgien-couronne/'],
   ['phka-malis-et-malys-angkor-le-riz-cambodgien-elu-meilleur-riz-du-monde-une-4eme-fois/fn-2018-10-12-12-04-47-5','/actualites/riz-cambodgien-couronne/'],
   ['poivre-de-kampot','/ingredients/poivre-de-kampot/'],
+  ['poisson-fume-a-la-salade-mangue-verte','/recettes/salade-mangue-verte/'],
   ['pour-le-plaisir-des-yeux-kdam-praill-le-plat-cambodgien-aux-crabes','/culture/kep-marche-crabe-poivre/'],
   ['prahok','/ingredients/prahok/'],
   ['prahok-dip','/ingredients/prahok/'],
@@ -197,11 +208,14 @@ export const legacyRedirects=[
   ['recette-cambodgienne-loc-lac','/recettes/lok-lak/'],
   ['recette-cambodgienne-nems-a-la-khmere','/recettes/nems-cambodgiens/'],
   ['recette-cambodgienne-samla-num-banh-chok','/recettes/num-banh-chok/'],
+  ['recette-cambodgienne-sngao-mreah','/recettes/sngao-mreah/'],
+  ['recette-cambodgienne-somlo-pset-sack-moine','/recettes/somlo-pset-sack-moine/'],
   ['recette-cambodgienne-toasts-a-la-crevette','/recettes/crevettes-ciboulette-poivre-vert/'],
   ['recette-crabe','/culture/kep-marche-crabe-poivre/'],
   ['recette-cuisine-amok','/recettes/amok-trey/'],
   ['recette-de-curry-cambodgien','/recettes/curry-poulet-khmer/'],
   ['recette-du-curry-cambodgien','/recettes/curry-poulet-khmer/'],
+  ['recette-du-smoothie-mangue-made-in-cambodia','/recettes/smoothie-mangue/'],
   ['recette-lab-hache-boeuf-riz-frit','/recettes/lab-boeuf-hache/'],
   ['recette-loc-lac','/recettes/lok-lak/'],
   ['recette-lok-lak','/recettes/lok-lak/'],
@@ -256,6 +270,7 @@ export const legacyRedirects=[
   ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_loc_lac.php','/recettes/lok-lak/'],
   ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_nems.php','/recettes/nems-cambodgiens/'],
   ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_num-pang.php','/recettes/num-pang/'],
+  ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_SngaoMReah.php','/recettes/sngao-mreah/'],
   ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_somlor_korko.php','/recettes/samlor-korko/'],
   ['recettes/cuisine-du-cambodge.com/recettes/recettes_khmeres_toast_crevettes.php','/recettes/crevettes-ciboulette-poivre-vert/'],
   ['recettes/recette_khmere_steak_poivre_kampot.php','/ingredients/poivre-de-kampot/'],
@@ -265,6 +280,7 @@ export const legacyRedirects=[
   ['recettes/recettes_khmeres_nems.php','/recettes/nems-cambodgiens/'],
   ['recettes/recettes_khmeres_num-pang.php','/recettes/num-pang/'],
   ['recettes/recettes_khmeres_perles_coco.php','/recettes/perles-coco/'],
+  ['recettes/recettes_khmeres_SngaoMReah.php','/recettes/sngao-mreah/'],
   ['recettes/recettes_khmeres_somlor_korko.php','/recettes/samlor-korko/'],
   ['recettes/recettes_khmeres_toast_crevettes.php','/recettes/crevettes-ciboulette-poivre-vert/'],
   ['recipe/lab-hache-boeuf-riz-frit','/recettes/lab-boeuf-hache/'],
@@ -276,6 +292,8 @@ export const legacyRedirects=[
   ['recipe/sandwich-cambodgien-num-pang-de-grillade-de-porc-au-miel','/recettes/num-pang/'],
   ['recipe/tuk-kroeung-sauce-prahok','/ingredients/kroeung/'],
   ['salade-crabe','/culture/kep-marche-crabe-poivre/'],
+  ['salade-mangue','/recettes/salade-mangue-verte/'],
+  ['samla-mchou-tra-koun-la-soupe-aux-herbes-eau','/recettes/samla-mchou-tra-koun/'],
   ['samla-mchou-yuon','/recettes/samla-mchou-yuon/'],
   ['sandwich-cambodgien','/recettes/num-pang/'],
   ['sandwich-cambodgien-num-pang-de-grillade-de-porc-au-miel','/recettes/num-pang/'],

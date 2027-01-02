@@ -42,8 +42,11 @@ export const GET: APIRoute = ({ site }) => {
   // Lot du 2027-01-02 (riz coco-taro, clôture du bloc 1) : 1 recette
   // restaurée ajoutée le même jour, même effet sur les pages recettes.
   // Lot du 2027-01-02 (vagues suivantes, bloc 2) : le banh chéo restauré
-  // est ajouté le même jour (les 5 autres recettes du bloc restent en
-  // attente : leurs photos d'origine sont absentes des archives).
+  // est ajouté le même jour.
+  // Lot du 2027-01-02 (vagues suivantes, bloc 2 — suite et fin, lot V31) :
+  // les 5 dernières recettes du bloc sont ajoutées le même jour, avec des
+  // illustrations IA autorisées par Ro (leurs photos d'origine sont
+  // absentes des archives) ; même effet sur les pages recettes.
   const siteLastmod = '2027-01-02';
 
   const urls = paths
