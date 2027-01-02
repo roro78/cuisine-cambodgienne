@@ -206,7 +206,8 @@ const usedIngredientTokens = {
   'samlor-korko': ['poulet','poitrine de porc','papaye','carottes','aubergines thaï','haricots verts','riz','kreung','épinards','sel'],
   'nom-chakachan': ['sucre','farines','lait de coco','colorant rose','sirop'],
   'nom-korng': ['farines','eau','sucre','graines de sésame'],
-  'riz-coco-taro': ['riz','taro','sucre','eau','crème de noix de coco','sel']
+  'riz-coco-taro': ['riz','taro','sucre','eau','crème de noix de coco','sel'],
+  'banh-cheo': ['farine de riz','maïzena','curcuma','œufs','viande de porc','ail','oignons','soja frais','menthe','concombre']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';

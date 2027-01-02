@@ -28,6 +28,9 @@
 // une illustration IA autorisée par Ro le 02/01/2027, déclarée dans
 // automation/n8n/social-image-provenance.json et sur /credits-photos/
 // (lot V29).
+// Lot du 02/01/2027 (vagues suivantes, bloc 2) : +7 anciennes URL variantes
+// du banh chéo redirigées vers sa nouvelle page (les 5 autres recettes du
+// bloc sont ajoutées ci-dessous au fil de leur publication).
 const BASE='https://www.cuisine-du-cambodge.com';
 // [ancienne URL (sans slash initial ni final), URL cible actuelle]
 export const legacyRedirects=[
@@ -40,6 +43,9 @@ export const legacyRedirects=[
   ['amok-poisson','/recettes/amok-trey/'],
   ['amok-poulet','/recettes/amok-trey/'],
   ['ban-baoh','/recettes/ban-baoh/'],
+  ['banh-chew','/recettes/banh-cheo/'],
+  ['banh-chew-les-crepes-de-viande-jaune','/recettes/banh-cheo/'],
+  ['banh-xeo','/recettes/banh-cheo/'],
   ['baozi','/recettes/ban-baoh/'],
   ['boeuf-loc-lac','/recettes/lok-lak/'],
   ['brochette-boeuf','/recettes/brochettes-satay/'],
@@ -52,6 +58,8 @@ export const legacyRedirects=[
   ['cambodge/amok-poisson','/recettes/amok-trey/'],
   ['cambodge/amok-poulet','/recettes/amok-trey/'],
   ['cambodge/ban-baoh','/recettes/ban-baoh/'],
+  ['cambodge/banh-chew','/recettes/banh-cheo/'],
+  ['cambodge/banh-xeo','/recettes/banh-cheo/'],
   ['cambodge/baozi','/recettes/ban-baoh/'],
   ['cambodge/boeuf-loc-lac','/recettes/lok-lak/'],
   ['cambodge/brochette-boeuf','/recettes/brochettes-satay/'],
@@ -175,6 +183,7 @@ export const legacyRedirects=[
   ['prahok-dip','/ingredients/prahok/'],
   ['ragout-de-porc-au-caramel-et-aux-oeufs','/recettes/ragout-porc-caramel-oeufs/'],
   ['recette-amok','/recettes/amok-trey/'],
+  ['recette-banh-chew-crepes-de-viande-jaune','/recettes/banh-cheo/'],
   ['recette-brochettes-de-boeuf-au-kroeung','/ingredients/kroeung/'],
   ['recette-brochettes-de-boeuf-roti-au-kroeung','/ingredients/kroeung/'],
   ['recette-cambodgienne-amok','/recettes/amok-trey/'],
@@ -219,6 +228,7 @@ export const legacyRedirects=[
   ['recette/recette-khmere-riz-coco-taro','/recettes/riz-coco-taro/'],
   ['recette/realiser-coupelle-feuilles-banane-amok','/recettes/amok-trey/'],
   ['recette/recette-amok-cambodgien','/recettes/amok-trey/'],
+  ['recette/recette-banh-chew-crepes-de-viande-jaune','/recettes/banh-cheo/'],
   ['recette/recette-bay-tcha-crevette-le-riz-saute-a-la-crevette','/recettes/crevettes-ciboulette-poivre-vert/'],
   ['recette/recette-brochettes-boeuf-roti-kroeung','/ingredients/kroeung/'],
   ['recette/recette-cambodgienne-beignets-de-banane','/recettes/beignets-banane/'],
