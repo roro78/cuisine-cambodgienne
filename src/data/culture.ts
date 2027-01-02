@@ -109,12 +109,7 @@ export const cultureArticles: CultureArticle[] = [
         paragraphs: [
           'Il n’existe pas un seul riz cambodgien. Le pays cultive différents types de riz : des grains longs parfumés, des riz blancs plus courants, du riz gluant et d’autres variétés adaptées aux terres et aux saisons. Leur parfum, leur texture et leur tenue à la cuisson ne sont pas identiques.',
           'Le Phka Rumduol, souvent cité sous l’orthographe Phka Romdoul, est une variété cambodgienne de riz parfumé. Le nom commercial Malys Angkor est associé à ce riz de qualité destiné notamment aux marchés d’exportation. Il ne faut pas confondre le nom de la variété, le nom utilisé sur le marché et l’ensemble des riz produits au Cambodge.',
-          'Sur les marchés, le mot « jasmin » peut désigner des riz parfumés venant de pays différents. La provenance et les appellations commerciales ne se confondent pas avec une variété cultivée sur un territoire particulier. Le développement des filières d’exportation a aussi donné au riz cambodgien une visibilité nouvelle au-delà des frontières.'
-        ]
-      },
-      {
-        title: 'Quel riz choisir pour cuisiner cambodgien ?',
-        paragraphs: [
+          'Sur les marchés, le mot « jasmin » peut désigner des riz parfumés venant de pays différents. La provenance et les appellations commerciales ne se confondent pas avec une variété cultivée sur un territoire particulier. Le développement des filières d’exportation a aussi donné au riz cambodgien une visibilité nouvelle au-delà des frontières.',
           'Dans une épicerie asiatique, les noms des riz ne désignent pas tous la même chose. Le parfum ou la texture collante dépendent notamment de la variété ; la couleur peut venir des pigments naturels du grain ; le riz complet et le riz cassé décrivent aussi la façon dont le grain a été préparé. Un même riz peut donc être à la fois parfumé et rouge, ou parfumé et complet.',
           'Le riz parfumé (riz jasmin). Le Phka Rumduol cambodgien est connu pour ses grains longs, son arôme délicat et sa texture tendre après cuisson. Rincé puis cuit par absorption ou au cuiseur à riz, il accompagne parfaitement un amok, un lok lak ou un curry. Le riz blanc non parfumé se prête lui aussi aux repas quotidiens et convient lorsque l’on recherche un goût plus neutre.',
           'Le riz rouge. Sa couleur provient de pigments naturellement présents dans les couches externes du grain, conservées lorsqu’il est peu poli. Le Cambodge commercialise notamment du riz rouge parfumé. Il offre une texture plus ferme et une saveur qui rappelle la noisette. Essayez-le avec des légumes, du poisson ou des brochettes grillées ; comptez généralement une cuisson plus longue qu’avec du riz blanc.',
