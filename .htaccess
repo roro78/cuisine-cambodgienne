@@ -602,6 +602,9 @@ RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^recette/ragout-porc-caramel-oeufs/?$ https://www.cuisine-du-cambodge.com/recettes/ragout-porc-caramel-oeufs/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
+RewriteRule ^recette/recette-khmere-riz-coco-taro/?$ https://www.cuisine-du-cambodge.com/recettes/riz-coco-taro/ [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
 RewriteRule ^recette/realiser-coupelle-feuilles-banane-amok/?$ https://www.cuisine-du-cambodge.com/recettes/amok-trey/ [R=301,L,NE]
 
 RewriteCond %{HTTP_HOST} ^(www[.])?cuisine-du-cambodge[.]com$ [NC]
