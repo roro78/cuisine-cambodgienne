@@ -369,6 +369,66 @@
       "adaptation": "Recadrage social 1080 × 1080",
       "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
       "originalSha256": "39ec5a9fe8cb2b195bf70cd0aa3e217154b9faf272b87b10f469c70234c7841a"
+    },
+    "recette:somlo-pset-sack-moine": {
+      "path": "/images/cuisine/v31-somlo-pset-sack-moine-1440.webp",
+      "assetVersion": "v20270102-196e73472ccd",
+      "sha256": "196e73472ccd7a11d3fd70e266297fcd734408b33e06ced9a3749141dfbe940f",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v31-somlo-pset-sack-moine-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "12625274086ce8dbad07418dddce8f5548a661194619a4f4412378c65630088b"
+    },
+    "recette:sngao-mreah": {
+      "path": "/images/cuisine/v31-sngao-mreah-1440.webp",
+      "assetVersion": "v20270102-d6f7d23d1a5b",
+      "sha256": "d6f7d23d1a5bcf47f9ee78aa87d878b802eae7121dae167549867df5d3474744",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v31-sngao-mreah-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "8601016eef616b0a84cdbf09d4fc6c22bd731c1ee81551c1ec3b99243dd740f9"
+    },
+    "recette:samla-mchou-tra-koun": {
+      "path": "/images/cuisine/v31-samla-mchou-tra-koun-1440.webp",
+      "assetVersion": "v20270102-6a43bdd1e4c5",
+      "sha256": "6a43bdd1e4c502d94728e80ebc652d27e96dcb364d0ef97d852135836873c8b7",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v31-samla-mchou-tra-koun-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "32d0a0fbf5c874373ed91adff6f80d184819dc9b1716f00ce4e9ebc7c79e6a6a"
+    },
+    "recette:salade-mangue-verte": {
+      "path": "/images/cuisine/v31-salade-mangue-verte-1440.webp",
+      "assetVersion": "v20270102-efce020720be",
+      "sha256": "efce020720be4235ebf010a4ed5f2c9fe96b58daf09aeaf5d310d4a4fae1c79e",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v31-salade-mangue-verte-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "883a6231a9af0e31bab5fa26c5e41b769ca93704965289136ec2dac1c865eed8"
+    },
+    "recette:smoothie-mangue": {
+      "path": "/images/cuisine/v31-smoothie-mangue-1440.webp",
+      "assetVersion": "v20270102-d35020a5aa71",
+      "sha256": "d35020a5aa71b37306f8bbb9e1049a7bc556335d9c898c50fd7620f5eddd304b",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v31-smoothie-mangue-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "569e305a63c8151d1bf7cbba3dfe5b3302be7d190bc6dbabd781bf1a57e6fc4d"
     }
   }
 }

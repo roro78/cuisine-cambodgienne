@@ -207,7 +207,12 @@ const usedIngredientTokens = {
   'nom-chakachan': ['sucre','farines','lait de coco','colorant rose','sirop'],
   'nom-korng': ['farines','eau','sucre','graines de sésame'],
   'riz-coco-taro': ['riz','taro','sucre','eau','crème de noix de coco','sel'],
-  'banh-cheo': ['farine de riz','maïzena','curcuma','œufs','viande de porc','ail','oignons','soja frais','menthe','concombre']
+  'banh-cheo': ['farine de riz','maïzena','curcuma','œufs','viande de porc','ail','oignons','soja frais','menthe','concombre'],
+  'somlo-pset-sack-moine': ['champignons parfumés','poulet','maïzena','blanc d’oeuf','champignons frais','bouillon','sauce soja'],
+  'sngao-mreah': ['melon amer','porc haché','ail','sauce soya','poivre noir','sel','sauce de poisson'],
+  'samla-mchou-tra-koun': ['poisson','herbe d’eau','prahok','graines de krasaing','ail','galanga','feuilles de riz'],
+  'salade-mangue-verte': ['mangue verte','poisson fumé','crevettes','échalotes','ail','sauce de poisson','tomates'],
+  'smoothie-mangue': ['glace','soda','mangue','jus de citron','sucre']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';
