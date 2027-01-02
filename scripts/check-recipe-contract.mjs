@@ -205,7 +205,8 @@ const usedIngredientTokens = {
   'soupe-phnom-penh': ['oignon','os de bœuf','sauce de poisson','mix wonton','sucre','ail','nouilles','boulettes','ciboulette'],
   'samlor-korko': ['poulet','poitrine de porc','papaye','carottes','aubergines thaï','haricots verts','riz','kreung','épinards','sel'],
   'nom-chakachan': ['sucre','farines','lait de coco','colorant rose','sirop'],
-  'nom-korng': ['farines','eau','sucre','graines de sésame']
+  'nom-korng': ['farines','eau','sucre','graines de sésame'],
+  'riz-coco-taro': ['riz','taro','sucre','eau','crème de noix de coco','sel']
 };
 for (const {slug, source} of blocks) {
   const steps = source.match(/    steps: \[([\s\S]*?)\n    \],/)?.[1]?.toLocaleLowerCase('fr') ?? '';

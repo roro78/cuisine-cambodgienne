@@ -357,6 +357,18 @@
       "adaptation": "Recadrage social 1080 × 1080",
       "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
       "originalSha256": "52a790dbc0dc372b840db88a6a72251a65828061863af621daceeb385bb4f755"
+    },
+    "recette:riz-coco-taro": {
+      "path": "/images/cuisine/v29-riz-coco-taro-1440.webp",
+      "assetVersion": "v20270102-f6b141dc5aad",
+      "sha256": "f6b141dc5aad001c80b8d98369b1323efa23a58a1d304438b57ace6bb51d0a6c",
+      "generated": true,
+      "author": "Cuisine du Cambodge",
+      "license": "Création éditoriale interne",
+      "original": "https://www.cuisine-du-cambodge.com/images/cuisine/v29-riz-coco-taro-1440.webp",
+      "adaptation": "Recadrage social 1080 × 1080",
+      "credit": "Illustration créée avec l’IA pour Cuisine du Cambodge. Recadrage social 1080 × 1080. Provenance : https://www.cuisine-du-cambodge.com/credits-photos/#illustrations-ia",
+      "originalSha256": "39ec5a9fe8cb2b195bf70cd0aa3e217154b9faf272b87b10f469c70234c7841a"
     }
   }
 }

@@ -1827,6 +1827,49 @@ export const recipes: Recipe[] = [
     imageHeight: 382,
     imageWidths: [480, 575],
     visualTone: 'sunset'
+  },
+  {
+    slug: 'riz-coco-taro',
+    title: 'Riz au lait de coco et taro (Bay Damnaep)',
+    intro: 'Prononcé Bay Damnaep Khmao Kh’tih Daung Trav, un dessert de riz à base de lait de coco et de taro.',
+    description: 'Le bay damnaep : un riz collant rouge trempé 4 heures, mijoté longuement, servi chaud avec des cubes de taro et un tourbillon de crème de noix de coco salée.',
+    seoTitle: 'Riz coco-taro (Bay Damnaep) : la recette khmère | Cuisine du Cambodge',
+    seoDescription: 'La recette du riz au lait de coco et taro (bay damnaep) : riz collant rouge mijoté 40 minutes, cubes de taro et crème de noix de coco salée. 20 min de préparation, 50 min de cuisson, pour 2 personnes, pas à pas.',
+    context: 'Une recette historique du site, publiée en 2018 : le riz collant rouge trempe 4 heures, puis mijote 40 minutes à feu doux avant de recevoir le sucre et les cubes de taro pour 10 minutes de plus.',
+    beforeYouStart: 'Prévoyez le trempage : le riz collant rouge repose 4 heures dans l’eau avant de passer à la cuisson.',
+    prepHeading: 'Un trempage de 4 heures, puis un long mijotage',
+    servingTip: 'Servez chaud, avec un tourbillon de crème de noix de coco sur le riz ; ajoutez-en plus pour ceux qui aiment ce dessert cambodgien crémeux.',
+    servingHeading: 'Chaud, nappé de crème de coco',
+    baseServings: 2,
+    prepTime: '20 min',
+    cookTime: '50 min',
+    difficulty: 'Intermédiaire',
+    category: 'Dessert',
+    moment: 'Dessert',
+    ingredients: [
+      { quantity: 0.5, unit: 'tasse', name: 'riz collant rouge' },
+      { quantity: 1.5, unit: 'tasse', name: 'taro', note: 'en cubes' },
+      { quantity: 0.5, unit: 'cuillère', name: 'sucre' },
+      { quantity: 4, unit: 'tasses', name: 'eau' },
+      { quantity: 0.5, unit: 'tasse', name: 'crème de noix de coco' },
+      { quantity: 1, unit: 'c. à café', name: 'sel' }
+    ],
+    steps: [
+      { title: 'Tremper et mijoter le riz', text: 'Tremper le riz collant rouge pendant 4 heures, puis faire bouillir dans l’eau et laisser mijoter pendant 40 minutes à feu doux. L’eau va vite se colorer', duration: '40 min' },
+      { title: 'Ajouter le sucre et le taro', text: 'Remuer fréquemment pour empêcher le riz devenir collant et les brûlures au fond de la casserole. Ajouter ensuite le sucre et mélanger le tout. Puis ajouter les cubes de taro et laissé cuire pendant 10 minutes', duration: '10 min' },
+      { title: 'Chauffer la crème de coco salée', text: 'Pendant ce temps, dans une poêle chaude mettre la crème de noix de coco et ajouter le sel.' },
+      { title: 'Servir chaud, nappé de crème de coco', text: 'Servir chaud avec un tourbillon de crème de noix de coco sur le riz au lait. En ajouter plus pour ceux qui aiment ce dessert cambodgien crémeux.' }
+    ],
+    keyPoints: ['Un riz collant rouge qui trempe 4 heures avant la cuisson', 'Un mijotage de 40 minutes, puis 10 minutes de plus avec les cubes de taro', 'Une crème de noix de coco salée, versée en tourbillon au moment de servir'],
+    equipment: ['Casserole', 'Poêle'],
+    glossarySlugs: ['lait-de-coco'],
+    tags: ['dessert', 'coco', 'taro', 'classique'],
+    image: '/images/cuisine/v29-riz-coco-taro-1440.webp',
+    imageAlt: 'Tranches de riz gluant coco-taro nappées de lait de coco et parsemées de sésame, présentées sur une feuille de bananier',
+    imageWidth: 1440,
+    imageHeight: 1080,
+    imageWidths: [480, 800, 1200, 1440],
+    visualTone: 'coconut'
   }
 ];
 
