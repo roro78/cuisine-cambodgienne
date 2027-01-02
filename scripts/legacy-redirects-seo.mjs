@@ -21,9 +21,13 @@
 // Lot du 02/01/2027 (vagues suivantes, bloc 1) : +15 anciennes URL variantes
 // des 6 recettes restaurées (perles de coco, beignets de banane, soupe
 // Phnom Penh, samlor korko, nom chakachan, Nhom Kroch) redirigées vers
-// leurs nouvelles pages. Le riz coco-taro du même bloc reste en attente :
-// sa photo d'origine n'existe pas dans les archives Wayback (aucun
-// snapshot), aucune image IA n'a été générée.
+// leurs nouvelles pages.
+// Lot du 02/01/2027 (riz coco-taro, clôture du bloc 1) : +1 ancienne URL du
+// riz coco-taro redirigée vers sa nouvelle page. Sa photo d'origine est
+// absente des archives Wayback (aucun snapshot) : l'image de la fiche est
+// une illustration IA autorisée par Ro le 02/01/2027, déclarée dans
+// automation/n8n/social-image-provenance.json et sur /credits-photos/
+// (lot V29).
 const BASE='https://www.cuisine-du-cambodge.com';
 // [ancienne URL (sans slash initial ni final), URL cible actuelle]
 export const legacyRedirects=[
@@ -212,6 +216,7 @@ export const legacyRedirects=[
   ['recette/poisson-cambodge-sucre-palme','/culture/sucre-de-palme-kampong-speu/'],
   ['recette/perles-coco','/recettes/perles-coco/'],
   ['recette/ragout-porc-caramel-oeufs','/recettes/ragout-porc-caramel-oeufs/'],
+  ['recette/recette-khmere-riz-coco-taro','/recettes/riz-coco-taro/'],
   ['recette/realiser-coupelle-feuilles-banane-amok','/recettes/amok-trey/'],
   ['recette/recette-amok-cambodgien','/recettes/amok-trey/'],
   ['recette/recette-bay-tcha-crevette-le-riz-saute-a-la-crevette','/recettes/crevettes-ciboulette-poivre-vert/'],

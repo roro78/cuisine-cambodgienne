@@ -39,6 +39,8 @@ export const GET: APIRoute = ({ site }) => {
   // Lot du 2027-01-02 (vagues suivantes, bloc 1) : 6 recettes restaurées
   // ajoutées ; les sections « recettes liées » des fiches existantes sont
   // recalculées, donc le HTML compilé des pages recettes change ce jour-là.
+  // Lot du 2027-01-02 (riz coco-taro, clôture du bloc 1) : 1 recette
+  // restaurée ajoutée le même jour, même effet sur les pages recettes.
   const siteLastmod = '2027-01-02';
 
   const urls = paths
